@@ -213,7 +213,7 @@ h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; line-height: 1.3; }
 .edu-cgpa b { color: var(--ink); }
 
 /* ---------- Contact ---------- */
-.section.contact { padding-bottom: 96px; }
+.section.contact { padding-bottom: 72px; }
 .contact-card { padding: 64px 44px; text-align: center; }
 .contact-card p { color: var(--sub); max-width: 520px; margin: 8px auto 26px; }
 .contact-card .cta { justify-content: center; }
@@ -286,7 +286,7 @@ h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; line-height: 1.3; }
 [data-theme="dark"] { --grad: linear-gradient(120deg, #8e9bff 0%, #b38cff 55%, #ff8fb4 100%); --glow-a: rgba(125, 140, 255, .18); --glow-b: rgba(255, 120, 170, .08); --grid-line: rgba(255, 255, 255, .04); --code-bg: #0b0d12; }
 
 /* Hero */
-.hero { position: relative; padding: 96px 0 24px; isolation: isolate; }
+.hero { position: relative; padding: 88px 0 32px; isolation: isolate; }
 .hero-bg { overflow: hidden; }
 .hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
@@ -317,17 +317,17 @@ h1 { font-size: clamp(42px, 6vw, 68px); }
 .code-card .k { color: #c792ea; } .code-card .t { color: #82aaff; } .code-card .s { color: #c3e88d; } .code-card .n { color: #f78c6c; } .code-card .c { color: #8b93a7; font-style: italic; }
 .code-foot { display: flex; align-items: center; gap: 10px; padding: 13px 18px; border-top: 1px solid rgba(255,255,255,.06); font-size: 13.5px; color: #a3a9b7; }
 
-.metrics { list-style: none; padding: 0; margin: 64px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+.metrics { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
 .metrics li { padding: 24px 26px; }
 .metrics li + li { border-left: 1px solid var(--line); }
 .metrics b { display: block; font-size: 34px; line-height: 1.1; letter-spacing: -.03em; font-weight: 750; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .metrics span { display: block; margin-top: 6px; color: var(--sub); font-size: 14.5px; line-height: 1.45; }
 
 /* Section heads */
-.section { padding: 80px 0; }
+.section { padding: 48px 0; }
 .eyebrow { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 h2 { font-size: clamp(28px, 3.6vw, 40px); }
-.head { margin-bottom: 40px; }
+.head { margin-bottom: 28px; }
 
 /* App cards: coloured header band */
 .app { position: relative; overflow: hidden; padding-top: 34px; }
@@ -361,7 +361,7 @@ h2 { font-size: clamp(28px, 3.6vw, 40px); }
 }
 @media (max-width: 680px) {
   .hero { padding: 48px 0 8px; }
-  .section { padding: 60px 0; }
+  .section { padding: 36px 0; }
   .code-card pre { font-size: 12.5px; padding: 18px 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .metrics { margin-top: 40px; }
   .metrics li { padding: 18px 18px; }
