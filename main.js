@@ -48,7 +48,7 @@ const expEl = document.querySelector('[data-exp-since]');
 if (expEl) {
   const start = new Date(expEl.dataset.expSince + 'T00:00:00');
   const years = Math.floor(((Date.now() - start) / (365.25 * 86400000)) * 10) / 10;
-  if (years > 0) expEl.textContent = `${years.toFixed(1)}+ yrs`;
+  if (years > 0) { expEl.dataset.count = years.toFixed(1); expEl.textContent = `${years.toFixed(1)}+`; }
 }
 
 // Job durations, counted the way LinkedIn does (both start and end months included).
@@ -63,3 +63,39 @@ document.querySelectorAll('[data-dur-from]').forEach(el => {
   if (mo) parts.push(`${mo} month${mo > 1 ? 's' : ''}`);
   if (parts.length) el.textContent = parts.join(' ');
 });
+
+// Count the headline numbers up from zero when they come into view.
+const counters = document.querySelectorAll('[data-count]');
+// Screen readers get the final value once; the animated number is hidden from them.
+counters.forEach(el => {
+  const d = +(el.dataset.decimals || 0);
+  const sr = document.createElement('span');
+  sr.className = 'sr-only';
+  sr.textContent = (el.dataset.prefix || '') + (+el.dataset.count).toFixed(d) + (el.dataset.suffix || '');
+  el.after(sr);
+  el.setAttribute('aria-hidden', 'true');
+});
+const showFinal = el => {
+  const d = +(el.dataset.decimals || 0);
+  el.textContent = (el.dataset.prefix || '') + (+el.dataset.count).toFixed(d) + (el.dataset.suffix || '');
+};
+const countUp = el => {
+  const target = +el.dataset.count, d = +(el.dataset.decimals || 0);
+  const pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+  const dur = 1400, t0 = performance.now();
+  const step = now => {
+    const p = Math.min((now - t0) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = pre + (target * eased).toFixed(d) + suf;
+    if (p < 1) requestAnimationFrame(step); else showFinal(el);
+  };
+  requestAnimationFrame(step);
+};
+if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+  counters.forEach(showFinal);
+} else {
+  const cio = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); }
+  }), { threshold: 0.6 });
+  counters.forEach(el => cio.observe(el));
+}

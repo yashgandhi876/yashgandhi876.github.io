@@ -391,3 +391,14 @@ h2 { font-size: clamp(28px, 3.6vw, 40px); }
 @media (max-width: 680px) { .about-text, .open-card { padding: 24px 22px; } }
 .open-badge { color: #0f6b4a; }
 [data-theme="dark"] .open-badge { color: var(--green); }
+
+/* Metrics: centred number over a bold label */
+.metrics li { text-align: center; padding: 26px 20px; }
+.metrics b { font-size: 40px; font-variant-numeric: tabular-nums; }
+.metrics span { font-weight: 600; color: var(--ink); font-size: 15px; margin-top: 8px; }
+@media (max-width: 680px) {
+  .metrics li { padding: 18px 8px; }
+  .metrics b { font-size: 32px; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.metrics .sr-only { margin: -1px; }
