@@ -76,29 +76,56 @@
   </header>
 
   <main id="main">
-    <section class="hero wrap" id="top">
-      <h1>Hi, I'm Yash Gandhi.</h1>
-      <p class="lede">Software Engineer. I build payment and wealth management systems with <b>Java, Spring Boot and Kafka</b>, and on the side I ship apps people actually use.</p>
-      <div class="cta">
-        <a class="btn" href="#work">See my apps</a>
-        <a class="btn ghost" href="assets/Yash_Gandhi_Resume.pdf" download="Yash_Gandhi_Resume.pdf"><svg class="btn-ic" aria-hidden="true"><use href="#i-download"/></svg>Download resume</a>
-        <a class="btn ghost" href="#contact">Get in touch</a>
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow-pill"><span class="dot" aria-hidden="true"></span>Software Engineer · Java · Spring Boot · Kafka</p>
+          <h1>Hi, I'm <span class="grad">Yash Gandhi.</span></h1>
+          <p class="lede">I build payment and wealth management systems that move millions of transactions, and on the side I design and ship apps people actually use.</p>
+          <div class="cta">
+            <a class="btn" href="#work">See my apps <span aria-hidden="true">→</span></a>
+            <a class="btn ghost" href="assets/Yash_Gandhi_Resume.pdf" download="Yash_Gandhi_Resume.pdf"><svg class="btn-ic" aria-hidden="true"><use href="#i-download"/></svg>Download resume</a>
+          </div>
+          <ul class="hero-social" aria-label="Social links">
+            <li><a href="https://github.com/yashgandhi876" target="_blank" rel="noopener" aria-label="GitHub" aria-describedby="newtab-note"><svg aria-hidden="true"><use href="#i-github"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/yashgandhi876" target="_blank" rel="noopener" aria-label="LinkedIn" aria-describedby="newtab-note"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+            <li><a href="https://x.com/yashgandhi876" target="_blank" rel="noopener" aria-label="X (Twitter)" aria-describedby="newtab-note"><svg aria-hidden="true"><use href="#i-x"/></svg></a></li>
+            <li><a href="mailto:yashgandhi2020@gmail.com" aria-label="Email"><svg aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+          </ul>
+        </div>
+        <figure class="code-card" aria-label="A short Java snippet describing Yash">
+          <div class="code-bar" aria-hidden="true"><i></i><i></i><i></i><span>Engineer.java</span></div>
+<pre tabindex="-1" aria-hidden="true"><code><span class="k">record</span> <span class="t">Engineer</span>(<span class="t">String</span> name, <span class="t">List</span>&lt;<span class="t">String</span>&gt; stack) {}
+
+<span class="k">var</span> yash = <span class="k">new</span> <span class="t">Engineer</span>(
+    <span class="s">"Yash Gandhi"</span>,
+    <span class="t">List</span>.of(<span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>,
+            <span class="s">"Kafka"</span>, <span class="s">"React"</span>));
+
+yash.build(<span class="s">"payments at scale"</span>);
+yash.ship(<span class="n">4</span>); <span class="c">// apps live today</span></code></pre>
+          <figcaption class="code-foot"><span class="dot" aria-hidden="true"></span>Currently at Mthree, on Mastercard Hosted Solutions</figcaption>
+        </figure>
       </div>
-      <ul class="facts" aria-label="At a glance">
-        <li><b>5+ years</b><span>building in production</span></li>
-        <li><b>Payments</b><span>Mastercard client work</span></li>
-        <li><b>Wealth management</b><span>3.5 years at Credit Suisse</span></li>
-        <li><b>4 projects</b><span>built and shipped solo</span></li>
-      </ul>
+      <div class="wrap">
+        <ul class="metrics" aria-label="At a glance">
+          <li><b>5+</b><span>years building in production</span></li>
+          <li><b>45 s</b><span>to process a 150 MB payment file</span></li>
+          <li><b>90+</b><span>merchant API versions shadow-tested</span></li>
+          <li><b>4</b><span>apps built and shipped solo</span></li>
+        </ul>
+      </div>
     </section>
 
     <section class="section wrap" id="work" aria-labelledby="work-h">
       <div class="head">
+        <p class="eyebrow">01 · Apps</p>
         <h2 id="work-h">Apps &amp; projects</h2>
         <p>Things I've designed, built and shipped end to end. Each one opens in a new tab.</p>
       </div>
       <div class="grid apps">
-        <article class="card app">
+        <article class="card app tone-unearth">
           <div class="app-top">
             <img src="assets/unearth.png" alt="" width="56" height="56" class="app-icon">
             <div>
@@ -111,7 +138,7 @@
           <div class="links"><a class="link" href="https://yashgandhi.app/unearth/" target="_blank" rel="noopener" aria-describedby="newtab-note">Visit Unearth <span aria-hidden="true">→</span></a><a class="link sub" href="https://github.com/yashgandhi876/unearth/releases/latest/download/Unearth.dmg">Download for Mac</a></div>
         </article>
 
-        <article class="card app">
+        <article class="card app tone-zosh">
           <div class="app-top">
             <img src="assets/zosh.png" alt="" width="56" height="56" class="app-icon">
             <div>
@@ -124,7 +151,7 @@
           <div class="links"><a class="link" href="https://yashgandhi.app/zosh/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open ZOSH <span aria-hidden="true">→</span></a></div>
         </article>
 
-        <article class="card app">
+        <article class="card app tone-spring">
           <div class="app-top">
             <span class="app-icon tile spring" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="4"/></svg>
@@ -139,7 +166,7 @@
           <div class="links"><a class="link" href="https://yashgandhi.app/spring-ai-starter-kit/" target="_blank" rel="noopener" aria-describedby="newtab-note">Project page <span aria-hidden="true">→</span></a><a class="link sub" href="https://github.com/yashgandhi876/spring-ai-starter-kit" target="_blank" rel="noopener" aria-describedby="newtab-note">Source on GitHub</a></div>
         </article>
 
-        <article class="card app">
+        <article class="card app tone-kafka">
           <div class="app-top">
             <span class="app-icon tile kafka" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8 11l8-4M8 13l8 4"/></svg>
@@ -158,13 +185,15 @@
 
     <section class="section wrap" id="experience" aria-labelledby="exp-h">
       <div class="head">
+        <p class="eyebrow">02 · Experience</p>
         <h2 id="exp-h">Experience</h2>
         <p>Building high-throughput systems for payments and wealth management.</p>
       </div>
       <ol class="timeline">
         <li class="card job">
           <div class="job-head">
-            <div>
+            <span class="co co-mc" aria-hidden="true">M3</span>
+            <div class="job-title">
               <h3>Software Engineer</h3>
               <p class="org">Mthree · Mastercard client, Hosted Solutions</p>
             </div>
@@ -179,7 +208,8 @@
         </li>
         <li class="card job">
           <div class="job-head">
-            <div>
+            <span class="co co-cs" aria-hidden="true">CS</span>
+            <div class="job-title">
               <h3>Full Stack Java Developer</h3>
               <p class="org">Credit Suisse (a UBS Group company) · Wealth Management</p>
             </div>
@@ -197,6 +227,7 @@
 
     <section class="section wrap" id="skills" aria-labelledby="skills-h">
       <div class="head">
+        <p class="eyebrow">03 · Skills</p>
         <h2 id="skills-h">Skills</h2>
         <p>The tools I use day to day. The ones I use most are highlighted.</p>
       </div>
@@ -241,6 +272,7 @@
 
     <section class="section wrap" id="writing" aria-labelledby="writing-h">
       <div class="head">
+        <p class="eyebrow">04 · Writing</p>
         <h2 id="writing-h">Writing &amp; learning in public</h2>
         <p>What I write, and a running log of what I build and learn.</p>
       </div>
@@ -285,6 +317,7 @@
 
     <section class="section wrap" id="highlights" aria-labelledby="more-h">
       <div class="head">
+        <p class="eyebrow">05 · Highlights</p>
         <h2 id="more-h">Highlights</h2>
         <p>Wins and recognition along the way.</p>
       </div>
@@ -318,6 +351,7 @@
 
     <section class="section wrap" id="education" aria-labelledby="edu-h">
       <div class="head">
+        <p class="eyebrow">06 · Education</p>
         <h2 id="edu-h">Education</h2>
         <p>Where I learned the fundamentals.</p>
       </div>
