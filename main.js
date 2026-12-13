@@ -43,9 +43,33 @@ document.querySelectorAll('a[href^="http"]:not([target])').forEach(a => {
   a.rel = 'noopener';
 });
 
-// Live "days building software" counter.
-document.querySelectorAll('[data-days-since]').forEach(el => {
-  const start = new Date(el.dataset.daysSince + 'T00:00:00');
-  const days = Math.floor((Date.now() - start) / 86400000);
-  if (days > 0) el.textContent = days.toLocaleString('en-US');
+// Live experience counter: years, months, days, then a ticking clock.
+const expEl = document.querySelector('[data-exp-since]');
+if (expEl) {
+  const [sy, sm, sd] = expEl.dataset.expSince.split('-').map(Number);
+  const clockEl = document.querySelector('[data-exp-clock]');
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const now = new Date();
+    let y = now.getFullYear() - sy, mo = now.getMonth() + 1 - sm, d = now.getDate() - sd;
+    if (d < 0) { mo -= 1; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+    if (mo < 0) { y -= 1; mo += 12; }
+    expEl.textContent = `${y}y ${mo}m ${d}d`;
+    if (clockEl) clockEl.textContent = `${pad(now.getHours())}h ${pad(now.getMinutes())}m ${pad(now.getSeconds())}s `;
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
+// Job durations, counted the way LinkedIn does (both start and end months included).
+document.querySelectorAll('[data-dur-from]').forEach(el => {
+  const [fy, fm] = el.dataset.durFrom.split('-').map(Number);
+  const now = new Date();
+  const [ty, tm] = el.dataset.durTo ? el.dataset.durTo.split('-').map(Number) : [now.getFullYear(), now.getMonth() + 1];
+  const total = (ty - fy) * 12 + (tm - fm) + 1;
+  const y = Math.floor(total / 12), mo = total % 12;
+  const parts = [];
+  if (y) parts.push(`${y} year${y > 1 ? 's' : ''}`);
+  if (mo) parts.push(`${mo} month${mo > 1 ? 's' : ''}`);
+  if (parts.length) el.textContent = parts.join(' ');
 });
