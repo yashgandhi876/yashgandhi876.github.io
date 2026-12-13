@@ -193,3 +193,43 @@ h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; line-height: 1.3; }
   .section { padding: 56px 0; }
   .wrap { width: min(1120px, 100% - 32px); }
 }
+
+/* AI skill icon */
+.si-ai { background: #fdecef; color: #b83656; }
+
+/* Education */
+.edu { margin-top: 0; padding: 32px 36px; display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; }
+.edu-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--accent-soft); color: var(--accent); }
+.edu-icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.edu-main h3 { font-size: 19px; }
+.edu-main p { margin: 4px 0 0; color: var(--sub); }
+.edu-facts { list-style: none; margin: 0; padding: 0; display: flex; gap: 12px; }
+.edu-facts li { padding: 12px 18px; border-radius: 12px; background: #f4f3ef; border: 1px solid #ebe9e2; display: flex; flex-direction: column; min-width: 130px; }
+.edu-facts b { font-size: 17px; }
+.edu-facts span { font-size: 13px; color: var(--faint); }
+
+/* Footer */
+.site-foot { margin-top: 40px; background: #fff; border-top: 1px solid var(--line); }
+.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; padding: 64px 0 48px; }
+.foot-about p { color: var(--sub); margin: 16px 0 18px; max-width: 360px; font-size: 15px; }
+.foot-mail { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+.foot-col { display: flex; flex-direction: column; gap: 10px; }
+.foot-col h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); margin: 0 0 6px; font-weight: 650; }
+.foot-col a { color: var(--sub); font-size: 15px; display: inline-flex; align-items: center; gap: 9px; }
+.foot-col a:hover { color: var(--ink); text-decoration: none; }
+.site-foot svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.foot-bottom { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 22px 0 36px; border-top: 1px solid var(--line); color: var(--faint); font-size: 14px; }
+.foot-bottom p { margin: 0; }
+.foot-bottom a { color: var(--sub); }
+
+@media (max-width: 900px) {
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .foot-about { grid-column: 1 / -1; }
+  .edu { grid-template-columns: auto 1fr; }
+  .edu-facts { grid-column: 1 / -1; }
+}
+@media (max-width: 680px) {
+  .edu { padding: 24px 22px; }
+  .edu-facts li { flex: 1; min-width: 0; }
+  .foot-grid { padding: 48px 0 32px; gap: 32px; }
+}
