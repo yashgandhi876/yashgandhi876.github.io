@@ -372,7 +372,6 @@ h2 { font-size: clamp(28px, 3.6vw, 40px); }
 }
 
 @media (forced-colors: active) { .grad, .metrics b { background: none; color: CanvasText; } }
-.exp-clock { display: block; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
 .when .dur { display: block; margin-top: 2px; font-weight: 500; color: var(--faint); font-size: 13.5px; }
 
 /* About */

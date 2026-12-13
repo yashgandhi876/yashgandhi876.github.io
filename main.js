@@ -43,22 +43,12 @@ document.querySelectorAll('a[href^="http"]:not([target])').forEach(a => {
   a.rel = 'noopener';
 });
 
-// Live experience counter: years, months, days, then a ticking clock.
+// Years of experience, one decimal, rounded down (e.g. "5.1+ yrs").
 const expEl = document.querySelector('[data-exp-since]');
 if (expEl) {
-  const [sy, sm, sd] = expEl.dataset.expSince.split('-').map(Number);
-  const clockEl = document.querySelector('[data-exp-clock]');
-  const pad = n => String(n).padStart(2, '0');
-  const tick = () => {
-    const now = new Date();
-    let y = now.getFullYear() - sy, mo = now.getMonth() + 1 - sm, d = now.getDate() - sd;
-    if (d < 0) { mo -= 1; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
-    if (mo < 0) { y -= 1; mo += 12; }
-    expEl.textContent = `${y}y ${mo}m ${d}d`;
-    if (clockEl) clockEl.textContent = `${pad(now.getHours())}h ${pad(now.getMinutes())}m ${pad(now.getSeconds())}s `;
-  };
-  tick();
-  setInterval(tick, 1000);
+  const start = new Date(expEl.dataset.expSince + 'T00:00:00');
+  const years = Math.floor(((Date.now() - start) / (365.25 * 86400000)) * 10) / 10;
+  if (years > 0) expEl.textContent = `${years.toFixed(1)}+ yrs`;
 }
 
 // Job durations, counted the way LinkedIn does (both start and end months included).
