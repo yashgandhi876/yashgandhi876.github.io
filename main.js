@@ -42,3 +42,10 @@ document.querySelectorAll('a[href^="http"]:not([target])').forEach(a => {
   a.target = '_blank';
   a.rel = 'noopener';
 });
+
+// Live "days building software" counter.
+document.querySelectorAll('[data-days-since]').forEach(el => {
+  const start = new Date(el.dataset.daysSince + 'T00:00:00');
+  const days = Math.floor((Date.now() - start) / 86400000);
+  if (days > 0) el.textContent = days.toLocaleString('en-US');
+});

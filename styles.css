@@ -362,7 +362,7 @@ h2 { font-size: clamp(28px, 3.6vw, 40px); }
 @media (max-width: 680px) {
   .hero { padding: 48px 0 8px; }
   .section { padding: 60px 0; }
-  .code-card pre { font-size: 12.5px; padding: 18px 16px; }
+  .code-card pre { font-size: 12.5px; padding: 18px 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .metrics { margin-top: 40px; }
   .metrics li { padding: 18px 18px; }
   .metrics b { font-size: 28px; }
