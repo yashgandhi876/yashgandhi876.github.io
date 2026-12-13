@@ -21,21 +21,20 @@
   <meta name="twitter:description" content="Software Engineer contributing to software used by millions worldwide, plus apps I build on the side.">
   <meta name="twitter:image" content="https://yashgandhi.app/assets/og.png">
   <meta name="twitter:image:alt" content="Yash Gandhi, Software Engineer. Java, Spring Boot, Kafka and React.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f7f7f4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f7f4">
   <script>
-    // Apply the saved or system theme before the page paints, so it never flashes.
+    // Apply the saved theme (light by default) before the page paints, so it never flashes.
     (function () {
       try {
         var t = localStorage.getItem('theme');
-        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        if (t !== 'dark') t = 'light'; // light by default; dark only when the visitor picked it
         document.documentElement.dataset.theme = t;
       } catch (e) { document.documentElement.dataset.theme = 'light'; }
     })();
   </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -423,7 +422,7 @@ yash.ship(<span class="n">4</span>); <span class="c">// apps live today</span></
       <p><a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
     </div>
   </footer>
-  <script src="main.js?v=17" defer></script>
+  <script src="main.js?v=18" defer></script>
   <!-- Cloudflare Web Analytics: privacy-first, no cookies -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
 </body>
