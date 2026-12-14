@@ -217,17 +217,11 @@ h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; line-height: 1.3; }
 .contact-card { padding: 64px 44px; text-align: center; }
 .contact-card p { color: var(--sub); max-width: 520px; margin: 8px auto 26px; }
 .contact-card .cta { justify-content: center; }
-.social-list { list-style: none; padding: 0; margin: 28px 0 0; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-.social-list a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 550; font-size: 15px; transition: border-color .2s, box-shadow .2s, transform .15s; }
-.social-list a:hover { text-decoration: none; border-color: var(--line-strong); box-shadow: var(--shadow); transform: translateY(-1px); }
-.social-list svg { width: 18px; height: 18px; }
 
 /* ---------- Footer ---------- */
 .site-foot { background: var(--foot-bg); border-top: 1px solid var(--line); transition: background-color .25s; }
 .foot-grid { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 48px; padding: 64px 0 52px; }
 .foot-about p { color: var(--sub); margin: 16px 0 0; max-width: 380px; font-size: 15px; }
-.foot-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px !important; }
-.foot-actions a { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; }
 .foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
 .foot-col h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); margin: 0 0 4px; font-weight: 650; }
 .foot-col a { color: var(--sub); font-size: 15px; display: inline-flex; align-items: center; gap: 9px; }
