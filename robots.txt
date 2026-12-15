@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://yashgandhi.app/sitemap.xml
+Sitemap: https://yashgandhi.app/zosh/sitemap.xml
