@@ -121,6 +121,7 @@ h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; line-height: 1.3; }
 
 /* ---------- Apps ---------- */
 .grid.apps { grid-template-columns: repeat(2, 1fr); }
+.grid.apps > .app:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .app { padding: 30px; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s, background-color .25s; }
 .app:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .app-top { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
@@ -128,6 +129,7 @@ h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; line-height: 1.3; }
 .tile { display: grid; place-items: center; }
 .tile.spring { background: var(--t-green-bg); color: var(--t-green); }
 .tile.kafka { background: var(--t-blue-bg); color: var(--t-blue); }
+.tile.java { background: var(--t-amber-bg); color: var(--t-amber); }
 .kind { margin: 2px 0 0; font-size: 14px; color: var(--faint); }
 .kind span { color: var(--sub); font-weight: 600; }
 .kind .live { color: var(--green); }
@@ -331,6 +333,7 @@ h2 { font-size: clamp(28px, 3.6vw, 40px); }
 .tone-zosh { --tone: rgba(34, 170, 110, .14); }
 .tone-spring { --tone: rgba(80, 170, 90, .15); }
 .tone-kafka { --tone: rgba(91, 108, 255, .15); }
+.tone-java { --tone: rgba(180, 92, 9, .13); }
 .app-icon { width: 60px; height: 60px; border-radius: 16px; }
 .app h3 { font-size: 20px; }
 
