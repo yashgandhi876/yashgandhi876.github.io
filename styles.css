@@ -422,3 +422,18 @@ h2 { font-size: clamp(28px, 3.6vw, 40px); }
   .foot-col a { min-height: 44px; }
   .foot-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* App screenshots: edge to edge at the top of the card */
+.app > .app-shot { display: block; width: calc(100% + 60px); max-width: none; height: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; margin: -34px -30px 24px; border-bottom: 1px solid var(--line); }
+
+/* Guides: three up front, the rest behind a button */
+.grid.apps.three { grid-template-columns: repeat(3, 1fr); }
+.grid.apps.three > .app:last-child:nth-child(odd) { grid-column: auto; }
+.more-guides { margin-top: 24px; }
+.more-guides > summary { display: flex; align-items: center; justify-content: center; width: fit-content; min-height: 44px; margin: 0 auto; padding: 10px 22px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); font-size: 15px; font-weight: 600; cursor: pointer; list-style: none; }
+.more-guides > summary::-webkit-details-marker { display: none; }
+.more-guides > summary:hover { box-shadow: var(--shadow); }
+.more-guides[open] > summary { margin-bottom: 24px; }
+.more-guides .when-open, .more-guides[open] .when-closed { display: none; }
+.more-guides[open] .when-open { display: inline; }
+@media (max-width: 900px) { .grid.apps.three { grid-template-columns: 1fr; } }

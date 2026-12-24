@@ -71,4 +71,6 @@
 <script src="page.js?v={{V}}"></script>
 <script src="puzzles.js?v={{V}}"></script>
 <script src="demos.js?v={{V}}"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
 </html>
