@@ -81,5 +81,7 @@ for (const [i, step] of days.entries()) {
 <script src="runner.js?v={{V}}"></script>
 <script src="data.js?v={{V}}"></script>
 <script src="demos.js?v={{V}}"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
 </body>
 </html>
