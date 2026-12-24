@@ -1,0 +1,29 @@
+{
+ "loop": { "title": "Watch: how an agent works", "length": 44, "cues": [
+  [0, "An agent works in a circle."],
+  [4, "You give it a goal. Here: the login page fails after a break."],
+  [10, "It looks. It reads files and errors to understand the problem."],
+  [16, "It acts. It changes a file."],
+  [21, "Now the important part. Without a check, it stops when the work looks done."],
+  [27, "You find the mistake yourself, and explain it again. That is your time."],
+  [32, "With a check, it runs the test, sees it fail, and goes round again."],
+  [38, "The test passes. Only then does it come back to you."]
+ ] },
+ "desk": { "title": "Watch: why long chats get slow", "length": 42, "cues": [
+  [0, "Think of the AI's memory as a desk."],
+  [4, "The first job puts papers on it: your messages, files and answers."],
+  [10, "With every new message, the AI looks at the whole desk again."],
+  [16, "You start a second job. The old papers are still there, and it reads them each time."],
+  [23, "A third job. Most of the desk now has nothing to do with it."],
+  [29, "Type /clear between jobs. The desk is empty and the next job starts light."],
+  [35, "What must stay goes into a file: CLAUDE.md or AGENTS.md. It is read at each start."]
+ ] },
+ "lanes": { "title": "Watch: one job at a time, or three", "length": 40, "cues": [
+  [0, "Three jobs. For each one you explain, the AI works, and you check."],
+  [5, "One at a time, you spend most of the day waiting."],
+  [14, "Now start the next job while the first one is running."],
+  [23, "The same three jobs are done in less than half the time."],
+  [29, "But you are one person. With too many jobs, finished work waits for you."],
+  [35, "So add a second job first. Then make explaining and checking shorter."]
+ ] }
+}

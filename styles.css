@@ -129,6 +129,8 @@ h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; line-height: 1.3; }
 .tile { display: grid; place-items: center; }
 .tile.spring { background: var(--t-green-bg); color: var(--t-green); }
 .tile.kafka { background: var(--t-blue-bg); color: var(--t-blue); }
+.tile.ai { background: rgba(184, 29, 84, .11); color: #b81d54; }
+[data-theme="dark"] .tile.ai { background: rgba(255, 138, 176, .15); color: #ff8ab0; }
 .tile.jwt { background: rgba(90, 63, 192, .12); color: #5a3fc0; }
 [data-theme="dark"] .tile.jwt { background: rgba(179, 161, 255, .15); color: #b3a1ff; }
 .tile.full { background: rgba(10, 107, 94, .12); color: #0a6b5e; }
@@ -337,6 +339,7 @@ h2 { font-size: clamp(28px, 3.6vw, 40px); }
 .tone-zosh { --tone: rgba(34, 170, 110, .14); }
 .tone-spring { --tone: rgba(80, 170, 90, .15); }
 .tone-kafka { --tone: rgba(91, 108, 255, .15); }
+.tone-ai { --tone: rgba(184, 29, 84, .12); }
 .tone-jwt { --tone: rgba(90, 63, 192, .13); }
 .tone-full { --tone: rgba(10, 107, 94, .13); }
 .tone-java { --tone: rgba(180, 92, 9, .13); }
