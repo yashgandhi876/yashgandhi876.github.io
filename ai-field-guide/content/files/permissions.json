@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": ["Bash(npx tsc --noEmit)", "Bash(npx vitest run *)"],
+    "ask": ["Bash(git push *)"],
+    "deny": ["Read(./.env)", "Read(./.env.local)", "Read(./secrets/**)"]
+  }
+}

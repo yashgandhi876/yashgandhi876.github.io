@@ -1,0 +1,6 @@
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+
+# It may change files in this project only, and must ask for more.
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
