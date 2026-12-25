@@ -89,3 +89,26 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObs
   }), { threshold: 0.6 });
   counters.forEach(el => cio.observe(el));
 }
+
+// On a phone the menu scrolls sideways: bring the open page's name into view.
+const current = document.querySelector('.nav-links [aria-current]');
+if (current) {
+  const row = current.parentElement;
+  row.scrollLeft = current.offsetLeft - row.offsetLeft - (row.clientWidth - current.offsetWidth) / 2;
+}
+
+// Guides page: the topic buttons show one group of guides at a time.
+const filter = document.querySelector('.filter');
+if (filter) {
+  const buttons = [...filter.querySelectorAll('button')];
+  const cards = [...document.querySelectorAll('#guide-list > [data-topic]')];
+  buttons.forEach(b => {
+    const n = b.dataset.show === 'all' ? cards.length : cards.filter(c => c.dataset.topic === b.dataset.show).length;
+    b.textContent += ` (${n})`;
+    b.addEventListener('click', () => {
+      buttons.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+      cards.forEach(c => { c.hidden = b.dataset.show !== 'all' && c.dataset.topic !== b.dataset.show; });
+    });
+  });
+  filter.hidden = false;
+}

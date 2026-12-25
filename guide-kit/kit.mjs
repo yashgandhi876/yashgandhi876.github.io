@@ -119,7 +119,7 @@ export async function build({ dir, guide, code = {}, bar = '', check = false }) 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="${kit}/kit.css?v=${V}">
 ${existsSync(at('style.css')) ? `<link rel="stylesheet" href="style.css?v=${V}">\n` : ''}</head>`;
-  const top = `<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">${esc(guide.title)}</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>`;
+  const top = `<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">${esc(guide.title)}</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>`;
   const foot = `<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated ${esc(guide.updated)}. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
 <script src="${kit}/kit.js?v=${V}" data-guide="${guide.slug}"></script>
 ${guide.scripts.map(s => `<script src="${s.replace(/^@/, kit + '/')}?v=${V}"></script>`).join('\n')}

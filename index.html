@@ -84,8 +84,16 @@
   ]
 }
   </script>
+  <script>
+    // The home page used to hold every section. Links such as /#learn now open that section's own page.
+    (function () {
+      var pages = { about: 'about', experience: 'experience', work: 'apps', learn: 'guides', skills: 'skills', writing: 'writing', highlights: 'highlights', contact: 'contact' };
+      function go() { var p = pages[location.hash.slice(1)]; if (p) location.replace(p + '/'); }
+      go(); addEventListener('hashchange', go);
+    })();
+  </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=37">
+  <link rel="stylesheet" href="styles.css?v=38">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -106,21 +114,21 @@
   <header class="nav">
     <div class="wrap nav-in">
       <a class="logo" href="#top" aria-label="Yash Gandhi, back to top"><span class="mono" aria-hidden="true">YG</span> Yash Gandhi</a>
-      <nav class="nav-links" aria-label="Sections">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#work">Apps</a>
-        <a href="#learn">Guides</a>
-        <a href="#skills">Skills</a>
-        <a href="#writing">Writing</a>
-        <a href="#highlights">Highlights</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="about/">About</a>
+        <a href="experience/">Experience</a>
+        <a href="apps/">Apps</a>
+        <a href="guides/">Guides</a>
+        <a href="skills/">Skills</a>
+        <a href="writing/">Writing</a>
+        <a href="highlights/">Highlights</a>
       </nav>
       <div class="nav-actions">
         <button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
           <svg class="t-moon" aria-hidden="true"><use href="#i-moon"/></svg>
           <svg class="t-sun" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>
-        <a href="#contact" class="nav-cta">Contact</a>
+        <a href="contact/" class="nav-cta">Contact</a>
       </div>
     </div>
   </header>
@@ -134,7 +142,7 @@
           <h1>Hi, I'm <span class="grad">Yash Gandhi.</span></h1>
           <p class="lede">I build high-volume payment systems with Java, Spring Boot and Kafka. Most recently, I was one of 5 engineers who took a bulk payments product for Mastercard from design to production in 4 months. On the side, I ship my own apps and write free learning guides.</p>
           <div class="cta">
-            <a class="btn" href="#work">See my apps <span aria-hidden="true">→</span></a>
+            <a class="btn" href="apps/">See my apps <span aria-hidden="true">→</span></a>
             <a class="btn ghost" href="assets/Yash_Gandhi_Resume.pdf" download="Yash_Gandhi_Resume.pdf"><svg class="btn-ic" aria-hidden="true"><use href="#i-download"/></svg>Download resume</a>
           </div>
           <ul class="hero-social" aria-label="Social links">
@@ -165,546 +173,31 @@ yash.ship(<span class="n">21</span>); <span class="c">// apps and guides, live t
           <li><b data-count="18">18</b><span>free learning guides</span></li>
           <li><b data-count="1" data-prefix="#">#1</b><span>at Airbus Aerothon 3.0</span></li>
         </ul>
+        <nav class="grid highlights doors" aria-label="Start here">
+          <a class="card hl" href="guides/">
+            <span class="hl-icon t-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 21a2 2 0 0 0 2 0h14M9 8h7"/></svg></span>
+            <b>Guides</b>
+            <p>Java, Kafka, SQL, React and more, in plain words.</p>
+          </a>
+          <a class="card hl" href="apps/">
+            <span class="hl-icon t-green" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span>
+            <b>Apps</b>
+            <p>ZOSH, Unearth and the Spring AI Starter Kit.</p>
+          </a>
+          <a class="card hl" href="about/">
+            <span class="hl-icon t-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4 3.8-6 8-6s7.4 2 8 6"/></svg></span>
+            <b>About me</b>
+            <p>Who I am and the role I am looking for.</p>
+          </a>
+          <a class="card hl" href="contact/">
+            <span class="hl-icon t-purple" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span>
+            <b>Let's talk</b>
+            <p>Email, LinkedIn or X.</p>
+          </a>
+        </nav>
       </div>
     </section>
 
-    <section class="section wrap" id="about" aria-labelledby="about-h">
-      <div class="head">
-        <h2 id="about-h">About me</h2>
-      </div>
-      <div class="about-grid">
-        <div class="card about-text">
-          <p>I'm a Software Engineer who enjoys turning complex, high-volume problems into smooth, reliable systems. Over the last few years I've contributed to software used by millions of people around the world, working across design, code, testing and production.</p>
-          <p>I care about clean design, both high-level and low-level, code that's easy to change, and tests that let a team ship with confidence. Outside work I build and ship my own apps and free learning guides, and I write about what I learn along the way.</p>
-        </div>
-        <aside class="card open-card" aria-labelledby="open-h">
-          <p class="open-badge"><span class="dot" aria-hidden="true"></span>Open to work</p>
-          <h3 id="open-h">Looking for my next software engineer role</h3>
-          <p>Recruiters and hiring managers, I'd love to hear from you.</p>
-          <div class="open-links">
-            <a class="btn" href="#contact">Get in touch <span aria-hidden="true">↓</span></a>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section wrap" id="experience" aria-labelledby="exp-h">
-      <div class="head">
-        <h2 id="exp-h">Experience</h2>
-        <p>Building high-throughput systems for payments and wealth management.</p>
-      </div>
-      <ol class="timeline">
-        <li class="card job">
-          <div class="job-head">
-            <span class="co co-mc" aria-hidden="true">M3</span>
-            <div class="job-title">
-              <h3>Software Engineer</h3>
-              <p class="org">Mthree · Mastercard client, Hosted Solutions</p>
-            </div>
-            <p class="when">May 2025 – Present<span class="dur" data-dur-from="2025-05">1 year 8 months</span></p>
-          </div>
-          <ul>
-            <li>One of 5 engineers who took Hosted Batch, a bulk payments product, from design to production in 4 months.</li>
-            <li>Built a multi-threaded Spring Batch pipeline that processes 150 MB payment files (millions of transactions), with backpressure and multipart uploads to AWS S3.</li>
-            <li>Built Scientist-pattern shadow testing across 90+ merchant API versions so merchants could migrate with no changes, cutting integration failures by 80%.</li>
-            <li>Ensured high availability on PCF with Resilience4j, Apache Ignite caching and Kafka messaging between services.</li>
-          </ul>
-        </li>
-        <li class="card job">
-          <div class="job-head">
-            <span class="co co-cs" aria-hidden="true">CS</span>
-            <div class="job-title">
-              <h3>Full Stack Java Developer</h3>
-              <p class="org">Credit Suisse (a UBS Group company) · Wealth Management</p>
-            </div>
-            <p class="when">Oct 2021 – May 2025<span class="dur" data-dur-from="2021-10" data-dur-to="2025-05">3 years 8 months</span></p>
-          </div>
-          <ul>
-            <li>Designed a real-time collateral monitoring app on live Kafka stock rates for Relationship Managers, cutting manual effort by 90%.</li>
-            <li>Automated Avro schema generation for Kafka topics, saving 80% of schema work.</li>
-            <li>Set up GitLab CI/CD with Cypress end-to-end tests, reducing deployment errors by 40%, and mentored the APAC team on testing.</li>
-            <li>Sped up the React UI and built reusable AG Grid components.</li>
-          </ul>
-        </li>
-      </ol>
-    </section>
-
-    <section class="section wrap" id="work" aria-labelledby="work-h">
-      <div class="head">
-        <h2 id="work-h">Apps &amp; projects</h2>
-        <p>Things I've designed, built and shipped end to end.</p>
-      </div>
-      <div class="grid apps">
-        <article class="card app tone-zosh">
-          <img class="app-shot" src="assets/zosh-screen.webp" alt="ZOSH's Today page: how the NIFTY 50, SENSEX and other Indian indices moved on the latest trading day" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <img src="assets/zosh.png" alt="" width="56" height="56" class="app-icon">
-            <div>
-              <h3>ZOSH</h3>
-              <p class="kind">Web app · <span class="live">Live</span></p>
-            </div>
-          </div>
-          <p>Markets and money, private by design. Pattern analysis for about 550 NSE and US stocks, crypto and IPOs, graded with significance tests and walk-forward validation. Your data stays on your device.</p>
-          <ul class="tags"><li>Python</li><li>pandas</li><li>JavaScript</li><li>GitHub Actions</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/zosh/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open ZOSH <span aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="card app tone-unearth">
-          <img class="app-shot" src="assets/unearth-screen.webp" alt="Unearth's live demo: a search for &quot;my March electricity bill&quot; finds the power company's PDF statement among sample files" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <img src="assets/unearth.png" alt="" width="56" height="56" class="app-icon">
-            <div>
-              <h3>Unearth</h3>
-              <p class="kind">Mac app · <span>$9.99</span></p>
-            </div>
-          </div>
-          <p>Find any file on your Mac by what's in it. Type "wifi bill" and it finds the PDF, scan or photo, reading text and meaning entirely on your Mac, offline.</p>
-          <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>On-device ML</li><li>Vision</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/unearth/" target="_blank" rel="noopener" aria-describedby="newtab-note">Visit Unearth <span aria-hidden="true">→</span></a><a class="link sub" href="https://github.com/yashgandhi876/unearth/releases/latest/download/Unearth.dmg">Download for Mac</a></div>
-        </article>
-
-        <article class="card app tone-spring">
-          <img class="app-shot" src="assets/spring-ai-starter-kit-screen.webp" alt="Spring AI Starter Kit project page, with a sample chat answer that cites its source documents" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile spring" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="4"/></svg>
-            </span>
-            <div>
-              <h3>Spring AI Starter Kit</h3>
-              <p class="kind">Open source · <span>MIT</span></p>
-            </div>
-          </div>
-          <p>A production-ready Spring Boot 4 + Spring AI 2.0 starter: streaming chat, RAG over your documents with cited sources, and Claude, OpenAI or a local model by changing one setting. 110+ tests.</p>
-          <ul class="tags"><li>Java 21</li><li>Spring Boot 4</li><li>Spring AI</li><li>pgvector</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/spring-ai-starter-kit/" target="_blank" rel="noopener" aria-describedby="newtab-note">Project page <span aria-hidden="true">→</span></a><a class="link sub" href="https://github.com/yashgandhi876/spring-ai-starter-kit" target="_blank" rel="noopener" aria-describedby="newtab-note">Source on GitHub</a></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section wrap" id="learn" aria-labelledby="learn-h">
-      <div class="head">
-        <h2 id="learn-h">Free learning guides</h2>
-        <p>Learn AI tools, JavaScript, Java, SQL, Kafka and more by doing. No sign-up.</p>
-      </div>
-      <div class="grid apps">
-        <article class="card app tone-kafka">
-          <img class="app-shot" src="assets/kafka-field-guide-screen.webp" alt="Kafka Field Guide: an animated picture of producers, three partitions and two consumer groups" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile kafka" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8 11l8-4M8 13l8 4"/></svg>
-            </span>
-            <div>
-              <h3>Kafka Field Guide</h3>
-              <p class="kind">Guide · <span>Free</span></p>
-            </div>
-          </div>
-          <p>Kafka and pub/sub explained in plain language, with animated demos, hands-on Spring Boot labs and 51 interview questions with answers.</p>
-          <ul class="tags"><li>Kafka</li><li>Spring Boot</li><li>Interview prep</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/kafka-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Read the guide <span aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="card app tone-java">
-          <img class="app-shot" src="assets/java-field-guide-screen.webp?v=2" alt="Java Field Guide: a step-by-step demo of the stack and the heap while code runs" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile java" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3v3M12.5 3v3"/></svg>
-            </span>
-            <div>
-              <h3>Java Field Guide</h3>
-              <p class="kind">Guide · <span>Free</span></p>
-            </div>
-          </div>
-          <p>Java from the first line to the interview, in plain words. Change and run the examples in the page, and solve 61 tasks that check your code. 24 chapters, 20 visual demos and 219 interview questions with answers.</p>
-          <ul class="tags"><li>Java 25</li><li>Threads</li><li>JVM</li><li>Interview prep</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/java-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open the guide <span aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="card app tone-ai">
-          <img class="app-shot" src="assets/ai-field-guide-screen.webp" alt="AI Field Guide: a chart comparing four ways to do one 8-hour job with and without AI" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile ai" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5"/><path d="M8.8 12.2l2.3 2.3 4.2-4.6"/></svg>
-            </span>
-            <div>
-              <h3>AI Field Guide</h3>
-              <p class="kind">Guide · <span>Free</span></p>
-            </div>
-          </div>
-          <p>How to get faster with Claude, Codex and other AI tools, in plain words, with 14 live demos, 3 short videos, 16 prompts to copy and 28 questions with answers.</p>
-          <ul class="tags"><li>Claude Code</li><li>Codex</li><li>Prompts</li><li>Automation</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/ai-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open the guide <span aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="card app tone-sql">
-          <img class="app-shot" src="assets/sql-field-guide-screen.webp" alt="SQL Field Guide: a window function ranking salaries inside each department" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile sql" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg>
-            </span>
-            <div>
-              <h3>SQL Field Guide</h3>
-              <p class="kind">Guide · <span>Free</span></p>
-            </div>
-          </div>
-          <p>SQL in plain words, with a real database inside the page. 14 chapters, 10 live demos, 43 tasks that check themselves and 125 interview questions with answers.</p>
-          <ul class="tags"><li>SQL</li><li>Joins</li><li>Indexes</li><li>Interview prep</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/sql-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open the guide <span aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="card app tone-mongo">
-          <img class="app-shot" src="assets/mongodb-field-guide-screen.webp" alt="MongoDB Field Guide: order items sorted into piles by product, with a sum for each" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile mongo" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 2.5c4 4 5.5 7.2 5.5 10.3 0 3.2-2.2 5.7-5.5 6.7-3.3-1-5.5-3.5-5.5-6.7C6.5 9.7 8 6.5 12 2.5zM12 9v13"/></svg>
-            </span>
-            <div>
-              <h3>MongoDB Field Guide</h3>
-              <p class="kind">Guide · <span>Free</span></p>
-            </div>
-          </div>
-          <p>MongoDB in plain words, with a small database inside the page. 15 chapters, 16 live demos, 42 tasks that check themselves and 145 interview questions with answers.</p>
-          <ul class="tags"><li>MongoDB</li><li>Pipelines</li><li>Schema design</li><li>Interview prep</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/mongodb-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open the guide <span aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="card app tone-ng">
-          <img class="app-shot" src="assets/angular-field-guide-screen.webp" alt="Angular Field Guide: a tree of injectors, and which cart a component gets" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile ng" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 2.5l8.5 3-1.3 11.3L12 21.5l-7.2-4.7L3.5 5.5zM8.2 16L12 7l3.800 9M9.7 13h4.600"/></svg>
-            </span>
-            <div>
-              <h3>Angular Field Guide</h3>
-              <p class="kind">Guide · <span>Free</span></p>
-            </div>
-          </div>
-          <p>Angular 22 in plain words, running for real inside the page. 16 chapters, 16 live demos, 37 tasks that check your code and 146 interview questions with answers.</p>
-          <ul class="tags"><li>Angular 22</li><li>Signals</li><li>RxJS</li><li>Interview prep</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/angular-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open the guide <span aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="card app tone-rc">
-          <img class="app-shot" src="assets/react-field-guide-screen.webp" alt="React Field Guide: a tree of components that shows which ones render" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile rc" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="3.9"/><ellipse cx="12" cy="12" rx="10" ry="3.9" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="3.9" transform="rotate(120 12 12)"/></svg>
-            </span>
-            <div>
-              <h3>React Field Guide</h3>
-              <p class="kind">Guide · <span>Free</span></p>
-            </div>
-          </div>
-          <p>React 19 and Redux in plain words, running for real inside the page. 17 chapters, 17 live demos, 44 tasks that check your code and 159 interview questions with answers.</p>
-          <ul class="tags"><li>React 19</li><li>Hooks</li><li>Redux Toolkit</li><li>Interview prep</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/react-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open the guide <span aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="card app tone-nd">
-          <img class="app-shot" src="assets/node-field-guide-screen.webp" alt="Node.js Field Guide: the event loop step by step, with its queues" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile nd" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><path d="M9 15.5v-7l6 7v-7"/></svg>
-            </span>
-            <div>
-              <h3>Node.js Field Guide</h3>
-              <p class="kind">Guide · <span>Free</span></p>
-            </div>
-          </div>
-          <p>Node.js and Express 5 in plain words, running for real inside the page. 16 chapters, 14 live demos, 35 tasks that check your code and 133 interview questions with answers.</p>
-          <ul class="tags"><li>Node.js</li><li>Express 5</li><li>Event loop</li><li>Interview prep</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/node-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open the guide <span aria-hidden="true">→</span></a></div>
-        </article>
-        <article class="card app tone-rd">
-          <img class="app-shot" src="assets/redis-field-guide-screen.webp" alt="Redis Field Guide: a skip list drawn as a train line with express lanes" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile rd" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><path d="M3.5 8L12 4l8.5 4-8.5 4z"/><path d="M3.5 12l8.5 4 8.5-4M3.5 16l8.5 4 8.5-4"/></svg>
-            </span>
-            <div>
-              <h3>Redis Field Guide</h3>
-              <p class="kind">Guide · <span>Free</span></p>
-            </div>
-          </div>
-          <p>Redis in plain words, with a small Redis inside the page to type into. 15 chapters, 18 live demos, 37 tasks that check your commands and 124 interview questions with answers.</p>
-          <ul class="tags"><li>Redis 8</li><li>Caching</li><li>Locks</li><li>Interview prep</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/redis-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open the guide <span aria-hidden="true">→</span></a></div>
-        </article>
-        <article class="card app tone-s3">
-          <img class="app-shot" src="assets/s3-field-guide-screen.webp" alt="AWS S3 Field Guide: sliders that compare the price of the storage classes" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile s3" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><ellipse cx="12" cy="6" rx="8" ry="2.8"/><path d="M4 6l2 13c.3 1.4 2.8 2.3 6 2.3s5.7-.9 6-2.3L20 6"/></svg>
-            </span>
-            <div>
-              <h3>AWS S3 Field Guide</h3>
-              <p class="kind">Guide · <span>Free</span></p>
-            </div>
-          </div>
-          <p>AWS S3 in plain words, with a small S3 inside the page, so you need no account. 15 chapters, 17 live demos, 30 tasks that check your commands and policies, and 125 interview questions with answers.</p>
-          <ul class="tags"><li>AWS S3</li><li>Policies</li><li>Costs</li><li>Interview prep</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/s3-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open the guide <span aria-hidden="true">→</span></a></div>
-        </article>
-        <article class="card app tone-dk">
-          <img class="app-shot" src="assets/docker-field-guide-screen.webp" alt="Docker and Kubernetes Field Guide: an update that replaces four running pods one by one" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile dk" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 2.5l8.2 4.7v9.6L12 21.5l-8.2-4.7V7.2z"/><path d="M3.8 7.2L12 12l8.2-4.8M12 12v9.5"/></svg>
-            </span>
-            <div>
-              <h3>Docker and Kubernetes Field Guide</h3>
-              <p class="kind">Guide · <span>Free</span></p>
-            </div>
-          </div>
-          <p>Containers and clusters in plain words, with a small Docker and Kubernetes inside the page, so there is nothing to install. 20 chapters, 24 live demos, 45 tasks that check your commands and files, and 186 interview questions with answers.</p>
-          <ul class="tags"><li>Docker</li><li>Kubernetes</li><li>Dockerfile</li><li>Interview prep</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/docker-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open the guide <span aria-hidden="true">→</span></a></div>
-        </article>
-        <article class="card app tone-sb">
-          <img class="app-shot" src="assets/spring-boot-field-guide-screen.webp" alt="Spring Boot Field Guide: a money transfer that is rolled back when the power fails" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile sb" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><path d="M20 3.5c-1 1.6-3 2.3-6.500 2.500C7.500 6.300 4 9.400 4 13.800 4 18 7.200 20.500 11 20.500c5.800 0 9.600-5.300 9-17z"/><path d="M4.500 20.500c2-4.500 5.500-7.500 10-9"/></svg>
-            </span>
-            <div>
-              <h3>Spring Boot Field Guide</h3>
-              <p class="kind">Guide · <span>Free</span></p>
-            </div>
-          </div>
-          <p>Spring Boot with JPA and Hibernate in plain words, with a small Spring inside the page that shows every SQL line. 23 chapters, 33 live demos, 44 tasks that check your code, and 193 interview questions with answers.</p>
-          <ul class="tags"><li>Spring Boot</li><li>JPA</li><li>Hibernate</li><li>Interview prep</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/spring-boot-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open the guide <span aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="card app tone-dsa">
-          <img class="app-shot" src="assets/coding-field-guide-screen.webp" alt="Coding Problems Field Guide: finding the cheapest way through a graph, step by step" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile dsa" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="5" r="2.5"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/><path d="M10.9 7.300 6.600 16.200M13.100 7.300l4.300 8.9"/></svg>
-            </span>
-            <div>
-              <h3>Coding Problems Field Guide</h3>
-              <p class="kind">Guide · <span>Free</span></p>
-            </div>
-          </div>
-          <p>Data structures and algorithms by pattern, in plain words. Solve 99 problems in the page, in Java or JavaScript, and get your code checked. 24 chapters, 36 step-by-step demos and 133 interview questions with answers.</p>
-          <ul class="tags"><li>DSA</li><li>Java</li><li>JavaScript</li><li>Interview prep</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/coding-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open the guide <span aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="card app tone-talk">
-          <img class="app-shot" src="assets/interview-tips-screen.webp" alt="Interview Tips and Tricks: two people talking across a table" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile talk" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 4.5h11v8H8.5L5 15.5v-3H4zM18 9h2.5v8h-1.2v3l-3.3-3H10v-1.5"/></svg>
-            </span>
-            <div>
-              <h3>Interview Tips and Tricks</h3>
-              <p class="kind">Guide · <span>Free</span></p>
-            </div>
-          </div>
-          <p>How to prepare for a software interview, think aloud, tell your stories and talk about salary. 11 chapters, 10 exercises and 60 questions with how to answer them.</p>
-          <ul class="tags"><li>Coding round</li><li>Behavioural</li><li>AI rules</li><li>Salary</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/interview-tips/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open the guide <span aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="card app tone-java">
-          <img class="app-shot" src="assets/java-in-8-weeks-screen.webp" alt="Java in 8 Weeks: a browser lab that shows which HashMap bucket each key lands in" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile java" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>
-            </span>
-            <div>
-              <h3>Java in 8 Weeks</h3>
-              <p class="kind">Course · <span>Free</span></p>
-            </div>
-          </div>
-          <p>A day-by-day plan from JavaScript to Java full stack, with 10 labs that run in the browser and 20 Java exercises that check themselves.</p>
-          <ul class="tags"><li>Java 21</li><li>Spring Boot 4</li><li>Angular or React</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/java-in-8-weeks/" target="_blank" rel="noopener" aria-describedby="newtab-note">Start learning <span aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="card app tone-full">
-          <img class="app-shot" src="assets/full-stack-field-guide-screen.webp" alt="Full-Stack Field Guide: the start page, with 16 topics and paths to follow" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile full" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 3l9 5-9 5-9-5 9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg>
-            </span>
-            <div>
-              <h3>Full-Stack Field Guide</h3>
-              <p class="kind">Guide · <span>Free</span></p>
-            </div>
-          </div>
-          <p>14 topics from JavaScript, React and Node to PHP, SQL, AWS and payments, with 20 labs that run in the browser and 188 interview questions with answers.</p>
-          <ul class="tags"><li>React</li><li>Node.js</li><li>PHP</li><li>AWS</li><li>Payments</li><li>Interview prep</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/full-stack-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open the guide <span aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="card app tone-js">
-          <img class="app-shot" src="assets/javascript-field-guide-screen.webp?v=2" alt="JavaScript Field Guide: a step-by-step demo of the event loop with its queues" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile js" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><path d="M9 4c-3 0-3 2-3 4s0 3-2 4c2 1 2 2 2 4s0 4 3 4M15 4c3 0 3 2 3 4s0 3 2 4c-2 1-2 2-2 4s0 4-3 4"/></svg>
-            </span>
-            <div>
-              <h3>JavaScript Field Guide</h3>
-              <p class="kind">Guide · <span>Free</span></p>
-            </div>
-          </div>
-          <p>The whole language in plain words, from the first line to closures and the event loop, with TypeScript as the last part. 17 step-by-step demos, 63 tasks that check your code in the page and 141 interview questions.</p>
-          <ul class="tags"><li>JavaScript</li><li>TypeScript</li><li>Async</li><li>Interview prep</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/javascript-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open the guide <span aria-hidden="true">→</span></a></div>
-        </article>
-
-        <article class="card app tone-jwt">
-          <img class="app-shot" src="assets/jwt-field-guide-screen.webp" alt="JWT Field Guide: the three parts of a token, for how it is signed, who you are and the seal" width="1200" height="750" loading="lazy" decoding="async">
-          <div class="app-top">
-            <span class="app-icon tile jwt" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="8" cy="15" r="4.2"/><path d="M11.2 11.8L20 3M16 7l3 3"/></svg>
-            </span>
-            <div>
-              <h3>JWT Field Guide</h3>
-              <p class="kind">Guide · <span>Free</span></p>
-            </div>
-          </div>
-          <p>JSON Web Tokens in plain words. Build a token, tamper with it and catch a thief in 15 live demos, with Spring Boot and Node code and 47 interview questions with answers.</p>
-          <ul class="tags"><li>JWT</li><li>Security</li><li>Spring Boot</li><li>Node.js</li><li>Interview prep</li></ul>
-          <div class="links"><a class="link" href="https://yashgandhi.app/jwt-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open the guide <span aria-hidden="true">→</span></a></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section wrap" id="skills" aria-labelledby="skills-h">
-      <div class="head">
-        <h2 id="skills-h">Skills</h2>
-        <p>The tools I use day to day. The ones I use most are highlighted.</p>
-      </div>
-      <div class="card skills-card">
-        <div class="skill-row">
-          <div class="skill-label">
-            <span class="skill-icon si-back" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></span>
-            <div><h3>Backend</h3><p>Services, batch jobs and event streams</p></div>
-          </div>
-          <ul class="chips"><li class="key">Java</li><li class="key">Spring Boot</li><li class="key">Spring Batch</li><li class="key">Apache Kafka</li><li>Spring Security</li><li>Microservices</li><li>REST APIs</li><li>JPA / Hibernate</li><li>Resilience4j</li><li>Kotlin</li></ul>
-        </div>
-        <div class="skill-row">
-          <div class="skill-label">
-            <span class="skill-icon si-data" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
-            <div><h3>Data and cloud</h3><p>Storage, caching and deployment</p></div>
-          </div>
-          <ul class="chips"><li class="key">SQL</li><li class="key">PostgreSQL</li><li class="key">AWS S3</li><li>Oracle SQL</li><li>Redis</li><li>Apache Ignite</li><li>Docker</li><li>OpenShift</li><li>Pivotal Cloud Foundry</li></ul>
-        </div>
-        <div class="skill-row">
-          <div class="skill-label">
-            <span class="skill-icon si-front" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8M12 18v4"/></svg></span>
-            <div><h3>Frontend</h3><p>Fast, data-heavy interfaces</p></div>
-          </div>
-          <ul class="chips"><li class="key">React</li><li class="key">JavaScript</li><li class="key">Redux</li><li>TypeScript</li><li>RxJS</li><li>AG Grid</li><li>Jest</li><li>Swift and SwiftUI</li></ul>
-        </div>
-        <div class="skill-row">
-          <div class="skill-label">
-            <span class="skill-icon si-tools" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>
-            <div><h3>Practices and tools</h3><p>How I keep things correct and shipping</p></div>
-          </div>
-          <ul class="chips"><li class="key">High-level design</li><li class="key">Low-level design</li><li class="key">Test-driven development</li><li>JUnit 5</li><li>Mockito</li><li>Cypress</li><li>GitLab CI/CD</li><li>GitHub Actions</li><li>Code review</li></ul>
-        </div>
-        <div class="skill-row">
-          <div class="skill-label">
-            <span class="skill-icon si-ai" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
-            <div><h3>AI and AI-driven development</h3><p>Building with AI, and shipping faster with it</p></div>
-          </div>
-          <ul class="chips"><li class="key">Claude Code</li><li class="key">Spring AI</li><li class="key">MCP servers</li><li>RAG</li><li>pgvector</li><li>Prompt engineering</li><li>Sub-agent workflows</li><li>GitHub Copilot</li><li>Codex</li><li>Ollama</li></ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section wrap" id="writing" aria-labelledby="writing-h">
-      <div class="head">
-        <h2 id="writing-h">Writing &amp; learning in public</h2>
-        <p>What I write, and a running log of what I build and learn.</p>
-      </div>
-      <div class="grid writing">
-        <div>
-          <h3 class="col-title">Writing</h3>
-          <div class="posts">
-            <a class="card post" href="https://vrindakansal.hashnode.dev/backpressure-mechanisms-a-developer-s-guide-to-choosing-the-right-strategy" target="_blank" rel="noopener" aria-describedby="newtab-note">
-              <span class="post-meta">Article · Co-authored · Apr 2026</span>
-              <span class="post-title">Backpressure mechanisms: a developer's guide</span>
-              <span class="post-desc">Keeping Java services thread-safe and memory-safe at high throughput, and choosing the right backpressure strategy without a reactive framework.</span>
-              <span class="post-go">Read on Hashnode <svg aria-hidden="true"><use href="#i-external"/></svg></span>
-            </a>
-            <a class="card post" href="https://yashgandhi.app/kafka-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">
-              <span class="post-meta">Guide · Dec 2026</span>
-              <span class="post-title">Kafka Field Guide</span>
-              <span class="post-desc">Kafka and pub/sub in plain language, with animated demos, Spring Boot labs and 51 interview questions with answers.</span>
-              <span class="post-go">Read the guide <svg aria-hidden="true"><use href="#i-external"/></svg></span>
-            </a>
-            <a class="card post" href="https://github.com/yashgandhi876/awesome-spring-ai" target="_blank" rel="noopener" aria-describedby="newtab-note">
-              <span class="post-meta">Curated list · Dec 2026</span>
-              <span class="post-title">Awesome Spring AI</span>
-              <span class="post-desc">Resources, tools, tutorials and projects for building generative AI apps with Spring AI.</span>
-              <span class="post-go">View on GitHub <svg aria-hidden="true"><use href="#i-external"/></svg></span>
-            </a>
-          </div>
-        </div>
-        <div>
-          <h3 class="col-title">Learn in public</h3>
-          <ol class="card log">
-            <li><time datetime="2026-12-13">Dec 2026</time><div><b>Launched Unearth for Mac</b><p>Shipped a paid Mac app end to end: on-device search, licence keys and payments.</p></div></li>
-            <li><time datetime="2026-12-13">Dec 2026</time><div><b>Moved everything to yashgandhi.app</b><p>One home for this portfolio and every app I build.</p></div></li>
-            <li><time datetime="2026-12-11">Dec 2026</time><div><b>Started Awesome Spring AI</b><p>Collecting the best Spring AI resources as I learn them.</p></div></li>
-            <li><time datetime="2026-12-08">Dec 2026</time><div><b>Published the Kafka Field Guide</b><p>Wrote down Kafka the way I wish it had been explained to me.</p></div></li>
-            <li><time datetime="2026-10-18">Oct 2026</time><div><b>Released Spring AI Starter Kit 0.2</b><p>Added login, usage limits and cost tracking to the open-source kit.</p></div></li>
-            <li><time datetime="2026-10-03">Oct 2026</time><div><b>Started ZOSH</b><p>A private-by-design markets app, tested with real statistics.</p></div></li>
-            <li><time datetime="2026-04-09">Apr 2026</time><div><b>Co-wrote my first engineering article</b><p>On backpressure, from what we learned processing millions of records.</p></div></li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="section wrap" id="highlights" aria-labelledby="more-h">
-      <div class="head">
-        <h2 id="more-h">Highlights</h2>
-        <p>Wins and recognition along the way.</p>
-      </div>
-      <div class="grid highlights">
-        <div class="card hl">
-          <span class="hl-icon t-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>
-          <b>Winner</b>
-          <h3>Airbus Aerothon 3.0</h3>
-          <p>First place among more than 1,000 participants.</p>
-        </div>
-        <div class="card hl">
-          <span class="hl-icon t-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
-          <b>Global rank 626</b>
-          <h3>Credit Suisse Global Coding Challenge</h3>
-          <p>Ranked worldwide in the 2020 edition.</p>
-        </div>
-        <div class="card hl">
-          <span class="hl-icon t-purple" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
-          <b>Co-author</b>
-          <h3>Backpressure mechanisms: a developer's guide</h3>
-          <p>Processing millions of records without a reactive framework.</p>
-        </div>
-        <div class="card hl">
-          <span class="hl-icon t-green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg></span>
-          <b>350+ problems</b>
-          <h3>Solved on LeetCode</h3>
-          <p>Data structures and algorithms practice in Java.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section wrap contact" id="contact" aria-labelledby="contact-h">
-      <div class="card contact-card">
-        <h2 id="contact-h">Let's talk</h2>
-        <p>Hiring for a Java or full-stack role, or have a question about one of my apps or guides? An email, or a message on LinkedIn or X, is the quickest way to reach me.</p>
-        <div class="cta">
-          <a class="btn" href="mailto:hello@yashgandhi.app"><svg class="btn-ic" aria-hidden="true"><use href="#i-mail"/></svg>hello@yashgandhi.app</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/yashgandhi876" target="_blank" rel="noopener" aria-describedby="newtab-note"><svg class="btn-ic" aria-hidden="true"><use href="#i-linkedin"/></svg>Message me on LinkedIn</a>
-          <a class="btn ghost" href="https://x.com/yashgandhi876" target="_blank" rel="noopener" aria-describedby="newtab-note"><svg class="btn-ic" aria-hidden="true"><use href="#i-x"/></svg>DM me on X</a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-foot">
@@ -713,15 +206,16 @@ yash.ship(<span class="n">21</span>); <span class="c">// apps and guides, live t
         <a class="logo" href="#top"><span class="mono" aria-hidden="true">YG</span> Yash Gandhi</a>
         <p>Software Engineer contributing to software used by millions of people worldwide, and shipping my own apps and guides on the side.</p>
       </div>
-      <nav class="foot-col" aria-label="Footer: sections">
-        <h3>On this page</h3>
-        <a href="#about">About me</a>
-        <a href="#experience">Experience</a>
-        <a href="#work">Apps &amp; projects</a>
-        <a href="#learn">Guides</a>
-        <a href="#skills">Skills</a>
-        <a href="#writing">Writing</a>
-        <a href="#highlights">Highlights</a>
+      <nav class="foot-col" aria-label="Footer: pages">
+        <h3>Pages</h3>
+        <a href="about/">About me</a>
+        <a href="experience/">Experience</a>
+        <a href="apps/">Apps &amp; projects</a>
+        <a href="guides/">Guides</a>
+        <a href="skills/">Skills</a>
+        <a href="writing/">Writing</a>
+        <a href="highlights/">Highlights</a>
+        <a href="contact/">Contact</a>
       </nav>
       <nav class="foot-col" aria-label="Footer: apps and guides">
         <h3>Apps</h3>
@@ -729,24 +223,7 @@ yash.ship(<span class="n">21</span>); <span class="c">// apps and guides, live t
         <a href="https://yashgandhi.app/unearth/" target="_blank" rel="noopener" aria-describedby="newtab-note">Unearth</a>
         <a href="https://yashgandhi.app/spring-ai-starter-kit/" target="_blank" rel="noopener" aria-describedby="newtab-note">Spring AI Starter Kit</a>
         <h3 class="foot-sub">Guides</h3>
-        <a href="https://yashgandhi.app/ai-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">AI Field Guide</a>
-        <a href="https://yashgandhi.app/kafka-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Kafka Field Guide</a>
-        <a href="https://yashgandhi.app/java-in-8-weeks/" target="_blank" rel="noopener" aria-describedby="newtab-note">Java in 8 Weeks</a>
-        <a href="https://yashgandhi.app/java-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Java Field Guide</a>
-        <a href="https://yashgandhi.app/full-stack-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Full-Stack Field Guide</a>
-        <a href="https://yashgandhi.app/javascript-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">JavaScript Field Guide</a>
-        <a href="https://yashgandhi.app/jwt-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">JWT Field Guide</a>
-        <a href="https://yashgandhi.app/sql-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">SQL Field Guide</a>
-        <a href="https://yashgandhi.app/mongodb-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">MongoDB Field Guide</a>
-        <a href="https://yashgandhi.app/angular-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Angular Field Guide</a>
-        <a href="https://yashgandhi.app/react-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">React Field Guide</a>
-        <a href="https://yashgandhi.app/node-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Node.js Field Guide</a>
-        <a href="https://yashgandhi.app/redis-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Redis Field Guide</a>
-        <a href="https://yashgandhi.app/s3-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">AWS S3 Field Guide</a>
-        <a href="https://yashgandhi.app/docker-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Docker and Kubernetes Field Guide</a>
-        <a href="https://yashgandhi.app/spring-boot-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Spring Boot Field Guide</a>
-        <a href="https://yashgandhi.app/coding-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Coding Problems Field Guide</a>
-        <a href="https://yashgandhi.app/interview-tips/" target="_blank" rel="noopener" aria-describedby="newtab-note">Interview Tips and Tricks</a>
+        <a href="guides/">All guides</a>
       </nav>
       <nav class="foot-col" aria-label="Footer: social">
         <h3>Connect</h3>
@@ -761,7 +238,7 @@ yash.ship(<span class="n">21</span>); <span class="c">// apps and guides, live t
       <p><a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
     </div>
   </footer>
-  <script src="main.js?v=23" defer></script>
+  <script src="main.js?v=24" defer></script>
   <!-- Cloudflare Web Analytics: privacy-first, no cookies -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
 </body>
