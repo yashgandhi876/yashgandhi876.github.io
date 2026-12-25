@@ -1,0 +1,224 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@Transactional: propagation, rollback, traps · Spring Boot Field Guide</title>
+<meta name="description" content="What a transaction is, rollback rules, propagation, readOnly, and the traps with checked exceptions and inner calls.">
+<meta property="og:title" content="@Transactional: propagation, rollback, traps · Spring Boot Field Guide">
+<meta property="og:description" content="What a transaction is, rollback rules, propagation, readOnly, and the traps with checked exceptions and inner calls.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/tx">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/tx">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"@Transactional: propagation, rollback, traps · Spring Boot Field Guide","description":"What a transaction is, rollback rules, propagation, readOnly, and the traps with checked exceptions and inner calls.","url":"https://yashgandhi.app/spring-boot-field-guide/tx","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"Transactions","item":"https://yashgandhi.app/spring-boot-field-guide/tx"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="tx">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" aria-current="page" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 16 of 23</p>
+<h1>Transactions</h1>
+<p class="lede">All or nothing.</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#all-or-nothing">All or nothing</a> <a href="#the-trap-with-checked-exceptions">The trap with checked exceptions</a> <a href="#transactions-inside-transactions-propagation">Transactions inside transactions: propagation</a> <a href="#rolled-back-although-i-caught-it">&quot;Rolled back, although I caught it&quot;</a> <a href="#rules-of-thumb">Rules of thumb</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You transfer 30 rupees to a friend. The bank takes them away from you. Then the power fails. If nobody has planned for this, the money is gone. A <strong>transaction</strong> ties the steps together: either all of them happen, or none.</p></div><h2 id="all-or-nothing">All or nothing</h2><div class="box" data-run><div class="lbl"><span>The power fails in the middle</span></div><pre tabindex="0"><span class="f">=== with bank</span>
+<span class="d">@Service</span> <span class="k">class</span> Bank {
+  <span class="k">private</span> <span class="k">final</span> Accounts accounts;
+  Bank(Accounts accounts) { <span class="k">this</span>.accounts = accounts; }
+
+  <span class="d">@Transactional</span>
+  <span class="k">void</span> transfer(String <span class="k">from</span>, String to, <span class="k">int</span> amount) {
+    Account a = accounts.findByOwner(<span class="k">from</span>);
+    a.money -= amount;
+    accounts.flush();                                    <span class="c">// the SQL is really sent</span>
+    Account b = accounts.findByOwner(to);
+    <span class="k">if</span> (b == <span class="k">null</span>) <span class="k">throw</span> <span class="k">new</span> IllegalArgumentException(<span class="s">&quot;nobody is called &quot;</span> + to);
+    b.money += amount;
+  }
+}
+<span class="k">void</span> demo(Bank bank, Accounts accounts) {
+  <span class="k">try</span> { bank.transfer(<span class="s">&quot;Asha&quot;</span>, <span class="s">&quot;Zed&quot;</span>, 30); }
+  <span class="k">catch</span> (IllegalArgumentException e) { System.out.println(<span class="s">&quot;failed: &quot;</span> + e.getMessage()); }
+  System.out.println(<span class="s">&quot;Asha has &quot;</span> + accounts.findByOwner(<span class="s">&quot;Asha&quot;</span>).money);
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> a1_0.id,a1_0.money,a1_0.owner <b>from</b> account a1_0 <b>where</b> a1_0.owner=?</span><span class="sql"><i>SQL</i><b>update</b> account <b>set</b> money=?,owner=? <b>where</b> id=?</span><span class="sql"><i>SQL</i><b>select</b> a1_0.id,a1_0.money,a1_0.owner <b>from</b> account a1_0 <b>where</b> a1_0.owner=?</span><span class="ln">failed: nobody is called Zed</span><span class="sql"><i>SQL</i><b>select</b> a1_0.id,a1_0.money,a1_0.owner <b>from</b> account a1_0 <b>where</b> a1_0.owner=?</span><span class="ln">Asha has 100</span></div></div></div><p>The <code>update</code> was sent already. Still Asha has 100. The exception caused a <strong>rollback</strong>, and the database took everything back. Remove <code>@Transactional</code>, run again, and 30 are gone.</p><p>A <a href="aop.html">proxy</a> does the work: open the transaction, call your method, then commit, or roll back in case of an exception.</p><section class="demo" data-demo="tx"></section><p>The four promises of a database are called <strong>ACID</strong>: <strong>A</strong>tomic (all or nothing), <strong>C</strong>onsistent (rules hold), <strong>I</strong>solated (others don't see half-done work), <strong>D</strong>urable (what is committed stays).</p><h2 id="the-trap-with-checked-exceptions">The trap with checked exceptions</h2><div class="box" data-run><div class="lbl"><span>Which exception rolls back?</span></div><pre tabindex="0"><span class="f">=== with bank</span>
+<span class="k">class</span> TooPoor <span class="k">extends</span> Exception {}                       <span class="c">// checked: extends Exception</span>
+
+<span class="d">@Service</span> <span class="k">class</span> Bank {
+  <span class="k">private</span> <span class="k">final</span> Accounts accounts;
+  Bank(Accounts accounts) { <span class="k">this</span>.accounts = accounts; }
+
+  <span class="d">@Transactional</span>
+  <span class="k">void</span> pay() <span class="k">throws</span> TooPoor {
+    accounts.findByOwner(<span class="s">&quot;Ben&quot;</span>).money = 0;
+    <span class="k">throw</span> <span class="k">new</span> TooPoor();
+  }
+  <span class="d">@Transactional</span>(rollbackFor = Exception.<span class="k">class</span>)
+  <span class="k">void</span> paySafe() <span class="k">throws</span> TooPoor {
+    accounts.findByOwner(<span class="s">&quot;Asha&quot;</span>).money = 0;
+    <span class="k">throw</span> <span class="k">new</span> TooPoor();
+  }
+}
+<span class="k">void</span> demo(Bank bank, Accounts accounts) {
+  <span class="k">try</span> { bank.pay(); } <span class="k">catch</span> (TooPoor e) { System.out.println(<span class="s">&quot;Ben: too poor&quot;</span>); }
+  <span class="k">try</span> { bank.paySafe(); } <span class="k">catch</span> (TooPoor e) { System.out.println(<span class="s">&quot;Asha: too poor&quot;</span>); }
+  System.out.println(accounts.findByOwner(<span class="s">&quot;Ben&quot;</span>).money + <span class="s">&quot; &quot;</span> + accounts.findByOwner(<span class="s">&quot;Asha&quot;</span>).money);
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> a1_0.id,a1_0.money,a1_0.owner <b>from</b> account a1_0 <b>where</b> a1_0.owner=?</span><span class="sql"><i>SQL</i><b>update</b> account <b>set</b> money=?,owner=? <b>where</b> id=?</span><span class="ln">Ben: too poor</span><span class="sql"><i>SQL</i><b>select</b> a1_0.id,a1_0.money,a1_0.owner <b>from</b> account a1_0 <b>where</b> a1_0.owner=?</span><span class="ln">Asha: too poor</span><span class="sql"><i>SQL</i><b>select</b> a1_0.id,a1_0.money,a1_0.owner <b>from</b> account a1_0 <b>where</b> a1_0.owner=?</span><span class="sql"><i>SQL</i><b>select</b> a1_0.id,a1_0.money,a1_0.owner <b>from</b> account a1_0 <b>where</b> a1_0.owner=?</span><span class="ln">0 100</span></div></div></div><p>Ben's money is gone, although there was an exception. The rule from old times:</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Exception</th><th scope="col">What happens</th></tr></thead><tbody><tr><th scope="row"><code>RuntimeException</code>, <code>Error</code></th><td data-l="What happens">rollback</td></tr><tr><th scope="row">checked <code>Exception</code></th><td data-l="What happens"><strong>commit!</strong></td></tr></tbody></table></div><div class="note tip"><strong>Remember</strong><p>Use unchecked exceptions for business errors. Then the trap doesn't exist. Otherwise write <code>rollbackFor</code>.</p></div><h2 id="transactions-inside-transactions-propagation">Transactions inside transactions: propagation</h2><p>A method with <code>@Transactional</code> calls another one, in a different bean. A new transaction or the same one?</p><section class="demo" data-demo="propagation"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">Value</th><th scope="col">If one is running</th><th scope="col">If none is running</th></tr></thead><tbody><tr><th scope="row"><code>REQUIRED</code> (normal)</th><td data-l="If one is running">join it</td><td data-l="If none is running">start one</td></tr><tr><th scope="row"><code>REQUIRES_NEW</code></th><td data-l="If one is running">pause it, start <strong>another</strong> one</td><td data-l="If none is running">start one</td></tr><tr><th scope="row"><code>SUPPORTS</code></th><td data-l="If one is running">join it</td><td data-l="If none is running">go on without</td></tr><tr><th scope="row"><code>MANDATORY</code></th><td data-l="If one is running">join it</td><td data-l="If none is running">exception</td></tr><tr><th scope="row"><code>NOT_SUPPORTED</code></th><td data-l="If one is running">pause it, go on without</td><td data-l="If none is running">go on without</td></tr><tr><th scope="row"><code>NEVER</code></th><td data-l="If one is running">exception</td><td data-l="If none is running">go on without</td></tr></tbody></table></div><p>You need the first two. A typical case for <code>REQUIRES_NEW</code>: an audit entry that must stay, even if the main job fails.</p><div class="box" data-run><div class="lbl"><span>The entry survives</span></div><pre tabindex="0"><span class="f">=== with bank</span>
+<span class="d">@Entity</span> <span class="k">class</span> Entry {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id; String text;
+  Entry() {} Entry(String text) { <span class="k">this</span>.text = text; }
+}
+<span class="k">interface</span> Entries <span class="k">extends</span> JpaRepository&lt;Entry, Long&gt; {}
+
+<span class="d">@Service</span> <span class="k">class</span> Audit {
+  <span class="k">private</span> <span class="k">final</span> Entries entries;
+  Audit(Entries entries) { <span class="k">this</span>.entries = entries; }
+  <span class="d">@Transactional</span>(propagation = Propagation.REQUIRES_NEW)
+  <span class="k">void</span> write(String text) { entries.save(<span class="k">new</span> Entry(text)); }
+}
+<span class="d">@Service</span> <span class="k">class</span> Bank {
+  <span class="k">private</span> <span class="k">final</span> Accounts accounts; <span class="k">private</span> <span class="k">final</span> Audit audit;
+  Bank(Accounts accounts, Audit audit) { <span class="k">this</span>.accounts = accounts; <span class="k">this</span>.audit = audit; }
+  <span class="d">@Transactional</span>
+  <span class="k">void</span> rob() {
+    accounts.findByOwner(<span class="s">&quot;Asha&quot;</span>).money = 0;
+    audit.write(<span class="s">&quot;somebody tried it&quot;</span>);
+    <span class="k">throw</span> <span class="k">new</span> IllegalStateException(<span class="s">&quot;alarm&quot;</span>);
+  }
+}
+<span class="k">void</span> demo(Bank bank, Accounts accounts, Entries entries) {
+  <span class="k">try</span> { bank.rob(); } <span class="k">catch</span> (IllegalStateException e) { System.out.println(e.getMessage()); }
+  System.out.println(<span class="s">&quot;money &quot;</span> + accounts.findByOwner(<span class="s">&quot;Asha&quot;</span>).money + <span class="s">&quot;, entries &quot;</span> + entries.count());
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> a1_0.id,a1_0.money,a1_0.owner <b>from</b> account a1_0 <b>where</b> a1_0.owner=?</span><span class="sql"><i>SQL</i><b>select</b> <b>next value for</b> entry_seq</span><span class="sql"><i>SQL</i><b>insert into</b> entry (text,id) <b>values</b> (?,?)</span><span class="ln">alarm</span><span class="sql"><i>SQL</i><b>select</b> a1_0.id,a1_0.money,a1_0.owner <b>from</b> account a1_0 <b>where</b> a1_0.owner=?</span><span class="sql"><i>SQL</i><b>select</b> <b>count</b>(*) <b>from</b> entry e1_0</span><span class="ln">money 100, entries 1</span></div></div></div><div class="note warn"><strong>Watch out</strong><p><code>REQUIRES_NEW</code> needs a <strong>second</strong> database connection while the first one waits. If ten threads do that with a pool of ten, all wait for each other.</p></div><h2 id="rolled-back-although-i-caught-it">&quot;Rolled back, although I caught it&quot;</h2><div class="box" data-run><div class="lbl"><span>Caught, and still broken</span></div><pre tabindex="0"><span class="f">=== with bank</span>
+<span class="d">@Service</span> <span class="k">class</span> Bonus {
+  <span class="d">@Transactional</span> <span class="k">void</span> give() { <span class="k">throw</span> <span class="k">new</span> IllegalStateException(<span class="s">&quot;no bonus today&quot;</span>); }
+}
+<span class="d">@Service</span> <span class="k">class</span> Salary {
+  <span class="k">private</span> <span class="k">final</span> Bonus bonus; <span class="k">private</span> <span class="k">final</span> Accounts accounts;
+  Salary(Bonus bonus, Accounts accounts) { <span class="k">this</span>.bonus = bonus; <span class="k">this</span>.accounts = accounts; }
+  <span class="d">@Transactional</span>
+  <span class="k">void</span> pay() {
+    accounts.findByOwner(<span class="s">&quot;Ben&quot;</span>).money += 100;
+    <span class="k">try</span> { bonus.give(); } <span class="k">catch</span> (IllegalStateException e) { System.out.println(<span class="s">&quot;never mind&quot;</span>); }
+  }
+}
+<span class="k">void</span> demo(Salary salary) { salary.pay(); }</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> a1_0.id,a1_0.money,a1_0.owner <b>from</b> account a1_0 <b>where</b> a1_0.owner=?</span><span class="ln">never mind</span><span class="bad">✕ UnexpectedRollbackException: Transaction silently rolled back because it has been marked as rollback-only</span></div></div></div><p><code>give</code> takes part in the <strong>same</strong> transaction. Its proxy saw the exception first and marked the transaction: &quot;only rollback possible&quot;. Afterwards <code>pay</code> wants to commit. It can't, and you get the <code>UnexpectedRollbackException</code>. Cure: <code>REQUIRES_NEW</code> for <code>give</code>, or no <code>@Transactional</code> there, or don't throw.</p><h2 id="rules-of-thumb">Rules of thumb</h2><ol><li><code>@Transactional</code> belongs on <strong>service methods</strong>: one method, one business action.</li><li>For reading: <code>@Transactional(readOnly = true)</code>.</li><li><strong>Keep it short.</strong> No calls to other systems inside. If a payment provider takes 5 seconds, your connection is blocked for 5 seconds, and a rollback can't take a payment back.</li><li>Mails and messages only <strong>after</strong> the commit. See <a href="events.html">events</a>.</li></ol><div class="quiz" data-quiz="a-transactional-method-saves-an-order-and-then-calls-mailer-send-afterwards-the-commit-fails-what-does-the-customer-have"><p class="qz">A <code>@Transactional</code> method saves an order and then calls <code>mailer.send()</code>. Afterwards the commit fails. What does the customer have?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. A mail can't be rolled back. Send it after the commit.">A mail for an order that doesn't exist</button><button type="button" data-ok="0" data-why="A rollback only works for the database.">No mail, because of the rollback</button><button type="button" data-ok="0" data-why="The other way round: the order is gone, the mail is out.">An order without a mail</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-x1"><p class="tq"><b>Try it</b> If the second account is missing, the money is lost. Make <code>move</code> all or nothing. The exception should still come out.</p><noscript><pre><span class="f">=== with bank</span>
+<span class="d">@Service</span> <span class="k">class</span> Bank {
+  <span class="k">private</span> <span class="k">final</span> Accounts accounts;
+  Bank(Accounts accounts) { <span class="k">this</span>.accounts = accounts; }
+
+  <span class="d">@Transactional</span>
+  <span class="k">void</span> move(String <span class="k">from</span>, String to, <span class="k">int</span> amount) {
+    Account a = accounts.findByOwner(<span class="k">from</span>);
+    a.money -= amount;
+    accounts.save(a);
+    Account b = accounts.findByOwner(to);
+    b.money += amount;
+    accounts.save(b);
+  }
+}
+</pre></noscript><script type="application/json">{"id":"t-x1","q":"If the second account is missing, the money is lost. Make `move` all or nothing. The exception should still come out.","sol":"=== with bank\n@Service class Bank {\n  private final Accounts accounts;\n  Bank(Accounts accounts) { this.accounts = accounts; }\n\n  @Transactional\n  void move(String from, String to, int amount) {\n    Account a = accounts.findByOwner(from);\n    a.money -= amount;\n    accounts.save(a);\n    Account b = accounts.findByOwner(to);\n    b.money += amount;\n    accounts.save(b);\n  }\n}\n","hint":"One annotation. The exception is a RuntimeException.","start":"=== with bank\n@Service class Bank {\n  private final Accounts accounts;\n  Bank(Accounts accounts) { this.accounts = accounts; }\n\n  void move(String from, String to, int amount) {\n    Account a = accounts.findByOwner(from);\n    a.money -= amount;\n    accounts.save(a);\n    Account b = accounts.findByOwner(to);\n    b.money += amount;\n    accounts.save(b);\n  }\n}","check":"void check(Bank bank, Accounts a) {\n  try { bank.move(\"Asha\", \"Nobody\", 10); } catch (RuntimeException e) { System.out.println(\"failed\"); }\n  System.out.println(a.findByOwner(\"Asha\").money);\n  bank.move(\"Asha\", \"Ben\", 10);\n  System.out.println(a.findByOwner(\"Asha\").money + \" \" + a.findByOwner(\"Ben\").money);\n}"}</script></div><div class="task" id="t-x2"><p class="tq"><b>Try it</b> The bonus may fail, but the salary must arrive. Repair it with the right propagation at <code>give</code>.</p><noscript><pre><span class="f">=== with bank</span>
+<span class="d">@Service</span> <span class="k">class</span> Bonus {
+  <span class="d">@Transactional</span>(propagation = Propagation.REQUIRES_NEW)
+  <span class="k">void</span> give() { <span class="k">throw</span> <span class="k">new</span> IllegalStateException(<span class="s">&quot;no bonus&quot;</span>); }
+}
+<span class="d">@Service</span> <span class="k">class</span> Salary {
+  <span class="k">private</span> <span class="k">final</span> Bonus bonus;
+  <span class="k">private</span> <span class="k">final</span> Accounts accounts;
+  Salary(Bonus bonus, Accounts accounts) { <span class="k">this</span>.bonus = bonus; <span class="k">this</span>.accounts = accounts; }
+  <span class="d">@Transactional</span>
+  <span class="k">void</span> pay() {
+    accounts.findByOwner(<span class="s">&quot;Ben&quot;</span>).money += 100;
+    <span class="k">try</span> { bonus.give(); } <span class="k">catch</span> (IllegalStateException e) { System.out.println(<span class="s">&quot;without bonus&quot;</span>); }
+  }
+}
+</pre></noscript><script type="application/json">{"id":"t-x2","q":"The bonus may fail, but the salary must arrive. Repair it with the right propagation at `give`.","sol":"=== with bank\n@Service class Bonus {\n  @Transactional(propagation = Propagation.REQUIRES_NEW)\n  void give() { throw new IllegalStateException(\"no bonus\"); }\n}\n@Service class Salary {\n  private final Bonus bonus;\n  private final Accounts accounts;\n  Salary(Bonus bonus, Accounts accounts) { this.bonus = bonus; this.accounts = accounts; }\n  @Transactional\n  void pay() {\n    accounts.findByOwner(\"Ben\").money += 100;\n    try { bonus.give(); } catch (IllegalStateException e) { System.out.println(\"without bonus\"); }\n  }\n}\n","hint":"@Transactional(propagation = Propagation.REQUIRES_NEW)","start":"=== with bank\n@Service class Bonus {\n  @Transactional\n  void give() { throw new IllegalStateException(\"no bonus\"); }\n}\n@Service class Salary {\n  private final Bonus bonus;\n  private final Accounts accounts;\n  Salary(Bonus bonus, Accounts accounts) { this.bonus = bonus; this.accounts = accounts; }\n  @Transactional\n  void pay() {\n    accounts.findByOwner(\"Ben\").money += 100;\n    try { bonus.give(); } catch (IllegalStateException e) { System.out.println(\"without bonus\"); }\n  }\n}","check":"void check(Salary s, Accounts a) { s.pay(); System.out.println(a.findByOwner(\"Ben\").money); }"}</script></div><div class="note say"><strong>Say it in an interview</strong><p>&quot;<code>@Transactional</code> works with a proxy. It commits at the end and rolls back on unchecked exceptions. The four usual mistakes: a call in the same class, a checked exception, a swallowed exception, and slow calls to other systems inside.&quot;</p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How does <code>@Transactional</code> work?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A proxy in front of the bean opens a transaction via the transaction manager and binds the connection to the thread. Then it calls the method. If it returns normally, it commits. On a RuntimeException or Error it rolls back.</p></div></details>
+<details class="qa often"><summary><span class="qt">When does <code>@Transactional</code> not work?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>When the method is called from inside the same class, when it is private or final, when the object isn't a Spring bean, when the exception is caught inside, or when it is a checked exception and <code>rollbackFor</code> is missing. And in another thread the transaction isn't there.</p></div></details>
+<details class="qa often"><summary><span class="qt">Explain <code>REQUIRED</code> and <code>REQUIRES_NEW</code>.</span><span class="tag star">Asked often</span></summary><div class="ans"><p>REQUIRED joins a running transaction or starts one. Everything succeeds or fails together. REQUIRES_NEW pauses the running one and uses its own, with its own connection. It is committed independently, for example for audit entries.</p></div></details>
+<details class="qa often"><summary><span class="qt">For which exceptions is there a rollback?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>By default for RuntimeException and Error. Not for checked exceptions. It can be changed with <code>rollbackFor</code> and <code>noRollbackFor</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What is ACID?</span></summary><div class="ans"><p>Atomic: all or nothing. Consistent: the rules of the database hold before and after. Isolated: running transactions don't disturb each other. Durable: committed data survives a crash.</p></div></details>
+<details class="qa "><summary><span class="qt">What does <code>readOnly = true</code> do?</span></summary><div class="ans"><p>Hibernate doesn't flush and keeps no snapshots, which saves memory and time. The driver can get the hint, and a routing data source can send the query to a replica. It isn't a strict protection against writing in every database.</p></div></details>
+<details class="qa "><summary><span class="qt">What is an <code>UnexpectedRollbackException</code>?</span></summary><div class="ans"><p>An inner method in the same transaction threw an exception, and marked the transaction as rollback-only. The outer one caught it and wanted to commit. The commit fails with this exception.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you save to the database and send a message to Kafka, so that both or none happen?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>There is no shared transaction for it. The usual way is the <strong>outbox</strong>: write the message as a row into a table, in the same transaction. A separate job sends the rows and may send twice, so the receiver must be able to live with duplicates.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you do a transaction across several services?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>With a <strong>saga</strong>: each service has its own local transaction. If a later step fails, the earlier ones are undone by opposite actions, for example refund. For a while the state is in between, and the business must know that.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is <code>NESTED</code>?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>A save point in the same transaction. Only the inner part can be rolled back. It works with plain JDBC. The JPA transaction manager refuses it by default.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="tx">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="queries.html"><small>Previous</small>Asking questions</a><a rel="next" href="locks.html"><small>Next</small>Two at the same time</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

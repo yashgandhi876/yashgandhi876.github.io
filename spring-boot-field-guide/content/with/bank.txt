@@ -1,0 +1,14 @@
+@Entity class Account {
+  @Id @GeneratedValue Long id;
+  String owner;
+  int money;
+
+  Account() {}
+  Account(String owner, int money) { this.owner = owner; this.money = money; }
+}
+interface Accounts extends JpaRepository<Account, Long> {
+  Account findByOwner(String owner);
+}
+=== import.sql
+insert into account (id, owner, money) values (1, 'Asha', 100), (2, 'Ben', 50);
+alter sequence account_seq restart with 100;

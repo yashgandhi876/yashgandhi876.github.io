@@ -1,0 +1,191 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimistic vs pessimistic locking, isolation · Spring Boot Field Guide</title>
+<meta name="description" content="The lost update, @Version, pessimistic locks, isolation levels and deadlocks.">
+<meta property="og:title" content="Optimistic vs pessimistic locking, isolation · Spring Boot Field Guide">
+<meta property="og:description" content="The lost update, @Version, pessimistic locks, isolation levels and deadlocks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/locks">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/locks">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Optimistic vs pessimistic locking, isolation · Spring Boot Field Guide","description":"The lost update, @Version, pessimistic locks, isolation levels and deadlocks.","url":"https://yashgandhi.app/spring-boot-field-guide/locks","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"Two at the same time","item":"https://yashgandhi.app/spring-boot-field-guide/locks"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="locks">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" aria-current="page" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 17 of 23</p>
+<h1>Two at the same time</h1>
+<p class="lede">Two people, one last seat.</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#the-lost-update">The lost update</a> <a href="#optimistic-locking-version">Optimistic locking: @Version</a> <a href="#pessimistic-locking-lock-first">Pessimistic locking: lock first</a> <a href="#often-the-simplest-let-the-database-calculate">Often the simplest: let the database calculate</a> <a href="#isolation-levels">Isolation levels</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>There is one last seat in the cinema. Two people look at the screen at the same second. Both see &quot;free&quot;. Both press &quot;buy&quot;. Who sits there in the evening? If a program isn't prepared for this, both. It never happens in tests. It happens on a busy Saturday.</p></div><h2 id="the-lost-update">The lost update</h2><section class="demo" data-demo="seats"></section><p>Two people open the same book in the shop's back office. Both see the price 12. The first makes 15 out of it and saves. The second corrects only the title and saves, with the old price. The 15 is overwritten, and nobody gets a message. That is a <strong>lost update</strong>.</p><div class="box" data-run><div class="lbl"><span>The second one wins silently</span></div><pre tabindex="0"><span class="f">=== with books</span>
+<span class="k">void</span> demo(Books books) {
+  Book first = books.findById(1L).get();
+  Book second = books.findById(1L).get();     <span class="c">// both have the same state</span>
+
+  first.price = 15;
+  books.save(first);
+
+  second.title = <span class="s">&quot;Green tea&quot;</span>;
+  books.save(second);                         <span class="c">// writes ALL columns, also the old price</span>
+
+  Book now = books.findById(1L).get();
+  System.out.println(now.title + <span class="s">&quot; &quot;</span> + now.price);
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="sql"><i>SQL</i><b>update</b> book <b>set</b> author_id=?,price=?,sold=?,title=? <b>where</b> id=?</span><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="sql"><i>SQL</i><b>update</b> book <b>set</b> author_id=?,price=?,sold=?,title=? <b>where</b> id=?</span><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="ln">Green tea 12</span></div></div></div><h2 id="optimistic-locking-version">Optimistic locking: @Version</h2><p>The idea: usually nothing happens. So we don't lock anything. We only <strong>notice</strong> if it happened. Each row gets a number that goes up with every change.</p><div class="box" data-run><div class="lbl"><span>The version notices it</span></div><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Seat {
+  <span class="d">@Id</span> Long id;
+  String guest;
+  <span class="d">@Version</span> <span class="k">int</span> version;
+}
+<span class="k">interface</span> Seats <span class="k">extends</span> JpaRepository&lt;Seat, Long&gt; {}
+
+<span class="k">void</span> demo(Seats seats) {
+  Seat asha = seats.findById(1L).get();
+  Seat ben = seats.findById(1L).get();        <span class="c">// both see version 0</span>
+
+  asha.guest = <span class="s">&quot;Asha&quot;</span>;
+  seats.save(asha);
+  System.out.println(<span class="s">&quot;Asha has the seat&quot;</span>);
+
+  ben.guest = <span class="s">&quot;Ben&quot;</span>;
+  seats.save(ben);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> seat (id, guest, version) <span class="k">values</span> (1, <span class="k">null</span>, 0);</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> s1_0.id,s1_0.guest,s1_0.version <b>from</b> seat s1_0 <b>where</b> s1_0.id=?</span><span class="sql"><i>SQL</i><b>select</b> s1_0.id,s1_0.guest,s1_0.version <b>from</b> seat s1_0 <b>where</b> s1_0.id=?</span><span class="sql"><i>SQL</i><b>select</b> s1_0.id,s1_0.guest,s1_0.version <b>from</b> seat s1_0 <b>where</b> s1_0.id=?</span><span class="sql"><i>SQL</i><b>update</b> seat <b>set</b> guest=?,version=? <b>where</b> id=? <b>and</b> version=?</span><span class="ln">Asha has the seat</span><span class="sql"><i>SQL</i><b>select</b> s1_0.id,s1_0.guest,s1_0.version <b>from</b> seat s1_0 <b>where</b> s1_0.id=?</span><span class="bad">✕ ObjectOptimisticLockingFailureException: Row was already updated or deleted by another transaction for entity [app.Seat with id '1']</span></div></div></div><p>Look at the <code>update</code>: <code>where id=? and version=?</code>. If somebody was faster, the version doesn't fit any more, and <strong>zero</strong> rows are changed. Hibernate notices and throws the <code>ObjectOptimisticLockingFailureException</code>.</p><p>What then? Either try again with fresh data, or tell the person: &quot;Somebody has just changed this. Please look again.&quot; In an API that is the status code <strong>409 Conflict</strong>.</p><div class="note tip"><strong>Remember</strong><p>Give every entity that people edit a <code>@Version</code>. It costs one column and saves you from silent data loss.</p></div><p>In the web the version must make the whole trip: send it to the browser, and get it back with the change. Otherwise you compare only within your own short transaction.</p><h2 id="pessimistic-locking-lock-first">Pessimistic locking: lock first</h2><p>The idea: something will surely happen. So lock the row while reading. All others wait.</p><div class="box" data-run><div class="lbl"><span>Reading with a lock</span></div><pre tabindex="0"><span class="f">=== with bank</span>
+<span class="k">interface</span> LockingAccounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  <span class="d">@Lock</span>(LockModeType.PESSIMISTIC_WRITE)
+  <span class="d">@Query</span>(<span class="s">&quot;select a from Account a where a.owner = :owner&quot;</span>)
+  Account lock(String owner);
+}
+<span class="d">@Service</span> <span class="k">class</span> Cash {
+  <span class="k">private</span> <span class="k">final</span> LockingAccounts accounts;
+  Cash(LockingAccounts accounts) { <span class="k">this</span>.accounts = accounts; }
+  <span class="d">@Transactional</span>
+  <span class="k">void</span> take(String owner, <span class="k">int</span> amount) {
+    Account a = accounts.lock(owner);         <span class="c">// others wait here until our commit</span>
+    <span class="k">if</span> (a.money &lt; amount) <span class="k">throw</span> <span class="k">new</span> IllegalStateException(<span class="s">&quot;only &quot;</span> + a.money + <span class="s">&quot; left&quot;</span>);
+    a.money -= amount;
+  }
+}
+<span class="k">void</span> demo(Cash cash) {
+  cash.take(<span class="s">&quot;Ben&quot;</span>, 30);
+  cash.take(<span class="s">&quot;Ben&quot;</span>, 30);
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> a1_0.id,a1_0.money,a1_0.owner <b>from</b> account a1_0 <b>where</b> a1_0.owner=? <b>for update</b></span><span class="sql"><i>SQL</i><b>update</b> account <b>set</b> money=?,owner=? <b>where</b> id=?</span><span class="sql"><i>SQL</i><b>select</b> a1_0.id,a1_0.money,a1_0.owner <b>from</b> account a1_0 <b>where</b> a1_0.owner=? <b>for update</b></span><span class="bad">✕ IllegalStateException: only 20 left</span></div></div></div><p><code>for update</code> at the end of the select is the lock. It holds until the end of the transaction.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Optimistic</th><th scope="col">Pessimistic</th></tr></thead><tbody><tr><th scope="row">Lock</th><td data-l="Optimistic">none, only a check</td><td data-l="Pessimistic">a real one in the database</td></tr><tr><th scope="row">Good if</th><td data-l="Optimistic">conflicts are rare</td><td data-l="Pessimistic">conflicts are the rule</td></tr><tr><th scope="row">Price</th><td data-l="Optimistic">the loser must repeat</td><td data-l="Pessimistic">the others wait, danger of deadlock</td></tr><tr><th scope="row">Example</th><td data-l="Optimistic">editing texts, profiles</td><td data-l="Pessimistic">last seats, stock, account</td></tr></tbody></table></div><p>A <strong>deadlock</strong>: A holds row 1 and wants row 2. B holds row 2 and wants row 1. Both wait forever. The database kills one of them. You prevent it by always locking in the same order, for example by id.</p><h2 id="often-the-simplest-let-the-database-calculate">Often the simplest: let the database calculate</h2><div class="box" data-run><div class="lbl"><span>One statement, no gap</span></div><pre tabindex="0"><span class="f">=== with bank</span>
+<span class="k">interface</span> SafeAccounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  <span class="d">@Modifying</span> <span class="d">@Transactional</span>
+  <span class="d">@Query</span>(<span class="s">&quot;update Account a set a.money = a.money - :amount where a.owner = :owner and a.money &gt;= :amount&quot;</span>)
+  <span class="k">int</span> take(String owner, <span class="k">int</span> amount);
+}
+<span class="k">void</span> demo(SafeAccounts accounts) {
+  System.out.println(accounts.take(<span class="s">&quot;Ben&quot;</span>, 30) == 1 ? <span class="s">&quot;paid&quot;</span> : <span class="s">&quot;not enough&quot;</span>);
+  System.out.println(accounts.take(<span class="s">&quot;Ben&quot;</span>, 30) == 1 ? <span class="s">&quot;paid&quot;</span> : <span class="s">&quot;not enough&quot;</span>);
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>update</b> account a1_0 <b>set</b> money=(a1_0.money-cast(? <b>as</b> integer)) <b>where</b> a1_0.owner=? <b>and</b> a1_0.money&gt;=?</span><span class="ln">paid</span><span class="sql"><i>SQL</i><b>update</b> account a1_0 <b>set</b> money=(a1_0.money-cast(? <b>as</b> integer)) <b>where</b> a1_0.owner=? <b>and</b> a1_0.money&gt;=?</span><span class="ln">not enough</span></div></div></div><p>Checking and changing are one step here. Between them nobody can get in. The number of changed rows is the answer.</p><p>And for &quot;each mail address only once&quot; nothing beats a <strong>unique constraint</strong> in the database.</p><h2 id="isolation-levels">Isolation levels</h2><p>How much does one transaction see of the others?</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Level</th><th scope="col">What can still happen</th></tr></thead><tbody><tr><th scope="row"><code>READ_UNCOMMITTED</code></th><td data-l="What can still happen"><strong>dirty read</strong>: you see things that are rolled back later</td></tr><tr><th scope="row"><code>READ_COMMITTED</code></th><td data-l="What can still happen"><strong>non-repeatable read</strong>: the same row looks different the second time</td></tr><tr><th scope="row"><code>REPEATABLE_READ</code></th><td data-l="What can still happen"><strong>phantom</strong>: new rows appear in the same search</td></tr><tr><th scope="row"><code>SERIALIZABLE</code></th><td data-l="What can still happen">nothing, as if one after the other. Slower, and some must repeat</td></tr></tbody></table></div><section class="demo" data-demo="isolation"></section><p>PostgreSQL and Oracle start with <code>READ_COMMITTED</code>, MySQL with <code>REPEATABLE_READ</code>. In Spring: <code>@Transactional(isolation = Isolation.SERIALIZABLE)</code>. Most people stay with the default and use <code>@Version</code> or a lock where it matters.</p><div class="note warn"><strong>Watch out</strong><p><code>synchronized</code> in Java doesn't help here. It works only within <strong>one</strong> running app. In production you have several.</p></div><div class="quiz" data-quiz="5-000-people-want-100-tickets-at-the-same-second-which-way-fits-worst"><p class="qz">5,000 people want 100 tickets at the same second. Which way fits worst?</p><div class="opts"><button type="button" data-ok="1" data-why="Right, it fits worst. Almost all of them collide, repeat, and collide again."><code>@Version</code> with trying again</button><button type="button" data-ok="0" data-why="That fits very well. Short and without a gap.">One <code>update … where stock &gt; 0</code></button><button type="button" data-ok="0" data-why="It works. They wait in line, but nobody gets too much."><code>select … for update</code></button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-lo1"><p class="tq"><b>Try it</b> Two people edit the same note, and the second overwrites the first in silence. Make the second one fail.</p><noscript><pre><span class="d">@Entity</span> <span class="k">class</span> Note {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String text;
+  <span class="d">@Version</span> <span class="k">int</span> version;
+}
+<span class="k">interface</span> Notes <span class="k">extends</span> JpaRepository&lt;Note, Long&gt; {}
+</pre></noscript><script type="application/json">{"id":"t-lo1","q":"Two people edit the same note, and the second overwrites the first in silence. Make the second one fail.","sol":"@Entity class Note {\n  @Id @GeneratedValue Long id;\n  String text;\n  @Version int version;\n}\ninterface Notes extends JpaRepository\u003cNote, Long> {}\n","hint":"One field with @Version.","start":"@Entity class Note {\n  @Id @GeneratedValue Long id;\n  String text;\n}\ninterface Notes extends JpaRepository\u003cNote, Long> {}","check":"void check(Notes notes) {\n  Note n = new Note(); n.text = \"a\"; notes.save(n);\n  Note one = notes.findById(1L).get(), two = notes.findById(1L).get();\n  one.text = \"one\"; notes.save(one);\n  two.text = \"two\";\n  try { notes.save(two); System.out.println(\"overwritten\"); }\n  catch (ObjectOptimisticLockingFailureException e) { System.out.println(\"conflict\"); }\n}"}</script></div><div class="task" id="t-lo2"><p class="tq"><b>Try it</b> <code>sell</code> reads, checks and writes. In between, somebody else can come. Make it <strong>one</strong> update statement in the repository. <code>sell</code> returns <code>true</code> if a ticket was sold. The stock must never go below zero.</p><noscript><pre><span class="d">@Entity</span> <span class="k">class</span> Ticket { <span class="d">@Id</span> Long id; <span class="k">int</span> stock; }
+<span class="k">interface</span> Tickets <span class="k">extends</span> JpaRepository&lt;Ticket, Long&gt; {
+  <span class="d">@Modifying</span> <span class="d">@Transactional</span>
+  <span class="d">@Query</span>(<span class="s">&quot;update Ticket t set t.stock = t.stock - 1 where t.id = :id and t.stock &gt; 0&quot;</span>)
+  <span class="k">int</span> takeOne(Long id);
+}
+<span class="d">@Service</span> <span class="k">class</span> Sales {
+  <span class="k">private</span> <span class="k">final</span> Tickets tickets;
+  Sales(Tickets tickets) { <span class="k">this</span>.tickets = tickets; }
+  <span class="k">boolean</span> sell(Long id) { <span class="k">return</span> tickets.takeOne(id) == 1; }
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> ticket (id, stock) <span class="k">values</span> (1, 2);
+</pre></noscript><script type="application/json">{"id":"t-lo2","q":"`sell` reads, checks and writes. In between, somebody else can come. Make it **one** update statement in the repository. `sell` returns `true` if a ticket was sold. The stock must never go below zero.","sol":"@Entity class Ticket { @Id Long id; int stock; }\ninterface Tickets extends JpaRepository\u003cTicket, Long> {\n  @Modifying @Transactional\n  @Query(\"update Ticket t set t.stock = t.stock - 1 where t.id = :id and t.stock > 0\")\n  int takeOne(Long id);\n}\n@Service class Sales {\n  private final Tickets tickets;\n  Sales(Tickets tickets) { this.tickets = tickets; }\n  boolean sell(Long id) { return tickets.takeOne(id) == 1; }\n}\n=== import.sql\ninsert into ticket (id, stock) values (1, 2);\n","hint":"update Ticket t set t.stock = t.stock - 1 where t.id = :id and t.stock > 0, with @Modifying and @Transactional. It returns the number of changed rows.","start":"@Entity class Ticket { @Id Long id; int stock; }\ninterface Tickets extends JpaRepository\u003cTicket, Long> {\n\n}\n@Service class Sales {\n  private final Tickets tickets;\n  Sales(Tickets tickets) { this.tickets = tickets; }\n  boolean sell(Long id) {\n    Ticket t = tickets.findById(id).orElseThrow();\n    if (t.stock == 0) return false;\n    t.stock--;\n    tickets.save(t);\n    return true;\n  }\n}\n=== import.sql\ninsert into ticket (id, stock) values (1, 2);","check":"void check(Sales s) { System.out.println(s.sell(1L) + \" \" + s.sell(1L) + \" \" + s.sell(1L)); }"}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is optimistic locking, and how does it work in JPA?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>No row is locked. A field with <code>@Version</code> goes up with every update, and the update has <code>where version = ?</code>. If no row fits, somebody else was faster, and there is an <code>OptimisticLockException</code>. In Spring it arrives as <code>ObjectOptimisticLockingFailureException</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">Optimistic or pessimistic: when which?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Optimistic if conflicts are rare and somebody can try again. Pessimistic if conflicts are likely, or repeating is expensive. For counters and stock, an atomic update is often the best.</p></div></details>
+<details class="qa often"><summary><span class="qt">What isolation levels are there?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>READ_UNCOMMITTED, READ_COMMITTED, REPEATABLE_READ, SERIALIZABLE. From one to the next, dirty reads, non-repeatable reads and phantoms disappear. The price is less at the same time.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you prevent a double booking?</span></summary><div class="ans"><p>At least with a unique constraint, for example on (show, seat). It holds, no matter what the code does. In addition, a version or a lock for a friendly message.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a deadlock, and what do you do about it?</span></summary><div class="ans"><p>Two transactions each wait for a lock of the other. The database ends one with an error. Always lock in the same order, keep transactions short, and repeat the failed one.</p></div></details>
+<details class="qa "><summary><span class="qt">What do you do after an <code>OptimisticLockException</code>?</span></summary><div class="ans"><p>The transaction is lost. Either repeat the <strong>whole</strong> service method with fresh data, for example with <code>@Retryable</code> outside of the transaction, or report 409 to the user.</p></div></details>
+<details class="qa next"><summary><span class="qt">Why isn't <code>synchronized</code> enough?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>It works in one JVM only. With two instances of the app each has its own lock. Besides, the lock is often released before the transaction commits, because the proxy commits after the method has returned.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do several workers take jobs from one table without getting the same one?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>With <code>select … for update skip locked limit 1</code>. Locked rows are skipped, so each worker gets another job. In JPA: PESSIMISTIC_WRITE with the lock timeout -2.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="locks">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="tx.html"><small>Previous</small>Transactions</a><a rel="next" href="speed.html"><small>Next</small>Fast enough</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

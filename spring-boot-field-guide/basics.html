@@ -1,0 +1,134 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is Spring Boot? Spring vs Spring Boot · Spring Boot Field Guide</title>
+<meta name="description" content="What Spring is, what Spring Boot adds, starters, @SpringBootApplication and what happens when an app starts.">
+<meta property="og:title" content="What is Spring Boot? Spring vs Spring Boot · Spring Boot Field Guide">
+<meta property="og:description" content="What Spring is, what Spring Boot adds, starters, @SpringBootApplication and what happens when an app starts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/basics">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/basics">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"What is Spring Boot? Spring vs Spring Boot · Spring Boot Field Guide","description":"What Spring is, what Spring Boot adds, starters, @SpringBootApplication and what happens when an app starts.","url":"https://yashgandhi.app/spring-boot-field-guide/basics","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"What Spring Boot does","item":"https://yashgandhi.app/spring-boot-field-guide/basics"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="basics">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" aria-current="page" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 1 of 23</p>
+<h1>What Spring Boot does</h1>
+<p class="lede">A restaurant that is ready. You bring the recipes.</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#what-spring-is-and-what-boot-adds">What Spring is, and what Boot adds</a> <a href="#a-first-program">A first program</a> <a href="#what-happens-when-it-starts">What happens when it starts</a> <a href="#starters">Starters</a> <a href="#which-version">Which version?</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Imagine you open a restaurant. You could buy every pot, table and lamp yourself. Or you rent a restaurant that is ready: kitchen, tables, electricity, all there. You only bring your recipes. Spring Boot is that ready restaurant. Your recipes are your classes.</p></div><h2 id="what-spring-is-and-what-boot-adds">What Spring is, and what Boot adds</h2><p><strong>Spring</strong> (the Spring Framework) is a big toolbox for Java programs. Its heart is a <strong>container</strong>: a place that creates your objects, connects them, and looks after them. Around it there are tools for web pages, databases, security and more.</p><p><strong>Spring Boot</strong> is Spring, already set up. Before Boot, a new project meant days of settings. Boot looks at which libraries you have, and sets up what people usually want.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Spring</th><th scope="col">Spring Boot</th></tr></thead><tbody><tr><th scope="row">What it is</th><td data-l="Spring">the toolbox</td><td data-l="Spring Boot">the toolbox, unpacked and ready</td></tr><tr><th scope="row">Web server</th><td data-l="Spring">you install one</td><td data-l="Spring Boot">one is built in (Tomcat)</td></tr><tr><th scope="row">Settings</th><td data-l="Spring">you write them all</td><td data-l="Spring Boot">good defaults, you change what you need</td></tr><tr><th scope="row">Versions of libraries</th><td data-l="Spring">you find ones that fit together</td><td data-l="Spring Boot">Boot picks a set that fits</td></tr><tr><th scope="row">Start</th><td data-l="Spring">copy a file to a server</td><td data-l="Spring Boot"><code>java -jar shop.jar</code></td></tr></tbody></table></div><div class="note tip"><strong>Remember</strong><p>Boot doesn't replace Spring. Everything in this guide that is about beans, transactions or web requests is Spring. Boot is the part that sets it up.</p></div><h2 id="a-first-program">A first program</h2><p>Press Run. The box starts a small Spring Boot app, right here in the page. Then it sends the requests that stand below <code>=== run</code>.</p><div class="box" data-run><div class="lbl"><span>A web app in one class</span></div><pre tabindex="0"><span class="d">@RestController</span>
+<span class="k">class</span> Hello {
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/hello/{name}&quot;</span>)
+  String hello(<span class="d">@PathVariable</span> String name) {
+    <span class="k">return</span> <span class="s">&quot;Hello &quot;</span> + name;
+  }
+}
+<span class="f">=== run</span>
+<span class="k">GET</span> /hello/Asha
+<span class="k">GET</span> /goodbye</pre><div class="out"><div class="in">→ GET /hello/Asha</div><div class="o"><span class="st s2">200 OK</span><span class="ln">Hello Asha</span></div><div class="in">→ GET /goodbye</div><div class="o"><span class="st s4">404 Not Found</span><span class="ln">{&quot;timestamp&quot;:&quot;2026-12-25T10:00:00.000Z&quot;,&quot;status&quot;:404,&quot;error&quot;:&quot;Not Found&quot;,&quot;path&quot;:&quot;/goodbye&quot;}</span></div></div></div><p>You wrote no server, no <code>new Hello()</code>, and no code that reads a web address. Three words did it:</p><ul><li><code>@RestController</code> says: &quot;Spring, please create this object. It answers web requests.&quot;</li><li><code>@GetMapping(&quot;/hello/{name}&quot;)</code> says: &quot;Call this method for this address.&quot;</li><li><code>@PathVariable</code> says: &quot;Put this part of the address in here.&quot;</li></ul><p>Words with <code>@</code> are <strong>annotations</strong>. They do nothing by themselves. They are notes stuck to your code, and Spring reads the notes when it starts.</p><h2 id="what-happens-when-it-starts">What happens when it starts</h2><section class="demo" data-demo="startup"></section><p>In a real project you also have this small class. It is the door to the building:</p><div class="box"><div class="lbl"><span>The class that starts everything</span></div><pre tabindex="0"><span class="d">@SpringBootApplication</span>
+<span class="k">public</span> <span class="k">class</span> ShopApplication {
+  <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+    SpringApplication.run(ShopApplication.<span class="k">class</span>, args);
+  }
+}</pre><div class="out"></div></div><p><code>@SpringBootApplication</code> is three annotations in one:</p><ul><li><code>@Configuration</code>: this class may contain settings in Java.</li><li><code>@ComponentScan</code>: look for my classes in this package and everything below it.</li><li><code>@EnableAutoConfiguration</code>: set up the usual things for the libraries you find.</li></ul><div class="note warn"><strong>Watch out</strong><p>Spring only looks in the package of this class and below. If the class is in <code>com.shop.app</code> and your service in <code>com.shop.orders</code>, Spring never sees the service. Put the start class at the top, in <code>com.shop</code>.</p></div><p>In the boxes of this guide the start class is always there. We leave it out, and also the <code>import</code> lines, so that you see only what matters.</p><h2 id="starters">Starters</h2><p>A <strong>starter</strong> is a shopping list. <code>spring-boot-starter-webmvc</code> contains almost no code. It only says: take Spring's web part, Tomcat, and a JSON library, in versions that fit together. One line in the build file brings them all.</p><ul><li><code>spring-boot-starter-webmvc</code>: web requests (up to Boot 3 it was called <code>starter-web</code>)</li><li><code>spring-boot-starter-data-jpa</code>: databases with Hibernate</li><li><code>spring-boot-starter-security</code>: login and permissions</li><li><code>spring-boot-starter-test</code>: tools for tests</li></ul><div class="quiz" data-quiz="you-add-the-starter-for-jpa-to-a-project-and-restart-nothing-else-what-is-new"><p class="qz">You add the starter for JPA to a project and restart. Nothing else. What is new?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. What is on the list of libraries decides what Boot sets up. That is why it then also asks for a database address.">Boot sees Hibernate and sets up the database parts</button><button type="button" data-ok="0" data-why="That was so before Boot. Now the library itself is the signal.">Nothing, you must first write a configuration class</button><button type="button" data-ok="0" data-why="No. For that you must mark them as entities.">Your classes are saved in the database</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-b1"><p class="tq"><b>Try it</b> Write a controller with two addresses: <code>/ping</code> answers <code>pong</code>. <code>/twice/{n}</code> answers with the double of the number.</p><noscript><pre><span class="d">@RestController</span>
+<span class="k">class</span> Numbers {
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/ping&quot;</span>)
+  String ping() { <span class="k">return</span> <span class="s">&quot;pong&quot;</span>; }
+
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/twice/{n}&quot;</span>)
+  String twice(<span class="d">@PathVariable</span> <span class="k">int</span> n) { <span class="k">return</span> <span class="s">&quot;&quot;</span> + n * 2; }
+}
+</pre></noscript><script type="application/json">{"id":"t-b1","q":"Write a controller with two addresses: `/ping` answers `pong`. `/twice/{n}` answers with the double of the number.","sol":"@RestController\nclass Numbers {\n  @GetMapping(\"/ping\")\n  String ping() { return \"pong\"; }\n\n  @GetMapping(\"/twice/{n}\")\n  String twice(@PathVariable int n) { return \"\" + n * 2; }\n}\n","hint":"@PathVariable int n. A String can be built with \"\" + n * 2.","start":"@RestController\nclass Numbers {\n\n}","check":"=== run\nGET /ping\nGET /twice/21\nGET /twice/0"}</script></div><h2 id="which-version">Which version?</h2><p>This guide uses <strong>Spring Boot 4</strong> (Spring Framework 7, Hibernate 7). Many companies still run Boot 3. For the ideas there is almost no difference. What you may be asked:</p><ul><li>Boot 3 needed Java 17 and moved from <code>javax.</code> to <code>jakarta.</code> names. Boot 4 also starts at Java 17.</li><li>Boot 4 split its automatic setup into many small modules, uses Jackson 3 for JSON, and brings <code>@Retryable</code> and API versions as part of Spring.</li></ul><div class="note say"><strong>Say it in an interview</strong><p>&quot;Spring gives me the container that creates and connects my objects. Spring Boot adds starters, auto-configuration and a built-in server, so a project runs with very few settings.&quot;</p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between Spring and Spring Boot?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Spring is the framework: the container for beans, plus web, data and security tools. Spring Boot sits on top. It adds starters (libraries that fit together), auto-configuration (sensible setup based on what is on the classpath), an embedded server, and extras for production such as health checks. You still write Spring code.</p></div></details>
+<details class="qa often"><summary><span class="qt">What does <code>@SpringBootApplication</code> do?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>It combines three annotations. <code>@Configuration</code> (here <code>@SpringBootConfiguration</code>) allows bean methods in the class. <code>@ComponentScan</code> searches this package and all packages below it. <code>@EnableAutoConfiguration</code> sets up beans for the libraries that are present.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a starter?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A dependency that is only a list of other dependencies which work together. It saves you from choosing versions. It also triggers auto-configuration, because the classes of these libraries are now on the classpath.</p></div></details>
+<details class="qa "><summary><span class="qt">How can Spring Boot run without an installed web server?</span></summary><div class="ans"><p>The server is a normal library inside of the jar (Tomcat by default, Jetty is possible). When the app starts, Boot creates the server object, starts it on port 8080, and registers Spring's web part in it. The app contains the server, not the other way round.</p></div></details>
+<details class="qa "><summary><span class="qt">My service class isn't found. &quot;No qualifying bean of type&quot;. What do you check?</span></summary><div class="ans"><p>First, does it have an annotation like <code>@Service</code>? Second, is it in the package of the start class or below? Third, is it switched off by a profile or a condition? Fourth, did I ask for the right type?</p></div></details>
+<details class="qa "><summary><span class="qt">What is in the jar that Boot builds?</span></summary><div class="ans"><p>Your classes, all libraries as jars inside the jar, and a small loader that can read them. It is called a fat jar or executable jar. <code>java -jar</code> is enough to run it.</p></div></details>
+<details class="qa next"><summary><span class="qt">When would you not use Spring Boot?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>For a tiny program or a library, where a container is more than you need. For functions that must start in milliseconds, unless you compile them to a native image. And where the team already has another framework that works well. For normal business services Boot is a safe choice.</p></div></details>
+<details class="qa next"><summary><span class="qt">What changed from Boot 2 to 3, and from 3 to 4?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Boot 3: Java 17 as minimum, <code>jakarta</code> instead of <code>javax</code> packages, native images, better tracing. Boot 4: Spring Framework 7, auto-configuration split into modules (so some starters have new names), Jackson 3, Hibernate 7, and built-in retry and API versioning. The ideas of beans, proxies and transactions stayed the same.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="basics">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="index.html"><small>Back to</small>Start page</a><a rel="next" href="beans.html"><small>Next</small>Beans and injection</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

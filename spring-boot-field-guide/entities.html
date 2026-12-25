@@ -1,0 +1,181 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JPA vs Hibernate vs Spring Data, first entity · Spring Boot Field Guide</title>
+<meta name="description" content="JPA, Hibernate and Spring Data JPA, mapping a class to a table, ids and generated values, repositories.">
+<meta property="og:title" content="JPA vs Hibernate vs Spring Data, first entity · Spring Boot Field Guide">
+<meta property="og:description" content="JPA, Hibernate and Spring Data JPA, mapping a class to a table, ids and generated values, repositories.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/entities">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/entities">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"JPA vs Hibernate vs Spring Data, first entity · Spring Boot Field Guide","description":"JPA, Hibernate and Spring Data JPA, mapping a class to a table, ids and generated values, repositories.","url":"https://yashgandhi.app/spring-boot-field-guide/entities","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"Entities and repositories","item":"https://yashgandhi.app/spring-boot-field-guide/entities"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="entities">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" aria-current="page" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 11 of 23</p>
+<h1>Entities and repositories</h1>
+<p class="lede">A translator between objects and tables.</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#three-names-that-get-mixed-up">Three names that get mixed up</a> <a href="#a-class-becomes-a-table">A class becomes a table</a> <a href="#where-do-ids-come-from">Where do ids come from?</a> <a href="#repositories-an-interface-is-enough">Repositories: an interface is enough</a> <a href="#who-makes-the-tables">Who makes the tables?</a> <a href="#equals-and-hashcode">equals and hashCode</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Java thinks in objects. A database thinks in tables. Somebody has to translate. You could do that by hand, line by line. Or you hire a translator: Hibernate. You tell it once which class belongs to which table, and it writes the SQL.</p></div><h2 id="three-names-that-get-mixed-up">Three names that get mixed up</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Name</th><th scope="col">What it is</th><th scope="col">Compare</th></tr></thead><tbody><tr><th scope="row"><strong>JPA</strong> (Jakarta Persistence)</th><td data-l="What it is">a standard: which annotations and methods exist</td><td data-l="Compare">the rules of the road</td></tr><tr><th scope="row"><strong>Hibernate</strong></th><td data-l="What it is">a program that does what the standard says</td><td data-l="Compare">the car</td></tr><tr><th scope="row"><strong>Spring Data JPA</strong></th><td data-l="What it is">a layer on top, writes repositories for you</td><td data-l="Compare">the chauffeur</td></tr></tbody></table></div><p>You write JPA annotations. Hibernate does the work. Spring Data saves you typing. All three are in <code>spring-boot-starter-data-jpa</code>.</p><p>The whole idea is called <strong>ORM</strong>, object-relational mapping.</p><h2 id="a-class-becomes-a-table">A class becomes a table</h2><div class="box" data-run><div class="lbl"><span>Your first entity</span></div><pre tabindex="0"><span class="d">@Entity</span>
+<span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span>
+  Long id;
+  String title;
+  <span class="k">int</span> price;
+
+  Book() {}                                      <span class="c">// Hibernate needs this one</span>
+  Book(String title, <span class="k">int</span> price) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; }
+}
+
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+
+<span class="k">void</span> save(Books books) {
+  Book tea = books.save(<span class="k">new</span> Book(<span class="s">&quot;Tea&quot;</span>, 12));
+  System.out.println(<span class="s">&quot;id is &quot;</span> + tea.id);
+}
+<span class="k">void</span> read(Books books) {
+  Book tea = books.findById(1L).orElseThrow();
+  System.out.println(tea.title + <span class="s">&quot; costs &quot;</span> + tea.price);
+}</pre><div class="out"><div class="in">save()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> <b>next value for</b> book_seq</span><span class="sql"><i>SQL</i><b>insert into</b> book (price,title,id) <b>values</b> (?,?,?)</span><span class="ln">id is 1</span></div><div class="in">read()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.price,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="ln">Tea costs 12</span></div></div></div><p>The green lines are the SQL that Hibernate sent. The boxes always show it, and you should also look at it in your own project (<code>spring.jpa.show-sql=true</code> while learning).</p><p>What is needed for an entity:</p><ul><li><code>@Entity</code> on the class, and <code>@Id</code> on one field.</li><li>A <strong>constructor without parameters</strong>. Hibernate first creates an empty object and then fills it. It may be <code>protected</code>.</li><li>The class must not be <code>final</code>. Hibernate makes subclasses for <a href="loading.html">lazy loading</a>. That is also why a <code>record</code> can't be an entity.</li></ul><p><code>Book</code> becomes the table <code>book</code>, and <code>fullName</code> the column <code>full_name</code>. With <code>@Table(name = …)</code> and <code>@Column(name = …)</code> you can say it differently.</p><div class="box" data-run><div class="lbl"><span>More about columns</span></div><pre tabindex="0"><span class="k">enum</span> Status { DRAFT, SOLD }
+
+<span class="d">@Entity</span>
+<span class="d">@Table</span>(name = <span class="s">&quot;articles&quot;</span>)
+<span class="k">class</span> Article {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span>(strategy = GenerationType.IDENTITY) Long id;
+  <span class="d">@Column</span>(name = <span class="s">&quot;headline&quot;</span>, nullable = <span class="k">false</span>, length = 100) String title;
+  <span class="d">@Enumerated</span>(EnumType.STRING) Status status = Status.DRAFT;
+  <span class="d">@Embedded</span> Size size;
+  <span class="d">@Transient</span> <span class="k">int</span> notSaved;
+}
+<span class="d">@Embeddable</span>
+<span class="k">class</span> Size {                               <span class="c">// two columns, no table of its own</span>
+  <span class="k">int</span> width; <span class="k">int</span> height;
+  Size() {}
+  Size(<span class="k">int</span> width, <span class="k">int</span> height) { <span class="k">this</span>.width = width; <span class="k">this</span>.height = height; }
+}
+<span class="k">interface</span> Articles <span class="k">extends</span> JpaRepository&lt;Article, Long&gt; {}
+
+<span class="k">void</span> demo(Articles articles) {
+  Article a = <span class="k">new</span> Article();
+  a.title = <span class="s">&quot;Hello&quot;</span>;
+  a.size = <span class="k">new</span> Size(20, 30);
+  articles.save(a);
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>insert into</b> articles (height,width,status,headline,id) <b>values</b> (?,?,?,?,default)</span></div></div></div><div class="note warn"><strong>Watch out</strong><p>Always write <code>@Enumerated(EnumType.STRING)</code>. Without it Hibernate saves the <strong>position</strong>: 0, 1, 2. If somebody later adds a new value in the middle of the enum, all old rows suddenly mean something else.</p></div><h2 id="where-do-ids-come-from">Where do ids come from?</h2><section class="demo" data-demo="ids"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">Strategy</th><th scope="col">How</th><th scope="col">Good to know</th></tr></thead><tbody><tr><th scope="row"><code>SEQUENCE</code></th><td data-l="How">the database has a counter. Hibernate takes 50 numbers at once</td><td data-l="Good to know">can send many inserts together</td></tr><tr><th scope="row"><code>IDENTITY</code></th><td data-l="How">the database gives the number while inserting</td><td data-l="Good to know">each insert must go out immediately</td></tr><tr><th scope="row"><code>UUID</code></th><td data-l="How">Java makes a random long id</td><td data-l="Good to know">no counter needed, but bigger</td></tr></tbody></table></div><p>Look at the first example: &quot;<code>select next value</code>&quot; comes first, then the insert. Hibernate knows the id before the row exists. With <code>IDENTITY</code> (the article) there is only the insert.</p><div class="note tip"><strong>Remember</strong><p>With PostgreSQL or Oracle take <code>SEQUENCE</code>. MySQL has no sequences, there you use <code>IDENTITY</code>.</p></div><h2 id="repositories-an-interface-is-enough">Repositories: an interface is enough</h2><p><code>JpaRepository&lt;Book, Long&gt;</code> means: a store for <code>Book</code>, whose id is a <code>Long</code>. You write no class. When the app starts, Spring Data makes an object for it, a <a href="aop.html">proxy</a>.</p><div class="box" data-run><div class="lbl"><span>What you get for free</span></div><pre tabindex="0"><span class="f">=== with books</span>
+<span class="k">void</span> demo(Books books) {
+  System.out.println(books.count());
+  System.out.println(books.existsById(3L));
+  books.deleteById(4L);
+  System.out.println(books.findAll(Sort.by(<span class="s">&quot;title&quot;</span>)).stream().map(b -&gt; b.title).toList());
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> <b>count</b>(*) <b>from</b> book b1_0</span><span class="ln">5</span><span class="sql"><i>SQL</i><b>select</b> <b>count</b>(*) <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="ln">true</span><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="sql"><i>SQL</i><b>delete</b> <b>from</b> book <b>where</b> id=?</span><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>order by</b> b1_0.title</span><span class="ln">[Maps, Rain, Salt, Tea]</span></div></div></div><p><code>=== with books</code> means: the classes <code>Author</code> and <code>Book</code> and a few rows are also there. The button &quot;See the shared classes&quot; at the top shows them.</p><p>Did you see that <code>deleteById</code> first reads the row? Hibernate wants to know the object, so that it can also handle what belongs to it.</p><div class="quiz" data-quiz="why-does-an-entity-need-a-constructor-without-parameters"><p class="qz">Why does an entity need a constructor without parameters?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. It can't guess what the parameters of another constructor mean.">Hibernate creates the object first, and fills the fields afterwards</button><button type="button" data-ok="0" data-why="The id comes from the database or a sequence.">So that the id gets a value</button><button type="button" data-ok="0" data-why="Without it you get an error as soon as a row is read.">It is only an old habit</button></div><p class="why" role="status" hidden></p></div><h2 id="who-makes-the-tables">Who makes the tables?</h2><p><code>spring.jpa.hibernate.ddl-auto</code> decides what Hibernate does with the tables:</p><ul><li><code>create-drop</code>, <code>update</code>: fine for trying things out.</li><li><code>validate</code> or <code>none</code>: for real systems.</li></ul><p>In production, tables are changed by a tool such as <strong>Flyway</strong> or <strong>Liquibase</strong>. Each change is a small file with a number, stands in Git, and runs exactly once on each database. <code>update</code> never deletes or renames anything, and nobody can say afterwards what it did.</p><h2 id="equals-and-hashcode">equals and hashCode</h2><p>Two objects for the same row: are they equal? If you put entities into a <code>Set</code>, this matters. A solid way: compare by id, and let the hash be constant for the class.</p><div class="box"><div class="lbl"><span>A safe way</span></div><pre tabindex="0"><span class="d">@Override</span> <span class="k">public</span> <span class="k">boolean</span> equals(Object o) {
+  <span class="k">return</span> <span class="k">this</span> == o || (o <span class="k">instanceof</span> Book b &amp;&amp; id != <span class="k">null</span> &amp;&amp; id.equals(b.getId()));
+}
+<span class="d">@Override</span> <span class="k">public</span> <span class="k">int</span> hashCode() { <span class="k">return</span> Book.<span class="k">class</span>.hashCode(); }</pre><div class="out"></div></div><p>Why a constant? Before saving, the id is <code>null</code>, afterwards it is 1. If the hash came from the id, it would change, and the <code>HashSet</code> would never find the object again. And don't use Lombok's <code>@Data</code> on entities. It takes all fields, also the relations, and that can load everything or run in circles.</p><div class="task" id="t-n1"><p class="tq"><b>Try it</b> Make <code>Customer</code> an entity with a generated id, stored in the table <code>customers</code>, and the repository <code>Customers</code>.</p><noscript><pre><span class="d">@Entity</span>
+<span class="d">@Table</span>(name = <span class="s">&quot;customers&quot;</span>)
+<span class="k">class</span> Customer {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  Customer() {}
+  Customer(String name) { <span class="k">this</span>.name = name; }
+}
+<span class="k">interface</span> Customers <span class="k">extends</span> JpaRepository&lt;Customer, Long&gt; {}
+</pre></noscript><script type="application/json">{"id":"t-n1","q":"Make `Customer` an entity with a generated id, stored in the table `customers`, and the repository `Customers`.","sol":"@Entity\n@Table(name = \"customers\")\nclass Customer {\n  @Id @GeneratedValue Long id;\n  String name;\n  Customer() {}\n  Customer(String name) { this.name = name; }\n}\ninterface Customers extends JpaRepository\u003cCustomer, Long> {}\n","hint":"@Entity, @Table(name = \"customers\"), @Id @GeneratedValue Long id. Don't forget the empty constructor.","start":"class Customer {\n  Long id;\n  String name;\n  Customer(String name) { this.name = name; }\n}","check":"void check(Customers c) { c.save(new Customer(\"Asha\")); System.out.println(c.findById(1L).get().name); }"}</script></div><div class="task" id="t-n2"><p class="tq"><b>Try it</b> <code>Ticket</code> stores its priority as a number at the moment. Store it as a text, in the column <code>prio</code>.</p><noscript><pre><span class="k">enum</span> Priority { LOW, HIGH }
+<span class="d">@Entity</span> <span class="k">class</span> Ticket {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  <span class="d">@Enumerated</span>(EnumType.STRING) <span class="d">@Column</span>(name = <span class="s">&quot;prio&quot;</span>) Priority priority = Priority.HIGH;
+}
+<span class="k">interface</span> Tickets <span class="k">extends</span> JpaRepository&lt;Ticket, Long&gt; {}
+</pre></noscript><script type="application/json">{"id":"t-n2","q":"`Ticket` stores its priority as a number at the moment. Store it as a text, in the column `prio`.","sol":"enum Priority { LOW, HIGH }\n@Entity class Ticket {\n  @Id @GeneratedValue Long id;\n  @Enumerated(EnumType.STRING) @Column(name = \"prio\") Priority priority = Priority.HIGH;\n}\ninterface Tickets extends JpaRepository\u003cTicket, Long> {}\n","hint":"@Enumerated(EnumType.STRING) and @Column(name = \"prio\")","test":["has EnumType\\.STRING | It is still stored as a number."],"start":"enum Priority { LOW, HIGH }\n@Entity class Ticket {\n  @Id @GeneratedValue Long id;\n  Priority priority = Priority.HIGH;\n}\ninterface Tickets extends JpaRepository\u003cTicket, Long> {}","check":"void check(Tickets t) { t.save(new Ticket()); System.out.println(t.findById(1L).get().priority); }"}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between JPA and Hibernate?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>JPA is a specification: interfaces, annotations and the query language JPQL. Hibernate is an implementation of it and can do more than the standard asks. Spring Data JPA stands on top of both and creates repositories from interfaces.</p></div></details>
+<details class="qa often"><summary><span class="qt">What must an entity class have?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>@Entity</code>, an <code>@Id</code>, a constructor without parameters that is at least protected, and it must not be final. It is a normal class, not a record.</p></div></details>
+<details class="qa often"><summary><span class="qt"><code>CrudRepository</code>, <code>JpaRepository</code>: what is the difference?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>CrudRepository</code> has the basic methods. <code>ListCrudRepository</code> returns lists. <code>PagingAndSortingRepository</code> adds pages and sorting. <code>JpaRepository</code> contains all of this, plus JPA things such as <code>flush</code>, <code>saveAndFlush</code>, <code>getReferenceById</code> and deleting in one batch.</p></div></details>
+<details class="qa "><summary><span class="qt">Which id strategy do you choose, and why?</span></summary><div class="ans"><p>SEQUENCE where the database can do it, because Hibernate then knows ids beforehand and can send inserts in batches. IDENTITY switches off insert batching. UUIDs if ids are made outside of the database or must not be guessable; then better ones ordered by time.</p></div></details>
+<details class="qa "><summary><span class="qt">Why is <code>ddl-auto=update</code> a bad idea in production?</span></summary><div class="ans"><p>It only adds, it never removes or renames, it can lock big tables, and the change is written down nowhere. With Flyway or Liquibase, changes are reviewed, repeatable and the same everywhere.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you write <code>equals</code> and <code>hashCode</code> for an entity?</span></summary><div class="ans"><p>By the business key if there is a real one that never changes, for example an ISBN. Otherwise by id, null-safe, with a constant hash code, so that the hash doesn't change when the entity is saved.</p></div></details>
+<details class="qa "><summary><span class="qt">What is an <code>@Embeddable</code>?</span></summary><div class="ans"><p>A small object without its own identity whose fields become columns in the table of the owner, for example an address or an amount with its currency. Since Hibernate 6 it can also be a record.</p></div></details>
+<details class="qa next"><summary><span class="qt">How can inheritance be mapped?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Single table: all in one table with a type column, fast, but many empty columns. Joined: one table per class, clean, but joins. Table per class: complete tables, awkward for questions about the parent. <code>@MappedSuperclass</code> only shares fields, such as <code>createdAt</code>, and isn't an entity itself.</p></div></details>
+<details class="qa next"><summary><span class="qt">When wouldn't you use Hibernate?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>For heavy reports, big bulk jobs, or if you want to control each statement. Then plain SQL with <code>JdbcClient</code> or jOOQ is better. Both can live side by side in one app.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="entities">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="layers.html"><small>Previous</small>Layers, DTOs, filters</a><a rel="next" href="context.html"><small>Next</small>The persistence context</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
