@@ -71,7 +71,8 @@ export async function build({ dir, guide, code = {}, bar = '', check = false }) 
     return [o, heads];
   };
 
-  const last = chapters.findLast(c => c.part)?.part, extra = [{ id: 'questions', title: 'All interview questions', seo: `${guide.topic} questions and answers`, part: last === 'Get ready' ? '' : 'Get ready' }, { id: 'summary', title: 'One-page summary', seo: guide.summarySeo }];
+  const topic = guide.topic || `${guide.short} interview`;
+  const last = chapters.findLast(c => c.part)?.part, extra = [{ id: 'questions', title: 'All interview questions', seo: `${topic} questions and answers`, part: last === 'Get ready' ? '' : 'Get ready' }, { id: 'summary', title: 'One-page summary', seo: guide.summarySeo || `${guide.short} cheat sheet` }];
   const pages = [...chapters, ...extra], side = cur => { let o = '', n = 0; for (const p of pages) { if (p.part) o += `<p class="part">${esc(p.part)}</p>`; const ch = chapters.includes(p); if (ch) n++; o += `<a href="${p.id}.html"${p.id === cur ? ' aria-current="page"' : ''}${ch ? ` data-ch="${p.id}"` : ''}><span class="n">${ch ? n : ''}</span><span>${esc(p.title)}</span></a>`; } return o; };
 
   const url = `https://yashgandhi.app/${guide.slug}/`;
@@ -152,8 +153,8 @@ ${qs.map(q => question(q)).join('\n')}
 <section class="demo" data-demo="mock"></section>
 <div class="filter" role="group" aria-label="Which questions to show"><button type="button" data-f="" aria-pressed="true">All</button><button type="button" data-f="often" aria-pressed="false">Asked often</button><button type="button" data-f="next" aria-pressed="false">Follow-ups</button></div>
 ${bank.map(([c, qs]) => `<section class="bank" data-name="${esc(c.title)}"><h2 id="${c.id}">${esc(c.title)}</h2>${qs.map(q => question(q, `<p><a href="${c.id}.html">Read the chapter</a></p>`)).join('\n')}</section>`).join('\n')}
-${fill(read('content/about-questions.html'))}`, `${count.q} ${guide.topic} questions with short, plain answers you can say out loud. Filter by the ones asked often, or try a mock interview.`);
-  files.summary = shell(extra[1], (await render(parse(read('content/summary.md')), { id: 'summary' }))[0], guide.summaryDesc);
+${fill(read('content/about-questions.html'))}`, `${count.q} ${topic} questions with short, plain answers you can say out loud. Filter by the ones asked often, or try a mock interview.`);
+  files.summary = shell(extra[1], (await render(parse(read('content/summary.md')), { id: 'summary' }))[0], guide.summaryDesc || `${guide.short} on one page, to read before an interview.`);
   let part = ''; const toc = chapters.map((c, n) => `${c.part ? `${part ? '</ol>' : ''}<h3>${esc(part = c.part)}</h3><ol start="${n + 1}">` : ''}<li data-ch="${c.id}"><a href="${c.id}.html"><b>${esc(c.title)}</b><span>${inline(c.sub)}</span></a><small>${c.tasks ? `${c.tasks} task${c.tasks > 1 ? 's' : ''}, ` : ''}${c.nq} questions</small></li>`).join('') + '</ol>';
   files.index = `${head(`${guide.title}: ${guide.tagline}`, fill(guide.description), '')}
 <body data-page="index">
