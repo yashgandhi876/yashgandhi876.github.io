@@ -1,0 +1,116 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trie (prefix tree) · Coding Problems Field Guide</title>
+<meta name="description" content="How a trie stores words, prefix search, autocomplete and wildcards.">
+<meta property="og:title" content="Trie (prefix tree) · Coding Problems Field Guide">
+<meta property="og:description" content="How a trie stores words, prefix search, autocomplete and wildcards.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/coding-field-guide/trie">
+<meta property="og:image" content="https://yashgandhi.app/coding-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coding Problems Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/coding-field-guide/trie">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Trie (prefix tree) · Coding Problems Field Guide","description":"How a trie stores words, prefix search, autocomplete and wildcards.","url":"https://yashgandhi.app/coding-field-guide/trie","image":"https://yashgandhi.app/coding-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Coding Problems Field Guide","item":"https://yashgandhi.app/coding-field-guide/"},{"@type":"ListItem","position":3,"name":"Tries","item":"https://yashgandhi.app/coding-field-guide/trie"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%235b3fb0%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDSA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="trie">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Coding Problems Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Before you start</p><a href="method.html" data-ch="method"><span class="n">1</span><span>How to solve a problem</span></a><a href="bigo.html" data-ch="bigo"><span class="n">2</span><span>How fast is it?</span></a><p class="part">Rows and lookups</p><a href="arrays.html" data-ch="arrays"><span class="n">3</span><span>Arrays and strings</span></a><a href="hash.html" data-ch="hash"><span class="n">4</span><span>Hash maps</span></a><a href="pointers.html" data-ch="pointers"><span class="n">5</span><span>Two pointers</span></a><a href="window.html" data-ch="window"><span class="n">6</span><span>Sliding window</span></a><a href="binary.html" data-ch="binary"><span class="n">7</span><span>Binary search</span></a><a href="sorting.html" data-ch="sorting"><span class="n">8</span><span>Sorting and intervals</span></a><p class="part">Chains and trees</p><a href="stack.html" data-ch="stack"><span class="n">9</span><span>Stacks and queues</span></a><a href="lists.html" data-ch="lists"><span class="n">10</span><span>Linked lists</span></a><a href="trees.html" data-ch="trees"><span class="n">11</span><span>Trees</span></a><a href="bst.html" data-ch="bst"><span class="n">12</span><span>Search trees</span></a><a href="heap.html" data-ch="heap"><span class="n">13</span><span>Heaps</span></a><a href="trie.html" aria-current="page" data-ch="trie"><span class="n">14</span><span>Tries</span></a><p class="part">Exploring</p><a href="backtrack.html" data-ch="backtrack"><span class="n">15</span><span>Backtracking</span></a><a href="graphs.html" data-ch="graphs"><span class="n">16</span><span>Graphs</span></a><a href="paths.html" data-ch="paths"><span class="n">17</span><span>Orders, ways, groups</span></a><p class="part">Clever choices</p><a href="greedy.html" data-ch="greedy"><span class="n">18</span><span>Greedy</span></a><a href="dp.html" data-ch="dp"><span class="n">19</span><span>Dynamic programming</span></a><a href="grid.html" data-ch="grid"><span class="n">20</span><span>DP with tables</span></a><a href="bits.html" data-ch="bits"><span class="n">21</span><span>Bits and numbers</span></a><p class="part">Get ready</p><a href="which.html" data-ch="which"><span class="n">22</span><span>Which pattern fits?</span></a><a href="design.html" data-ch="design"><span class="n">23</span><span>Build your own structure</span></a><a href="mock.html" data-ch="mock"><span class="n">24</span><span>Mixed problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 14 of 24</p>
+<h1>Tries</h1>
+<p class="lede">How your phone guesses the word.</p>
+<div class="langbar"><span>Show the code in</span></div>
+<p class="jump">On this page: <a href="#how-it-stores-words">How it stores words</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You type “ca” on your phone, and it offers “cat”, “car”, “cake”. It doesn’t search through the whole dictionary. It stands at a fork after c and a, and looks which ways go on from there. That is a trie, a tree of letters.</p></div><h2 id="how-it-stores-words">How it stores words</h2><p>Each step down is one letter. Words with the same beginning share the way. A mark says: here a word ends.</p><section class="demo" data-demo="trie"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Trie</th><th scope="col">Hash set</th></tr></thead><tbody><tr><th scope="row">is this word there?</th><td data-l="Trie">O(length)</td><td data-l="Hash set">O(length)</td></tr><tr><th scope="row">all words that start with “ca”</th><td data-l="Trie">walk to “ca”, collect</td><td data-l="Hash set">look at all words</td></tr><tr><th scope="row">memory</th><td data-l="Trie">many small nodes</td><td data-l="Hash set">one entry per word</td></tr></tbody></table></div><div class="note tip"><strong>Remember</strong><p>For exact words a hash set is easier. A trie is worth it for <strong>beginnings</strong>: autocomplete, spelling, phone numbers, IP routes.</p></div><div class="note say"><strong>Say it in an interview</strong><p>“A trie finds a prefix in time that depends on the length of the prefix, not on how many words there are.”</p></div><div class="task" id="t-trie"><p class="tq"><b>Build a trie <i class="lv medium">Medium</i></b></p><p>Write a class with three methods: insert a word, search for a complete word, and ask whether any word starts with a prefix. Only lower-case letters.</p><ul class="exs ops"><li><code>new Trie()
+insert(&quot;apple&quot;)
+search(&quot;apple&quot;) → true
+search(&quot;app&quot;) → false
+startsWith(&quot;app&quot;) → true
+insert(&quot;app&quot;)
+search(&quot;app&quot;) → true</code></li></ul><noscript><pre><span class="k">class</span> Trie {
+  <span class="k">private</span> <span class="k">final</span> Map&lt;Character, Trie&gt; next = <span class="k">new</span> HashMap&lt;&gt;();
+  <span class="k">private</span> <span class="k">boolean</span> end;
+  Trie() {}
+  <span class="k">void</span> insert(String word) {
+    Trie n = <span class="k">this</span>;
+    <span class="k">for</span> (<span class="k">char</span> c : word.toCharArray()) n = n.next.computeIfAbsent(c, k -&gt; <span class="k">new</span> Trie());
+    n.end = <span class="k">true</span>;
+  }
+  <span class="k">boolean</span> search(String word) { Trie n = walk(word); <span class="k">return</span> n != <span class="k">null</span> &amp;&amp; n.end; }
+  <span class="k">boolean</span> startsWith(String prefix) { <span class="k">return</span> walk(prefix) != <span class="k">null</span>; }
+  <span class="k">private</span> Trie walk(String s) {
+    Trie n = <span class="k">this</span>;
+    <span class="k">for</span> (<span class="k">char</span> c : s.toCharArray()) {
+      n = n.next.get(c);
+      <span class="k">if</span> (n == <span class="k">null</span>) <span class="k">return</span> <span class="k">null</span>;
+    }
+    <span class="k">return</span> n;
+  }
+}</pre></noscript><script type="application/json">{"id":"t-trie","title":"Build a trie","level":"medium","ops":["Trie()","void insert(String word)","boolean search(String word)","boolean startsWith(String prefix)"],"hints":["A node needs its children (letter → node) and a mark for “word ends here”.","search and startsWith walk the same way. Only the last question is different."],"tests":[[[["Trie"],["insert","apple"],["search","apple"],["search","app"],["startsWith","app"],["insert","app"],["search","app"]],[true,false,true,true]],[[["Trie"],["search","a"],["startsWith","a"]],[false,false]],[[["Trie"],["insert","car"],["insert","care"],["search","care"],["search","car"],["startsWith","cat"],["startsWith","care"]],[true,true,false,true]]],"sol":"class Trie {\n  private final Map\u003cCharacter, Trie> next = new HashMap\u003c>();\n  private boolean end;\n  Trie() {}\n  void insert(String word) {\n    Trie n = this;\n    for (char c : word.toCharArray()) n = n.next.computeIfAbsent(c, k -> new Trie());\n    n.end = true;\n  }\n  boolean search(String word) { Trie n = walk(word); return n != null && n.end; }\n  boolean startsWith(String prefix) { return walk(prefix) != null; }\n  private Trie walk(String s) {\n    Trie n = this;\n    for (char c : s.toCharArray()) {\n      n = n.next.get(c);\n      if (n == null) return null;\n    }\n    return n;\n  }\n}","js":"class Trie {\n  constructor() { this.next = {}; this.end = false; }\n  insert(word) {\n    let n = this;\n    for (const c of word) n = n.next[c] ||= new Trie();\n    n.end = true;\n  }\n  search(word) { return !!this.walk(word)?.end; }\n  startsWith(prefix) { return !!this.walk(prefix); }\n  walk(s) {\n    let n = this;\n    for (const c of s) { n = n.next[c]; if (!n) return null; }\n    return n;\n  }\n}","cls":"Trie","after":"Each operation costs O(length of the word)."}</script></div><div class="task" id="t-wild"><p class="tq"><b>Search with a joker <i class="lv medium">Medium</i></b></p><p>Like a trie, but in search a dot stands for any single letter: “.ad” finds “bad” and “mad”.</p><ul class="exs ops"><li><code>new WordBook()
+add(&quot;bad&quot;)
+add(&quot;dad&quot;)
+add(&quot;mad&quot;)
+search(&quot;pad&quot;) → false
+search(&quot;bad&quot;) → true
+search(&quot;.ad&quot;) → true
+search(&quot;b..&quot;) → true</code></li></ul><noscript><pre><span class="k">class</span> WordBook {
+  <span class="k">private</span> <span class="k">final</span> WordBook[] next = <span class="k">new</span> WordBook[26];
+  <span class="k">private</span> <span class="k">boolean</span> end;
+  WordBook() {}
+  <span class="k">void</span> add(String word) {
+    WordBook n = <span class="k">this</span>;
+    <span class="k">for</span> (<span class="k">char</span> c : word.toCharArray()) {
+      <span class="k">if</span> (n.next[c - <span class="s">'a'</span>] == <span class="k">null</span>) n.next[c - <span class="s">'a'</span>] = <span class="k">new</span> WordBook();
+      n = n.next[c - <span class="s">'a'</span>];
+    }
+    n.end = <span class="k">true</span>;
+  }
+  <span class="k">boolean</span> search(String pattern) { <span class="k">return</span> match(<span class="k">this</span>, pattern, 0); }
+  <span class="k">private</span> <span class="k">boolean</span> match(WordBook n, String p, <span class="k">int</span> i) {
+    <span class="k">if</span> (n == <span class="k">null</span>) <span class="k">return</span> <span class="k">false</span>;
+    <span class="k">if</span> (i == p.length()) <span class="k">return</span> n.end;
+    <span class="k">if</span> (p.charAt(i) != <span class="s">'.'</span>) <span class="k">return</span> match(n.next[p.charAt(i) - <span class="s">'a'</span>], p, i + 1);
+    <span class="k">for</span> (WordBook child : n.next) <span class="k">if</span> (match(child, p, i + 1)) <span class="k">return</span> <span class="k">true</span>;
+    <span class="k">return</span> <span class="k">false</span>;
+  }
+}</pre></noscript><script type="application/json">{"id":"t-wild","title":"Search with a joker","level":"medium","ops":["WordBook()","void add(String word)","boolean search(String pattern)"],"hints":["For a letter there is one way. For a dot you have to try all children.","Recursion: match(node, position). At the end of the pattern, ask for the mark."],"tests":[[[["WordBook"],["add","bad"],["add","dad"],["add","mad"],["search","pad"],["search","bad"],["search",".ad"],["search","b.."]],[false,true,true,true]],[[["WordBook"],["add","a"],["search","."],["search",".."]],[true,false]],[[["WordBook"],["add","abc"],["search","a.d"],["search","..c"],["search","ab"]],[false,true,false]]],"sol":"class WordBook {\n  private final WordBook[] next = new WordBook[26];\n  private boolean end;\n  WordBook() {}\n  void add(String word) {\n    WordBook n = this;\n    for (char c : word.toCharArray()) {\n      if (n.next[c - 'a'] == null) n.next[c - 'a'] = new WordBook();\n      n = n.next[c - 'a'];\n    }\n    n.end = true;\n  }\n  boolean search(String pattern) { return match(this, pattern, 0); }\n  private boolean match(WordBook n, String p, int i) {\n    if (n == null) return false;\n    if (i == p.length()) return n.end;\n    if (p.charAt(i) != '.') return match(n.next[p.charAt(i) - 'a'], p, i + 1);\n    for (WordBook child : n.next) if (match(child, p, i + 1)) return true;\n    return false;\n  }\n}","js":"class WordBook {\n  constructor() { this.root = { next: {}, end: false }; }\n  add(word) {\n    let n = this.root;\n    for (const c of word) n = n.next[c] ||= { next: {}, end: false };\n    n.end = true;\n  }\n  search(pattern) {\n    const match = (n, i) => {\n      if (!n) return false;\n      if (i === pattern.length) return n.end;\n      if (pattern[i] !== '.') return match(n.next[pattern[i]], i + 1);\n      return Object.values(n.next).some(child => match(child, i + 1));\n    };\n    return match(this.root, 0);\n  }\n}","cls":"WordBook","after":"Without dots O(length). With only dots it can visit all nodes in the worst case."}</script></div><div class="task" id="t-prefix"><p class="tq"><b>The longest common beginning <i class="lv easy">Easy</i></b></p><p>With which letters do all words begin? Return an empty text if there are none.</p><ul class="exs"><li><code>common([&quot;flower&quot;, &quot;flow&quot;, &quot;flight&quot;])</code> gives <code>&quot;fl&quot;</code></li><li><code>common([&quot;dog&quot;, &quot;racecar&quot;, &quot;car&quot;])</code> gives <code>&quot;&quot;</code></li></ul><noscript><pre>String common(String[] words) {
+  String p = words[0];
+  <span class="k">for</span> (String w : words) {
+    <span class="k">while</span> (!w.startsWith(p)) p = p.substring(0, p.length() - 1);
+  }
+  <span class="k">return</span> p;
+}</pre></noscript><script type="application/json">{"id":"t-prefix","title":"The longest common beginning","level":"easy","hints":["You don’t need a trie here. Take the first word and make it shorter until it fits.","Or compare letter by letter in all words at the same time."],"tests":[[[["flower","flow","flight"]],"fl"],[[["dog","racecar","car"]],""],[[["one"]],"one"],[[["ab","abc","ab"]],"ab"],[[["","b"]],""]],"sol":"String common(String[] words) {\n  String p = words[0];\n  for (String w : words) {\n    while (!w.startsWith(p)) p = p.substring(0, p.length() - 1);\n  }\n  return p;\n}","js":"function common(words) {\n  let p = words[0];\n  for (const w of words) {\n    while (!w.startsWith(p)) p = p.slice(0, -1);\n  }\n  return p;\n}","fn":"String common(String[] words)","after":"O(all letters). In a trie the answer would be the way down to the first fork."}</script></div><div class="quiz" data-quiz="when-is-a-trie-clearly-better-than-a-hash-set"><p class="qz">When is a trie clearly better than a hash set?</p><div class="opts"><button type="button" data-ok="0" data-why="Both need O(length). The set is easier.">To check whether one exact word exists</button><button type="button" data-ok="1" data-why="Right. You walk to the fork and collect below.">To find all words that start with some letters</button><button type="button" data-ok="0" data-why="Many nodes with maps can need more memory than the words.">To save memory, always</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is a trie and where is it used?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A tree in which each step is one letter. Words with the same beginning share the path. It is used for autocomplete, spell checking, word games and IP routing, wherever beginnings matter.</p></div></details>
+<details class="qa often"><summary><span class="qt">What do insert and search cost?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>O(L), with L as the length of the word. It doesn’t matter how many words are in it. Memory is at most one node for each letter of all words.</p></div></details>
+<details class="qa "><summary><span class="qt">Array of 26 or a map for the children?</span></summary><div class="ans"><p>The array is fast and simple, but wastes space if nodes have few children. A map only stores what is there and works for all characters.</p></div></details>
+<details class="qa next"><summary><span class="qt">How would you build autocomplete with the best suggestions first?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>I walk to the prefix. In each node I store the few best words below it, for example the top five by how often they are chosen. Then the answer is there at once, and only inserting gets more expensive.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="trie">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="heap.html"><small>Previous</small>Heaps</a><a rel="next" href="backtrack.html"><small>Next</small>Backtracking</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="coding-field-guide"></script>
+<script src="judge.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphs: BFS and DFS · Coding Problems Field Guide</title>
+<meta name="description" content="Graphs, neighbour lists, breadth-first and depth-first search, islands and shortest ways in a maze.">
+<meta property="og:title" content="Graphs: BFS and DFS · Coding Problems Field Guide">
+<meta property="og:description" content="Graphs, neighbour lists, breadth-first and depth-first search, islands and shortest ways in a maze.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/coding-field-guide/graphs">
+<meta property="og:image" content="https://yashgandhi.app/coding-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coding Problems Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/coding-field-guide/graphs">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Graphs: BFS and DFS · Coding Problems Field Guide","description":"Graphs, neighbour lists, breadth-first and depth-first search, islands and shortest ways in a maze.","url":"https://yashgandhi.app/coding-field-guide/graphs","image":"https://yashgandhi.app/coding-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Coding Problems Field Guide","item":"https://yashgandhi.app/coding-field-guide/"},{"@type":"ListItem","position":3,"name":"Graphs","item":"https://yashgandhi.app/coding-field-guide/graphs"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%235b3fb0%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDSA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="graphs">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Coding Problems Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Before you start</p><a href="method.html" data-ch="method"><span class="n">1</span><span>How to solve a problem</span></a><a href="bigo.html" data-ch="bigo"><span class="n">2</span><span>How fast is it?</span></a><p class="part">Rows and lookups</p><a href="arrays.html" data-ch="arrays"><span class="n">3</span><span>Arrays and strings</span></a><a href="hash.html" data-ch="hash"><span class="n">4</span><span>Hash maps</span></a><a href="pointers.html" data-ch="pointers"><span class="n">5</span><span>Two pointers</span></a><a href="window.html" data-ch="window"><span class="n">6</span><span>Sliding window</span></a><a href="binary.html" data-ch="binary"><span class="n">7</span><span>Binary search</span></a><a href="sorting.html" data-ch="sorting"><span class="n">8</span><span>Sorting and intervals</span></a><p class="part">Chains and trees</p><a href="stack.html" data-ch="stack"><span class="n">9</span><span>Stacks and queues</span></a><a href="lists.html" data-ch="lists"><span class="n">10</span><span>Linked lists</span></a><a href="trees.html" data-ch="trees"><span class="n">11</span><span>Trees</span></a><a href="bst.html" data-ch="bst"><span class="n">12</span><span>Search trees</span></a><a href="heap.html" data-ch="heap"><span class="n">13</span><span>Heaps</span></a><a href="trie.html" data-ch="trie"><span class="n">14</span><span>Tries</span></a><p class="part">Exploring</p><a href="backtrack.html" data-ch="backtrack"><span class="n">15</span><span>Backtracking</span></a><a href="graphs.html" aria-current="page" data-ch="graphs"><span class="n">16</span><span>Graphs</span></a><a href="paths.html" data-ch="paths"><span class="n">17</span><span>Orders, ways, groups</span></a><p class="part">Clever choices</p><a href="greedy.html" data-ch="greedy"><span class="n">18</span><span>Greedy</span></a><a href="dp.html" data-ch="dp"><span class="n">19</span><span>Dynamic programming</span></a><a href="grid.html" data-ch="grid"><span class="n">20</span><span>DP with tables</span></a><a href="bits.html" data-ch="bits"><span class="n">21</span><span>Bits and numbers</span></a><p class="part">Get ready</p><a href="which.html" data-ch="which"><span class="n">22</span><span>Which pattern fits?</span></a><a href="design.html" data-ch="design"><span class="n">23</span><span>Build your own structure</span></a><a href="mock.html" data-ch="mock"><span class="n">24</span><span>Mixed problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 16 of 24</p>
+<h1>Graphs</h1>
+<p class="lede">Friends of friends of friends.</p>
+<div class="langbar"><span>Show the code in</span></div>
+<p class="jump">On this page: <a href="#dots-and-lines">Dots and lines</a> <a href="#wide-or-deep">Wide or deep</a> <a href="#circles">Circles</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You know Asha. Asha knows Ravi. Ravi knows somebody at the company where you want to work. Friends of friends of friends: that is a graph. The question “over how many people do I get there?” is a breadth-first search.</p></div><h2 id="dots-and-lines">Dots and lines</h2><p>A graph has <strong>nodes</strong> (people, cities, web pages) and <strong>edges</strong> (friendships, roads, links). Edges can have a direction, and they can have a cost. A tree is a graph too, just without circles.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">How to store it</th><th scope="col">Is there an edge a–b?</th><th scope="col">All neighbours</th><th scope="col">Space</th></tr></thead><tbody><tr><th scope="row">list of neighbours</th><td data-l="Is there an edge a–b?">O(neighbours)</td><td data-l="All neighbours">fast</td><td data-l="Space">O(n + edges)</td></tr><tr><th scope="row">table n × n</th><td data-l="Is there an edge a–b?">O(1)</td><td data-l="All neighbours">O(n)</td><td data-l="Space">O(n²)</td></tr></tbody></table></div><p>Nearly always the list of neighbours is right. Many problems also hide the graph: in a <strong>grid</strong> every box is a node, and its neighbours are up, down, left and right.</p><div class="box" data-run><div class="lbl"><span>Edges to neighbour lists</span></div><pre class="java" tabindex="0">List&lt;List&lt;Integer&gt;&gt; neighbours(<span class="k">int</span> n, <span class="k">int</span>[][] edges) {
+  List&lt;List&lt;Integer&gt;&gt; next = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++) next.add(<span class="k">new</span> ArrayList&lt;&gt;());
+  <span class="k">for</span> (<span class="k">int</span>[] e : edges) { next.get(e[0]).add(e[1]); next.get(e[1]).add(e[0]); }
+  <span class="k">return</span> next;
+}
+<span class="k">void</span> main() {
+  List&lt;List&lt;Integer&gt;&gt; next = neighbours(4, <span class="k">new</span> <span class="k">int</span>[][]{{0, 1}, {0, 2}, {2, 3}});
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 4; i++) System.out.println(i + <span class="s">&quot; knows &quot;</span> + next.get(i).size());
+}</pre><pre class="js" tabindex="0"><span class="k">function</span> neighbours(n, edges) {
+  <span class="k">const</span> next = Array.from({ length: n }, () =&gt; []);
+  <span class="k">for</span> (<span class="k">const</span> [a, b] <span class="k">of</span> edges) { next[a].push(b); next[b].push(a); }
+  <span class="k">return</span> next;
+}
+neighbours(4, [[0, 1], [0, 2], [2, 3]]).forEach((list, i) =&gt; console.log(i + <span class="s">' knows '</span> + list.length));</pre><div class="out"><div class="o">0 knows 2
+1 knows 1
+2 knows 2
+3 knows 1</div></div></div><div class="note warn"><strong>Watch out</strong><p>In JavaScript <code>Array(n).fill([])</code> puts the <strong>same</strong> list into all places. Use <code>Array.from({ length: n }, () =&gt; [])</code>.</p></div><h2 id="wide-or-deep">Wide or deep</h2><section class="demo" data-demo="flood"></section><ul><li><strong>BFS</strong> (breadth first): like a stone in water, ring by ring. Uses a <strong>queue</strong>. The first time you reach something is the shortest way, if all steps cost the same.</li><li><strong>DFS</strong> (depth first): one way to the end, then back. Uses recursion or a <strong>stack</strong>. Good for “can I get there?”, areas, and circles.</li></ul><div class="note tip"><strong>Remember</strong><p>Mark a node as seen when you <strong>put it into</strong> the queue, not when you take it out. Otherwise it gets in many times.</p></div><p>Both cost O(nodes + edges). In a grid that is O(rows · columns).</p><h2 id="circles">Circles</h2><ul><li><strong>Without direction:</strong> you reach a node you have already seen, and it isn’t the one you came from.</li><li><strong>With direction:</strong> you reach a node that is still on your current way. “Seen before” alone isn’t enough. That is why people use three colours: new, on my way, done.</li></ul><div class="task" id="t-islands"><p class="tq"><b>Count the islands <i class="lv medium">Medium</i></b></p><p>In the grid “1” is land and “0” is water. Land boxes that touch at a side belong to one island. How many islands are there?</p><ul class="exs"><li><code>islands([[&quot;1&quot;, &quot;1&quot;, &quot;0&quot;], [&quot;0&quot;, &quot;1&quot;, &quot;0&quot;], [&quot;0&quot;, &quot;0&quot;, &quot;1&quot;]])</code> gives <code>2</code></li><li><code>islands([[&quot;1&quot;]])</code> gives <code>1</code></li></ul><noscript><pre><span class="k">int</span> islands(<span class="k">char</span>[][] grid) {
+  <span class="k">int</span> count = 0;
+  <span class="k">for</span> (<span class="k">int</span> r = 0; r &lt; grid.length; r++)
+    <span class="k">for</span> (<span class="k">int</span> c = 0; c &lt; grid[0].length; c++)
+      <span class="k">if</span> (grid[r][c] == <span class="s">'1'</span>) { count++; sink(grid, r, c); }
+  <span class="k">return</span> count;
+}
+<span class="k">void</span> sink(<span class="k">char</span>[][] g, <span class="k">int</span> r, <span class="k">int</span> c) {
+  <span class="k">if</span> (r &lt; 0 || c &lt; 0 || r == g.length || c == g[0].length || g[r][c] != <span class="s">'1'</span>) <span class="k">return</span>;
+  g[r][c] = <span class="s">'0'</span>;
+  sink(g, r + 1, c); sink(g, r - 1, c); sink(g, r, c + 1); sink(g, r, c - 1);
+}</pre></noscript><script type="application/json">{"id":"t-islands","title":"Count the islands","level":"medium","hints":["Each time you find new land, count one more, and then sink the whole island.","Sinking: write 0 and go to all four neighbours."],"tests":[[[[["1","1","0"],["0","1","0"],["0","0","1"]]],2],[[[["1"]]],1],[[[["0"]]],0],[[[["1","0","1"],["0","1","0"],["1","0","1"]]],5],[[[["1","1","1"],["1","0","1"],["1","1","1"]]],1]],"sol":"int islands(char[][] grid) {\n  int count = 0;\n  for (int r = 0; r \u003c grid.length; r++)\n    for (int c = 0; c \u003c grid[0].length; c++)\n      if (grid[r][c] == '1') { count++; sink(grid, r, c); }\n  return count;\n}\nvoid sink(char[][] g, int r, int c) {\n  if (r \u003c 0 || c \u003c 0 || r == g.length || c == g[0].length || g[r][c] != '1') return;\n  g[r][c] = '0';\n  sink(g, r + 1, c); sink(g, r - 1, c); sink(g, r, c + 1); sink(g, r, c - 1);\n}","js":"function islands(grid) {\n  const sink = (r, c) => {\n    if (grid[r]?.[c] !== '1') return;\n    grid[r][c] = '0';\n    sink(r + 1, c); sink(r - 1, c); sink(r, c + 1); sink(r, c - 1);\n  };\n  let count = 0;\n  grid.forEach((row, r) => row.forEach((x, c) => { if (grid[r][c] === '1') { count++; sink(r, c); } }));\n  return count;\n}","fn":"int islands(char[][] grid)","after":"O(rows · columns). Each box is visited a few times at most."}</script></div><div class="task" id="t-maze"><p class="tq"><b>Shortest way through a maze <i class="lv medium">Medium</i></b></p><p>0 is free, 1 is a wall. How many steps does the shortest way from the top left to the bottom right take? You can go up, down, left and right. Return -1 if there is no way.</p><ul class="exs"><li><code>shortest([[0, 0, 0], [1, 1, 0], [0, 0, 0]])</code> gives <code>4</code></li><li><code>shortest([[0, 1], [1, 0]])</code> gives <code>-1</code></li></ul><noscript><pre><span class="k">int</span> shortest(<span class="k">int</span>[][] maze) {
+  <span class="k">int</span> rows = maze.length, cols = maze[0].length;
+  <span class="k">if</span> (maze[0][0] == 1) <span class="k">return</span> -1;
+  <span class="k">int</span>[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+  Queue&lt;<span class="k">int</span>[]&gt; queue = <span class="k">new</span> ArrayDeque&lt;&gt;();
+  queue.add(<span class="k">new</span> <span class="k">int</span>[]{0, 0});
+  maze[0][0] = 1;                                       <span class="c">// a visited box is like a wall</span>
+  <span class="k">for</span> (<span class="k">int</span> steps = 0; !queue.isEmpty(); steps++) {
+    <span class="k">for</span> (<span class="k">int</span> k = queue.size(); k &gt; 0; k--) {
+      <span class="k">int</span>[] at = queue.poll();
+      <span class="k">if</span> (at[0] == rows - 1 &amp;&amp; at[1] == cols - 1) <span class="k">return</span> steps;
+      <span class="k">for</span> (<span class="k">int</span>[] d : dirs) {
+        <span class="k">int</span> r = at[0] + d[0], c = at[1] + d[1];
+        <span class="k">if</span> (r &lt; 0 || c &lt; 0 || r == rows || c == cols || maze[r][c] == 1) <span class="k">continue</span>;
+        maze[r][c] = 1;
+        queue.add(<span class="k">new</span> <span class="k">int</span>[]{r, c});
+      }
+    }
+  }
+  <span class="k">return</span> -1;
+}</pre></noscript><script type="application/json">{"id":"t-maze","title":"Shortest way through a maze","level":"medium","hints":["All steps cost the same. So it is a BFS.","Go ring by ring: take out exactly the boxes that are in the queue now, then add one step."],"tests":[[[[[0,0,0],[1,1,0],[0,0,0]]],4],[[[[0,1],[1,0]]],-1],[[[[0]]],0],[[[[1]]],-1],[[[[0,0,0,0],[0,1,1,0],[0,0,1,0],[1,0,0,0]]],6]],"sol":"int shortest(int[][] maze) {\n  int rows = maze.length, cols = maze[0].length;\n  if (maze[0][0] == 1) return -1;\n  int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n  Queue\u003cint[]> queue = new ArrayDeque\u003c>();\n  queue.add(new int[]{0, 0});\n  maze[0][0] = 1;                                       // a visited box is like a wall\n  for (int steps = 0; !queue.isEmpty(); steps++) {\n    for (int k = queue.size(); k > 0; k--) {\n      int[] at = queue.poll();\n      if (at[0] == rows - 1 && at[1] == cols - 1) return steps;\n      for (int[] d : dirs) {\n        int r = at[0] + d[0], c = at[1] + d[1];\n        if (r \u003c 0 || c \u003c 0 || r == rows || c == cols || maze[r][c] == 1) continue;\n        maze[r][c] = 1;\n        queue.add(new int[]{r, c});\n      }\n    }\n  }\n  return -1;\n}","js":"function shortest(maze) {\n  const rows = maze.length, cols = maze[0].length;\n  if (maze[0][0] === 1) return -1;\n  let ring = [[0, 0]];\n  maze[0][0] = 1;                                       // a visited box is like a wall\n  for (let steps = 0; ring.length; steps++) {\n    const next = [];\n    for (const [r, c] of ring) {\n      if (r === rows - 1 && c === cols - 1) return steps;\n      for (const [y, x] of [[r + 1, c], [r - 1, c], [r, c + 1], [r, c - 1]]) {\n        if (maze[y]?.[x] !== 0) continue;\n        maze[y][x] = 1;\n        next.push([y, x]);\n      }\n    }\n    ring = next;\n  }\n  return -1;\n}","fn":"int shortest(int[][] maze)","after":"O(rows · columns). DFS would find a way too, but not surely the shortest."}</script></div><div class="task" id="t-oranges"><p class="tq"><b>Rotten oranges <i class="lv medium">Medium</i></b></p><p>0 is empty, 1 a fresh orange, 2 a rotten one. Each minute a rotten orange spoils its neighbours up, down, left and right. After how many minutes is no fresh one left? Return -1 if that never happens.</p><ul class="exs"><li><code>minutes([[2, 1, 1], [1, 1, 0], [0, 1, 1]])</code> gives <code>4</code></li><li><code>minutes([[2, 1, 1], [0, 1, 1], [1, 0, 1]])</code> gives <code>-1</code></li></ul><noscript><pre><span class="k">int</span> minutes(<span class="k">int</span>[][] box) {
+  <span class="k">int</span> rows = box.length, cols = box[0].length, fresh = 0, time = 0;
+  Queue&lt;<span class="k">int</span>[]&gt; queue = <span class="k">new</span> ArrayDeque&lt;&gt;();
+  <span class="k">for</span> (<span class="k">int</span> r = 0; r &lt; rows; r++)
+    <span class="k">for</span> (<span class="k">int</span> c = 0; c &lt; cols; c++) {
+      <span class="k">if</span> (box[r][c] == 2) queue.add(<span class="k">new</span> <span class="k">int</span>[]{r, c});
+      <span class="k">if</span> (box[r][c] == 1) fresh++;
+    }
+  <span class="k">int</span>[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+  <span class="k">while</span> (fresh &gt; 0 &amp;&amp; !queue.isEmpty()) {
+    time++;
+    <span class="k">for</span> (<span class="k">int</span> k = queue.size(); k &gt; 0; k--) {
+      <span class="k">int</span>[] at = queue.poll();
+      <span class="k">for</span> (<span class="k">int</span>[] d : dirs) {
+        <span class="k">int</span> r = at[0] + d[0], c = at[1] + d[1];
+        <span class="k">if</span> (r &lt; 0 || c &lt; 0 || r == rows || c == cols || box[r][c] != 1) <span class="k">continue</span>;
+        box[r][c] = 2;
+        fresh--;
+        queue.add(<span class="k">new</span> <span class="k">int</span>[]{r, c});
+      }
+    }
+  }
+  <span class="k">return</span> fresh == 0 ? time : -1;
+}</pre></noscript><script type="application/json">{"id":"t-oranges","title":"Rotten oranges","level":"medium","hints":["It starts in several places at once. Put all rotten ones into the queue at the beginning.","Count the fresh ones. If some are left at the end, return -1."],"tests":[[[[[2,1,1],[1,1,0],[0,1,1]]],4],[[[[2,1,1],[0,1,1],[1,0,1]]],-1],[[[[0,2]]],0],[[[[1]]],-1],[[[[2,1,1,1,2]]],2]],"sol":"int minutes(int[][] box) {\n  int rows = box.length, cols = box[0].length, fresh = 0, time = 0;\n  Queue\u003cint[]> queue = new ArrayDeque\u003c>();\n  for (int r = 0; r \u003c rows; r++)\n    for (int c = 0; c \u003c cols; c++) {\n      if (box[r][c] == 2) queue.add(new int[]{r, c});\n      if (box[r][c] == 1) fresh++;\n    }\n  int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n  while (fresh > 0 && !queue.isEmpty()) {\n    time++;\n    for (int k = queue.size(); k > 0; k--) {\n      int[] at = queue.poll();\n      for (int[] d : dirs) {\n        int r = at[0] + d[0], c = at[1] + d[1];\n        if (r \u003c 0 || c \u003c 0 || r == rows || c == cols || box[r][c] != 1) continue;\n        box[r][c] = 2;\n        fresh--;\n        queue.add(new int[]{r, c});\n      }\n    }\n  }\n  return fresh == 0 ? time : -1;\n}","js":"function minutes(box) {\n  let ring = [], fresh = 0, time = 0;\n  box.forEach((row, r) => row.forEach((x, c) => { if (x === 2) ring.push([r, c]); if (x === 1) fresh++; }));\n  while (fresh && ring.length) {\n    time++;\n    const next = [];\n    for (const [r, c] of ring)\n      for (const [y, x] of [[r + 1, c], [r - 1, c], [r, c + 1], [r, c - 1]])\n        if (box[y]?.[x] === 1) { box[y][x] = 2; fresh--; next.push([y, x]); }\n    ring = next;\n  }\n  return fresh ? -1 : time;\n}","fn":"int minutes(int[][] box)","after":"O(rows · columns). This is a BFS with several starts."}</script></div><div class="task" id="t-ladder"><p class="tq"><b>From word to word <i class="lv hard">Hard</i></b></p><p>Change one letter at a time to get from <code>from</code> to <code>to</code>. Every step must be a word from the list. How many words does the shortest way have, with start and end? Return 0 if there is no way.</p><ul class="exs"><li><code>ladder(&quot;hit&quot;, &quot;cog&quot;, [&quot;hot&quot;, &quot;dot&quot;, &quot;dog&quot;, &quot;lot&quot;, &quot;log&quot;, &quot;cog&quot;])</code> gives <code>5</code></li><li><code>ladder(&quot;hit&quot;, &quot;cog&quot;, [&quot;hot&quot;, &quot;dot&quot;, &quot;dog&quot;, &quot;lot&quot;, &quot;log&quot;])</code> gives <code>0</code></li></ul><noscript><pre><span class="k">int</span> ladder(String from, String to, List&lt;String&gt; words) {
+  Set&lt;String&gt; left = <span class="k">new</span> HashSet&lt;&gt;(words);
+  Queue&lt;String&gt; queue = <span class="k">new</span> ArrayDeque&lt;&gt;(List.<span class="k">of</span>(from));
+  <span class="k">for</span> (<span class="k">int</span> count = 1; !queue.isEmpty(); count++) {
+    <span class="k">for</span> (<span class="k">int</span> k = queue.size(); k &gt; 0; k--) {
+      String w = queue.poll();
+      <span class="k">if</span> (w.equals(to)) <span class="k">return</span> count;
+      <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; w.length(); i++) {
+        <span class="k">for</span> (<span class="k">char</span> c = <span class="s">'a'</span>; c &lt;= <span class="s">'z'</span>; c++) {
+          String next = w.substring(0, i) + c + w.substring(i + 1);
+          <span class="k">if</span> (left.remove(next)) queue.add(next);
+        }
+      }
+    }
+  }
+  <span class="k">return</span> 0;
+}</pre></noscript><script type="application/json">{"id":"t-ladder","title":"From word to word","level":"hard","hints":["Where is the graph? Words are nodes. Two words are neighbours if they differ in one letter.","Shortest way, every step costs the same: BFS.","To find neighbours, replace each letter by a to z and look in a set. Take found words out of the set."],"tests":[[["hit","cog",["hot","dot","dog","lot","log","cog"]],5],[["hit","cog",["hot","dot","dog","lot","log"]],0],[["a","c",["a","b","c"]],2],[["cat","dog",["cot","cog","dog"]],4]],"sol":"int ladder(String from, String to, List\u003cString> words) {\n  Set\u003cString> left = new HashSet\u003c>(words);\n  Queue\u003cString> queue = new ArrayDeque\u003c>(List.of(from));\n  for (int count = 1; !queue.isEmpty(); count++) {\n    for (int k = queue.size(); k > 0; k--) {\n      String w = queue.poll();\n      if (w.equals(to)) return count;\n      for (int i = 0; i \u003c w.length(); i++) {\n        for (char c = 'a'; c \u003c= 'z'; c++) {\n          String next = w.substring(0, i) + c + w.substring(i + 1);\n          if (left.remove(next)) queue.add(next);\n        }\n      }\n    }\n  }\n  return 0;\n}","js":"function ladder(from, to, words) {\n  const left = new Set(words);\n  let ring = [from];\n  for (let count = 1; ring.length; count++) {\n    const next = [];\n    for (const w of ring) {\n      if (w === to) return count;\n      for (let i = 0; i \u003c w.length; i++) {\n        for (const c of 'abcdefghijklmnopqrstuvwxyz') {\n          const n = w.slice(0, i) + c + w.slice(i + 1);\n          if (left.delete(n)) next.push(n);\n        }\n      }\n    }\n    ring = next;\n  }\n  return 0;\n}","fn":"int ladder(String from, String to, List\u003cString> words)","after":"For n words with L letters: O(n · L · 26) new words. Comparing all pairs would be O(n² · L)."}</script></div><div class="quiz" data-quiz="you-want-the-shortest-way-in-a-graph-where-each-step-costs-the-same-what-do-you-take"><p class="qz">You want the shortest way in a graph where each step costs the same. What do you take?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. It goes ring by ring, so the first hit is the shortest.">BFS</button><button type="button" data-ok="0" data-why="It finds a way, but maybe a very long one.">DFS</button><button type="button" data-ok="0" data-why="It works, but does more than needed. All steps cost the same.">Dijkstra</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between BFS and DFS?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>BFS visits all neighbours first, ring by ring, with a queue. It finds the shortest way if all steps cost the same. DFS follows one way to the end, with recursion or a stack. It needs less code and is good for reachability, circles and orders. Both take O(nodes + edges).</p></div></details>
+<details class="qa often"><summary><span class="qt">How can you store a graph?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>As a list of neighbours for each node: O(n + e) space, good for most graphs. Or as an n × n table: O(1) to check an edge, but O(n²) space, good for small, dense graphs.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you find a circle in a graph with directions?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>DFS with three states: new, on the current way, done. If I reach a node that is on the current way, there is a circle. Or topological sort: if not all nodes can be ordered, there is one.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you see that a problem is a graph?</span></summary><div class="ans"><p>There are things and connections: neighbours in a grid, courses that need others, words that differ in one letter. Then “shortest”, “reachable”, “how many groups” are graph questions.</p></div></details>
+<details class="qa "><summary><span class="qt">What happens if you mark nodes too late in a BFS?</span></summary><div class="ans"><p>If I mark when taking out instead of putting in, the same node can get into the queue many times. The result is still right, but time and memory can explode.</p></div></details>
+<details class="qa next"><summary><span class="qt">How would you find the shortest way between two people in a big social network?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>A BFS from both sides at the same time. They meet in the middle. If everyone has 100 friends and the way is 6 long, that is about 2 · 100³ people instead of 100⁶.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="graphs">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="backtrack.html"><small>Previous</small>Backtracking</a><a rel="next" href="paths.html"><small>Next</small>Orders, ways, groups</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="coding-field-guide"></script>
+<script src="judge.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topological sort, Dijkstra and union find · Coding Problems Field Guide</title>
+<meta name="description" content="Order with topological sort, cheapest ways with Dijkstra, and groups with union find.">
+<meta property="og:title" content="Topological sort, Dijkstra and union find · Coding Problems Field Guide">
+<meta property="og:description" content="Order with topological sort, cheapest ways with Dijkstra, and groups with union find.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/coding-field-guide/paths">
+<meta property="og:image" content="https://yashgandhi.app/coding-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coding Problems Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/coding-field-guide/paths">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Topological sort, Dijkstra and union find · Coding Problems Field Guide","description":"Order with topological sort, cheapest ways with Dijkstra, and groups with union find.","url":"https://yashgandhi.app/coding-field-guide/paths","image":"https://yashgandhi.app/coding-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Coding Problems Field Guide","item":"https://yashgandhi.app/coding-field-guide/"},{"@type":"ListItem","position":3,"name":"Orders, ways, groups","item":"https://yashgandhi.app/coding-field-guide/paths"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%235b3fb0%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDSA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="paths">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Coding Problems Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Before you start</p><a href="method.html" data-ch="method"><span class="n">1</span><span>How to solve a problem</span></a><a href="bigo.html" data-ch="bigo"><span class="n">2</span><span>How fast is it?</span></a><p class="part">Rows and lookups</p><a href="arrays.html" data-ch="arrays"><span class="n">3</span><span>Arrays and strings</span></a><a href="hash.html" data-ch="hash"><span class="n">4</span><span>Hash maps</span></a><a href="pointers.html" data-ch="pointers"><span class="n">5</span><span>Two pointers</span></a><a href="window.html" data-ch="window"><span class="n">6</span><span>Sliding window</span></a><a href="binary.html" data-ch="binary"><span class="n">7</span><span>Binary search</span></a><a href="sorting.html" data-ch="sorting"><span class="n">8</span><span>Sorting and intervals</span></a><p class="part">Chains and trees</p><a href="stack.html" data-ch="stack"><span class="n">9</span><span>Stacks and queues</span></a><a href="lists.html" data-ch="lists"><span class="n">10</span><span>Linked lists</span></a><a href="trees.html" data-ch="trees"><span class="n">11</span><span>Trees</span></a><a href="bst.html" data-ch="bst"><span class="n">12</span><span>Search trees</span></a><a href="heap.html" data-ch="heap"><span class="n">13</span><span>Heaps</span></a><a href="trie.html" data-ch="trie"><span class="n">14</span><span>Tries</span></a><p class="part">Exploring</p><a href="backtrack.html" data-ch="backtrack"><span class="n">15</span><span>Backtracking</span></a><a href="graphs.html" data-ch="graphs"><span class="n">16</span><span>Graphs</span></a><a href="paths.html" aria-current="page" data-ch="paths"><span class="n">17</span><span>Orders, ways, groups</span></a><p class="part">Clever choices</p><a href="greedy.html" data-ch="greedy"><span class="n">18</span><span>Greedy</span></a><a href="dp.html" data-ch="dp"><span class="n">19</span><span>Dynamic programming</span></a><a href="grid.html" data-ch="grid"><span class="n">20</span><span>DP with tables</span></a><a href="bits.html" data-ch="bits"><span class="n">21</span><span>Bits and numbers</span></a><p class="part">Get ready</p><a href="which.html" data-ch="which"><span class="n">22</span><span>Which pattern fits?</span></a><a href="design.html" data-ch="design"><span class="n">23</span><span>Build your own structure</span></a><a href="mock.html" data-ch="mock"><span class="n">24</span><span>Mixed problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 17 of 24</p>
+<h1>Orders, ways, groups</h1>
+<p class="lede">Socks before shoes.</p>
+<div class="langbar"><span>Show the code in</span></div>
+<p class="jump">On this page: <a href="#order-topological-sort">Order: topological sort</a> <a href="#cheapest-way-dijkstra">Cheapest way: Dijkstra</a> <a href="#groups-union-find">Groups: union find</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>In the morning: socks before shoes, trousers before belt. The shirt can come at any time. Nobody gave you a list from 1 to 8, only rules “this before that”. Making an order from such rules is called topological sort.</p></div><h2 id="order-topological-sort">Order: topological sort</h2><p>Count for each node how many others must come <strong>before</strong> it. Who has 0 can start. Take it, and tell everyone who was waiting for it: one less. Who reaches 0 now is next.</p><section class="demo" data-demo="topo"></section><p>If at the end somebody is left, they wait for each other in a circle. Then there is <strong>no</strong> order.</p><div class="box" data-run><div class="lbl"><span>Which order?</span></div><pre class="java" tabindex="0"><span class="k">void</span> main() {
+  String[] name = {<span class="s">&quot;socks&quot;</span>, <span class="s">&quot;shoes&quot;</span>, <span class="s">&quot;trousers&quot;</span>, <span class="s">&quot;belt&quot;</span>};
+  <span class="k">int</span>[][] before = {{0, 1}, {2, 1}, {2, 3}};              <span class="c">// first, then</span>
+  <span class="k">int</span>[] waits = <span class="k">new</span> <span class="k">int</span>[4];
+  <span class="k">for</span> (<span class="k">int</span>[] b : before) waits[b[1]]++;
+  Queue&lt;Integer&gt; free = <span class="k">new</span> ArrayDeque&lt;&gt;();
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 4; i++) <span class="k">if</span> (waits[i] == 0) free.add(i);
+  <span class="k">while</span> (!free.isEmpty()) {
+    <span class="k">int</span> x = free.poll();
+    System.out.println(name[x]);
+    <span class="k">for</span> (<span class="k">int</span>[] b : before) <span class="k">if</span> (b[0] == x &amp;&amp; --waits[b[1]] == 0) free.add(b[1]);
+  }
+}</pre><pre class="js" tabindex="0"><span class="k">const</span> name = [<span class="s">'socks'</span>, <span class="s">'shoes'</span>, <span class="s">'trousers'</span>, <span class="s">'belt'</span>];
+<span class="k">const</span> before = [[0, 1], [2, 1], [2, 3]];                  <span class="c">// first, then</span>
+<span class="k">const</span> waits = [0, 0, 0, 0];
+<span class="k">for</span> (<span class="k">const</span> [, b] <span class="k">of</span> before) waits[b]++;
+<span class="k">const</span> free = [0, 1, 2, 3].filter(i =&gt; waits[i] === 0);
+<span class="k">while</span> (free.length) {
+  <span class="k">const</span> x = free.shift();
+  console.log(name[x]);
+  <span class="k">for</span> (<span class="k">const</span> [a, b] <span class="k">of</span> before) <span class="k">if</span> (a === x &amp;&amp; --waits[b] === 0) free.push(b);
+}</pre><div class="out"><div class="o">socks
+trousers
+shoes
+belt</div></div></div><p>Real life is full of it: build tools, package managers, spreadsheets that calculate cells in the right order.</p><h2 id="cheapest-way-dijkstra">Cheapest way: Dijkstra</h2><p>Now roads have different lengths, and rings no longer help. Dijkstra’s idea: always go on from the place that you can reach <strong>most cheaply</strong> so far. For this place the price is final, because every other way is already more expensive.</p><section class="demo" data-demo="dijkstra"></section><p>You need a <a href="heap.html">heap</a> for “the cheapest next”. Cost: O(edges · log nodes).</p><div class="note warn"><strong>Watch out</strong><p>Dijkstra fails with <strong>negative</strong> costs. Then a detour could make something cheaper later. Bellman-Ford can handle that, in O(nodes · edges).</p></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Situation</th><th scope="col">Take</th></tr></thead><tbody><tr><th scope="row">each step costs the same</th><td data-l="Take">BFS</td></tr><tr><th scope="row">costs of 0 or more</th><td data-l="Take">Dijkstra</td></tr><tr><th scope="row">negative costs possible</th><td data-l="Take">Bellman-Ford</td></tr><tr><th scope="row">between all pairs, few nodes</th><td data-l="Take">Floyd-Warshall, O(n³)</td></tr></tbody></table></div><h2 id="groups-union-find">Groups: union find</h2><p>“Are these two in the same group?” Everyone points to somebody, and at the end stands the <strong>boss</strong> of the group. Two groups become one if one boss points to the other.</p><section class="demo" data-demo="union"></section><div class="box" data-run><div class="lbl"><span>Union find</span></div><pre class="java" tabindex="0"><span class="k">int</span>[] boss;
+<span class="k">int</span> find(<span class="k">int</span> x) { <span class="k">return</span> boss[x] == x ? x : (boss[x] = find(boss[x])); }   <span class="c">// and shorten the way</span>
+<span class="k">boolean</span> join(<span class="k">int</span> a, <span class="k">int</span> b) {
+  a = find(a); b = find(b);
+  <span class="k">if</span> (a == b) <span class="k">return</span> <span class="k">false</span>;                  <span class="c">// already together</span>
+  boss[a] = b;
+  <span class="k">return</span> <span class="k">true</span>;
+}
+<span class="k">void</span> main() {
+  boss = <span class="k">new</span> <span class="k">int</span>[]{0, 1, 2, 3, 4};
+  System.out.println(join(0, 1) + <span class="s">&quot; &quot;</span> + join(1, 2) + <span class="s">&quot; &quot;</span> + join(0, 2));
+  System.out.println((find(0) == find(2)) + <span class="s">&quot; &quot;</span> + (find(0) == find(4)));
+}</pre><pre class="js" tabindex="0"><span class="k">const</span> boss = [0, 1, 2, 3, 4];
+<span class="k">const</span> find = x =&gt; boss[x] === x ? x : (boss[x] = find(boss[x]));           <span class="c">// and shorten the way</span>
+<span class="k">function</span> join(a, b) {
+  a = find(a); b = find(b);
+  <span class="k">if</span> (a === b) <span class="k">return</span> <span class="k">false</span>;                 <span class="c">// already together</span>
+  boss[a] = b;
+  <span class="k">return</span> <span class="k">true</span>;
+}
+console.log(join(0, 1) + <span class="s">' '</span> + join(1, 2) + <span class="s">' '</span> + join(0, 2));
+console.log((find(0) === find(2)) + <span class="s">' '</span> + (find(0) === find(4)));</pre><div class="out"><div class="o">true true false
+true false</div></div></div><p>If you shorten the ways and always hang the smaller group under the bigger one, each question costs practically O(1).</p><div class="task" id="t-courses"><p class="tq"><b>Can you finish all courses? <i class="lv medium">Medium</i></b></p><p>There are n courses, 0 to n - 1. A pair [a, b] means: before a you need b. Is there an order in which you can take all of them?</p><ul class="exs"><li><code>canFinish(2, [[1, 0]])</code> gives <code>true</code></li><li><code>canFinish(2, [[1, 0], [0, 1]])</code> gives <code>false</code></li></ul><noscript><pre><span class="k">boolean</span> canFinish(<span class="k">int</span> n, <span class="k">int</span>[][] needs) {
+  List&lt;List&lt;Integer&gt;&gt; next = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">int</span>[] waits = <span class="k">new</span> <span class="k">int</span>[n];
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++) next.add(<span class="k">new</span> ArrayList&lt;&gt;());
+  <span class="k">for</span> (<span class="k">int</span>[] p : needs) { next.get(p[1]).add(p[0]); waits[p[0]]++; }
+  Queue&lt;Integer&gt; free = <span class="k">new</span> ArrayDeque&lt;&gt;();
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++) <span class="k">if</span> (waits[i] == 0) free.add(i);
+  <span class="k">int</span> done = 0;
+  <span class="k">while</span> (!free.isEmpty()) {
+    done++;
+    <span class="k">for</span> (<span class="k">int</span> x : next.get(free.poll())) <span class="k">if</span> (--waits[x] == 0) free.add(x);
+  }
+  <span class="k">return</span> done == n;
+}</pre></noscript><script type="application/json">{"id":"t-courses","title":"Can you finish all courses?","level":"medium","hints":["The question is really: is there a circle?","Take all courses that need nothing. Count how many you can take. Are they all?"],"tests":[[[2,[[1,0]]],true],[[2,[[1,0],[0,1]]],false],[[3,[]],true],[[4,[[1,0],[2,0],[3,1],[3,2]]],true],[[3,[[0,1],[1,2],[2,0]]],false]],"sol":"boolean canFinish(int n, int[][] needs) {\n  List\u003cList\u003cInteger>> next = new ArrayList\u003c>();\n  int[] waits = new int[n];\n  for (int i = 0; i \u003c n; i++) next.add(new ArrayList\u003c>());\n  for (int[] p : needs) { next.get(p[1]).add(p[0]); waits[p[0]]++; }\n  Queue\u003cInteger> free = new ArrayDeque\u003c>();\n  for (int i = 0; i \u003c n; i++) if (waits[i] == 0) free.add(i);\n  int done = 0;\n  while (!free.isEmpty()) {\n    done++;\n    for (int x : next.get(free.poll())) if (--waits[x] == 0) free.add(x);\n  }\n  return done == n;\n}","js":"function canFinish(n, needs) {\n  const next = Array.from({ length: n }, () => []), waits = Array(n).fill(0);\n  for (const [a, b] of needs) { next[b].push(a); waits[a]++; }\n  const free = [];\n  for (let i = 0; i \u003c n; i++) if (!waits[i]) free.push(i);\n  for (let i = 0; i \u003c free.length; i++)                 // free grows while we walk along it\n    for (const x of next[free[i]]) if (--waits[x] === 0) free.push(x);\n  return free.length === n;\n}","fn":"boolean canFinish(int n, int[][] needs)","after":"O(courses + pairs)."}</script></div><div class="task" id="t-network"><p class="tq"><b>How long until everyone knows? <i class="lv medium">Medium</i></b></p><p>A message starts at node k. Each entry [a, b, t] says: from a to b it takes t. Nodes are 1 to n. After how long has everyone got it? Return -1 if somebody never does.</p><ul class="exs"><li><code>delay([[2, 1, 1], [2, 3, 1], [3, 4, 1]], 4, 2)</code> gives <code>2</code></li><li><code>delay([[1, 2, 1]], 2, 1)</code> gives <code>1</code></li></ul><noscript><pre><span class="k">int</span> delay(<span class="k">int</span>[][] times, <span class="k">int</span> n, <span class="k">int</span> k) {
+  Map&lt;Integer, List&lt;<span class="k">int</span>[]&gt;&gt; next = <span class="k">new</span> HashMap&lt;&gt;();
+  <span class="k">for</span> (<span class="k">int</span>[] t : times) next.computeIfAbsent(t[0], x -&gt; <span class="k">new</span> ArrayList&lt;&gt;()).add(<span class="k">new</span> <span class="k">int</span>[]{t[1], t[2]});
+  Map&lt;Integer, Integer&gt; done = <span class="k">new</span> HashMap&lt;&gt;();
+  PriorityQueue&lt;<span class="k">int</span>[]&gt; heap = <span class="k">new</span> PriorityQueue&lt;&gt;((a, b) -&gt; Integer.compare(a[0], b[0]));
+  heap.add(<span class="k">new</span> <span class="k">int</span>[]{0, k});
+  <span class="k">int</span> last = 0;
+  <span class="k">while</span> (!heap.isEmpty()) {
+    <span class="k">int</span>[] top = heap.poll();
+    <span class="k">if</span> (done.containsKey(top[1])) <span class="k">continue</span>;
+    done.put(top[1], top[0]);
+    last = top[0];
+    <span class="k">for</span> (<span class="k">int</span>[] e : next.getOrDefault(top[1], List.<span class="k">of</span>())) heap.add(<span class="k">new</span> <span class="k">int</span>[]{top[0] + e[1], e[0]});
+  }
+  <span class="k">return</span> done.size() == n ? last : -1;
+}</pre></noscript><script type="application/json">{"id":"t-network","title":"How long until everyone knows?","level":"medium","hints":["You need the cheapest way to every node: Dijkstra. The answer is the biggest of these.","Put [cost, node] into the heap. If you take out a node that is already done, skip it."],"tests":[[[[[2,1,1],[2,3,1],[3,4,1]],4,2],2],[[[[1,2,1]],2,1],1],[[[[1,2,1]],2,2],-1],[[[[1,2,10],[1,3,1],[3,2,2],[2,4,1]],4,1],4]],"sol":"int delay(int[][] times, int n, int k) {\n  Map\u003cInteger, List\u003cint[]>> next = new HashMap\u003c>();\n  for (int[] t : times) next.computeIfAbsent(t[0], x -> new ArrayList\u003c>()).add(new int[]{t[1], t[2]});\n  Map\u003cInteger, Integer> done = new HashMap\u003c>();\n  PriorityQueue\u003cint[]> heap = new PriorityQueue\u003c>((a, b) -> Integer.compare(a[0], b[0]));\n  heap.add(new int[]{0, k});\n  int last = 0;\n  while (!heap.isEmpty()) {\n    int[] top = heap.poll();\n    if (done.containsKey(top[1])) continue;\n    done.put(top[1], top[0]);\n    last = top[0];\n    for (int[] e : next.getOrDefault(top[1], List.of())) heap.add(new int[]{top[0] + e[1], e[0]});\n  }\n  return done.size() == n ? last : -1;\n}","js":"function delay(times, n, k) {\n  const next = new Map(), done = new Set(), heap = new Heap((a, b) => a[0] - b[0]);\n  for (const [a, b, t] of times) { if (!next.has(a)) next.set(a, []); next.get(a).push([b, t]); }\n  heap.push([0, k]);\n  let last = 0;\n  while (heap.size) {\n    const [cost, node] = heap.pop();\n    if (done.has(node)) continue;\n    done.add(node);\n    last = cost;\n    for (const [b, t] of next.get(node) || []) heap.push([cost + t, b]);\n  }\n  return done.size === n ? last : -1;\n}","fn":"int delay(int[][] times, int n, int k)","after":"O(edges · log edges). In JavaScript this page gives you a Heap class, see the chapter on heaps."}</script></div><div class="task" id="t-extra"><p class="tq"><b>The one road too many <i class="lv medium">Medium</i></b></p><p>Roads are added one after the other between places 1 to n. Which road is the first one to connect two places that were already connected? There is always one.</p><ul class="exs"><li><code>extraRoad([[1, 2], [1, 3], [2, 3]])</code> gives <code>[2, 3]</code></li><li><code>extraRoad([[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]])</code> gives <code>[1, 4]</code></li></ul><noscript><pre><span class="k">int</span>[] boss;
+<span class="k">int</span>[] extraRoad(<span class="k">int</span>[][] roads) {
+  boss = <span class="k">new</span> <span class="k">int</span>[roads.length + 2];
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; boss.length; i++) boss[i] = i;
+  <span class="k">for</span> (<span class="k">int</span>[] r : roads) {
+    <span class="k">int</span> a = find(r[0]), b = find(r[1]);
+    <span class="k">if</span> (a == b) <span class="k">return</span> r;
+    boss[a] = b;
+  }
+  <span class="k">return</span> <span class="k">new</span> <span class="k">int</span>[0];
+}
+<span class="k">int</span> find(<span class="k">int</span> x) { <span class="k">return</span> boss[x] == x ? x : (boss[x] = find(boss[x])); }</pre></noscript><script type="application/json">{"id":"t-extra","title":"The one road too many","level":"medium","hints":["Before you add a road: are both ends already in the same group?","Union find answers exactly this. If both have the same boss, this is the road."],"tests":[[[[[1,2],[1,3],[2,3]]],[2,3]],[[[[1,2],[2,3],[3,4],[1,4],[1,5]]],[1,4]],[[[[1,2],[3,4],[2,3],[1,4]]],[1,4]]],"sol":"int[] boss;\nint[] extraRoad(int[][] roads) {\n  boss = new int[roads.length + 2];\n  for (int i = 0; i \u003c boss.length; i++) boss[i] = i;\n  for (int[] r : roads) {\n    int a = find(r[0]), b = find(r[1]);\n    if (a == b) return r;\n    boss[a] = b;\n  }\n  return new int[0];\n}\nint find(int x) { return boss[x] == x ? x : (boss[x] = find(boss[x])); }","js":"function extraRoad(roads) {\n  const boss = Array.from({ length: roads.length + 2 }, (_, i) => i);\n  const find = x => boss[x] === x ? x : (boss[x] = find(boss[x]));\n  for (const r of roads) {\n    const a = find(r[0]), b = find(r[1]);\n    if (a === b) return r;\n    boss[a] = b;\n  }\n  return [];\n}","fn":"int[] extraRoad(int[][] roads)","after":"Practically O(n). With a new BFS for each road it would be O(n²)."}</script></div><div class="task" id="t-order"><p class="tq"><b>Give me one order <i class="lv medium">Medium</i></b></p><p>Now return an order in which all n courses can be taken. If several are free, take the one with the smallest number first. Return an empty list if it is impossible.</p><ul class="exs"><li><code>order(4, [[1, 0], [2, 0], [3, 1], [3, 2]])</code> gives <code>[0, 1, 2, 3]</code></li><li><code>order(2, [[0, 1]])</code> gives <code>[1, 0]</code></li></ul><noscript><pre><span class="k">int</span>[] order(<span class="k">int</span> n, <span class="k">int</span>[][] needs) {
+  List&lt;List&lt;Integer&gt;&gt; next = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">int</span>[] waits = <span class="k">new</span> <span class="k">int</span>[n], out = <span class="k">new</span> <span class="k">int</span>[n];
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++) next.add(<span class="k">new</span> ArrayList&lt;&gt;());
+  <span class="k">for</span> (<span class="k">int</span>[] p : needs) { next.get(p[1]).add(p[0]); waits[p[0]]++; }
+  PriorityQueue&lt;Integer&gt; free = <span class="k">new</span> PriorityQueue&lt;&gt;();
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++) <span class="k">if</span> (waits[i] == 0) free.add(i);
+  <span class="k">int</span> k = 0;
+  <span class="k">while</span> (!free.isEmpty()) {
+    <span class="k">int</span> x = free.poll();
+    out[k++] = x;
+    <span class="k">for</span> (<span class="k">int</span> y : next.get(x)) <span class="k">if</span> (--waits[y] == 0) free.add(y);
+  }
+  <span class="k">return</span> k == n ? out : <span class="k">new</span> <span class="k">int</span>[0];
+}</pre></noscript><script type="application/json">{"id":"t-order","title":"Give me one order","level":"medium","hints":["Same as before, but write down what you take.","“The smallest free one” calls for a heap instead of a queue."],"tests":[[[4,[[1,0],[2,0],[3,1],[3,2]]],[0,1,2,3]],[[2,[[0,1]]],[1,0]],[[1,[]],[0]],[[2,[[1,0],[0,1]]],[]],[[4,[[0,3],[1,3]]],[2,3,0,1]]],"sol":"int[] order(int n, int[][] needs) {\n  List\u003cList\u003cInteger>> next = new ArrayList\u003c>();\n  int[] waits = new int[n], out = new int[n];\n  for (int i = 0; i \u003c n; i++) next.add(new ArrayList\u003c>());\n  for (int[] p : needs) { next.get(p[1]).add(p[0]); waits[p[0]]++; }\n  PriorityQueue\u003cInteger> free = new PriorityQueue\u003c>();\n  for (int i = 0; i \u003c n; i++) if (waits[i] == 0) free.add(i);\n  int k = 0;\n  while (!free.isEmpty()) {\n    int x = free.poll();\n    out[k++] = x;\n    for (int y : next.get(x)) if (--waits[y] == 0) free.add(y);\n  }\n  return k == n ? out : new int[0];\n}","js":"function order(n, needs) {\n  const next = Array.from({ length: n }, () => []), waits = Array(n).fill(0), out = [], free = new Heap();\n  for (const [a, b] of needs) { next[b].push(a); waits[a]++; }\n  for (let i = 0; i \u003c n; i++) if (!waits[i]) free.push(i);\n  while (free.size) {\n    const x = free.pop();\n    out.push(x);\n    for (const y of next[x]) if (--waits[y] === 0) free.push(y);\n  }\n  return out.length === n ? out : [];\n}","fn":"int[] order(int n, int[][] needs)","after":"O((n + pairs) · log n) because of the heap. Without the wish for the smallest it is O(n + pairs)."}</script></div><div class="quiz" data-quiz="a-navigation-app-looks-for-the-fastest-road-roads-take-different-times-what-fits"><p class="qz">A navigation app looks for the fastest road. Roads take different times. What fits?</p><div class="opts"><button type="button" data-ok="0" data-why="It counts roads, not minutes. Three short roads can be faster than one long one.">BFS</button><button type="button" data-ok="1" data-why="Right. Costs are different and never negative.">Dijkstra</button><button type="button" data-ok="0" data-why="That makes orders, not ways.">Topological sort</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is topological sorting?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>An order of the nodes of a directed graph in which each edge points forward. It only exists without circles. I take nodes that nobody has to come before, and lower the counters of their followers. O(n + e). Used in build tools and for course plans.</p></div></details>
+<details class="qa often"><summary><span class="qt">How does Dijkstra’s algorithm work?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>It keeps the best known cost for each node. Again and again it takes the open node with the lowest cost from a heap, marks it as final, and improves its neighbours. With a heap O(e log n). It needs costs that are not negative.</p></div></details>
+<details class="qa "><summary><span class="qt">Why does Dijkstra not work with negative costs?</span></summary><div class="ans"><p>It marks the cheapest node as final. With a negative edge, a way that looks more expensive could still become cheaper later. Bellman-Ford checks all edges n - 1 times and can also find negative circles.</p></div></details>
+<details class="qa "><summary><span class="qt">What is union find?</span></summary><div class="ans"><p>A structure for groups. find gives the boss of an element, union joins two groups. With short ways and joining by size, both are practically O(1). Good if connections only get added.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is a minimum spanning tree?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The cheapest set of edges that connects all nodes. Kruskal: sort the edges by cost and take each one that joins two different groups, with union find. Prim: grow from one node with a heap.</p></div></details>
+<details class="qa next"><summary><span class="qt">What does A* do differently?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>It adds a guess of the rest of the way to the cost, for example the straight line. So it searches towards the goal first. If the guess is never too high, the result is still the best one.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="paths">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="graphs.html"><small>Previous</small>Graphs</a><a rel="next" href="greedy.html"><small>Next</small>Greedy</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="coding-field-guide"></script>
+<script src="judge.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LRU cache, min stack and other design problems · Coding Problems Field Guide</title>
+<meta name="description" content="Build a data structure with two simple ones: LRU cache, min stack, random set, hit counter.">
+<meta property="og:title" content="LRU cache, min stack and other design problems · Coding Problems Field Guide">
+<meta property="og:description" content="Build a data structure with two simple ones: LRU cache, min stack, random set, hit counter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/coding-field-guide/design">
+<meta property="og:image" content="https://yashgandhi.app/coding-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coding Problems Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/coding-field-guide/design">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"LRU cache, min stack and other design problems · Coding Problems Field Guide","description":"Build a data structure with two simple ones: LRU cache, min stack, random set, hit counter.","url":"https://yashgandhi.app/coding-field-guide/design","image":"https://yashgandhi.app/coding-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Coding Problems Field Guide","item":"https://yashgandhi.app/coding-field-guide/"},{"@type":"ListItem","position":3,"name":"Build your own structure","item":"https://yashgandhi.app/coding-field-guide/design"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%235b3fb0%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDSA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="design">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Coding Problems Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Before you start</p><a href="method.html" data-ch="method"><span class="n">1</span><span>How to solve a problem</span></a><a href="bigo.html" data-ch="bigo"><span class="n">2</span><span>How fast is it?</span></a><p class="part">Rows and lookups</p><a href="arrays.html" data-ch="arrays"><span class="n">3</span><span>Arrays and strings</span></a><a href="hash.html" data-ch="hash"><span class="n">4</span><span>Hash maps</span></a><a href="pointers.html" data-ch="pointers"><span class="n">5</span><span>Two pointers</span></a><a href="window.html" data-ch="window"><span class="n">6</span><span>Sliding window</span></a><a href="binary.html" data-ch="binary"><span class="n">7</span><span>Binary search</span></a><a href="sorting.html" data-ch="sorting"><span class="n">8</span><span>Sorting and intervals</span></a><p class="part">Chains and trees</p><a href="stack.html" data-ch="stack"><span class="n">9</span><span>Stacks and queues</span></a><a href="lists.html" data-ch="lists"><span class="n">10</span><span>Linked lists</span></a><a href="trees.html" data-ch="trees"><span class="n">11</span><span>Trees</span></a><a href="bst.html" data-ch="bst"><span class="n">12</span><span>Search trees</span></a><a href="heap.html" data-ch="heap"><span class="n">13</span><span>Heaps</span></a><a href="trie.html" data-ch="trie"><span class="n">14</span><span>Tries</span></a><p class="part">Exploring</p><a href="backtrack.html" data-ch="backtrack"><span class="n">15</span><span>Backtracking</span></a><a href="graphs.html" data-ch="graphs"><span class="n">16</span><span>Graphs</span></a><a href="paths.html" data-ch="paths"><span class="n">17</span><span>Orders, ways, groups</span></a><p class="part">Clever choices</p><a href="greedy.html" data-ch="greedy"><span class="n">18</span><span>Greedy</span></a><a href="dp.html" data-ch="dp"><span class="n">19</span><span>Dynamic programming</span></a><a href="grid.html" data-ch="grid"><span class="n">20</span><span>DP with tables</span></a><a href="bits.html" data-ch="bits"><span class="n">21</span><span>Bits and numbers</span></a><p class="part">Get ready</p><a href="which.html" data-ch="which"><span class="n">22</span><span>Which pattern fits?</span></a><a href="design.html" aria-current="page" data-ch="design"><span class="n">23</span><span>Build your own structure</span></a><a href="mock.html" data-ch="mock"><span class="n">24</span><span>Mixed problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 23 of 24</p>
+<h1>Build your own structure</h1>
+<p class="lede">Two simple parts, one clever machine.</p>
+<div class="langbar"><span>Show the code in</span></div>
+<p class="jump">On this page: <a href="#the-way-to-think">The way to think</a> <a href="#the-lru-cache">The LRU cache</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A Swiss army knife is no magic. It is a knife, a pair of scissors and a screwdriver, put together cleverly. Design problems are like that: no single structure can do everything. But two simple ones together can.</p></div><h2 id="the-way-to-think">The way to think</h2><ol><li>Write down which operations must be fast.</li><li>For each one, which structure can do it?</li><li>Put two together so that each one covers the weakness of the other. Keep both up to date.</li></ol><div class="tbl"><table class="stack"><thead><tr><th scope="col">You need</th><th scope="col">Put together</th></tr></thead><tbody><tr><th scope="row">look up + order of use</th><td data-l="Put together">hash map + double linked list</td></tr><tr><th scope="row">look up + random element</th><td data-l="Put together">hash map + array</td></tr><tr><th scope="row">stack + always the smallest</th><td data-l="Put together">two stacks</td></tr><tr><th scope="row">middle of a stream</th><td data-l="Put together">two <a href="heap.html">heaps</a></td></tr><tr><th scope="row">calls in the last 5 minutes</th><td data-l="Put together">queue with times</td></tr></tbody></table></div><h2 id="the-lru-cache">The LRU cache</h2><p>It is the most famous design problem. A cache with a limited size. If it is full, the entry that has <strong>not been used for the longest time</strong> has to go (*least recently used*).</p><ul><li>Find by key in O(1): a <strong>hash map</strong>.</li><li>Know who was used last, and move somebody to the front in O(1): a <strong>double linked list</strong>.</li><li>The map doesn’t point to the value but to the <strong>node</strong> in the list.</li></ul><section class="demo" data-demo="lru"></section><div class="note tip"><strong>Remember</strong><p>In real code, <code>LinkedHashMap</code> in Java and <code>Map</code> in JavaScript already remember an order. Say so. But be ready to build the list yourself.</p></div><div class="box" data-run><div class="lbl"><span>The short way in both languages</span></div><pre class="java" tabindex="0"><span class="k">class</span> Lru <span class="k">extends</span> LinkedHashMap&lt;Integer, String&gt; {
+  <span class="k">private</span> <span class="k">final</span> <span class="k">int</span> room;
+  Lru(<span class="k">int</span> room) { <span class="k">super</span>(16, 0.75f, <span class="k">true</span>); <span class="k">this</span>.room = room; }       <span class="c">// true: order of use</span>
+  @Override protected <span class="k">boolean</span> removeEldestEntry(Map.Entry&lt;Integer, String&gt; e) { <span class="k">return</span> size() &gt; room; }
+}
+<span class="k">void</span> main() {
+  Lru c = <span class="k">new</span> Lru(2);
+  c.put(1, <span class="s">&quot;a&quot;</span>);
+  c.put(2, <span class="s">&quot;b&quot;</span>);
+  c.get(1);
+  c.put(3, <span class="s">&quot;c&quot;</span>);
+  System.out.println(c.containsKey(1) + <span class="s">&quot; &quot;</span> + c.containsKey(2) + <span class="s">&quot; &quot;</span> + c.containsKey(3));
+}</pre><pre class="js" tabindex="0"><span class="k">class</span> Lru {
+  constructor(room) { <span class="k">this</span>.room = room; <span class="k">this</span>.map = <span class="k">new</span> Map(); }     <span class="c">// a Map keeps the order of insertion</span>
+  get(k) {
+    <span class="k">const</span> v = <span class="k">this</span>.map.get(k);
+    <span class="k">if</span> (v !== <span class="k">undefined</span>) { <span class="k">this</span>.map.delete(k); <span class="k">this</span>.map.set(k, v); }
+    <span class="k">return</span> v;
+  }
+  put(k, v) {
+    <span class="k">this</span>.map.delete(k);
+    <span class="k">this</span>.map.set(k, v);
+    <span class="k">if</span> (<span class="k">this</span>.map.size &gt; <span class="k">this</span>.room) <span class="k">this</span>.map.delete(<span class="k">this</span>.map.keys().next().value);
+  }
+}
+<span class="k">const</span> c = <span class="k">new</span> Lru(2);
+c.put(1, <span class="s">'a'</span>);
+c.put(2, <span class="s">'b'</span>);
+c.get(1);
+c.put(3, <span class="s">'c'</span>);
+console.log(c.map.has(1) + <span class="s">' '</span> + c.map.has(2) + <span class="s">' '</span> + c.map.has(3));</pre><div class="out"><div class="o">true false true</div></div></div><div class="task" id="t-lru"><p class="tq"><b>LRU cache by hand <i class="lv hard">Hard</i></b></p><p>Build the cache with your own double linked list and a hash map. get returns -1 if the key isn’t there. Both operations in O(1).</p><ul class="exs ops"><li><code>new LRUCache(2)
+put(1, 1)
+put(2, 2)
+get(1) → 1
+put(3, 3)
+get(2) → -1
+put(4, 4)
+get(1) → -1
+get(3) → 3
+get(4) → 4</code></li></ul><noscript><pre><span class="k">class</span> LRUCache {
+  <span class="k">private</span> <span class="k">static</span> <span class="k">class</span> Node { <span class="k">int</span> key, value; Node before, after; }
+  <span class="k">private</span> <span class="k">final</span> Map&lt;Integer, Node&gt; map = <span class="k">new</span> HashMap&lt;&gt;();
+  <span class="k">private</span> <span class="k">final</span> Node first = <span class="k">new</span> Node(), last = <span class="k">new</span> Node();     <span class="c">// dummies</span>
+  <span class="k">private</span> <span class="k">final</span> <span class="k">int</span> room;
+
+  LRUCache(<span class="k">int</span> room) { <span class="k">this</span>.room = room; first.after = last; last.before = first; }
+
+  <span class="k">int</span> get(<span class="k">int</span> key) {
+    Node n = map.get(key);
+    <span class="k">if</span> (n == <span class="k">null</span>) <span class="k">return</span> -1;
+    takeOut(n);
+    toFront(n);
+    <span class="k">return</span> n.value;
+  }
+  <span class="k">void</span> put(<span class="k">int</span> key, <span class="k">int</span> value) {
+    Node n = map.get(key);
+    <span class="k">if</span> (n != <span class="k">null</span>) takeOut(n);
+    <span class="k">else</span> {
+      <span class="k">if</span> (map.size() == room) { map.remove(last.before.key); takeOut(last.before); }
+      n = <span class="k">new</span> Node();
+      n.key = key;
+      map.put(key, n);
+    }
+    n.value = value;
+    toFront(n);
+  }
+  <span class="k">private</span> <span class="k">void</span> takeOut(Node n) { n.before.after = n.after; n.after.before = n.before; }
+  <span class="k">private</span> <span class="k">void</span> toFront(Node n) { n.after = first.after; n.before = first; first.after.before = n; first.after = n; }
+}</pre></noscript><script type="application/json">{"id":"t-lru","title":"LRU cache by hand","level":"hard","ops":["LRUCache(int room)","int get(int key)","void put(int key, int value)"],"hints":["Two dummy nodes, one at the front and one at the end, save all special cases.","Write two small helpers: take a node out, and put a node at the front.","The node must know its key, otherwise you can’t remove it from the map."],"tests":[[[["LRUCache",2],["put",1,1],["put",2,2],["get",1],["put",3,3],["get",2],["put",4,4],["get",1],["get",3],["get",4]],[1,-1,-1,3,4]],[[["LRUCache",1],["put",2,1],["get",2],["put",3,2],["get",2],["get",3]],[1,-1,2]],[[["LRUCache",2],["put",1,1],["put",1,5],["put",2,2],["get",1],["put",3,3],["get",2],["get",1]],[5,-1,5]],[[["LRUCache",2],["get",2],["put",2,6],["get",1],["put",1,5],["put",1,2],["get",1],["get",2]],[-1,-1,2,6]]],"sol":"class LRUCache {\n  private static class Node { int key, value; Node before, after; }\n  private final Map\u003cInteger, Node> map = new HashMap\u003c>();\n  private final Node first = new Node(), last = new Node();     // dummies\n  private final int room;\n\n  LRUCache(int room) { this.room = room; first.after = last; last.before = first; }\n\n  int get(int key) {\n    Node n = map.get(key);\n    if (n == null) return -1;\n    takeOut(n);\n    toFront(n);\n    return n.value;\n  }\n  void put(int key, int value) {\n    Node n = map.get(key);\n    if (n != null) takeOut(n);\n    else {\n      if (map.size() == room) { map.remove(last.before.key); takeOut(last.before); }\n      n = new Node();\n      n.key = key;\n      map.put(key, n);\n    }\n    n.value = value;\n    toFront(n);\n  }\n  private void takeOut(Node n) { n.before.after = n.after; n.after.before = n.before; }\n  private void toFront(Node n) { n.after = first.after; n.before = first; first.after.before = n; first.after = n; }\n}","js":"class LRUCache {\n  constructor(room) {\n    this.room = room;\n    this.map = new Map();\n    this.first = {};                                            // dummies\n    this.last = {};\n    this.first.after = this.last;\n    this.last.before = this.first;\n  }\n  get(key) {\n    const n = this.map.get(key);\n    if (!n) return -1;\n    this.takeOut(n);\n    this.toFront(n);\n    return n.value;\n  }\n  put(key, value) {\n    let n = this.map.get(key);\n    if (n) this.takeOut(n);\n    else {\n      if (this.map.size === this.room) { this.map.delete(this.last.before.key); this.takeOut(this.last.before); }\n      n = { key };\n      this.map.set(key, n);\n    }\n    n.value = value;\n    this.toFront(n);\n  }\n  takeOut(n) { n.before.after = n.after; n.after.before = n.before; }\n  toFront(n) { n.after = this.first.after; n.before = this.first; this.first.after.before = n; this.first.after = n; }\n}","cls":"LRUCache","after":"O(1) for both operations, O(room) space."}</script></div><div class="task" id="t-minstack"><p class="tq"><b>A stack that knows its smallest <i class="lv medium">Medium</i></b></p><p>A stack with push, pop, top and min. All in O(1).</p><ul class="exs ops"><li><code>new MinStack()
+push(-2)
+push(0)
+push(-3)
+min() → -3
+pop()
+top() → 0
+min() → -2</code></li></ul><noscript><pre><span class="k">class</span> MinStack {
+  <span class="k">private</span> <span class="k">final</span> Deque&lt;Integer&gt; values = <span class="k">new</span> ArrayDeque&lt;&gt;(), mins = <span class="k">new</span> ArrayDeque&lt;&gt;();
+  MinStack() {}
+  <span class="k">void</span> push(<span class="k">int</span> x) {
+    values.push(x);
+    mins.push(mins.isEmpty() ? x : Math.min(x, mins.peek()));
+  }
+  <span class="k">void</span> pop() { values.pop(); mins.pop(); }
+  <span class="k">int</span> top() { <span class="k">return</span> values.peek(); }
+  <span class="k">int</span> min() { <span class="k">return</span> mins.peek(); }
+}</pre></noscript><script type="application/json">{"id":"t-minstack","title":"A stack that knows its smallest","level":"medium","ops":["MinStack()","void push(int x)","void pop()","int top()","int min()"],"hints":["After a pop you must know what the smallest was before. So remember more than one value.","A second stack: next to each element lies the smallest up to there."],"tests":[[[["MinStack"],["push",-2],["push",0],["push",-3],["min"],["pop"],["top"],["min"]],[-3,0,-2]],[[["MinStack"],["push",1],["push",1],["pop"],["min"]],[1]],[[["MinStack"],["push",5],["push",3],["push",7],["min"],["pop"],["pop"],["min"]],[3,5]]],"sol":"class MinStack {\n  private final Deque\u003cInteger> values = new ArrayDeque\u003c>(), mins = new ArrayDeque\u003c>();\n  MinStack() {}\n  void push(int x) {\n    values.push(x);\n    mins.push(mins.isEmpty() ? x : Math.min(x, mins.peek()));\n  }\n  void pop() { values.pop(); mins.pop(); }\n  int top() { return values.peek(); }\n  int min() { return mins.peek(); }\n}","js":"class MinStack {\n  constructor() { this.values = []; this.mins = []; }\n  push(x) {\n    this.values.push(x);\n    this.mins.push(this.mins.length ? Math.min(x, this.mins.at(-1)) : x);\n  }\n  pop() { this.values.pop(); this.mins.pop(); }\n  top() { return this.values.at(-1); }\n  min() { return this.mins.at(-1); }\n}","cls":"MinStack","after":"O(1) for all, O(n) extra space."}</script></div><div class="task" id="t-counter"><p class="tq"><b>Hits in the last five minutes <i class="lv medium">Medium</i></b></p><p>hit(t) notes a visit at second t. count(t) returns how many visits there were in the last 300 seconds, so from t - 299 to t. Times never go back.</p><ul class="exs ops"><li><code>new HitCounter()
+hit(1)
+hit(2)
+hit(3)
+count(4) → 3
+hit(300)
+count(300) → 4
+count(301) → 3</code></li></ul><noscript><pre><span class="k">class</span> HitCounter {
+  <span class="k">private</span> <span class="k">final</span> Queue&lt;Integer&gt; times = <span class="k">new</span> ArrayDeque&lt;&gt;();
+  HitCounter() {}
+  <span class="k">void</span> hit(<span class="k">int</span> t) { times.add(t); }
+  <span class="k">int</span> count(<span class="k">int</span> t) {
+    <span class="k">while</span> (!times.isEmpty() &amp;&amp; times.peek() &lt;= t - 300) times.poll();
+    <span class="k">return</span> times.size();
+  }
+}</pre></noscript><script type="application/json">{"id":"t-counter","title":"Hits in the last five minutes","level":"medium","ops":["HitCounter()","void hit(int t)","int count(int t)"],"hints":["Old visits never become interesting again. Which structure lets you throw away at the front?","A queue with the times. When counting, first take out everything that is too old."],"tests":[[[["HitCounter"],["hit",1],["hit",2],["hit",3],["count",4],["hit",300],["count",300],["count",301]],[3,4,3]],[[["HitCounter"],["count",5]],[0]],[[["HitCounter"],["hit",10],["hit",10],["count",309],["count",310]],[2,0]]],"sol":"class HitCounter {\n  private final Queue\u003cInteger> times = new ArrayDeque\u003c>();\n  HitCounter() {}\n  void hit(int t) { times.add(t); }\n  int count(int t) {\n    while (!times.isEmpty() && times.peek() \u003c= t - 300) times.poll();\n    return times.size();\n  }\n}","js":"class HitCounter {\n  constructor() { this.times = []; this.from = 0; }\n  hit(t) { this.times.push(t); }\n  count(t) {\n    while (this.from \u003c this.times.length && this.times[this.from] \u003c= t - 300) this.from++;\n    return this.times.length - this.from;\n  }\n}","cls":"HitCounter","after":"O(1) on average over time. With huge traffic you keep 300 counters, one per second, instead of single visits."}</script></div><div class="task" id="t-randset"><p class="tq"><b>Remove from the middle in O(1) <i class="lv medium">Medium</i></b></p><p>A set where you can also ask for the element at any place, for example for a random choice. add and remove return whether something changed. size returns how many there are. has says whether it is there. All in O(1) on average.</p><ul class="exs ops"><li><code>new PickSet()
+add(1) → true
+remove(2) → false
+add(2) → true
+size() → 2
+remove(1) → true
+has(1) → false
+add(2) → false
+sumByPlace() → 2</code></li></ul><noscript><pre><span class="k">class</span> PickSet {
+  <span class="k">private</span> <span class="k">final</span> List&lt;Integer&gt; items = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">private</span> <span class="k">final</span> Map&lt;Integer, Integer&gt; where = <span class="k">new</span> HashMap&lt;&gt;();
+  PickSet() {}
+  <span class="k">boolean</span> add(<span class="k">int</span> x) {
+    <span class="k">if</span> (where.containsKey(x)) <span class="k">return</span> <span class="k">false</span>;
+    where.put(x, items.size());
+    items.add(x);
+    <span class="k">return</span> <span class="k">true</span>;
+  }
+  <span class="k">boolean</span> remove(<span class="k">int</span> x) {
+    Integer i = where.remove(x);
+    <span class="k">if</span> (i == <span class="k">null</span>) <span class="k">return</span> <span class="k">false</span>;
+    <span class="k">int</span> last = items.remove(items.size() - 1);
+    <span class="k">if</span> (last != x) { items.set(i, last); where.put(last, i); }
+    <span class="k">return</span> <span class="k">true</span>;
+  }
+  <span class="k">boolean</span> has(<span class="k">int</span> x) { <span class="k">return</span> where.containsKey(x); }
+  <span class="k">int</span> size() { <span class="k">return</span> items.size(); }
+  <span class="k">int</span> sumByPlace() {
+    <span class="k">int</span> sum = 0;
+    <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; items.size(); i++) sum += items.get(i);
+    <span class="k">return</span> sum;
+  }
+}</pre></noscript><script type="application/json">{"id":"t-randset","title":"Remove from the middle in O(1)","level":"medium","ops":["PickSet()","boolean add(int x)","boolean remove(int x)","boolean has(int x)","int size()","int sumByPlace()"],"hints":["An array can give you any place at once. A map finds an element at once. sumByPlace just adds up the array from place 0 to size - 1.","Removing from the middle of an array is expensive. Removing at the end is cheap.","So move the last element to the free place, and correct its place in the map."],"tests":[[[["PickSet"],["add",1],["remove",2],["add",2],["size"],["remove",1],["has",1],["add",2],["sumByPlace"]],[true,false,true,2,true,false,false,2]],[[["PickSet"],["add",5],["add",6],["add",7],["remove",5],["size"],["sumByPlace"]],[true,true,true,true,2,13]],[[["PickSet"],["sumByPlace"],["add",3],["remove",3],["add",3],["sumByPlace"]],[0,true,true,true,3]]],"sol":"class PickSet {\n  private final List\u003cInteger> items = new ArrayList\u003c>();\n  private final Map\u003cInteger, Integer> where = new HashMap\u003c>();\n  PickSet() {}\n  boolean add(int x) {\n    if (where.containsKey(x)) return false;\n    where.put(x, items.size());\n    items.add(x);\n    return true;\n  }\n  boolean remove(int x) {\n    Integer i = where.remove(x);\n    if (i == null) return false;\n    int last = items.remove(items.size() - 1);\n    if (last != x) { items.set(i, last); where.put(last, i); }\n    return true;\n  }\n  boolean has(int x) { return where.containsKey(x); }\n  int size() { return items.size(); }\n  int sumByPlace() {\n    int sum = 0;\n    for (int i = 0; i \u003c items.size(); i++) sum += items.get(i);\n    return sum;\n  }\n}","js":"class PickSet {\n  constructor() { this.items = []; this.where = new Map(); }\n  add(x) {\n    if (this.where.has(x)) return false;\n    this.where.set(x, this.items.length);\n    this.items.push(x);\n    return true;\n  }\n  remove(x) {\n    if (!this.where.has(x)) return false;\n    const i = this.where.get(x), last = this.items.pop();\n    this.where.delete(x);\n    if (last !== x) { this.items[i] = last; this.where.set(last, i); }\n    return true;\n  }\n  has(x) { return this.where.has(x); }\n  size() { return this.items.length; }\n  sumByPlace() { return this.items.reduce((a, b) => a + b, 0); }\n}","cls":"PickSet","after":"O(1) for add, remove and has. To pick randomly you take a random place of the array. sumByPlace is only here so that the tests can see your array."}</script></div><div class="quiz" data-quiz="why-does-an-lru-cache-need-a-double-linked-list"><p class="qz">Why does an LRU cache need a DOUBLE linked list?</p><div class="opts"><button type="button" data-ok="0" data-why="Nobody walks here.">So that you can walk backwards through it</button><button type="button" data-ok="1" data-why="Right. For that you need the node before it, and in a single linked list you would have to search for it.">So that you can take a node out in O(1)</button><button type="button" data-ok="0" data-why="It uses more: one extra pointer for each node.">It uses less memory</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How would you build an LRU cache?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A hash map from key to node, and a double linked list in the order of use. get finds the node through the map and moves it to the front. put adds at the front, and if it is full, the last node goes, in the list and in the map. All O(1).</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you build a stack that gives the smallest in O(1)?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A second stack runs alongside and holds the smallest value up to each point. Push and pop always touch both. So after a pop the old smallest is back at once.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you make such a cache safe for several threads?</span></summary><div class="ans"><p>The simplest is a lock around get and put, because get changes the order too. For high load: split it into parts with their own locks, or take a finished library such as Caffeine.</p></div></details>
+<details class="qa "><summary><span class="qt">LRU or LFU?</span></summary><div class="ans"><p>LRU throws out what wasn’t used for the longest time, LFU what was used least often. LRU is simpler. LFU protects things that are always popular, but needs counters and forgets slowly.</p></div></details>
+<details class="qa next"><summary><span class="qt">How would you add an expiry time?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Store the time with each entry and check it in get. Old entries go when somebody asks for them, plus a clean-up from time to time, or a heap ordered by expiry.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="design">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="which.html"><small>Previous</small>Which pattern fits?</a><a rel="next" href="mock.html"><small>Next</small>Mixed problems</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="coding-field-guide"></script>
+<script src="judge.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bit manipulation and maths for interviews · Coding Problems Field Guide</title>
+<meta name="description" content="Binary numbers, and, or, xor and shifts, overflow, primes and fast powers.">
+<meta property="og:title" content="Bit manipulation and maths for interviews · Coding Problems Field Guide">
+<meta property="og:description" content="Binary numbers, and, or, xor and shifts, overflow, primes and fast powers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/coding-field-guide/bits">
+<meta property="og:image" content="https://yashgandhi.app/coding-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coding Problems Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/coding-field-guide/bits">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Bit manipulation and maths for interviews · Coding Problems Field Guide","description":"Binary numbers, and, or, xor and shifts, overflow, primes and fast powers.","url":"https://yashgandhi.app/coding-field-guide/bits","image":"https://yashgandhi.app/coding-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Coding Problems Field Guide","item":"https://yashgandhi.app/coding-field-guide/"},{"@type":"ListItem","position":3,"name":"Bits and numbers","item":"https://yashgandhi.app/coding-field-guide/bits"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%235b3fb0%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDSA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="bits">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Coding Problems Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Before you start</p><a href="method.html" data-ch="method"><span class="n">1</span><span>How to solve a problem</span></a><a href="bigo.html" data-ch="bigo"><span class="n">2</span><span>How fast is it?</span></a><p class="part">Rows and lookups</p><a href="arrays.html" data-ch="arrays"><span class="n">3</span><span>Arrays and strings</span></a><a href="hash.html" data-ch="hash"><span class="n">4</span><span>Hash maps</span></a><a href="pointers.html" data-ch="pointers"><span class="n">5</span><span>Two pointers</span></a><a href="window.html" data-ch="window"><span class="n">6</span><span>Sliding window</span></a><a href="binary.html" data-ch="binary"><span class="n">7</span><span>Binary search</span></a><a href="sorting.html" data-ch="sorting"><span class="n">8</span><span>Sorting and intervals</span></a><p class="part">Chains and trees</p><a href="stack.html" data-ch="stack"><span class="n">9</span><span>Stacks and queues</span></a><a href="lists.html" data-ch="lists"><span class="n">10</span><span>Linked lists</span></a><a href="trees.html" data-ch="trees"><span class="n">11</span><span>Trees</span></a><a href="bst.html" data-ch="bst"><span class="n">12</span><span>Search trees</span></a><a href="heap.html" data-ch="heap"><span class="n">13</span><span>Heaps</span></a><a href="trie.html" data-ch="trie"><span class="n">14</span><span>Tries</span></a><p class="part">Exploring</p><a href="backtrack.html" data-ch="backtrack"><span class="n">15</span><span>Backtracking</span></a><a href="graphs.html" data-ch="graphs"><span class="n">16</span><span>Graphs</span></a><a href="paths.html" data-ch="paths"><span class="n">17</span><span>Orders, ways, groups</span></a><p class="part">Clever choices</p><a href="greedy.html" data-ch="greedy"><span class="n">18</span><span>Greedy</span></a><a href="dp.html" data-ch="dp"><span class="n">19</span><span>Dynamic programming</span></a><a href="grid.html" data-ch="grid"><span class="n">20</span><span>DP with tables</span></a><a href="bits.html" aria-current="page" data-ch="bits"><span class="n">21</span><span>Bits and numbers</span></a><p class="part">Get ready</p><a href="which.html" data-ch="which"><span class="n">22</span><span>Which pattern fits?</span></a><a href="design.html" data-ch="design"><span class="n">23</span><span>Build your own structure</span></a><a href="mock.html" data-ch="mock"><span class="n">24</span><span>Mixed problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 21 of 24</p>
+<h1>Bits and numbers</h1>
+<p class="lede">Eight small light switches.</p>
+<div class="langbar"><span>Show the code in</span></div>
+<p class="jump">On this page: <a href="#numbers-as-switches">Numbers as switches</a> <a href="#four-tricks">Four tricks</a> <a href="#when-numbers-get-too-big">When numbers get too big</a> <a href="#numbers-that-come-up-often">Numbers that come up often</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Eight light switches in a row. Each one is on or off. With eight switches you can show 256 different patterns. A computer stores every number like this. And sometimes it is easiest to work directly with the switches.</p></div><h2 id="numbers-as-switches">Numbers as switches</h2><section class="demo" data-demo="bitsw"></section><p>Each place is worth twice the place to its right: 128, 64, 32, 16, 8, 4, 2, 1. The number 13 is 8 + 4 + 1, so <code>1101</code>.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Sign</th><th scope="col">Meaning</th><th scope="col">Example (6 = 110, 3 = 011)</th></tr></thead><tbody><tr><th scope="row"><code>&amp;</code></th><td data-l="Meaning">and: on where both are on</td><td data-l="Example (6 = 110, 3 = 011)">6 &amp; 3 = 2 (010)</td></tr><tr><th scope="row"><code>|</code></th><td data-l="Meaning">or: on where one is on</td><td data-l="Example (6 = 110, 3 = 011)">6 | 3 = 7 (111)</td></tr><tr><th scope="row"><code>^</code></th><td data-l="Meaning">xor: on where they differ</td><td data-l="Example (6 = 110, 3 = 011)">6 ^ 3 = 5 (101)</td></tr><tr><th scope="row"><code>&lt;&lt;</code></th><td data-l="Meaning">move left: times 2</td><td data-l="Example (6 = 110, 3 = 011)">3 &lt;&lt; 1 = 6</td></tr><tr><th scope="row"><code>&gt;&gt;</code></th><td data-l="Meaning">move right: half, rounded down</td><td data-l="Example (6 = 110, 3 = 011)">6 &gt;&gt; 1 = 3</td></tr></tbody></table></div><h2 id="four-tricks">Four tricks</h2><div class="box" data-run><div class="lbl"><span>Four small tricks</span></div><pre class="java" tabindex="0"><span class="k">void</span> main() {
+  <span class="k">int</span> n = 12;                                  <span class="c">// 1100</span>
+  System.out.println((n &amp; 1) == 0);            <span class="c">// even?</span>
+  System.out.println(n &amp; (n - 1));             <span class="c">// take away the lowest 1: 1000</span>
+  System.out.println((n &amp; (1 &lt;&lt; 2)) != 0);     <span class="c">// is switch 2 on?</span>
+  System.out.println(5 ^ 9 ^ 5);               <span class="c">// equal ones cancel out</span>
+}</pre><pre class="js" tabindex="0"><span class="k">const</span> n = 12;                                  <span class="c">// 1100</span>
+console.log((n &amp; 1) === 0);                    <span class="c">// even?</span>
+console.log(n &amp; (n - 1));                      <span class="c">// take away the lowest 1: 1000</span>
+console.log((n &amp; (1 &lt;&lt; 2)) !== 0);             <span class="c">// is switch 2 on?</span>
+console.log(5 ^ 9 ^ 5);                        <span class="c">// equal ones cancel out</span></pre><div class="out"><div class="o">true
+8
+true
+9</div></div></div><div class="note tip"><strong>Remember</strong><p>The most useful one is <strong>xor</strong>: <code>x ^ x = 0</code> and <code>x ^ 0 = x</code>. The order doesn’t matter. Everything that comes in pairs disappears.</p></div><p>A number as a <strong>set</strong>: switch i is on if thing i is in it. So all subsets of n things are simply the numbers from 0 to 2ⁿ - 1.</p><h2 id="when-numbers-get-too-big">When numbers get too big</h2><div class="box" data-run><div class="lbl"><span>Too big for an int</span></div><pre class="java" tabindex="0"><span class="k">void</span> main() {
+  <span class="k">int</span> big = Integer.MAX_VALUE;
+  System.out.println(big + 1);                 <span class="c">// wraps round to the smallest</span>
+  System.out.println(big + 1L);                <span class="c">// long has room</span>
+}</pre><pre class="js" tabindex="0"><span class="k">const</span> big = 2147483647;
+console.log((big + 1) | 0);                    <span class="c">// bit signs work with 32 bits and wrap round</span>
+console.log(big + 1);                          <span class="c">// a normal number has room, up to 2 ** 53</span></pre><div class="out"><div class="o">-2147483648
+2147483648</div></div></div><div class="note warn"><strong>Watch out</strong><p>In JavaScript all numbers are doubles: whole numbers are exact up to 2⁵³. For more there is <code>BigInt</code>. But bit signs always cut to 32 bits.</p></div><h2 id="numbers-that-come-up-often">Numbers that come up often</h2><ul><li><strong>Greatest common divisor</strong> (Euclid): <code>gcd(a, b) = gcd(b, a % b)</code> until b is 0. O(log n).</li><li><strong>Is it prime?</strong> Try divisors up to the root of n. If no divisor is there, there is none above it either.</li><li><strong>All primes up to n:</strong> the sieve. Cross out all multiples of 2, 3, 5, … What is left is prime.</li><li><strong>Fast power:</strong> x¹⁰ = (x⁵)². Halve the exponent each time: O(log n).</li></ul><section class="demo" data-demo="sieve"></section><div class="task" id="t-single"><p class="tq"><b>The lonely number <i class="lv easy">Easy</i></b></p><p>Every number appears twice, only one appears once. Find it with O(1) extra space.</p><ul class="exs"><li><code>lonely([2, 2, 1])</code> gives <code>1</code></li><li><code>lonely([4, 1, 2, 1, 2])</code> gives <code>4</code></li></ul><noscript><pre><span class="k">int</span> lonely(<span class="k">int</span>[] nums) {
+  <span class="k">int</span> x = 0;
+  <span class="k">for</span> (<span class="k">int</span> n : nums) x ^= n;
+  <span class="k">return</span> x;
+}</pre></noscript><script type="application/json">{"id":"t-single","title":"The lonely number","level":"easy","hints":["Which operation makes equal numbers disappear?","xor all numbers together."],"tests":[[[[2,2,1]],1],[[[4,1,2,1,2]],4],[[[7]],7],[[[-3,5,5]],-3]],"sol":"int lonely(int[] nums) {\n  int x = 0;\n  for (int n : nums) x ^= n;\n  return x;\n}","js":"function lonely(nums) {\n  return nums.reduce((x, n) => x ^ n, 0);\n}","fn":"int lonely(int[] nums)","after":"O(n) time, O(1) space."}</script></div><div class="task" id="t-ones"><p class="tq"><b>Count the ones <i class="lv easy">Easy</i></b></p><p>How many ones does the number have in binary? n is 0 or more.</p><ul class="exs"><li><code>ones(11)</code> gives <code>3</code></li><li><code>ones(128)</code> gives <code>1</code></li></ul><noscript><pre><span class="k">int</span> ones(<span class="k">int</span> n) {
+  <span class="k">int</span> count = 0;
+  <span class="k">while</span> (n != 0) { n &amp;= n - 1; count++; }
+  <span class="k">return</span> count;
+}</pre></noscript><script type="application/json">{"id":"t-ones","title":"Count the ones","level":"easy","hints":["n & 1 is the last switch. n >> 1 moves on.","Faster: n & (n - 1) takes away one 1 each time. How often until it is 0?"],"tests":[[[11],3],[[128],1],[[0],0],[[2147483647],31]],"sol":"int ones(int n) {\n  int count = 0;\n  while (n != 0) { n &= n - 1; count++; }\n  return count;\n}","js":"function ones(n) {\n  let count = 0;\n  while (n) { n &= n - 1; count++; }\n  return count;\n}","fn":"int ones(int n)","after":"O(number of ones)."}</script></div><div class="task" id="t-primes"><p class="tq"><b>How many primes? <i class="lv medium">Medium</i></b></p><p>How many prime numbers are smaller than n?</p><ul class="exs"><li><code>primes(10)</code> gives <code>4</code></li><li><code>primes(0)</code> gives <code>0</code></li></ul><noscript><pre><span class="k">int</span> primes(<span class="k">int</span> n) {
+  <span class="k">boolean</span>[] out = <span class="k">new</span> <span class="k">boolean</span>[Math.max(n, 2)];
+  <span class="k">int</span> count = 0;
+  <span class="k">for</span> (<span class="k">int</span> p = 2; p &lt; n; p++) {
+    <span class="k">if</span> (out[p]) <span class="k">continue</span>;
+    count++;
+    <span class="k">for</span> (<span class="k">long</span> k = (<span class="k">long</span>) p * p; k &lt; n; k += p) out[(<span class="k">int</span>) k] = <span class="k">true</span>;
+  }
+  <span class="k">return</span> count;
+}</pre></noscript><script type="application/json">{"id":"t-primes","title":"How many primes?","level":"medium","hints":["Checking each number on its own is slow. Cross out multiples instead.","For p you can start crossing out at p · p. Smaller multiples are already gone."],"tests":[[[10],4],[[0],0],[[2],0],[[3],1],[[500],95]],"sol":"int primes(int n) {\n  boolean[] out = new boolean[Math.max(n, 2)];\n  int count = 0;\n  for (int p = 2; p \u003c n; p++) {\n    if (out[p]) continue;\n    count++;\n    for (long k = (long) p * p; k \u003c n; k += p) out[(int) k] = true;\n  }\n  return count;\n}","js":"function primes(n) {\n  const out = [];\n  let count = 0;\n  for (let p = 2; p \u003c n; p++) {\n    if (out[p]) continue;\n    count++;\n    for (let k = p * p; k \u003c n; k += p) out[k] = true;\n  }\n  return count;\n}","fn":"int primes(int n)","after":"The sieve of Eratosthenes: O(n log log n), nearly O(n)."}</script></div><div class="task" id="t-pow"><p class="tq"><b>Fast power <i class="lv medium">Medium</i></b></p><p>Calculate x to the power of n without a built-in function. n can be negative. Aim for O(log n).</p><ul class="exs"><li><code>power(2, 10)</code> gives <code>1024</code></li><li><code>power(2, -2)</code> gives <code>0.25</code></li></ul><noscript><pre><span class="k">double</span> power(<span class="k">double</span> x, <span class="k">int</span> n) {
+  <span class="k">long</span> k = n;
+  <span class="k">if</span> (k &lt; 0) { x = 1 / x; k = -k; }
+  <span class="k">double</span> out = 1;
+  <span class="k">while</span> (k &gt; 0) {
+    <span class="k">if</span> (k % 2 == 1) out *= x;
+    x *= x;
+    k /= 2;
+  }
+  <span class="k">return</span> out;
+}</pre></noscript><script type="application/json">{"id":"t-pow","title":"Fast power","level":"medium","hints":["x to the power of 10 is (x to the power of 5) squared.","If n is odd, multiply once more by x.","Negative n: calculate with 1 / x. In Java use long, because -n of the smallest int doesn’t fit."],"tests":[[[2,10],1024],[[2,-2],0.25],[[3,0],1],[[1.5,3],3.375],[[1,2147483647],1]],"sol":"double power(double x, int n) {\n  long k = n;\n  if (k \u003c 0) { x = 1 / x; k = -k; }\n  double out = 1;\n  while (k > 0) {\n    if (k % 2 == 1) out *= x;\n    x *= x;\n    k /= 2;\n  }\n  return out;\n}","js":"function power(x, n) {\n  if (n \u003c 0) { x = 1 / x; n = -n; }\n  let out = 1;\n  while (n > 0) {\n    if (n % 2 === 1) out *= x;\n    x *= x;\n    n = Math.floor(n / 2);\n  }\n  return out;\n}","fn":"double power(double x, int n)","after":"O(log n) multiplications: about 31 for the biggest int."}</script></div><div class="quiz" data-quiz="what-does-n-n-1-0-tell-you-if-n-is-bigger-than-0"><p class="qz">What does n &amp; (n - 1) == 0 tell you, if n is bigger than 0?</p><div class="opts"><button type="button" data-ok="0" data-why="6 is even, but 6 &amp;amp; 5 is 4.">n is even</button><button type="button" data-ok="1" data-why="Right. It has a single 1, and that one was just taken away.">n is a power of two</button><button type="button" data-ok="0" data-why="We said n is bigger than 0.">n is 0</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do you check whether a number is a power of two?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>n &gt; 0 and n &amp; (n - 1) equals 0. Powers of two have a single 1 in binary.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you find the one number that has no partner?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>xor all of them. Equal numbers cancel out, the rest is the answer. O(n) time and O(1) space.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between &gt;&gt; and &gt;&gt;&gt;?</span></summary><div class="ans"><p>Both move right. &gt;&gt; keeps the sign: -8 &gt;&gt; 1 is -4. &gt;&gt;&gt; fills with zeros, so a negative number becomes a big positive one.</p></div></details>
+<details class="qa "><summary><span class="qt">What happens on overflow in Java?</span></summary><div class="ans"><p>An int wraps round silently: the biggest plus one is the smallest. There is no error. Math.addExact throws an exception, and long gives more room.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you check for a prime number?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>I test divisors up to the square root. If n = a · b, one of them is not above the root. That is O(√n). For many numbers I build a sieve.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you swap two numbers without a third variable?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>With xor: a ^= b, b ^= a, a ^= b. It is a nice puzzle. In real code I use a third variable, because it is easier to read.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="bits">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="grid.html"><small>Previous</small>DP with tables</a><a rel="next" href="which.html"><small>Next</small>Which pattern fits?</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="coding-field-guide"></script>
+<script src="judge.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

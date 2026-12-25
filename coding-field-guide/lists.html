@@ -1,0 +1,135 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked list problems: reverse, cycle, merge · Coding Problems Field Guide</title>
+<meta name="description" content="What a linked list is, and the moves that solve most list problems: dummy head, reverse, fast and slow.">
+<meta property="og:title" content="Linked list problems: reverse, cycle, merge · Coding Problems Field Guide">
+<meta property="og:description" content="What a linked list is, and the moves that solve most list problems: dummy head, reverse, fast and slow.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/coding-field-guide/lists">
+<meta property="og:image" content="https://yashgandhi.app/coding-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coding Problems Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/coding-field-guide/lists">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Linked list problems: reverse, cycle, merge · Coding Problems Field Guide","description":"What a linked list is, and the moves that solve most list problems: dummy head, reverse, fast and slow.","url":"https://yashgandhi.app/coding-field-guide/lists","image":"https://yashgandhi.app/coding-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Coding Problems Field Guide","item":"https://yashgandhi.app/coding-field-guide/"},{"@type":"ListItem","position":3,"name":"Linked lists","item":"https://yashgandhi.app/coding-field-guide/lists"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%235b3fb0%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDSA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="lists">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Coding Problems Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Before you start</p><a href="method.html" data-ch="method"><span class="n">1</span><span>How to solve a problem</span></a><a href="bigo.html" data-ch="bigo"><span class="n">2</span><span>How fast is it?</span></a><p class="part">Rows and lookups</p><a href="arrays.html" data-ch="arrays"><span class="n">3</span><span>Arrays and strings</span></a><a href="hash.html" data-ch="hash"><span class="n">4</span><span>Hash maps</span></a><a href="pointers.html" data-ch="pointers"><span class="n">5</span><span>Two pointers</span></a><a href="window.html" data-ch="window"><span class="n">6</span><span>Sliding window</span></a><a href="binary.html" data-ch="binary"><span class="n">7</span><span>Binary search</span></a><a href="sorting.html" data-ch="sorting"><span class="n">8</span><span>Sorting and intervals</span></a><p class="part">Chains and trees</p><a href="stack.html" data-ch="stack"><span class="n">9</span><span>Stacks and queues</span></a><a href="lists.html" aria-current="page" data-ch="lists"><span class="n">10</span><span>Linked lists</span></a><a href="trees.html" data-ch="trees"><span class="n">11</span><span>Trees</span></a><a href="bst.html" data-ch="bst"><span class="n">12</span><span>Search trees</span></a><a href="heap.html" data-ch="heap"><span class="n">13</span><span>Heaps</span></a><a href="trie.html" data-ch="trie"><span class="n">14</span><span>Tries</span></a><p class="part">Exploring</p><a href="backtrack.html" data-ch="backtrack"><span class="n">15</span><span>Backtracking</span></a><a href="graphs.html" data-ch="graphs"><span class="n">16</span><span>Graphs</span></a><a href="paths.html" data-ch="paths"><span class="n">17</span><span>Orders, ways, groups</span></a><p class="part">Clever choices</p><a href="greedy.html" data-ch="greedy"><span class="n">18</span><span>Greedy</span></a><a href="dp.html" data-ch="dp"><span class="n">19</span><span>Dynamic programming</span></a><a href="grid.html" data-ch="grid"><span class="n">20</span><span>DP with tables</span></a><a href="bits.html" data-ch="bits"><span class="n">21</span><span>Bits and numbers</span></a><p class="part">Get ready</p><a href="which.html" data-ch="which"><span class="n">22</span><span>Which pattern fits?</span></a><a href="design.html" data-ch="design"><span class="n">23</span><span>Build your own structure</span></a><a href="mock.html" data-ch="mock"><span class="n">24</span><span>Mixed problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 10 of 24</p>
+<h1>Linked lists</h1>
+<p class="lede">A treasure hunt from note to note.</p>
+<div class="langbar"><span>Show the code in</span></div>
+<p class="jump">On this page: <a href="#what-it-is">What it is</a> <a href="#move-1-turn-the-arrows">Move 1: turn the arrows</a> <a href="#move-2-fast-and-slow">Move 2: fast and slow</a> <a href="#move-3-a-dummy-in-front">Move 3: a dummy in front</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A treasure hunt: each note tells you where the next note is. You can’t jump to note 7. You have to follow the trail. But to put a new note in between, you only change one other note. That is a linked list.</p></div><h2 id="what-it-is">What it is</h2><p>Each <strong>node</strong> has a value and an arrow to the next node. The last one points to <code>null</code>. You only get the first one, the <strong>head</strong>.</p><div class="box" data-run><div class="lbl"><span>Make a list and walk along it</span></div><pre class="java" tabindex="0"><span class="k">void</span> main() {
+  ListNode head = <span class="k">new</span> ListNode(1, <span class="k">new</span> ListNode(2, <span class="k">new</span> ListNode(3)));
+  <span class="k">for</span> (ListNode n = head; n != <span class="k">null</span>; n = n.next) System.out.println(n.val);
+}</pre><pre class="js" tabindex="0"><span class="k">const</span> head = <span class="k">new</span> ListNode(1, <span class="k">new</span> ListNode(2, <span class="k">new</span> ListNode(3)));
+<span class="k">for</span> (<span class="k">let</span> n = head; n; n = n.next) console.log(n.val);</pre><div class="out"><div class="o">1
+2
+3</div></div></div><p><code>ListNode</code> with <code>val</code> and <code>next</code> is already there in all boxes of this page.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Array</th><th scope="col">Linked list</th></tr></thead><tbody><tr><th scope="row">place i</th><td data-l="Array">O(1)</td><td data-l="Linked list">O(n)</td></tr><tr><th scope="row">add at the front</th><td data-l="Array">O(n)</td><td data-l="Linked list">O(1)</td></tr><tr><th scope="row">add after a node you hold</th><td data-l="Array">O(n)</td><td data-l="Linked list">O(1)</td></tr><tr><th scope="row">memory</th><td data-l="Array">tight, fast to read</td><td data-l="Linked list">extra arrow for each element</td></tr></tbody></table></div><p>In daily work you rarely need one. In interviews they come up often, because they show whether you can keep track of pointers.</p><h2 id="move-1-turn-the-arrows">Move 1: turn the arrows</h2><section class="demo" data-demo="reverse"></section><div class="note tip"><strong>Remember</strong><p>Save the next node <strong>before</strong> you turn the arrow. Else the rest of the list is gone.</p></div><h2 id="move-2-fast-and-slow">Move 2: fast and slow</h2><p>One runner takes one step, the other two. When the fast one is at the end, the slow one is in the middle. And if there is a <strong>circle</strong>, the fast one catches the slow one, like on a running track.</p><section class="demo" data-demo="hare"></section><h2 id="move-3-a-dummy-in-front">Move 3: a dummy in front</h2><p>Often the first node is a special case: what if exactly this one has to go? Put a <strong>dummy node</strong> in front of the head. Then every real node has one before it. At the end return <code>dummy.next</code>.</p><div class="box" data-run><div class="lbl"><span>Remove all 7s</span></div><pre class="java" tabindex="0">ListNode remove(ListNode head, <span class="k">int</span> x) {
+  ListNode dummy = <span class="k">new</span> ListNode(0, head), n = dummy;
+  <span class="k">while</span> (n.next != <span class="k">null</span>) {
+    <span class="k">if</span> (n.next.val == x) n.next = n.next.next;   <span class="c">// jump over it</span>
+    <span class="k">else</span> n = n.next;
+  }
+  <span class="k">return</span> dummy.next;
+}
+<span class="k">void</span> main() {
+  ListNode list = <span class="k">new</span> ListNode(7, <span class="k">new</span> ListNode(1, <span class="k">new</span> ListNode(7, <span class="k">new</span> ListNode(2))));
+  <span class="k">for</span> (ListNode n = remove(list, 7); n != <span class="k">null</span>; n = n.next) System.out.println(n.val);
+}</pre><pre class="js" tabindex="0"><span class="k">function</span> remove(head, x) {
+  <span class="k">const</span> dummy = <span class="k">new</span> ListNode(0, head);
+  <span class="k">let</span> n = dummy;
+  <span class="k">while</span> (n.next) {
+    <span class="k">if</span> (n.next.val === x) n.next = n.next.next;  <span class="c">// jump over it</span>
+    <span class="k">else</span> n = n.next;
+  }
+  <span class="k">return</span> dummy.next;
+}
+<span class="k">const</span> list = <span class="k">new</span> ListNode(7, <span class="k">new</span> ListNode(1, <span class="k">new</span> ListNode(7, <span class="k">new</span> ListNode(2))));
+<span class="k">for</span> (<span class="k">let</span> n = remove(list, 7); n; n = n.next) console.log(n.val);</pre><div class="out"><div class="o">1
+2</div></div></div><div class="task" id="t-revlist"><p class="tq"><b>Reverse a list <i class="lv easy">Easy</i></b></p><p>Turn the list round and return the new head. In the examples a list is written as an array.</p><ul class="exs"><li><code>reverse([1, 2, 3, 4, 5])</code> gives <code>[5, 4, 3, 2, 1]</code></li><li><code>reverse([1, 2])</code> gives <code>[2, 1]</code></li></ul><noscript><pre>ListNode reverse(ListNode head) {
+  ListNode before = <span class="k">null</span>, now = head;
+  <span class="k">while</span> (now != <span class="k">null</span>) {
+    ListNode next = now.next;
+    now.next = before;
+    before = now;
+    now = next;
+  }
+  <span class="k">return</span> before;
+}</pre></noscript><script type="application/json">{"id":"t-revlist","title":"Reverse a list","level":"easy","hints":["You need three things: the node before, the current node, and the next one.","Save next, turn the arrow, then move both one step on."],"tests":[[[[1,2,3,4,5]],[5,4,3,2,1]],[[[1,2]],[2,1]],[[[]],[]],[[[9]],[9]]],"sol":"ListNode reverse(ListNode head) {\n  ListNode before = null, now = head;\n  while (now != null) {\n    ListNode next = now.next;\n    now.next = before;\n    before = now;\n    now = next;\n  }\n  return before;\n}","js":"function reverse(head) {\n  let before = null, now = head;\n  while (now) {\n    const next = now.next;\n    now.next = before;\n    before = now;\n    now = next;\n  }\n  return before;\n}","fn":"ListNode reverse(ListNode head)","after":"O(n) time, O(1) space. With recursion it is short too, but needs O(n) stack."}</script></div><div class="task" id="t-circle"><p class="tq"><b>Is there a circle? <i class="lv easy">Easy</i></b></p><p>Does following the arrows lead in a circle? Use O(1) extra space.</p><ul class="exs"><li><code>hasCircle([3, 2, 0, -4] (the last one points to place 1))</code> gives <code>true</code></li><li><code>hasCircle([1, 2] (no circle))</code> gives <code>false</code></li></ul><noscript><pre><span class="k">boolean</span> hasCircle(ListNode head) {
+  ListNode slow = head, fast = head;
+  <span class="k">while</span> (fast != <span class="k">null</span> &amp;&amp; fast.next != <span class="k">null</span>) {
+    slow = slow.next;
+    fast = fast.next.next;
+    <span class="k">if</span> (slow == fast) <span class="k">return</span> <span class="k">true</span>;
+  }
+  <span class="k">return</span> <span class="k">false</span>;
+}</pre></noscript><script type="application/json">{"id":"t-circle","title":"Is there a circle?","level":"easy","hints":["A set with all visited nodes works, but needs O(n) space.","Two runners, one twice as fast. What happens on a round track?"],"tests":[[[{"list":[3,2,0,-4],"back":1}],true],[[{"list":[1,2],"back":-1}],false],[[{"list":[1],"back":0}],true],[[{"list":[],"back":-1}],false],[[{"list":[1,2,3,4,5],"back":-1}],false]],"sol":"boolean hasCircle(ListNode head) {\n  ListNode slow = head, fast = head;\n  while (fast != null && fast.next != null) {\n    slow = slow.next;\n    fast = fast.next.next;\n    if (slow == fast) return true;\n  }\n  return false;\n}","js":"function hasCircle(head) {\n  let slow = head, fast = head;\n  while (fast && fast.next) {\n    slow = slow.next;\n    fast = fast.next.next;\n    if (slow === fast) return true;\n  }\n  return false;\n}","fn":"boolean hasCircle(Loop head)","after":"Floyd’s algorithm. O(n) time, O(1) space. In a circle the distance shrinks by one with each step, so they must meet."}</script></div><div class="task" id="t-mergelists"><p class="tq"><b>Merge two sorted lists <i class="lv easy">Easy</i></b></p><p>Both lists are sorted. Zip them into one sorted list.</p><ul class="exs"><li><code>merge([1, 2, 4], [1, 3, 4])</code> gives <code>[1, 1, 2, 3, 4, 4]</code></li><li><code>merge([], [])</code> gives <code>[]</code></li></ul><noscript><pre>ListNode merge(ListNode a, ListNode b) {
+  ListNode dummy = <span class="k">new</span> ListNode(0), end = dummy;
+  <span class="k">while</span> (a != <span class="k">null</span> &amp;&amp; b != <span class="k">null</span>) {
+    <span class="k">if</span> (a.val &lt;= b.val) { end.next = a; a = a.next; }
+    <span class="k">else</span> { end.next = b; b = b.next; }
+    end = end.next;
+  }
+  end.next = a != <span class="k">null</span> ? a : b;
+  <span class="k">return</span> dummy.next;
+}</pre></noscript><script type="application/json">{"id":"t-mergelists","title":"Merge two sorted lists","level":"easy","hints":["A dummy node in front saves you from asking “is this the first one?”","Always hang the smaller one at the end. If one list is empty, hang on the rest of the other."],"tests":[[[[1,2,4],[1,3,4]],[1,1,2,3,4,4]],[[[],[]],[]],[[[],[0]],[0]],[[[5],[1,2,4]],[1,2,4,5]]],"sol":"ListNode merge(ListNode a, ListNode b) {\n  ListNode dummy = new ListNode(0), end = dummy;\n  while (a != null && b != null) {\n    if (a.val \u003c= b.val) { end.next = a; a = a.next; }\n    else { end.next = b; b = b.next; }\n    end = end.next;\n  }\n  end.next = a != null ? a : b;\n  return dummy.next;\n}","js":"function merge(a, b) {\n  const dummy = new ListNode(0);\n  let end = dummy;\n  while (a && b) {\n    if (a.val \u003c= b.val) { end.next = a; a = a.next; }\n    else { end.next = b; b = b.next; }\n    end = end.next;\n  }\n  end.next = a || b;\n  return dummy.next;\n}","fn":"ListNode merge(ListNode a, ListNode b)","after":"O(n + m) time, O(1) space: only arrows change."}</script></div><div class="task" id="t-nthend"><p class="tq"><b>Remove the n-th from the end <i class="lv medium">Medium</i></b></p><p>Remove the n-th node counted from the end, in a single walk. n is always valid.</p><ul class="exs"><li><code>remove([1, 2, 3, 4, 5], 2)</code> gives <code>[1, 2, 3, 5]</code></li><li><code>remove([1], 1)</code> gives <code>[]</code></li></ul><noscript><pre>ListNode remove(ListNode head, <span class="k">int</span> n) {
+  ListNode dummy = <span class="k">new</span> ListNode(0, head), front = dummy, back = dummy;
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++) front = front.next;
+  <span class="k">while</span> (front.next != <span class="k">null</span>) { front = front.next; back = back.next; }
+  back.next = back.next.next;
+  <span class="k">return</span> dummy.next;
+}</pre></noscript><script type="application/json">{"id":"t-nthend","title":"Remove the n-th from the end","level":"medium","hints":["Two pointers with a distance of n. When the front one is at the end, where is the back one?","You need the node before the one to remove. Start with a dummy."],"tests":[[[[1,2,3,4,5],2],[1,2,3,5]],[[[1],1],[]],[[[1,2],1],[1]],[[[1,2],2],[2]]],"sol":"ListNode remove(ListNode head, int n) {\n  ListNode dummy = new ListNode(0, head), front = dummy, back = dummy;\n  for (int i = 0; i \u003c n; i++) front = front.next;\n  while (front.next != null) { front = front.next; back = back.next; }\n  back.next = back.next.next;\n  return dummy.next;\n}","js":"function remove(head, n) {\n  const dummy = new ListNode(0, head);\n  let front = dummy, back = dummy;\n  for (let i = 0; i \u003c n; i++) front = front.next;\n  while (front.next) { front = front.next; back = back.next; }\n  back.next = back.next.next;\n  return dummy.next;\n}","fn":"ListNode remove(ListNode head, int n)","after":"O(n) time, one walk, O(1) space."}</script></div><div class="task" id="t-reorder"><p class="tq"><b>From outside to inside <i class="lv medium">Medium</i></b></p><p>Change the list 1, 2, 3, 4, 5 into 1, 5, 2, 4, 3: first, last, second, last but one, and so on. Change the arrows, not the values.</p><ul class="exs"><li><code>reorder([1, 2, 3, 4])</code> gives <code>[1, 4, 2, 3]</code></li><li><code>reorder([1, 2, 3, 4, 5])</code> gives <code>[1, 5, 2, 4, 3]</code></li></ul><noscript><pre><span class="k">void</span> reorder(ListNode head) {
+  ListNode slow = head, fast = head;
+  <span class="k">while</span> (fast.next != <span class="k">null</span> &amp;&amp; fast.next.next != <span class="k">null</span>) { slow = slow.next; fast = fast.next.next; }
+  ListNode now = slow.next, back = <span class="k">null</span>;
+  slow.next = <span class="k">null</span>;                                   <span class="c">// cut</span>
+  <span class="k">while</span> (now != <span class="k">null</span>) { ListNode next = now.next; now.next = back; back = now; now = next; }
+  ListNode front = head;
+  <span class="k">while</span> (back != <span class="k">null</span>) {
+    ListNode f = front.next, b = back.next;
+    front.next = back;
+    back.next = f;
+    front = f;
+    back = b;
+  }
+}</pre></noscript><script type="application/json">{"id":"t-reorder","title":"From outside to inside","level":"medium","hints":["You already know all three moves for this.","Find the middle, reverse the second half, then zip both halves together.","Don’t forget to cut the list in the middle."],"tests":[[[[1,2,3,4]],[1,4,2,3]],[[[1,2,3,4,5]],[1,5,2,4,3]],[[[1]],[1]],[[[1,2]],[1,2]]],"sol":"void reorder(ListNode head) {\n  ListNode slow = head, fast = head;\n  while (fast.next != null && fast.next.next != null) { slow = slow.next; fast = fast.next.next; }\n  ListNode now = slow.next, back = null;\n  slow.next = null;                                   // cut\n  while (now != null) { ListNode next = now.next; now.next = back; back = now; now = next; }\n  ListNode front = head;\n  while (back != null) {\n    ListNode f = front.next, b = back.next;\n    front.next = back;\n    back.next = f;\n    front = f;\n    back = b;\n  }\n}","js":"function reorder(head) {\n  let slow = head, fast = head;\n  while (fast.next && fast.next.next) { slow = slow.next; fast = fast.next.next; }\n  let now = slow.next, back = null;\n  slow.next = null;                                   // cut\n  while (now) { const next = now.next; now.next = back; back = now; now = next; }\n  let front = head;\n  while (back) {\n    const f = front.next, b = back.next;\n    front.next = back;\n    back.next = f;\n    front = f;\n    back = b;\n  }\n}","fn":"void reorder(ListNode head)","after":"O(n) time, O(1) space. Middle, reverse and merge in one problem: that is why it is popular."}</script></div><div class="quiz" data-quiz="you-turn-the-arrow-of-a-node-to-the-one-before-it-what-must-you-do-first"><p class="qz">You turn the arrow of a node to the one before it. What must you do first?</p><div class="opts"><button type="button" data-ok="0" data-why="Then you lose the way to the rest of the list.">Nothing</button><button type="button" data-ok="1" data-why="Right. The arrow was the only way there.">Save the next node in a variable</button><button type="button" data-ok="0" data-why="That costs memory and isn’t needed.">Copy the whole list</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do you find a circle in a linked list?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>With two pointers: slow takes one step, fast takes two. If fast reaches the end, there is no circle. If they meet, there is one. O(n) time and O(1) space. A set of visited nodes is easier but needs O(n) space.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you reverse a linked list?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>I walk along it with “before” and “now”. In each step I save the next node, turn the arrow of now to before, and move both on. At the end before is the new head.</p></div></details>
+<details class="qa often"><summary><span class="qt">When is a linked list better than an array?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>If I often add or remove at the front or at a node that I already hold. For example in an LRU cache: a hash map finds the node, and the double linked list moves it in O(1). For most other things arrays are faster.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you find the middle in one walk?</span></summary><div class="ans"><p>Fast and slow. When the fast pointer is at the end, the slow one stands in the middle.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a dummy node for?</span></summary><div class="ans"><p>It stands before the head, so that removing or adding the first node is no special case. At the end I return dummy.next.</p></div></details>
+<details class="qa next"><summary><span class="qt">Where does the circle start?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>After both have met, I put one pointer back to the head. Then both take single steps. They meet exactly at the start of the circle, because the way from the head is as long as the rest of the circle, plus maybe full rounds.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is a double linked list?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Each node also knows the one before it. So you can remove a node in O(1) if you hold it, and walk in both directions. It costs one more pointer for each node.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="lists">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="stack.html"><small>Previous</small>Stacks and queues</a><a rel="next" href="trees.html"><small>Next</small>Trees</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="coding-field-guide"></script>
+<script src="judge.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

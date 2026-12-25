@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sliding window pattern · Coding Problems Field Guide</title>
+<meta name="description" content="Fixed and growing windows, one template, and the classic problems.">
+<meta property="og:title" content="Sliding window pattern · Coding Problems Field Guide">
+<meta property="og:description" content="Fixed and growing windows, one template, and the classic problems.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/coding-field-guide/window">
+<meta property="og:image" content="https://yashgandhi.app/coding-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coding Problems Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/coding-field-guide/window">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Sliding window pattern · Coding Problems Field Guide","description":"Fixed and growing windows, one template, and the classic problems.","url":"https://yashgandhi.app/coding-field-guide/window","image":"https://yashgandhi.app/coding-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Coding Problems Field Guide","item":"https://yashgandhi.app/coding-field-guide/"},{"@type":"ListItem","position":3,"name":"Sliding window","item":"https://yashgandhi.app/coding-field-guide/window"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%235b3fb0%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDSA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="window">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Coding Problems Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Before you start</p><a href="method.html" data-ch="method"><span class="n">1</span><span>How to solve a problem</span></a><a href="bigo.html" data-ch="bigo"><span class="n">2</span><span>How fast is it?</span></a><p class="part">Rows and lookups</p><a href="arrays.html" data-ch="arrays"><span class="n">3</span><span>Arrays and strings</span></a><a href="hash.html" data-ch="hash"><span class="n">4</span><span>Hash maps</span></a><a href="pointers.html" data-ch="pointers"><span class="n">5</span><span>Two pointers</span></a><a href="window.html" aria-current="page" data-ch="window"><span class="n">6</span><span>Sliding window</span></a><a href="binary.html" data-ch="binary"><span class="n">7</span><span>Binary search</span></a><a href="sorting.html" data-ch="sorting"><span class="n">8</span><span>Sorting and intervals</span></a><p class="part">Chains and trees</p><a href="stack.html" data-ch="stack"><span class="n">9</span><span>Stacks and queues</span></a><a href="lists.html" data-ch="lists"><span class="n">10</span><span>Linked lists</span></a><a href="trees.html" data-ch="trees"><span class="n">11</span><span>Trees</span></a><a href="bst.html" data-ch="bst"><span class="n">12</span><span>Search trees</span></a><a href="heap.html" data-ch="heap"><span class="n">13</span><span>Heaps</span></a><a href="trie.html" data-ch="trie"><span class="n">14</span><span>Tries</span></a><p class="part">Exploring</p><a href="backtrack.html" data-ch="backtrack"><span class="n">15</span><span>Backtracking</span></a><a href="graphs.html" data-ch="graphs"><span class="n">16</span><span>Graphs</span></a><a href="paths.html" data-ch="paths"><span class="n">17</span><span>Orders, ways, groups</span></a><p class="part">Clever choices</p><a href="greedy.html" data-ch="greedy"><span class="n">18</span><span>Greedy</span></a><a href="dp.html" data-ch="dp"><span class="n">19</span><span>Dynamic programming</span></a><a href="grid.html" data-ch="grid"><span class="n">20</span><span>DP with tables</span></a><a href="bits.html" data-ch="bits"><span class="n">21</span><span>Bits and numbers</span></a><p class="part">Get ready</p><a href="which.html" data-ch="which"><span class="n">22</span><span>Which pattern fits?</span></a><a href="design.html" data-ch="design"><span class="n">23</span><span>Build your own structure</span></a><a href="mock.html" data-ch="mock"><span class="n">24</span><span>Mixed problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 6 of 24</p>
+<h1>Sliding window</h1>
+<p class="lede">A frame that moves over the row.</p>
+<div class="langbar"><span>Show the code in</span></div>
+<p class="jump">On this page: <a href="#fixed-size">Fixed size</a> <a href="#a-window-that-breathes">A window that breathes</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You sit in a train and look out of the window. In front new trees come in, at the back others leave the picture. You don’t count all trees again each second. You add the new one and take off the one that left. That is a sliding window.</p></div><h2 id="fixed-size">Fixed size</h2><p>“What are the best three days in a row?” Adding up three numbers again for each place is double work. Between two neighbouring windows only two numbers change.</p><div class="box" data-run><div class="lbl"><span>Best three in a row</span></div><pre class="java" tabindex="0"><span class="k">void</span> main() {
+  <span class="k">int</span>[] sales = {2, 1, 5, 1, 3, 2};
+  <span class="k">int</span> k = 3, sum = 0, best = 0;
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; sales.length; i++) {
+    sum += sales[i];                       <span class="c">// comes in</span>
+    <span class="k">if</span> (i &gt;= k) sum -= sales[i - k];       <span class="c">// goes out</span>
+    <span class="k">if</span> (i &gt;= k - 1) best = Math.max(best, sum);
+  }
+  System.out.println(best);
+}</pre><pre class="js" tabindex="0"><span class="k">const</span> sales = [2, 1, 5, 1, 3, 2];
+<span class="k">const</span> k = 3;
+<span class="k">let</span> sum = 0, best = 0;
+<span class="k">for</span> (<span class="k">let</span> i = 0; i &lt; sales.length; i++) {
+  sum += sales[i];                       <span class="c">// comes in</span>
+  <span class="k">if</span> (i &gt;= k) sum -= sales[i - k];       <span class="c">// goes out</span>
+  <span class="k">if</span> (i &gt;= k - 1) best = Math.max(best, sum);
+}
+console.log(best);</pre><div class="out"><div class="o">9</div></div></div><h2 id="a-window-that-breathes">A window that breathes</h2><p>Often the size isn’t given: “the longest part without a repeated letter”. Then the window grows on the right as long as all is fine. If a rule is broken, it shrinks on the left until it is fine again.</p><section class="demo" data-demo="window"></section><p>Nearly all of these problems have the same shape:</p><div class="box"><div class="lbl"><span>The shape to remember</span></div><pre tabindex="0">left = 0
+<span class="k">for</span> right from 0 to the end:
+    take <span class="k">in</span> the element at right
+    <span class="k">while</span> the window breaks the rule:
+        <span class="k">let</span> go <span class="k">of</span> the element at left, left = left + 1
+    now the window is fine: is it the best so far?</pre></div><div class="note tip"><strong>Remember</strong><p>A <code>while</code> in a <code>for</code>, but still O(n): <code>left</code> only moves forward. Every element comes in once and goes out once.</p></div><div class="note warn"><strong>Watch out</strong><p>The window needs a rule that gets better when you shrink. With negative numbers “sum at least 7” doesn’t work like that. Then use <a href="hash.html">prefix sums with a map</a>.</p></div><div class="task" id="t-longest"><p class="tq"><b>Longest part without repeats <i class="lv medium">Medium</i></b></p><p>How long is the longest part of the text (neighbours) in which no letter appears twice?</p><ul class="exs"><li><code>longest(&quot;abcabcbb&quot;)</code> gives <code>3</code></li><li><code>longest(&quot;bbbbb&quot;)</code> gives <code>1</code></li></ul><noscript><pre><span class="k">int</span> longest(String s) {
+  Set&lt;Character&gt; <span class="k">in</span> = <span class="k">new</span> HashSet&lt;&gt;();
+  <span class="k">int</span> left = 0, best = 0;
+  <span class="k">for</span> (<span class="k">int</span> right = 0; right &lt; s.length(); right++) {
+    <span class="k">while</span> (<span class="k">in</span>.contains(s.charAt(right))) <span class="k">in</span>.remove(s.charAt(left++));
+    <span class="k">in</span>.add(s.charAt(right));
+    best = Math.max(best, right - left + 1);
+  }
+  <span class="k">return</span> best;
+}</pre></noscript><script type="application/json">{"id":"t-longest","title":"Longest part without repeats","level":"medium","hints":["Keep a set with the letters in the window.","If the new letter is already in the set, remove letters from the left until it is gone."],"tests":[[["abcabcbb"],3],[["bbbbb"],1],[["pwwkew"],3],[[""],0],[["abba"],2],[["dvdf"],3]],"sol":"int longest(String s) {\n  Set\u003cCharacter> in = new HashSet\u003c>();\n  int left = 0, best = 0;\n  for (int right = 0; right \u003c s.length(); right++) {\n    while (in.contains(s.charAt(right))) in.remove(s.charAt(left++));\n    in.add(s.charAt(right));\n    best = Math.max(best, right - left + 1);\n  }\n  return best;\n}","js":"function longest(s) {\n  const inside = new Set();\n  let left = 0, best = 0;\n  for (let right = 0; right \u003c s.length; right++) {\n    while (inside.has(s[right])) inside.delete(s[left++]);\n    inside.add(s[right]);\n    best = Math.max(best, right - left + 1);\n  }\n  return best;\n}","fn":"int longest(String s)","after":"O(n) time. The set holds at most the size of the alphabet."}</script></div><div class="task" id="t-shortsum"><p class="tq"><b>Shortest part with a big sum <i class="lv medium">Medium</i></b></p><p>All numbers are positive. Find the length of the shortest part (neighbours) with a sum of at least target. Return 0 if there is none.</p><ul class="exs"><li><code>shortest(7, [2, 3, 1, 2, 4, 3])</code> gives <code>2</code></li><li><code>shortest(4, [1, 4, 4])</code> gives <code>1</code></li></ul><noscript><pre><span class="k">int</span> shortest(<span class="k">int</span> target, <span class="k">int</span>[] nums) {
+  <span class="k">int</span> left = 0, sum = 0, best = Integer.MAX_VALUE;
+  <span class="k">for</span> (<span class="k">int</span> right = 0; right &lt; nums.length; right++) {
+    sum += nums[right];
+    <span class="k">while</span> (sum &gt;= target) {
+      best = Math.min(best, right - left + 1);
+      sum -= nums[left++];
+    }
+  }
+  <span class="k">return</span> best == Integer.MAX_VALUE ? 0 : best;
+}</pre></noscript><script type="application/json">{"id":"t-shortsum","title":"Shortest part with a big sum","level":"medium","hints":["Here the window shrinks while it is good enough, to get as short as possible.","Measure inside of the while loop."],"tests":[[[7,[2,3,1,2,4,3]],2],[[4,[1,4,4]],1],[[11,[1,1,1,1,1]],0],[[15,[5,1,3,5,10,7,4,9,2,8]],2],[[5,[]],0]],"sol":"int shortest(int target, int[] nums) {\n  int left = 0, sum = 0, best = Integer.MAX_VALUE;\n  for (int right = 0; right \u003c nums.length; right++) {\n    sum += nums[right];\n    while (sum >= target) {\n      best = Math.min(best, right - left + 1);\n      sum -= nums[left++];\n    }\n  }\n  return best == Integer.MAX_VALUE ? 0 : best;\n}","js":"function shortest(target, nums) {\n  let left = 0, sum = 0, best = Infinity;\n  for (let right = 0; right \u003c nums.length; right++) {\n    sum += nums[right];\n    while (sum >= target) {\n      best = Math.min(best, right - left + 1);\n      sum -= nums[left++];\n    }\n  }\n  return best === Infinity ? 0 : best;\n}","fn":"int shortest(int target, int[] nums)","after":"O(n) time, O(1) space. For “longest” you measure after shrinking, for “shortest” while shrinking."}</script></div><div class="task" id="t-permin"><p class="tq"><b>Is a shuffled word inside? <i class="lv medium">Medium</i></b></p><p>Does the text contain any order of the letters of the word, as neighbours? For example “eidbaooo” contains “ba”, a shuffled “ab”.</p><ul class="exs"><li><code>contains(&quot;ab&quot;, &quot;eidbaooo&quot;)</code> gives <code>true</code></li><li><code>contains(&quot;ab&quot;, &quot;eidboaoo&quot;)</code> gives <code>false</code></li></ul><noscript><pre><span class="k">boolean</span> contains(String word, String text) {
+  <span class="k">int</span> k = word.length();
+  <span class="k">int</span>[] need = <span class="k">new</span> <span class="k">int</span>[26], have = <span class="k">new</span> <span class="k">int</span>[26];
+  <span class="k">for</span> (<span class="k">char</span> c : word.toCharArray()) need[c - <span class="s">'a'</span>]++;
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; text.length(); i++) {
+    have[text.charAt(i) - <span class="s">'a'</span>]++;
+    <span class="k">if</span> (i &gt;= k) have[text.charAt(i - k) - <span class="s">'a'</span>]--;
+    <span class="k">if</span> (Arrays.equals(need, have)) <span class="k">return</span> <span class="k">true</span>;
+  }
+  <span class="k">return</span> <span class="k">false</span>;
+}</pre></noscript><script type="application/json">{"id":"t-permin","title":"Is a shuffled word inside?","level":"medium","hints":["The window has a fixed size: the length of the word.","Two texts are shuffles of each other if every letter appears equally often. Compare two arrays with 26 counters."],"tests":[[["ab","eidbaooo"],true],[["ab","eidboaoo"],false],[["abc","ab"],false],[["adc","dcda"],true],[["hello","ooolleoooleh"],false]],"sol":"boolean contains(String word, String text) {\n  int k = word.length();\n  int[] need = new int[26], have = new int[26];\n  for (char c : word.toCharArray()) need[c - 'a']++;\n  for (int i = 0; i \u003c text.length(); i++) {\n    have[text.charAt(i) - 'a']++;\n    if (i >= k) have[text.charAt(i - k) - 'a']--;\n    if (Arrays.equals(need, have)) return true;\n  }\n  return false;\n}","js":"function contains(word, text) {\n  const k = word.length, at = c => c.charCodeAt(0) - 97;\n  const need = Array(26).fill(0), have = Array(26).fill(0);\n  for (const c of word) need[at(c)]++;\n  for (let i = 0; i \u003c text.length; i++) {\n    have[at(text[i])]++;\n    if (i >= k) have[at(text[i - k])]--;\n    if (need.every((n, j) => n === have[j])) return true;\n  }\n  return false;\n}","fn":"boolean contains(String word, String text)","after":"O(n) time: per step at most 26 comparisons. O(1) space."}</script></div><div class="task" id="t-minwin"><p class="tq"><b>Smallest window with all letters <i class="lv hard">Hard</i></b></p><p>Find the shortest part of s that contains all letters of t, with repeats. Return an empty text if there is none. The answer is always unique.</p><ul class="exs"><li><code>smallest(&quot;ADOBECODEBANC&quot;, &quot;ABC&quot;)</code> gives <code>&quot;BANC&quot;</code></li><li><code>smallest(&quot;a&quot;, &quot;a&quot;)</code> gives <code>&quot;a&quot;</code></li></ul><noscript><pre>String smallest(String s, String t) {
+  <span class="k">int</span>[] need = <span class="k">new</span> <span class="k">int</span>[128];
+  <span class="k">for</span> (<span class="k">char</span> c : t.toCharArray()) need[c]++;
+  <span class="k">int</span> missing = t.length(), left = 0, start = 0, len = Integer.MAX_VALUE;
+  <span class="k">for</span> (<span class="k">int</span> right = 0; right &lt; s.length(); right++) {
+    <span class="k">if</span> (need[s.charAt(right)]-- &gt; 0) missing--;
+    <span class="k">while</span> (missing == 0) {
+      <span class="k">if</span> (right - left + 1 &lt; len) { start = left; len = right - left + 1; }
+      <span class="k">if</span> (++need[s.charAt(left++)] &gt; 0) missing++;
+    }
+  }
+  <span class="k">return</span> len == Integer.MAX_VALUE ? <span class="s">&quot;&quot;</span> : s.substring(start, start + len);
+}</pre></noscript><script type="application/json">{"id":"t-minwin","title":"Smallest window with all letters","level":"hard","hints":["Count what you still need. Take a letter in: need goes down. Let it go: need goes up.","Keep one more number: how many letters are still missing in total. If it is 0, the window is complete.","While it is complete, measure and shrink from the left."],"tests":[[["ADOBECODEBANC","ABC"],"BANC"],[["a","a"],"a"],[["a","aa"],""],[["aabbcc","abc"],"abbc"],[["xyyzyzyx","xyz"],"zyx"]],"sol":"String smallest(String s, String t) {\n  int[] need = new int[128];\n  for (char c : t.toCharArray()) need[c]++;\n  int missing = t.length(), left = 0, start = 0, len = Integer.MAX_VALUE;\n  for (int right = 0; right \u003c s.length(); right++) {\n    if (need[s.charAt(right)]-- > 0) missing--;\n    while (missing == 0) {\n      if (right - left + 1 \u003c len) { start = left; len = right - left + 1; }\n      if (++need[s.charAt(left++)] > 0) missing++;\n    }\n  }\n  return len == Integer.MAX_VALUE ? \"\" : s.substring(start, start + len);\n}","js":"function smallest(s, t) {\n  const need = {};\n  for (const c of t) need[c] = (need[c] || 0) + 1;\n  let missing = t.length, left = 0, best = '';\n  for (let right = 0; right \u003c s.length; right++) {\n    const c = s[right];\n    if ((need[c] || 0) > 0) missing--;\n    need[c] = (need[c] || 0) - 1;\n    while (missing === 0) {\n      if (!best || right - left + 1 \u003c best.length) best = s.slice(left, right + 1);\n      const gone = s[left++];\n      need[gone]++;\n      if (need[gone] > 0) missing++;\n    }\n  }\n  return best;\n}","fn":"String smallest(String s, String t)","after":"O(n) time. The number of missing letters saves you from comparing all counters each time."}</script></div><div class="quiz" data-quiz="which-problem-does-not-fit-a-sliding-window"><p class="qz">Which problem does NOT fit a sliding window?</p><div class="opts"><button type="button" data-ok="0" data-why="It fits: too many letters, shrink.">Longest part with at most two different letters</button><button type="button" data-ok="0" data-why="It fits: fixed size.">Best sum of five days in a row</button><button type="button" data-ok="1" data-why="Right. They don’t have to be neighbours. Use a map.">Two numbers anywhere in the list with sum 10</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is a sliding window?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A part of neighbours that moves over an array or text. I keep something about it up to date, for example the sum or letter counts, and only change it for the element that comes in and the one that goes out. That turns O(n · k) into O(n).</p></div></details>
+<details class="qa often"><summary><span class="qt">Why is a while loop inside of a for loop still O(n) here?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The left edge only moves forward, at most n times over the whole run. So both edges together make at most 2n steps.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you know that a problem needs a window?</span></summary><div class="ans"><p>Words such as “longest”, “shortest” or “number of” together with “subarray” or “substring”: neighbours in a row, plus a rule that gets easier when the part gets shorter.</p></div></details>
+<details class="qa next"><summary><span class="qt">Shortest part with sum at least k, but with negative numbers?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Then growing can make the sum smaller and the window no longer works. I would use prefix sums with a deque that keeps the totals in rising order. That is O(n) too, but harder.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you find the biggest number in every window of size k?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>With a deque of places whose values go down. The front is always the biggest. New values throw out all smaller ones from the back. O(n) in total.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="window">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="pointers.html"><small>Previous</small>Two pointers</a><a rel="next" href="binary.html"><small>Next</small>Binary search</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="coding-field-guide"></script>
+<script src="judge.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

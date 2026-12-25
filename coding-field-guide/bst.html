@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary search trees · Coding Problems Field Guide</title>
+<meta name="description" content="Search, insert and check a binary search tree, lowest common ancestor, and why balance matters.">
+<meta property="og:title" content="Binary search trees · Coding Problems Field Guide">
+<meta property="og:description" content="Search, insert and check a binary search tree, lowest common ancestor, and why balance matters.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/coding-field-guide/bst">
+<meta property="og:image" content="https://yashgandhi.app/coding-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coding Problems Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/coding-field-guide/bst">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Binary search trees · Coding Problems Field Guide","description":"Search, insert and check a binary search tree, lowest common ancestor, and why balance matters.","url":"https://yashgandhi.app/coding-field-guide/bst","image":"https://yashgandhi.app/coding-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Coding Problems Field Guide","item":"https://yashgandhi.app/coding-field-guide/"},{"@type":"ListItem","position":3,"name":"Search trees","item":"https://yashgandhi.app/coding-field-guide/bst"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%235b3fb0%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDSA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="bst">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Coding Problems Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Before you start</p><a href="method.html" data-ch="method"><span class="n">1</span><span>How to solve a problem</span></a><a href="bigo.html" data-ch="bigo"><span class="n">2</span><span>How fast is it?</span></a><p class="part">Rows and lookups</p><a href="arrays.html" data-ch="arrays"><span class="n">3</span><span>Arrays and strings</span></a><a href="hash.html" data-ch="hash"><span class="n">4</span><span>Hash maps</span></a><a href="pointers.html" data-ch="pointers"><span class="n">5</span><span>Two pointers</span></a><a href="window.html" data-ch="window"><span class="n">6</span><span>Sliding window</span></a><a href="binary.html" data-ch="binary"><span class="n">7</span><span>Binary search</span></a><a href="sorting.html" data-ch="sorting"><span class="n">8</span><span>Sorting and intervals</span></a><p class="part">Chains and trees</p><a href="stack.html" data-ch="stack"><span class="n">9</span><span>Stacks and queues</span></a><a href="lists.html" data-ch="lists"><span class="n">10</span><span>Linked lists</span></a><a href="trees.html" data-ch="trees"><span class="n">11</span><span>Trees</span></a><a href="bst.html" aria-current="page" data-ch="bst"><span class="n">12</span><span>Search trees</span></a><a href="heap.html" data-ch="heap"><span class="n">13</span><span>Heaps</span></a><a href="trie.html" data-ch="trie"><span class="n">14</span><span>Tries</span></a><p class="part">Exploring</p><a href="backtrack.html" data-ch="backtrack"><span class="n">15</span><span>Backtracking</span></a><a href="graphs.html" data-ch="graphs"><span class="n">16</span><span>Graphs</span></a><a href="paths.html" data-ch="paths"><span class="n">17</span><span>Orders, ways, groups</span></a><p class="part">Clever choices</p><a href="greedy.html" data-ch="greedy"><span class="n">18</span><span>Greedy</span></a><a href="dp.html" data-ch="dp"><span class="n">19</span><span>Dynamic programming</span></a><a href="grid.html" data-ch="grid"><span class="n">20</span><span>DP with tables</span></a><a href="bits.html" data-ch="bits"><span class="n">21</span><span>Bits and numbers</span></a><p class="part">Get ready</p><a href="which.html" data-ch="which"><span class="n">22</span><span>Which pattern fits?</span></a><a href="design.html" data-ch="design"><span class="n">23</span><span>Build your own structure</span></a><a href="mock.html" data-ch="mock"><span class="n">24</span><span>Mixed problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 12 of 24</p>
+<h1>Search trees</h1>
+<p class="lede">Smaller to the left, bigger to the right.</p>
+<div class="langbar"><span>Show the code in</span></div>
+<p class="jump">On this page: <a href="#the-rule">The rule</a> <a href="#inorder-is-sorted">Inorder is sorted</a> <a href="#sorted-map-in-java">Sorted map in Java</a> <a href="#delete-three-cases">Delete: three cases</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>The game “higher or lower”, but as a tree. At every fork stands a number. Smaller? Go left. Bigger? Go right. After each fork about half of the numbers are gone.</p></div><h2 id="the-rule">The rule</h2><p>In a <strong>binary search tree</strong> (BST), for every node: <strong>all</strong> values on the left are smaller, <strong>all</strong> on the right are bigger. Not only the direct children, but everything below.</p><section class="demo" data-demo="search"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Balanced tree</th><th scope="col">Tree that is a chain</th></tr></thead><tbody><tr><th scope="row">search, insert, delete</th><td data-l="Balanced tree">O(log n)</td><td data-l="Tree that is a chain">O(n)</td></tr><tr><th scope="row">all values sorted</th><td data-l="Balanced tree">O(n)</td><td data-l="Tree that is a chain">O(n)</td></tr></tbody></table></div><p>If you insert 1, 2, 3, 4, 5 in this order, each one goes to the right. The “tree” is a list, and all speed is gone.</p><div class="note tip"><strong>Remember</strong><p>Real libraries use trees that <strong>balance themselves</strong>. Java’s <code>TreeMap</code> is a red-black tree. Databases use B-trees, with hundreds of keys in each node. JavaScript has no sorted map built in.</p></div><h2 id="inorder-is-sorted">Inorder is sorted</h2><p>Left, me, right gives all values in order. So “the third smallest” is an inorder walk that stops after three.</p><div class="box" data-run><div class="lbl"><span>Build, then walk in order</span></div><pre class="java" tabindex="0">TreeNode insert(TreeNode n, <span class="k">int</span> x) {
+  <span class="k">if</span> (n == <span class="k">null</span>) <span class="k">return</span> <span class="k">new</span> TreeNode(x);
+  <span class="k">if</span> (x &lt; n.val) n.left = insert(n.left, x);
+  <span class="k">else</span> n.right = insert(n.right, x);
+  <span class="k">return</span> n;
+}
+<span class="k">void</span> walk(TreeNode n) {
+  <span class="k">if</span> (n == <span class="k">null</span>) <span class="k">return</span>;
+  walk(n.left);
+  System.out.println(n.val);
+  walk(n.right);
+}
+<span class="k">void</span> main() {
+  TreeNode root = <span class="k">null</span>;
+  <span class="k">for</span> (<span class="k">int</span> x : <span class="k">new</span> <span class="k">int</span>[]{5, 2, 8, 1, 4}) root = insert(root, x);
+  walk(root);
+}</pre><pre class="js" tabindex="0"><span class="k">function</span> insert(n, x) {
+  <span class="k">if</span> (!n) <span class="k">return</span> <span class="k">new</span> TreeNode(x);
+  <span class="k">if</span> (x &lt; n.val) n.left = insert(n.left, x);
+  <span class="k">else</span> n.right = insert(n.right, x);
+  <span class="k">return</span> n;
+}
+<span class="k">function</span> walk(n) {
+  <span class="k">if</span> (!n) <span class="k">return</span>;
+  walk(n.left);
+  console.log(n.val);
+  walk(n.right);
+}
+<span class="k">let</span> root = <span class="k">null</span>;
+<span class="k">for</span> (<span class="k">const</span> x <span class="k">of</span> [5, 2, 8, 1, 4]) root = insert(root, x);
+walk(root);</pre><div class="out"><div class="o">1
+2
+4
+5
+8</div></div></div><h2 id="sorted-map-in-java">Sorted map in Java</h2><p><code>TreeMap</code> and <code>TreeSet</code> answer questions that a hash map can’t: the nearest key below (<code>floorKey</code>), above (<code>ceilingKey</code>), the first, the last, a range.</p><h2 id="delete-three-cases">Delete: three cases</h2><ol><li>The node is a leaf: take it away.</li><li>It has one child: the child moves up.</li><li>It has two children: put the <strong>next bigger value</strong> in its place (the smallest one in the right part), and delete that one below.</li></ol><div class="task" id="t-validbst"><p class="tq"><b>Is it a search tree? <i class="lv medium">Medium</i></b></p><p>Check whether the tree follows the rule: everything on the left is smaller, everything on the right is bigger. Equal values are not allowed.</p><ul class="exs"><li><code>isSearchTree([2, 1, 3])</code> gives <code>true</code></li><li><code>isSearchTree([5, 1, 4, null, null, 3, 6])</code> gives <code>false</code></li></ul><noscript><pre><span class="k">boolean</span> isSearchTree(TreeNode root) { <span class="k">return</span> ok(root, Long.MIN_VALUE, Long.MAX_VALUE); }
+<span class="k">boolean</span> ok(TreeNode n, <span class="k">long</span> low, <span class="k">long</span> high) {
+  <span class="k">if</span> (n == <span class="k">null</span>) <span class="k">return</span> <span class="k">true</span>;
+  <span class="k">if</span> (n.val &lt;= low || n.val &gt;= high) <span class="k">return</span> <span class="k">false</span>;
+  <span class="k">return</span> ok(n.left, low, n.val) &amp;&amp; ok(n.right, n.val, high);
+}</pre></noscript><script type="application/json">{"id":"t-validbst","title":"Is it a search tree?","level":"medium","hints":["Comparing only with the direct children is wrong. Look at the third example.","Give each node a range it must lie in. Going left lowers the upper border, going right raises the lower one.","Another way: walk inorder and check that the values rise."],"tests":[[[[2,1,3]],true],[[[5,1,4,null,null,3,6]],false],[[[5,4,6,null,null,3,7]],false],[[[1,1]],false],[[[]],true],[[[8,3,10,1,6,null,14]],true]],"sol":"boolean isSearchTree(TreeNode root) { return ok(root, Long.MIN_VALUE, Long.MAX_VALUE); }\nboolean ok(TreeNode n, long low, long high) {\n  if (n == null) return true;\n  if (n.val \u003c= low || n.val >= high) return false;\n  return ok(n.left, low, n.val) && ok(n.right, n.val, high);\n}","js":"function isSearchTree(root, low = -Infinity, high = Infinity) {\n  if (!root) return true;\n  if (root.val \u003c= low || root.val >= high) return false;\n  return isSearchTree(root.left, low, root.val) && isSearchTree(root.right, root.val, high);\n}","fn":"boolean isSearchTree(TreeNode root)","after":"O(n) time. In Java use long or null for the borders, else Integer.MIN_VALUE makes trouble."}</script></div><div class="task" id="t-kth"><p class="tq"><b>The k-th smallest <i class="lv medium">Medium</i></b></p><p>Return the k-th smallest value of a search tree. k starts at 1.</p><ul class="exs"><li><code>kthSmallest([3, 1, 4, null, 2], 1)</code> gives <code>1</code></li><li><code>kthSmallest([5, 3, 6, 2, 4, null, null, 1], 3)</code> gives <code>3</code></li></ul><noscript><pre><span class="k">int</span> kthSmallest(TreeNode root, <span class="k">int</span> k) {
+  Deque&lt;TreeNode&gt; stack = <span class="k">new</span> ArrayDeque&lt;&gt;();
+  TreeNode n = root;
+  <span class="k">while</span> (<span class="k">true</span>) {
+    <span class="k">while</span> (n != <span class="k">null</span>) { stack.push(n); n = n.left; }
+    n = stack.pop();
+    <span class="k">if</span> (--k == 0) <span class="k">return</span> n.val;
+    n = n.right;
+  }
+}</pre></noscript><script type="application/json">{"id":"t-kth","title":"The k-th smallest","level":"medium","hints":["Which walk visits the values in rising order?","With your own stack you can stop as soon as you have counted k."],"tests":[[[[3,1,4,null,2],1],1],[[[5,3,6,2,4,null,null,1],3],3],[[[1],1],1],[[[5,3,6,2,4,null,null,1],6],6]],"sol":"int kthSmallest(TreeNode root, int k) {\n  Deque\u003cTreeNode> stack = new ArrayDeque\u003c>();\n  TreeNode n = root;\n  while (true) {\n    while (n != null) { stack.push(n); n = n.left; }\n    n = stack.pop();\n    if (--k == 0) return n.val;\n    n = n.right;\n  }\n}","js":"function kthSmallest(root, k) {\n  const stack = [];\n  let n = root;\n  while (true) {\n    while (n) { stack.push(n); n = n.left; }\n    n = stack.pop();\n    if (--k === 0) return n.val;\n    n = n.right;\n  }\n}","fn":"int kthSmallest(TreeNode root, int k)","after":"O(height + k). If asked often, store the size of each subtree in the node: then O(height)."}</script></div><div class="task" id="t-lca"><p class="tq"><b>The nearest common boss <i class="lv medium">Medium</i></b></p><p>Find the lowest node that has both values a and b below it (or is one of them). Here the tree is <strong>any</strong> binary tree, not a search tree. Both values are in it. Return the value of the node.</p><ul class="exs"><li><code>common([3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 5, 1)</code> gives <code>3</code></li><li><code>common([3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], 5, 4)</code> gives <code>5</code></li></ul><noscript><pre><span class="k">int</span> common(TreeNode root, <span class="k">int</span> a, <span class="k">int</span> b) { <span class="k">return</span> find(root, a, b).val; }
+TreeNode find(TreeNode n, <span class="k">int</span> a, <span class="k">int</span> b) {
+  <span class="k">if</span> (n == <span class="k">null</span> || n.val == a || n.val == b) <span class="k">return</span> n;
+  TreeNode l = find(n.left, a, b), r = find(n.right, a, b);
+  <span class="k">if</span> (l != <span class="k">null</span> &amp;&amp; r != <span class="k">null</span>) <span class="k">return</span> n;
+  <span class="k">return</span> l != <span class="k">null</span> ? l : r;
+}</pre></noscript><script type="application/json">{"id":"t-lca","title":"The nearest common boss","level":"medium","hints":["Ask both sides: is a or b in you?","If both sides say yes, you are the answer. If only one does, pass its answer up."],"tests":[[[[3,5,1,6,2,0,8,null,null,7,4],5,1],3],[[[3,5,1,6,2,0,8,null,null,7,4],5,4],5],[[[1,2],1,2],1],[[[3,5,1,6,2,0,8,null,null,7,4],7,6],5]],"sol":"int common(TreeNode root, int a, int b) { return find(root, a, b).val; }\nTreeNode find(TreeNode n, int a, int b) {\n  if (n == null || n.val == a || n.val == b) return n;\n  TreeNode l = find(n.left, a, b), r = find(n.right, a, b);\n  if (l != null && r != null) return n;\n  return l != null ? l : r;\n}","js":"function common(root, a, b) {\n  const find = n => {\n    if (!n || n.val === a || n.val === b) return n;\n    const l = find(n.left), r = find(n.right);\n    return l && r ? n : l || r;\n  };\n  return find(root).val;\n}","fn":"int common(TreeNode root, int a, int b)","after":"O(n). In a search tree it is easier: go down until a and b no longer lie on the same side. O(height)."}</script></div><div class="task" id="t-build"><p class="tq"><b>Sorted array to tree <i class="lv easy">Easy</i></b></p><p>Build a balanced search tree from a sorted array. If there are two middle elements, take the left one as root.</p><ul class="exs"><li><code>build([1, 2, 3])</code> gives <code>[2, 1, 3]</code></li><li><code>build([1, 2, 3, 4, 5, 6, 7])</code> gives <code>[4, 2, 6, 1, 3, 5, 7]</code></li></ul><noscript><pre>TreeNode build(<span class="k">int</span>[] nums) { <span class="k">return</span> part(nums, 0, nums.length - 1); }
+TreeNode part(<span class="k">int</span>[] nums, <span class="k">int</span> lo, <span class="k">int</span> hi) {
+  <span class="k">if</span> (lo &gt; hi) <span class="k">return</span> <span class="k">null</span>;
+  <span class="k">int</span> mid = (lo + hi) / 2;
+  <span class="k">return</span> <span class="k">new</span> TreeNode(nums[mid], part(nums, lo, mid - 1), part(nums, mid + 1, hi));
+}</pre></noscript><script type="application/json">{"id":"t-build","title":"Sorted array to tree","level":"easy","hints":["The middle is the root. Then half of the numbers are on each side.","Left half and right half are the same problem again. Pass on places, don’t copy arrays."],"tests":[[[[1,2,3]],[2,1,3]],[[[1,2,3,4,5,6,7]],[4,2,6,1,3,5,7]],[[[1,3]],[1,null,3]],[[[]],[]]],"sol":"TreeNode build(int[] nums) { return part(nums, 0, nums.length - 1); }\nTreeNode part(int[] nums, int lo, int hi) {\n  if (lo > hi) return null;\n  int mid = (lo + hi) / 2;\n  return new TreeNode(nums[mid], part(nums, lo, mid - 1), part(nums, mid + 1, hi));\n}","js":"function build(nums, lo = 0, hi = nums.length - 1) {\n  if (lo > hi) return null;\n  const mid = Math.floor((lo + hi) / 2);\n  return new TreeNode(nums[mid], build(nums, lo, mid - 1), build(nums, mid + 1, hi));\n}","fn":"TreeNode build(int[] nums)","after":"O(n) time. Copying the halves would make it O(n log n)."}</script></div><div class="quiz" data-quiz="you-insert-1-2-3-4-5-6-one-after-the-other-into-a-simple-search-tree-how-deep-does-it-get"><p class="qz">You insert 1, 2, 3, 4, 5, 6 one after the other into a simple search tree. How deep does it get?</p><div class="opts"><button type="button" data-ok="0" data-why="Only if it balances itself.">3</button><button type="button" data-ok="1" data-why="Right. Each number goes to the right of the last one. It is really a list.">6</button><button type="button" data-ok="0" data-why="Two levels hold at most three values.">2</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is a binary search tree?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A binary tree where everything on the left of a node is smaller and everything on the right is bigger. Search, insert and delete go down one path, so they cost O(height). Balanced that is O(log n), in the worst case O(n).</p></div></details>
+<details class="qa often"><summary><span class="qt">Hash map or search tree?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The hash map is faster for single keys: O(1) on average. The tree keeps order: smallest, biggest, next one, ranges, all in O(log n). And it has no expensive resizing.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you check whether a tree is a search tree?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>I give each node a lower and an upper border. Comparing only with the children isn’t enough, because a deep node can break the rule of the root. Or I walk inorder and check that the values rise.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a red-black tree?</span></summary><div class="ans"><p>A search tree that keeps itself roughly balanced with colours and rotations. No path is more than twice as long as another. TreeMap and TreeSet in Java use it.</p></div></details>
+<details class="qa "><summary><span class="qt">Why do databases use B-trees?</span></summary><div class="ans"><p>Reading from disk is slow, so they want few levels. A B-tree node holds hundreds of keys. Three or four levels are enough for millions of rows.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you delete a node with two children?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>I take the smallest value of the right part, the next bigger one. I write it into the node and delete it below, where it has at most one child.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="bst">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="trees.html"><small>Previous</small>Trees</a><a rel="next" href="heap.html"><small>Next</small>Heaps</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="coding-field-guide"></script>
+<script src="judge.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

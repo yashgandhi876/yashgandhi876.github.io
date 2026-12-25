@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greedy algorithms: when they work · Coding Problems Field Guide</title>
+<meta name="description" content="Take the best now: when greedy works, when it fails, and how to argue for it.">
+<meta property="og:title" content="Greedy algorithms: when they work · Coding Problems Field Guide">
+<meta property="og:description" content="Take the best now: when greedy works, when it fails, and how to argue for it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/coding-field-guide/greedy">
+<meta property="og:image" content="https://yashgandhi.app/coding-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coding Problems Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/coding-field-guide/greedy">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Greedy algorithms: when they work · Coding Problems Field Guide","description":"Take the best now: when greedy works, when it fails, and how to argue for it.","url":"https://yashgandhi.app/coding-field-guide/greedy","image":"https://yashgandhi.app/coding-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Coding Problems Field Guide","item":"https://yashgandhi.app/coding-field-guide/"},{"@type":"ListItem","position":3,"name":"Greedy","item":"https://yashgandhi.app/coding-field-guide/greedy"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%235b3fb0%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDSA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="greedy">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Coding Problems Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Before you start</p><a href="method.html" data-ch="method"><span class="n">1</span><span>How to solve a problem</span></a><a href="bigo.html" data-ch="bigo"><span class="n">2</span><span>How fast is it?</span></a><p class="part">Rows and lookups</p><a href="arrays.html" data-ch="arrays"><span class="n">3</span><span>Arrays and strings</span></a><a href="hash.html" data-ch="hash"><span class="n">4</span><span>Hash maps</span></a><a href="pointers.html" data-ch="pointers"><span class="n">5</span><span>Two pointers</span></a><a href="window.html" data-ch="window"><span class="n">6</span><span>Sliding window</span></a><a href="binary.html" data-ch="binary"><span class="n">7</span><span>Binary search</span></a><a href="sorting.html" data-ch="sorting"><span class="n">8</span><span>Sorting and intervals</span></a><p class="part">Chains and trees</p><a href="stack.html" data-ch="stack"><span class="n">9</span><span>Stacks and queues</span></a><a href="lists.html" data-ch="lists"><span class="n">10</span><span>Linked lists</span></a><a href="trees.html" data-ch="trees"><span class="n">11</span><span>Trees</span></a><a href="bst.html" data-ch="bst"><span class="n">12</span><span>Search trees</span></a><a href="heap.html" data-ch="heap"><span class="n">13</span><span>Heaps</span></a><a href="trie.html" data-ch="trie"><span class="n">14</span><span>Tries</span></a><p class="part">Exploring</p><a href="backtrack.html" data-ch="backtrack"><span class="n">15</span><span>Backtracking</span></a><a href="graphs.html" data-ch="graphs"><span class="n">16</span><span>Graphs</span></a><a href="paths.html" data-ch="paths"><span class="n">17</span><span>Orders, ways, groups</span></a><p class="part">Clever choices</p><a href="greedy.html" aria-current="page" data-ch="greedy"><span class="n">18</span><span>Greedy</span></a><a href="dp.html" data-ch="dp"><span class="n">19</span><span>Dynamic programming</span></a><a href="grid.html" data-ch="grid"><span class="n">20</span><span>DP with tables</span></a><a href="bits.html" data-ch="bits"><span class="n">21</span><span>Bits and numbers</span></a><p class="part">Get ready</p><a href="which.html" data-ch="which"><span class="n">22</span><span>Which pattern fits?</span></a><a href="design.html" data-ch="design"><span class="n">23</span><span>Build your own structure</span></a><a href="mock.html" data-ch="mock"><span class="n">24</span><span>Mixed problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 18 of 24</p>
+<h1>Greedy</h1>
+<p class="lede">Always take the biggest coin. Is that right?</p>
+<div class="langbar"><span>Show the code in</span></div>
+<p class="jump">On this page: <a href="#take-the-best-now-never-look-back">Take the best now, never look back</a> <a href="#how-to-argue-that-it-is-right">How to argue that it is right</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>The bill is 63. You pay with coins and always take the biggest one that fits: 50, 10, 2, 1. Four coins, perfect. You didn’t think ahead and still found the best way. That is greedy. But it only works because the coins are made for it.</p></div><h2 id="take-the-best-now-never-look-back">Take the best now, never look back</h2><p>A greedy algorithm makes the choice that looks best <strong>right now</strong> and never takes it back. That makes it fast and short. The hard part isn’t the code. It is knowing whether the result is really the best.</p><section class="demo" data-demo="coins"></section><p>With coins 1, 3 and 4 and the sum 6, greedy takes 4 + 1 + 1. Better would be 3 + 3. One example like this is enough to show that greedy is wrong. Then you need <a href="dp.html">dynamic programming</a>.</p><div class="note tip"><strong>Remember</strong><p>Before you trust a greedy idea, try for one minute to break it with a small example.</p></div><h2 id="how-to-argue-that-it-is-right">How to argue that it is right</h2><p><strong>The exchange argument:</strong> Take any best solution. Show that you can swap its first choice for the greedy one, without making it worse. Then you can do this again and again, until it is the greedy solution.</p><p>Example: as many meetings as possible in one room. Greedy: always take the one that <strong>ends first</strong>. Swap the first meeting of a best solution for the one that ends first. It ends no later, so all others still fit. Nothing got worse.</p><div class="box" data-run><div class="lbl"><span>As many meetings as possible</span></div><pre class="java" tabindex="0"><span class="k">void</span> main() {
+  <span class="k">int</span>[][] m = {{9, 12}, {9, 10}, {10, 11}, {11, 13}, {12, 14}};
+  Arrays.sort(m, (a, b) -&gt; Integer.compare(a[1], b[1]));        <span class="c">// by the end!</span>
+  <span class="k">int</span> free = 0;
+  <span class="k">for</span> (<span class="k">int</span>[] x : m) {
+    <span class="k">if</span> (x[0] &lt; free) <span class="k">continue</span>;
+    System.out.println(x[0] + <span class="s">&quot; to &quot;</span> + x[1]);
+    free = x[1];
+  }
+}</pre><pre class="js" tabindex="0"><span class="k">const</span> m = [[9, 12], [9, 10], [10, 11], [11, 13], [12, 14]];
+m.sort((a, b) =&gt; a[1] - b[1]);                                   <span class="c">// by the end!</span>
+<span class="k">let</span> free = 0;
+<span class="k">for</span> (<span class="k">const</span> [start, end] <span class="k">of</span> m) {
+  <span class="k">if</span> (start &lt; free) <span class="k">continue</span>;
+  console.log(start + <span class="s">' to '</span> + end);
+  free = end;
+}</pre><div class="out"><div class="o">9 to 10
+10 to 11
+11 to 13</div></div></div><div class="note warn"><strong>Watch out</strong><p>To <strong>merge</strong> intervals you sort by start. To choose <strong>as many as possible</strong> you sort by end. This is easy to mix up.</p></div><div class="task" id="t-jump"><p class="tq"><b>Can you reach the end? <i class="lv medium">Medium</i></b></p><p>You stand at place 0. Each number says how far you can jump at most from there. Can you reach the last place?</p><ul class="exs"><li><code>canReach([2, 3, 1, 1, 4])</code> gives <code>true</code></li><li><code>canReach([3, 2, 1, 0, 4])</code> gives <code>false</code></li></ul><noscript><pre><span class="k">boolean</span> canReach(<span class="k">int</span>[] nums) {
+  <span class="k">int</span> far = 0;
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; nums.length; i++) {
+    <span class="k">if</span> (i &gt; far) <span class="k">return</span> <span class="k">false</span>;
+    far = Math.max(far, i + nums[i]);
+  }
+  <span class="k">return</span> <span class="k">true</span>;
+}</pre></noscript><script type="application/json">{"id":"t-jump","title":"Can you reach the end?","level":"medium","hints":["You don’t need to know which jumps. Only: how far can I get at most?","Walk along it and keep the farthest place. If you stand on a place beyond it, you can’t get there."],"tests":[[[[2,3,1,1,4]],true],[[[3,2,1,0,4]],false],[[[0]],true],[[[1,0,1]],false],[[[5,0,0,0,0]],true]],"sol":"boolean canReach(int[] nums) {\n  int far = 0;\n  for (int i = 0; i \u003c nums.length; i++) {\n    if (i > far) return false;\n    far = Math.max(far, i + nums[i]);\n  }\n  return true;\n}","js":"function canReach(nums) {\n  let far = 0;\n  for (let i = 0; i \u003c nums.length; i++) {\n    if (i > far) return false;\n    far = Math.max(far, i + nums[i]);\n  }\n  return true;\n}","fn":"boolean canReach(int[] nums)","after":"O(n) time, O(1) space."}</script></div><div class="task" id="t-jumps"><p class="tq"><b>With how few jumps? <i class="lv medium">Medium</i></b></p><p>The same jumping game. The end can always be reached. Return the smallest number of jumps.</p><ul class="exs"><li><code>fewest([2, 3, 1, 1, 4])</code> gives <code>2</code></li><li><code>fewest([2, 3, 0, 1, 4])</code> gives <code>2</code></li></ul><noscript><pre><span class="k">int</span> fewest(<span class="k">int</span>[] nums) {
+  <span class="k">int</span> jumps = 0, end = 0, far = 0;
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; nums.length - 1; i++) {
+    far = Math.max(far, i + nums[i]);
+    <span class="k">if</span> (i == end) { jumps++; end = far; }
+  }
+  <span class="k">return</span> jumps;
+}</pre></noscript><script type="application/json">{"id":"t-jumps","title":"With how few jumps?","level":"medium","hints":["With one jump you reach a range of places. With two jumps a bigger range. It is like the rings of a BFS.","Keep the end of the current ring and the farthest place from it. At the end of the ring, count one jump."],"tests":[[[[2,3,1,1,4]],2],[[[2,3,0,1,4]],2],[[[0]],0],[[[1,1,1,1]],3],[[[7,0,9,6,9,6,1,7,9,0,1,2,9,0,3]],2]],"sol":"int fewest(int[] nums) {\n  int jumps = 0, end = 0, far = 0;\n  for (int i = 0; i \u003c nums.length - 1; i++) {\n    far = Math.max(far, i + nums[i]);\n    if (i == end) { jumps++; end = far; }\n  }\n  return jumps;\n}","js":"function fewest(nums) {\n  let jumps = 0, end = 0, far = 0;\n  for (let i = 0; i \u003c nums.length - 1; i++) {\n    far = Math.max(far, i + nums[i]);\n    if (i === end) { jumps++; end = far; }\n  }\n  return jumps;\n}","fn":"int fewest(int[] nums)","after":"O(n) time, O(1) space."}</script></div><div class="task" id="t-remove"><p class="tq"><b>Remove as few as possible <i class="lv medium">Medium</i></b></p><p>How many intervals do you have to remove at least, so that none overlap? Touching is fine: [1, 2] and [2, 3] don’t overlap.</p><ul class="exs"><li><code>toRemove([[1, 2], [2, 3], [3, 4], [1, 3]])</code> gives <code>1</code></li><li><code>toRemove([[1, 2], [1, 2], [1, 2]])</code> gives <code>2</code></li></ul><noscript><pre><span class="k">int</span> toRemove(<span class="k">int</span>[][] list) {
+  Arrays.sort(list, (a, b) -&gt; Integer.compare(a[1], b[1]));
+  <span class="k">int</span> keep = 0, free = Integer.MIN_VALUE;
+  <span class="k">for</span> (<span class="k">int</span>[] x : list) <span class="k">if</span> (x[0] &gt;= free) { keep++; free = x[1]; }
+  <span class="k">return</span> list.length - keep;
+}</pre></noscript><script type="application/json">{"id":"t-remove","title":"Remove as few as possible","level":"medium","hints":["Turn the question round: how many can you keep?","That is the meeting problem. Sort by the end."],"tests":[[[[[1,2],[2,3],[3,4],[1,3]]],1],[[[[1,2],[1,2],[1,2]]],2],[[[[1,2],[2,3]]],0],[[[[1,100],[11,22],[1,11],[2,12]]],2]],"sol":"int toRemove(int[][] list) {\n  Arrays.sort(list, (a, b) -> Integer.compare(a[1], b[1]));\n  int keep = 0, free = Integer.MIN_VALUE;\n  for (int[] x : list) if (x[0] >= free) { keep++; free = x[1]; }\n  return list.length - keep;\n}","js":"function toRemove(list) {\n  list.sort((a, b) => a[1] - b[1]);\n  let keep = 0, free = -Infinity;\n  for (const [start, end] of list) if (start >= free) { keep++; free = end; }\n  return list.length - keep;\n}","fn":"int toRemove(int[][] list)","after":"O(n log n) time."}</script></div><div class="task" id="t-fuel"><p class="tq"><b>Once around the circle <i class="lv medium">Medium</i></b></p><p>Petrol stations stand in a circle. At station i you get gas[i], and the way to the next one costs cost[i]. You start with an empty tank. From which station can you drive all the way round? Return -1 if there is none. If there is one, there is only one.</p><ul class="exs"><li><code>start([1, 2, 3, 4, 5], [3, 4, 5, 1, 2])</code> gives <code>3</code></li><li><code>start([2, 3, 4], [3, 4, 3])</code> gives <code>-1</code></li></ul><noscript><pre><span class="k">int</span> start(<span class="k">int</span>[] gas, <span class="k">int</span>[] cost) {
+  <span class="k">int</span> total = 0, tank = 0, from = 0;
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; gas.length; i++) {
+    <span class="k">int</span> d = gas[i] - cost[i];
+    total += d;
+    tank += d;
+    <span class="k">if</span> (tank &lt; 0) { from = i + 1; tank = 0; }
+  }
+  <span class="k">return</span> total &lt; 0 ? -1 : from;
+}</pre></noscript><script type="application/json">{"id":"t-fuel","title":"Once around the circle","level":"medium","hints":["If all petrol together is less than all costs, it can’t work.","If you run dry between a and b, then no station in between works as a start either. So go on with b + 1."],"tests":[[[[1,2,3,4,5],[3,4,5,1,2]],3],[[[2,3,4],[3,4,3]],-1],[[[5],[4]],0],[[[5,1,2,3,4],[4,4,1,5,1]],4]],"sol":"int start(int[] gas, int[] cost) {\n  int total = 0, tank = 0, from = 0;\n  for (int i = 0; i \u003c gas.length; i++) {\n    int d = gas[i] - cost[i];\n    total += d;\n    tank += d;\n    if (tank \u003c 0) { from = i + 1; tank = 0; }\n  }\n  return total \u003c 0 ? -1 : from;\n}","js":"function start(gas, cost) {\n  let total = 0, tank = 0, from = 0;\n  for (let i = 0; i \u003c gas.length; i++) {\n    const d = gas[i] - cost[i];\n    total += d;\n    tank += d;\n    if (tank \u003c 0) { from = i + 1; tank = 0; }\n  }\n  return total \u003c 0 ? -1 : from;\n}","fn":"int start(int[] gas, int[] cost)","after":"O(n) time, O(1) space. The jump over all stations in between is what makes it fast."}</script></div><div class="quiz" data-quiz="you-want-to-visit-as-many-talks-as-possible-in-one-day-which-one-do-you-take-first"><p class="qz">You want to visit as many talks as possible in one day. Which one do you take first?</p><div class="opts"><button type="button" data-ok="0" data-why="It could lie exactly between two others and block both.">The shortest one</button><button type="button" data-ok="0" data-why="It might last all day.">The one that starts first</button><button type="button" data-ok="1" data-why="Right. It leaves the most time for the rest.">The one that ends first</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is a greedy algorithm?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>It takes the best choice at each step and never takes it back. That is simple and fast, but only right if a locally best choice always fits into a best overall solution. For that I need a reason, for example an exchange argument.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between greedy and dynamic programming?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Greedy makes one choice at each step and stays with it. Dynamic programming looks at all choices and uses stored results of smaller problems. If I find a counterexample to greedy, I go to dynamic programming.</p></div></details>
+<details class="qa "><summary><span class="qt">Do you know well-known greedy algorithms?</span></summary><div class="ans"><p>Dijkstra, Huffman coding, Kruskal and Prim for spanning trees, and choosing intervals by their end.</p></div></details>
+<details class="qa "><summary><span class="qt">When does greedy work for coins?</span></summary><div class="ans"><p>With usual coins such as 1, 2, 5, 10, 20, 50. With coins such as 1, 3, 4 it fails: 6 would become 4 + 1 + 1 instead of 3 + 3.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you show quickly that a greedy idea is wrong?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>With one small counterexample. I try few elements, extreme values, and cases where the best first choice blocks two good ones.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="greedy">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="paths.html"><small>Previous</small>Orders, ways, groups</a><a rel="next" href="dp.html"><small>Next</small>Dynamic programming</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="coding-field-guide"></script>
+<script src="judge.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

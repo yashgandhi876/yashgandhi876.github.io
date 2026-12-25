@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two pointers pattern · Coding Problems Field Guide</title>
+<meta name="description" content="Two pointers from both ends and fast and slow, with proof why it works, and problems in Java and JavaScript.">
+<meta property="og:title" content="Two pointers pattern · Coding Problems Field Guide">
+<meta property="og:description" content="Two pointers from both ends and fast and slow, with proof why it works, and problems in Java and JavaScript.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/coding-field-guide/pointers">
+<meta property="og:image" content="https://yashgandhi.app/coding-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coding Problems Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/coding-field-guide/pointers">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Two pointers pattern · Coding Problems Field Guide","description":"Two pointers from both ends and fast and slow, with proof why it works, and problems in Java and JavaScript.","url":"https://yashgandhi.app/coding-field-guide/pointers","image":"https://yashgandhi.app/coding-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Coding Problems Field Guide","item":"https://yashgandhi.app/coding-field-guide/"},{"@type":"ListItem","position":3,"name":"Two pointers","item":"https://yashgandhi.app/coding-field-guide/pointers"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%235b3fb0%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDSA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="pointers">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Coding Problems Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Before you start</p><a href="method.html" data-ch="method"><span class="n">1</span><span>How to solve a problem</span></a><a href="bigo.html" data-ch="bigo"><span class="n">2</span><span>How fast is it?</span></a><p class="part">Rows and lookups</p><a href="arrays.html" data-ch="arrays"><span class="n">3</span><span>Arrays and strings</span></a><a href="hash.html" data-ch="hash"><span class="n">4</span><span>Hash maps</span></a><a href="pointers.html" aria-current="page" data-ch="pointers"><span class="n">5</span><span>Two pointers</span></a><a href="window.html" data-ch="window"><span class="n">6</span><span>Sliding window</span></a><a href="binary.html" data-ch="binary"><span class="n">7</span><span>Binary search</span></a><a href="sorting.html" data-ch="sorting"><span class="n">8</span><span>Sorting and intervals</span></a><p class="part">Chains and trees</p><a href="stack.html" data-ch="stack"><span class="n">9</span><span>Stacks and queues</span></a><a href="lists.html" data-ch="lists"><span class="n">10</span><span>Linked lists</span></a><a href="trees.html" data-ch="trees"><span class="n">11</span><span>Trees</span></a><a href="bst.html" data-ch="bst"><span class="n">12</span><span>Search trees</span></a><a href="heap.html" data-ch="heap"><span class="n">13</span><span>Heaps</span></a><a href="trie.html" data-ch="trie"><span class="n">14</span><span>Tries</span></a><p class="part">Exploring</p><a href="backtrack.html" data-ch="backtrack"><span class="n">15</span><span>Backtracking</span></a><a href="graphs.html" data-ch="graphs"><span class="n">16</span><span>Graphs</span></a><a href="paths.html" data-ch="paths"><span class="n">17</span><span>Orders, ways, groups</span></a><p class="part">Clever choices</p><a href="greedy.html" data-ch="greedy"><span class="n">18</span><span>Greedy</span></a><a href="dp.html" data-ch="dp"><span class="n">19</span><span>Dynamic programming</span></a><a href="grid.html" data-ch="grid"><span class="n">20</span><span>DP with tables</span></a><a href="bits.html" data-ch="bits"><span class="n">21</span><span>Bits and numbers</span></a><p class="part">Get ready</p><a href="which.html" data-ch="which"><span class="n">22</span><span>Which pattern fits?</span></a><a href="design.html" data-ch="design"><span class="n">23</span><span>Build your own structure</span></a><a href="mock.html" data-ch="mock"><span class="n">24</span><span>Mixed problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 5 of 24</p>
+<h1>Two pointers</h1>
+<p class="lede">Two people walk towards each other.</p>
+<div class="langbar"><span>Show the code in</span></div>
+<p class="jump">On this page: <a href="#from-both-ends">From both ends</a> <a href="#same-direction-a-reader-and-a-writer">Same direction: a reader and a writer</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Two people stand at both ends of a sorted row of price tags. They look for two things that cost exactly 100 together. Too expensive? The one on the expensive side takes a step in. Too cheap? The one on the cheap side takes a step in. They never have to go back.</p></div><h2 id="from-both-ends">From both ends</h2><section class="demo" data-demo="pair"></section><p>Why is it right to throw a number away? Say left is 2 and right is 15, together 17, and we need 9. Every other partner of 15 is at least 2. So 15 is too big for <strong>all</strong> of them. We can cross it out for good. Each step crosses out one number, so we need at most n steps instead of n² pairs.</p><div class="note tip"><strong>Remember</strong><p>This only works because the row is <strong>sorted</strong>. If it isn’t, sort first (O(n log n)) or use a <a href="hash.html">hash map</a>.</p></div><div class="box" data-run><div class="lbl"><span>Is it a palindrome?</span></div><pre class="java" tabindex="0"><span class="k">boolean</span> same(String s) {
+  <span class="k">int</span> i = 0, j = s.length() - 1;
+  <span class="k">while</span> (i &lt; j) {
+    <span class="k">if</span> (s.charAt(i++) != s.charAt(j--)) <span class="k">return</span> <span class="k">false</span>;
+  }
+  <span class="k">return</span> <span class="k">true</span>;
+}
+<span class="k">void</span> main() {
+  System.out.println(same(<span class="s">&quot;level&quot;</span>) + <span class="s">&quot; &quot;</span> + same(<span class="s">&quot;hello&quot;</span>) + <span class="s">&quot; &quot;</span> + same(<span class="s">&quot;&quot;</span>));
+}</pre><pre class="js" tabindex="0"><span class="k">function</span> same(s) {
+  <span class="k">let</span> i = 0, j = s.length - 1;
+  <span class="k">while</span> (i &lt; j) {
+    <span class="k">if</span> (s[i++] !== s[j--]) <span class="k">return</span> <span class="k">false</span>;
+  }
+  <span class="k">return</span> <span class="k">true</span>;
+}
+console.log(same(<span class="s">'level'</span>) + <span class="s">' '</span> + same(<span class="s">'hello'</span>) + <span class="s">' '</span> + same(<span class="s">''</span>));</pre><div class="out"><div class="o">true false true</div></div></div><h2 id="same-direction-a-reader-and-a-writer">Same direction: a reader and a writer</h2><p>One pointer reads everything. The other one marks where the next good element is written. So you clean up an array without a second array.</p><div class="box" data-run><div class="lbl"><span>Throw out the zeros</span></div><pre class="java" tabindex="0"><span class="k">void</span> main() {
+  <span class="k">int</span>[] a = {0, 1, 0, 3, 12};
+  <span class="k">int</span> write = 0;
+  <span class="k">for</span> (<span class="k">int</span> read = 0; read &lt; a.length; read++) {
+    <span class="k">if</span> (a[read] != 0) a[write++] = a[read];
+  }
+  <span class="k">while</span> (write &lt; a.length) a[write++] = 0;
+  System.out.println(Arrays.stream(a).boxed().map(String::valueOf).collect(Collectors.joining(<span class="s">&quot; &quot;</span>)));
+}</pre><pre class="js" tabindex="0"><span class="k">const</span> a = [0, 1, 0, 3, 12];
+<span class="k">let</span> write = 0;
+<span class="k">for</span> (<span class="k">let</span> read = 0; read &lt; a.length; read++) {
+  <span class="k">if</span> (a[read] !== 0) a[write++] = a[read];
+}
+<span class="k">while</span> (write &lt; a.length) a[write++] = 0;
+console.log(a.join(<span class="s">' '</span>));</pre><div class="out"><div class="o">1 3 12 0 0</div></div></div><p>A third form is <strong>fast and slow</strong>: one pointer takes two steps at a time. You need it for <a href="lists.html">linked lists</a>.</p><div class="task" id="t-unique"><p class="tq"><b>Remove duplicates <i class="lv easy">Easy</i></b></p><p>The array is sorted. Return the different numbers, each one once. Build the result at the front of the same array, without a second array for the work.</p><ul class="exs"><li><code>unique([1, 1, 2])</code> gives <code>[1, 2]</code></li><li><code>unique([0, 0, 1, 1, 1, 2, 2, 3, 3, 4])</code> gives <code>[0, 1, 2, 3, 4]</code></li></ul><noscript><pre><span class="k">int</span>[] unique(<span class="k">int</span>[] nums) {
+  <span class="k">int</span> write = 0;
+  <span class="k">for</span> (<span class="k">int</span> x : nums) {
+    <span class="k">if</span> (write == 0 || nums[write - 1] != x) nums[write++] = x;
+  }
+  <span class="k">return</span> Arrays.copyOf(nums, write);
+}</pre></noscript><script type="application/json">{"id":"t-unique","title":"Remove duplicates","level":"easy","hints":["In a sorted array, equal numbers stand next to each other.","The writer only moves when the reader finds something different from the last written number."],"tests":[[[[1,1,2]],[1,2]],[[[0,0,1,1,1,2,2,3,3,4]],[0,1,2,3,4]],[[[]],[]],[[[5]],[5]],[[[3,3,3]],[3]]],"sol":"int[] unique(int[] nums) {\n  int write = 0;\n  for (int x : nums) {\n    if (write == 0 || nums[write - 1] != x) nums[write++] = x;\n  }\n  return Arrays.copyOf(nums, write);\n}","js":"function unique(nums) {\n  let write = 0;\n  for (const x of nums) {\n    if (write === 0 || nums[write - 1] !== x) nums[write++] = x;\n  }\n  return nums.slice(0, write);\n}","fn":"int[] unique(int[] nums)","after":"O(n) time. The work happens in place, only the final cut makes a new array."}</script></div><div class="task" id="t-palin"><p class="tq"><b>Palindrome in a sentence <i class="lv easy">Easy</i></b></p><p>Does the text read the same from both sides? Look only at letters and digits, and ignore upper and lower case.</p><ul class="exs"><li><code>isPalindrome(&quot;A man, a plan, a canal: Panama&quot;)</code> gives <code>true</code></li><li><code>isPalindrome(&quot;race a car&quot;)</code> gives <code>false</code></li></ul><noscript><pre><span class="k">boolean</span> isPalindrome(String s) {
+  <span class="k">int</span> i = 0, j = s.length() - 1;
+  <span class="k">while</span> (i &lt; j) {
+    <span class="k">if</span> (!Character.isLetterOrDigit(s.charAt(i))) i++;
+    <span class="k">else</span> <span class="k">if</span> (!Character.isLetterOrDigit(s.charAt(j))) j--;
+    <span class="k">else</span> <span class="k">if</span> (Character.toLowerCase(s.charAt(i++)) != Character.toLowerCase(s.charAt(j--))) <span class="k">return</span> <span class="k">false</span>;
+  }
+  <span class="k">return</span> <span class="k">true</span>;
+}</pre></noscript><script type="application/json">{"id":"t-palin","title":"Palindrome in a sentence","level":"easy","hints":["One pointer from each side. Skip what is not a letter or digit.","Compare in lower case. In Java, Character.isLetterOrDigit and Character.toLowerCase help."],"tests":[[["A man, a plan, a canal: Panama"],true],[["race a car"],false],[[" "],true],[["0P"],false],[["No lemon, no melon"],true]],"sol":"boolean isPalindrome(String s) {\n  int i = 0, j = s.length() - 1;\n  while (i \u003c j) {\n    if (!Character.isLetterOrDigit(s.charAt(i))) i++;\n    else if (!Character.isLetterOrDigit(s.charAt(j))) j--;\n    else if (Character.toLowerCase(s.charAt(i++)) != Character.toLowerCase(s.charAt(j--))) return false;\n  }\n  return true;\n}","js":"function isPalindrome(s) {\n  const ok = c => /[a-z0-9]/i.test(c);\n  let i = 0, j = s.length - 1;\n  while (i \u003c j) {\n    if (!ok(s[i])) i++;\n    else if (!ok(s[j])) j--;\n    else if (s[i++].toLowerCase() !== s[j--].toLowerCase()) return false;\n  }\n  return true;\n}","fn":"boolean isPalindrome(String s)","after":"O(n) time, O(1) space. Building a cleaned and reversed text also works, but needs O(n) space."}</script></div><div class="task" id="t-water"><p class="tq"><b>The biggest water tank <i class="lv medium">Medium</i></b></p><p>Each number is the height of a wall, one step apart. Choose two walls so that the most water fits between them. The lower wall decides how high the water stands. Return the area.</p><ul class="exs"><li><code>mostWater([1, 8, 6, 2, 5, 4, 8, 3, 7])</code> gives <code>49</code></li><li><code>mostWater([1, 1])</code> gives <code>1</code></li></ul><noscript><pre><span class="k">int</span> mostWater(<span class="k">int</span>[] height) {
+  <span class="k">int</span> i = 0, j = height.length - 1, best = 0;
+  <span class="k">while</span> (i &lt; j) {
+    best = Math.max(best, (j - i) * Math.min(height[i], height[j]));
+    <span class="k">if</span> (height[i] &lt; height[j]) i++; <span class="k">else</span> j--;
+  }
+  <span class="k">return</span> best;
+}</pre></noscript><script type="application/json">{"id":"t-water","title":"The biggest water tank","level":"medium","hints":["Start with the widest tank: both ends.","If you move the higher wall in, the tank gets narrower, and the lower wall still limits it. So it can only get worse.","So always move the lower wall."],"tests":[[[[1,8,6,2,5,4,8,3,7]],49],[[[1,1]],1],[[[4,3,2,1,4]],16],[[[1,2,1]],2],[[[2,3,10,5,7,8,9]],36]],"sol":"int mostWater(int[] height) {\n  int i = 0, j = height.length - 1, best = 0;\n  while (i \u003c j) {\n    best = Math.max(best, (j - i) * Math.min(height[i], height[j]));\n    if (height[i] \u003c height[j]) i++; else j--;\n  }\n  return best;\n}","js":"function mostWater(height) {\n  let i = 0, j = height.length - 1, best = 0;\n  while (i \u003c j) {\n    best = Math.max(best, (j - i) * Math.min(height[i], height[j]));\n    if (height[i] \u003c height[j]) i++; else j--;\n  }\n  return best;\n}","fn":"int mostWater(int[] height)","after":"O(n) time, O(1) space."}</script></div><div class="task" id="t-three"><p class="tq"><b>Three numbers, sum zero <i class="lv medium">Medium</i></b></p><p>Find all different groups of three numbers that add up to 0. The order doesn’t matter, but no group may appear twice.</p><ul class="exs"><li><code>threeSum([-1, 0, 1, 2, -1, -4])</code> gives <code>[[-1, -1, 2], [-1, 0, 1]]</code></li><li><code>threeSum([0, 1, 1])</code> gives <code>[]</code></li></ul><noscript><pre>List&lt;List&lt;Integer&gt;&gt; threeSum(<span class="k">int</span>[] nums) {
+  Arrays.sort(nums);
+  List&lt;List&lt;Integer&gt;&gt; out = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; nums.length - 2 &amp;&amp; nums[i] &lt;= 0; i++) {
+    <span class="k">if</span> (i &gt; 0 &amp;&amp; nums[i] == nums[i - 1]) <span class="k">continue</span>;
+    <span class="k">int</span> a = i + 1, b = nums.length - 1;
+    <span class="k">while</span> (a &lt; b) {
+      <span class="k">int</span> sum = nums[i] + nums[a] + nums[b];
+      <span class="k">if</span> (sum &lt; 0) a++;
+      <span class="k">else</span> <span class="k">if</span> (sum &gt; 0) b--;
+      <span class="k">else</span> {
+        out.add(List.<span class="k">of</span>(nums[i], nums[a], nums[b]));
+        a++; b--;
+        <span class="k">while</span> (a &lt; b &amp;&amp; nums[a] == nums[a - 1]) a++;
+      }
+    }
+  }
+  <span class="k">return</span> out;
+}</pre></noscript><script type="application/json">{"id":"t-three","title":"Three numbers, sum zero","level":"medium","hints":["Sort first. Then fix one number and look for a pair with the sum -x in the rest.","The pair is the two-pointer walk from above.","Skip equal neighbours, both for the fixed number and after a hit."],"tests":[[[[-1,0,1,2,-1,-4]],[[-1,-1,2],[-1,0,1]]],[[[0,1,1]],[]],[[[0,0,0,0]],[[0,0,0]]],[[[-2,0,1,1,2]],[[-2,0,2],[-2,1,1]]]],"sol":"List\u003cList\u003cInteger>> threeSum(int[] nums) {\n  Arrays.sort(nums);\n  List\u003cList\u003cInteger>> out = new ArrayList\u003c>();\n  for (int i = 0; i \u003c nums.length - 2 && nums[i] \u003c= 0; i++) {\n    if (i > 0 && nums[i] == nums[i - 1]) continue;\n    int a = i + 1, b = nums.length - 1;\n    while (a \u003c b) {\n      int sum = nums[i] + nums[a] + nums[b];\n      if (sum \u003c 0) a++;\n      else if (sum > 0) b--;\n      else {\n        out.add(List.of(nums[i], nums[a], nums[b]));\n        a++; b--;\n        while (a \u003c b && nums[a] == nums[a - 1]) a++;\n      }\n    }\n  }\n  return out;\n}","js":"function threeSum(nums) {\n  nums.sort((x, y) => x - y);\n  const out = [];\n  for (let i = 0; i \u003c nums.length - 2 && nums[i] \u003c= 0; i++) {\n    if (i > 0 && nums[i] === nums[i - 1]) continue;\n    let a = i + 1, b = nums.length - 1;\n    while (a \u003c b) {\n      const sum = nums[i] + nums[a] + nums[b];\n      if (sum \u003c 0) a++;\n      else if (sum > 0) b--;\n      else {\n        out.push([nums[i], nums[a], nums[b]]);\n        a++; b--;\n        while (a \u003c b && nums[a] === nums[a - 1]) a++;\n      }\n    }\n  }\n  return out;\n}","fn":"List\u003cList\u003cInteger>> threeSum(int[] nums)","any":"deep","after":"O(n²) time: n times a walk of n. Trying all threes would be O(n³)."}</script></div><div class="note warn"><strong>Watch out</strong><p>In JavaScript <code>sort()</code> without a function sorts as <strong>text</strong>: <code>[10, 9, 1].sort()</code> gives <code>[1, 10, 9]</code>. For numbers always write <code>sort((a, b) =&gt; a - b)</code>.</p></div><div class="quiz" data-quiz="you-look-for-a-pair-with-sum-20-in-a-sorted-row-left-right-is-25-what-do-you-do"><p class="qz">You look for a pair with sum 20 in a sorted row. Left + right is 25. What do you do?</p><div class="opts"><button type="button" data-ok="0" data-why="Then the sum gets even bigger, or stays the same.">Move left to the right</button><button type="button" data-ok="1" data-why="Right. The sum has to get smaller.">Move right to the left</button><button type="button" data-ok="0" data-why="Not needed. Each step crosses out one number for good.">Start again with new pointers</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">When do two pointers help?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>With sorted arrays and pairs, with palindromes, and when I clean up an array in place. The sign is: from the comparison of two places I can say for sure that one of them is finished.</p></div></details>
+<details class="qa often"><summary><span class="qt">Why is it O(n), though there is a loop with two variables?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>In each round one of the pointers moves, and they only move towards each other. So there are at most n rounds.</p></div></details>
+<details class="qa "><summary><span class="qt">Two sum: hash map or two pointers?</span></summary><div class="ans"><p>If the array isn’t sorted and I need the places, the map: O(n) time, O(n) space. If it is sorted, two pointers: O(n) time and O(1) space.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you avoid duplicates in three sum?</span></summary><div class="ans"><p>I sort and skip equal neighbours: for the fixed number, and for the left pointer after a hit. A set of results works too but costs memory.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you prove that moving the lower wall is right?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>With the lower wall, every other partner is nearer, and the water can’t get higher than this wall. So I have already seen the best tank for it and can cross it out.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="pointers">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="hash.html"><small>Previous</small>Hash maps</a><a rel="next" href="window.html"><small>Next</small>Sliding window</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="coding-field-guide"></script>
+<script src="judge.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic programming explained · Coding Problems Field Guide</title>
+<meta name="description" content="Dynamic programming in plain words: state, step, start, order. From stairs to coins.">
+<meta property="og:title" content="Dynamic programming explained · Coding Problems Field Guide">
+<meta property="og:description" content="Dynamic programming in plain words: state, step, start, order. From stairs to coins.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/coding-field-guide/dp">
+<meta property="og:image" content="https://yashgandhi.app/coding-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coding Problems Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/coding-field-guide/dp">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Dynamic programming explained · Coding Problems Field Guide","description":"Dynamic programming in plain words: state, step, start, order. From stairs to coins.","url":"https://yashgandhi.app/coding-field-guide/dp","image":"https://yashgandhi.app/coding-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Coding Problems Field Guide","item":"https://yashgandhi.app/coding-field-guide/"},{"@type":"ListItem","position":3,"name":"Dynamic programming","item":"https://yashgandhi.app/coding-field-guide/dp"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%235b3fb0%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDSA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="dp">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Coding Problems Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Before you start</p><a href="method.html" data-ch="method"><span class="n">1</span><span>How to solve a problem</span></a><a href="bigo.html" data-ch="bigo"><span class="n">2</span><span>How fast is it?</span></a><p class="part">Rows and lookups</p><a href="arrays.html" data-ch="arrays"><span class="n">3</span><span>Arrays and strings</span></a><a href="hash.html" data-ch="hash"><span class="n">4</span><span>Hash maps</span></a><a href="pointers.html" data-ch="pointers"><span class="n">5</span><span>Two pointers</span></a><a href="window.html" data-ch="window"><span class="n">6</span><span>Sliding window</span></a><a href="binary.html" data-ch="binary"><span class="n">7</span><span>Binary search</span></a><a href="sorting.html" data-ch="sorting"><span class="n">8</span><span>Sorting and intervals</span></a><p class="part">Chains and trees</p><a href="stack.html" data-ch="stack"><span class="n">9</span><span>Stacks and queues</span></a><a href="lists.html" data-ch="lists"><span class="n">10</span><span>Linked lists</span></a><a href="trees.html" data-ch="trees"><span class="n">11</span><span>Trees</span></a><a href="bst.html" data-ch="bst"><span class="n">12</span><span>Search trees</span></a><a href="heap.html" data-ch="heap"><span class="n">13</span><span>Heaps</span></a><a href="trie.html" data-ch="trie"><span class="n">14</span><span>Tries</span></a><p class="part">Exploring</p><a href="backtrack.html" data-ch="backtrack"><span class="n">15</span><span>Backtracking</span></a><a href="graphs.html" data-ch="graphs"><span class="n">16</span><span>Graphs</span></a><a href="paths.html" data-ch="paths"><span class="n">17</span><span>Orders, ways, groups</span></a><p class="part">Clever choices</p><a href="greedy.html" data-ch="greedy"><span class="n">18</span><span>Greedy</span></a><a href="dp.html" aria-current="page" data-ch="dp"><span class="n">19</span><span>Dynamic programming</span></a><a href="grid.html" data-ch="grid"><span class="n">20</span><span>DP with tables</span></a><a href="bits.html" data-ch="bits"><span class="n">21</span><span>Bits and numbers</span></a><p class="part">Get ready</p><a href="which.html" data-ch="which"><span class="n">22</span><span>Which pattern fits?</span></a><a href="design.html" data-ch="design"><span class="n">23</span><span>Build your own structure</span></a><a href="mock.html" data-ch="mock"><span class="n">24</span><span>Mixed problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 19 of 24</p>
+<h1>Dynamic programming</h1>
+<p class="lede">Write the answer down, so you never work twice.</p>
+<div class="langbar"><span>Show the code in</span></div>
+<p class="jump">On this page: <a href="#the-same-work-again-and-again">The same work, again and again</a> <a href="#two-ways-to-write-it-down">Two ways to write it down</a> <a href="#four-questions">Four questions</a> <a href="#how-do-you-recognise-it">How do you recognise it?</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>What is 1 + 1 + 1 + 1 + 1? Five. And one more? Six, at once. You didn’t count again from the start. You <strong>remembered</strong> the last result. That is all that dynamic programming is.</p></div><h2 id="the-same-work-again-and-again">The same work, again and again</h2><p>You climb stairs, one or two steps at a time. How many ways are there to step 5? The last move came from step 4 or step 3. So: ways(5) = ways(4) + ways(3).</p><p>As a simple recursion this calculates the same values many times:</p><section class="demo" data-demo="calls"></section><p>For step 40 that is more than 300 million calls. But there are only 40 different questions! So write down each answer once.</p><h2 id="two-ways-to-write-it-down">Two ways to write it down</h2><div class="box" data-run><div class="lbl"><span>From above, and from below</span></div><pre class="java" tabindex="0"><span class="k">long</span> ways(<span class="k">int</span> n, <span class="k">long</span>[] memo) {                    <span class="c">// from above: recursion + notes</span>
+  <span class="k">if</span> (n &lt;= 1) <span class="k">return</span> 1;
+  <span class="k">if</span> (memo[n] != 0) <span class="k">return</span> memo[n];
+  <span class="k">return</span> memo[n] = ways(n - 1, memo) + ways(n - 2, memo);
+}
+<span class="k">long</span> table(<span class="k">int</span> n) {                                <span class="c">// from below: fill a table</span>
+  <span class="k">long</span>[] w = <span class="k">new</span> <span class="k">long</span>[n + 1];
+  w[0] = w[1] = 1;
+  <span class="k">for</span> (<span class="k">int</span> i = 2; i &lt;= n; i++) w[i] = w[i - 1] + w[i - 2];
+  <span class="k">return</span> w[n];
+}
+<span class="k">void</span> main() {
+  System.out.println(ways(40, <span class="k">new</span> <span class="k">long</span>[41]) + <span class="s">&quot; &quot;</span> + table(40));
+}</pre><pre class="js" tabindex="0"><span class="k">function</span> ways(n, memo = {}) {                      <span class="c">// from above: recursion + notes</span>
+  <span class="k">if</span> (n &lt;= 1) <span class="k">return</span> 1;
+  <span class="k">return</span> memo[n] ??= ways(n - 1, memo) + ways(n - 2, memo);
+}
+<span class="k">function</span> table(n) {                                <span class="c">// from below: fill a table</span>
+  <span class="k">const</span> w = [1, 1];
+  <span class="k">for</span> (<span class="k">let</span> i = 2; i &lt;= n; i++) w[i] = w[i - 1] + w[i - 2];
+  <span class="k">return</span> w[n];
+}
+console.log(ways(40) + <span class="s">' '</span> + table(40));</pre><div class="out"><div class="o">165580141 165580141</div></div></div><p><strong>Memoization</strong> (from above) is often easier to find: write the recursion, add a note. <strong>Tabulation</strong> (from below) needs no call stack and often lets you save memory: here you only ever need the last two values.</p><h2 id="four-questions">Four questions</h2><ol><li><strong>State:</strong> What does <code>f(i)</code> mean? Say it in one full sentence.</li><li><strong>Step:</strong> How do I get <code>f(i)</code> from smaller ones? What was the <strong>last choice</strong>?</li><li><strong>Start:</strong> What do I know without calculating?</li><li><strong>Order:</strong> Which values must be there first? And where is the answer?</li></ol><section class="demo" data-demo="coindp"></section><div class="note say"><strong>Say it in an interview</strong><p>“Let f(i) be the best result for the first i houses. For house i I have two choices: skip it, then it is f(i - 1), or take it, then it is f(i - 2) plus its value.”</p></div><div class="note tip"><strong>Remember</strong><p>If you can’t say question 1 in one sentence, don’t start to code yet. This is where most people get lost.</p></div><h2 id="how-do-you-recognise-it">How do you recognise it?</h2><ul><li>“How many ways…”, “the smallest / biggest number of…”, “is it possible to…”</li><li>You make choices, and the same rest comes up again on different ways.</li><li>Greedy fails, and trying everything is too slow.</li></ul><div class="task" id="t-stairs"><p class="tq"><b>Climb the stairs <i class="lv easy">Easy</i></b></p><p>You take one or two steps at a time. In how many ways can you get to step n?</p><ul class="exs"><li><code>ways(2)</code> gives <code>2</code></li><li><code>ways(3)</code> gives <code>3</code></li></ul><noscript><pre><span class="k">int</span> ways(<span class="k">int</span> n) {
+  <span class="k">int</span> before = 1, now = 1;
+  <span class="k">for</span> (<span class="k">int</span> i = 2; i &lt;= n; i++) {
+    <span class="k">int</span> next = before + now;
+    before = now;
+    now = next;
+  }
+  <span class="k">return</span> now;
+}</pre></noscript><script type="application/json">{"id":"t-stairs","title":"Climb the stairs","level":"easy","hints":["Where can the last move come from?","You only need the last two values."],"tests":[[[2],2],[[3],3],[[1],1],[[10],89],[[30],1346269]],"sol":"int ways(int n) {\n  int before = 1, now = 1;\n  for (int i = 2; i \u003c= n; i++) {\n    int next = before + now;\n    before = now;\n    now = next;\n  }\n  return now;\n}","js":"function ways(n) {\n  let before = 1, now = 1;\n  for (let i = 2; i \u003c= n; i++) [before, now] = [now, before + now];\n  return now;\n}","fn":"int ways(int n)","after":"O(n) time, O(1) space."}</script></div><div class="task" id="t-robber"><p class="tq"><b>Not two neighbours <i class="lv medium">Medium</i></b></p><p>Houses stand in a row with money in them. You must not take from two neighbours. What is the most you can get?</p><ul class="exs"><li><code>most([1, 2, 3, 1])</code> gives <code>4</code></li><li><code>most([2, 7, 9, 3, 1])</code> gives <code>12</code></li></ul><noscript><pre><span class="k">int</span> most(<span class="k">int</span>[] money) {
+  <span class="k">int</span> before = 0, now = 0;                 <span class="c">// best up to the house before last, up to the last</span>
+  <span class="k">for</span> (<span class="k">int</span> m : money) {
+    <span class="k">int</span> next = Math.max(now, before + m);
+    before = now;
+    now = next;
+  }
+  <span class="k">return</span> now;
+}</pre></noscript><script type="application/json">{"id":"t-robber","title":"Not two neighbours","level":"medium","hints":["For each house there are two choices: skip or take.","most(i) = max(most(i - 1), most(i - 2) + money[i])."],"tests":[[[[1,2,3,1]],4],[[[2,7,9,3,1]],12],[[[2,1,1,2]],4],[[[5]],5],[[[]],0]],"sol":"int most(int[] money) {\n  int before = 0, now = 0;                 // best up to the house before last, up to the last\n  for (int m : money) {\n    int next = Math.max(now, before + m);\n    before = now;\n    now = next;\n  }\n  return now;\n}","js":"function most(money) {\n  let before = 0, now = 0;                 // best up to the house before last, up to the last\n  for (const m of money) [before, now] = [now, Math.max(now, before + m)];\n  return now;\n}","fn":"int most(int[] money)","after":"O(n) time, O(1) space. Taking every second house is wrong, see the third example."}</script></div><div class="task" id="t-change"><p class="tq"><b>As few coins as possible <i class="lv medium">Medium</i></b></p><p>Reach the amount with as few coins as possible. You have as many of each coin as you like. Return -1 if it can’t be done.</p><ul class="exs"><li><code>fewest([1, 3, 4], 6)</code> gives <code>2</code></li><li><code>fewest([1, 2, 5], 11)</code> gives <code>3</code></li></ul><noscript><pre><span class="k">int</span> fewest(<span class="k">int</span>[] coins, <span class="k">int</span> amount) {
+  <span class="k">int</span>[] f = <span class="k">new</span> <span class="k">int</span>[amount + 1];
+  Arrays.fill(f, amount + 1);               <span class="c">// more than ever possible</span>
+  f[0] = 0;
+  <span class="k">for</span> (<span class="k">int</span> a = 1; a &lt;= amount; a++)
+    <span class="k">for</span> (<span class="k">int</span> c : coins)
+      <span class="k">if</span> (c &lt;= a) f[a] = Math.min(f[a], f[a - c] + 1);
+  <span class="k">return</span> f[amount] &gt; amount ? -1 : f[amount];
+}</pre></noscript><script type="application/json">{"id":"t-change","title":"As few coins as possible","level":"medium","hints":["Greedy fails here. Which coin could be the last one?","f(a) = 1 + the smallest f(a - coin) over all coins. f(0) = 0.","For “impossible”, use a very big number, but be careful with overflow."],"tests":[[[[1,3,4],6],2],[[[1,2,5],11],3],[[[2],3],-1],[[[1],0],0],[[[5,7],24],4]],"sol":"int fewest(int[] coins, int amount) {\n  int[] f = new int[amount + 1];\n  Arrays.fill(f, amount + 1);               // more than ever possible\n  f[0] = 0;\n  for (int a = 1; a \u003c= amount; a++)\n    for (int c : coins)\n      if (c \u003c= a) f[a] = Math.min(f[a], f[a - c] + 1);\n  return f[amount] > amount ? -1 : f[amount];\n}","js":"function fewest(coins, amount) {\n  const f = Array(amount + 1).fill(Infinity);\n  f[0] = 0;\n  for (let a = 1; a \u003c= amount; a++)\n    for (const c of coins)\n      if (c \u003c= a) f[a] = Math.min(f[a], f[a - c] + 1);\n  return f[amount] === Infinity ? -1 : f[amount];\n}","fn":"int fewest(int[] coins, int amount)","after":"O(amount · coins) time, O(amount) space."}</script></div><div class="task" id="t-lis"><p class="tq"><b>Longest rising row <i class="lv medium">Medium</i></b></p><p>Cross out as many numbers as you like, without changing the order. How long can the rest be if each number is bigger than the one before it?</p><ul class="exs"><li><code>longest([10, 9, 2, 5, 3, 7, 101, 18])</code> gives <code>4</code></li><li><code>longest([0, 1, 0, 3, 2, 3])</code> gives <code>4</code></li></ul><noscript><pre><span class="k">int</span> longest(<span class="k">int</span>[] nums) {
+  <span class="k">int</span>[] f = <span class="k">new</span> <span class="k">int</span>[nums.length];
+  <span class="k">int</span> best = 0;
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; nums.length; i++) {
+    f[i] = 1;
+    <span class="k">for</span> (<span class="k">int</span> j = 0; j &lt; i; j++) <span class="k">if</span> (nums[j] &lt; nums[i]) f[i] = Math.max(f[i], f[j] + 1);
+    best = Math.max(best, f[i]);
+  }
+  <span class="k">return</span> best;
+}</pre></noscript><script type="application/json">{"id":"t-lis","title":"Longest rising row","level":"medium","hints":["Let f(i) be the longest rising row that ends exactly at i.","Which numbers could come before nums[i]? All earlier ones that are smaller."],"tests":[[[[10,9,2,5,3,7,101,18]],4],[[[0,1,0,3,2,3]],4],[[[7,7,7]],1],[[[]],0],[[[1,2,3,4]],4]],"sol":"int longest(int[] nums) {\n  int[] f = new int[nums.length];\n  int best = 0;\n  for (int i = 0; i \u003c nums.length; i++) {\n    f[i] = 1;\n    for (int j = 0; j \u003c i; j++) if (nums[j] \u003c nums[i]) f[i] = Math.max(f[i], f[j] + 1);\n    best = Math.max(best, f[i]);\n  }\n  return best;\n}","js":"function longest(nums) {\n  const ends = [];                       // ends[k]: smallest last number of a row with length k + 1\n  for (const x of nums) {\n    let lo = 0, hi = ends.length;\n    while (lo \u003c hi) { const mid = (lo + hi) >> 1; if (ends[mid] >= x) hi = mid; else lo = mid + 1; }\n    ends[lo] = x;\n  }\n  return ends.length;\n}","fn":"int longest(int[] nums)","after":"O(n²) with the simple table. With binary search in a list of smallest endings it is O(n log n), a popular follow-up."}</script></div><div class="task" id="t-wordbreak"><p class="tq"><b>Put spaces in <i class="lv medium">Medium</i></b></p><p>Can the text be cut into words from the list? You may use words more than once.</p><ul class="exs"><li><code>canCut(&quot;leetcode&quot;, [&quot;leet&quot;, &quot;code&quot;])</code> gives <code>true</code></li><li><code>canCut(&quot;applepenapple&quot;, [&quot;apple&quot;, &quot;pen&quot;])</code> gives <code>true</code></li></ul><noscript><pre><span class="k">boolean</span> canCut(String s, List&lt;String&gt; words) {
+  <span class="k">boolean</span>[] f = <span class="k">new</span> <span class="k">boolean</span>[s.length() + 1];
+  f[0] = <span class="k">true</span>;
+  <span class="k">for</span> (<span class="k">int</span> i = 1; i &lt;= s.length(); i++)
+    <span class="k">for</span> (String w : words)
+      <span class="k">if</span> (i &gt;= w.length() &amp;&amp; f[i - w.length()] &amp;&amp; s.startsWith(w, i - w.length())) f[i] = <span class="k">true</span>;
+  <span class="k">return</span> f[s.length()];
+}</pre></noscript><script type="application/json">{"id":"t-wordbreak","title":"Put spaces in","level":"medium","hints":["Let f(i) be true if the first i letters can be cut.","f(i) is true if there is a word that ends at i, and f is true just before that word."],"tests":[[["leetcode",["leet","code"]],true],[["applepenapple",["apple","pen"]],true],[["catsandog",["cats","dog","sand","and","cat"]],false],[["aaaaaaa",["aaaa","aaa"]],true],[["a",["b"]],false]],"sol":"boolean canCut(String s, List\u003cString> words) {\n  boolean[] f = new boolean[s.length() + 1];\n  f[0] = true;\n  for (int i = 1; i \u003c= s.length(); i++)\n    for (String w : words)\n      if (i >= w.length() && f[i - w.length()] && s.startsWith(w, i - w.length())) f[i] = true;\n  return f[s.length()];\n}","js":"function canCut(s, words) {\n  const f = [true];\n  for (let i = 1; i \u003c= s.length; i++)\n    f[i] = words.some(w => i >= w.length && f[i - w.length] && s.startsWith(w, i - w.length));\n  return f[s.length];\n}","fn":"boolean canCut(String s, List\u003cString> words)","after":"O(length · words · word length)."}</script></div><div class="quiz" data-quiz="when-does-storing-results-help"><p class="qz">When does storing results help?</p><div class="opts"><button type="button" data-ok="0" data-why="Merge sort never gets the same part twice. There is nothing to reuse.">With every recursion</button><button type="button" data-ok="1" data-why="Right. That is called overlapping subproblems.">When the same smaller problem comes up several times</button><button type="button" data-ok="0" data-why="The results can be true or false, texts, or anything else.">Only with numbers</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is dynamic programming?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Splitting a problem into smaller ones that overlap, and storing each result, so it is only calculated once. It needs two things: the same subproblems come up again, and a best solution is made from best solutions of the parts.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between memoization and tabulation?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Memoization is recursion from above with a store for results. It only calculates what is needed. Tabulation fills a table from below with loops. No stack overflow, and often you can save memory by keeping only the last row.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you approach a DP problem?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>I say in one sentence what the state means. Then I look at the last choice and write the formula. Then the start values and the order. First I code the recursion with memo, and turn it into a table if needed.</p></div></details>
+<details class="qa "><summary><span class="qt">What does a DP solution cost?</span></summary><div class="ans"><p>Number of states times work per state. For coins: amount times number of coins.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you get the solution itself and not only its value?</span></summary><div class="ans"><p>I also store which choice was the best for each state. At the end I walk back from the last state to the start.</p></div></details>
+<details class="qa next"><summary><span class="qt">Is O(amount · coins) polynomial?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Strictly speaking no. The amount is a number, and its length in digits is only log(amount). So it is called pseudo-polynomial. If the amount is huge, the table is too big.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="dp">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="greedy.html"><small>Previous</small>Greedy</a><a rel="next" href="grid.html"><small>Next</small>DP with tables</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="coding-field-guide"></script>
+<script src="judge.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

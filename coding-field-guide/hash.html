@@ -1,0 +1,121 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hash maps and hash sets for interviews · Coding Problems Field Guide</title>
+<meta name="description" content="How a hash map works, collisions, and the three jobs it does in interview problems: seen, count, group.">
+<meta property="og:title" content="Hash maps and hash sets for interviews · Coding Problems Field Guide">
+<meta property="og:description" content="How a hash map works, collisions, and the three jobs it does in interview problems: seen, count, group.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/coding-field-guide/hash">
+<meta property="og:image" content="https://yashgandhi.app/coding-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coding Problems Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/coding-field-guide/hash">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Hash maps and hash sets for interviews · Coding Problems Field Guide","description":"How a hash map works, collisions, and the three jobs it does in interview problems: seen, count, group.","url":"https://yashgandhi.app/coding-field-guide/hash","image":"https://yashgandhi.app/coding-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Coding Problems Field Guide","item":"https://yashgandhi.app/coding-field-guide/"},{"@type":"ListItem","position":3,"name":"Hash maps","item":"https://yashgandhi.app/coding-field-guide/hash"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%235b3fb0%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDSA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="hash">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Coding Problems Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Before you start</p><a href="method.html" data-ch="method"><span class="n">1</span><span>How to solve a problem</span></a><a href="bigo.html" data-ch="bigo"><span class="n">2</span><span>How fast is it?</span></a><p class="part">Rows and lookups</p><a href="arrays.html" data-ch="arrays"><span class="n">3</span><span>Arrays and strings</span></a><a href="hash.html" aria-current="page" data-ch="hash"><span class="n">4</span><span>Hash maps</span></a><a href="pointers.html" data-ch="pointers"><span class="n">5</span><span>Two pointers</span></a><a href="window.html" data-ch="window"><span class="n">6</span><span>Sliding window</span></a><a href="binary.html" data-ch="binary"><span class="n">7</span><span>Binary search</span></a><a href="sorting.html" data-ch="sorting"><span class="n">8</span><span>Sorting and intervals</span></a><p class="part">Chains and trees</p><a href="stack.html" data-ch="stack"><span class="n">9</span><span>Stacks and queues</span></a><a href="lists.html" data-ch="lists"><span class="n">10</span><span>Linked lists</span></a><a href="trees.html" data-ch="trees"><span class="n">11</span><span>Trees</span></a><a href="bst.html" data-ch="bst"><span class="n">12</span><span>Search trees</span></a><a href="heap.html" data-ch="heap"><span class="n">13</span><span>Heaps</span></a><a href="trie.html" data-ch="trie"><span class="n">14</span><span>Tries</span></a><p class="part">Exploring</p><a href="backtrack.html" data-ch="backtrack"><span class="n">15</span><span>Backtracking</span></a><a href="graphs.html" data-ch="graphs"><span class="n">16</span><span>Graphs</span></a><a href="paths.html" data-ch="paths"><span class="n">17</span><span>Orders, ways, groups</span></a><p class="part">Clever choices</p><a href="greedy.html" data-ch="greedy"><span class="n">18</span><span>Greedy</span></a><a href="dp.html" data-ch="dp"><span class="n">19</span><span>Dynamic programming</span></a><a href="grid.html" data-ch="grid"><span class="n">20</span><span>DP with tables</span></a><a href="bits.html" data-ch="bits"><span class="n">21</span><span>Bits and numbers</span></a><p class="part">Get ready</p><a href="which.html" data-ch="which"><span class="n">22</span><span>Which pattern fits?</span></a><a href="design.html" data-ch="design"><span class="n">23</span><span>Build your own structure</span></a><a href="mock.html" data-ch="mock"><span class="n">24</span><span>Mixed problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 4 of 24</p>
+<h1>Hash maps</h1>
+<p class="lede">A coat check with numbers.</p>
+<div class="langbar"><span>Show the code in</span></div>
+<p class="jump">On this page: <a href="#how-it-works-inside">How it works inside</a> <a href="#three-jobs">Three jobs</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>At the coat check you hand in your jacket and get number 42. When you come back, nobody searches through all jackets. They walk straight to hook 42. A hash map does the same: it calculates a hook from the key.</p></div><h2 id="how-it-works-inside">How it works inside</h2><section class="demo" data-demo="buckets"></section><ol><li>The <strong>hash function</strong> makes a number out of the key.</li><li>Number modulo table size gives the <strong>bucket</strong>.</li><li>In the bucket there are only a few entries. The map compares them with <code>equals</code>.</li></ol><p>Two keys in the same bucket are a <strong>collision</strong>. That is normal. The map keeps both, in a small list (or in Java in a small tree if it gets long). If the table gets too full, it doubles and spreads everything again.</p><div class="note tip"><strong>Remember</strong><p>On average: put, get and contains cost O(1). In the worst case, if everything lands in one bucket, O(n). Java makes it O(log n) with trees.</p></div><h2 id="three-jobs">Three jobs</h2><p>Nearly every interview problem with a map uses it for one of three things.</p><p><strong>1. Have I seen it?</strong> Two sum: which partner does this number need, and was it already here?</p><section class="demo" data-demo="twosum"></section><div class="box" data-run><div class="lbl"><span>Two sum in one walk</span></div><pre class="java" tabindex="0"><span class="k">void</span> main() {
+  <span class="k">int</span>[] nums = {2, 7, 11, 15};
+  <span class="k">int</span> target = 18;
+  Map&lt;Integer, Integer&gt; where = <span class="k">new</span> HashMap&lt;&gt;();      <span class="c">// number → place</span>
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; nums.length; i++) {
+    <span class="k">int</span> need = target - nums[i];
+    <span class="k">if</span> (where.containsKey(need)) System.out.println(where.get(need) + <span class="s">&quot; and &quot;</span> + i);
+    where.put(nums[i], i);
+  }
+}</pre><pre class="js" tabindex="0"><span class="k">const</span> nums = [2, 7, 11, 15];
+<span class="k">const</span> target = 18;
+<span class="k">const</span> where = <span class="k">new</span> Map();                              <span class="c">// number → place</span>
+nums.forEach((x, i) =&gt; {
+  <span class="k">const</span> need = target - x;
+  <span class="k">if</span> (where.has(need)) console.log(where.get(need) + <span class="s">' and '</span> + i);
+  where.set(x, i);
+});</pre><div class="out"><div class="o">1 and 2</div></div></div><p><strong>2. How often?</strong> Count letters, words, votes.</p><div class="box" data-run><div class="lbl"><span>Count</span></div><pre class="java" tabindex="0"><span class="k">void</span> main() {
+  Map&lt;Character, Integer&gt; count = <span class="k">new</span> TreeMap&lt;&gt;();
+  <span class="k">for</span> (<span class="k">char</span> c : <span class="s">&quot;banana&quot;</span>.toCharArray()) count.merge(c, 1, Integer::sum);
+  <span class="k">for</span> (<span class="k">char</span> c : count.keySet()) System.out.println(c + <span class="s">&quot; &quot;</span> + count.get(c));
+}</pre><pre class="js" tabindex="0"><span class="k">const</span> count = <span class="k">new</span> Map();
+<span class="k">for</span> (<span class="k">const</span> c <span class="k">of</span> <span class="s">'banana'</span>) count.set(c, (count.get(c) || 0) + 1);
+<span class="k">for</span> (<span class="k">const</span> c <span class="k">of</span> [...count.keys()].sort()) console.log(c + <span class="s">' '</span> + count.get(c));</pre><div class="out"><div class="o">a 3
+b 1
+n 2</div></div></div><p><strong>3. What belongs together?</strong> Find a key that is the same for all members of a group. For anagrams: the sorted letters.</p><div class="note warn"><strong>Watch out</strong><p>In Java, a key needs matching <code>equals</code> and <code>hashCode</code>, and it must not change while it is in the map. An <code>int[]</code> as a key doesn’t work: two arrays with the same content are different keys. Make a string or a record from it. In JavaScript the same holds for arrays and objects as keys of a <code>Map</code>.</p></div><div class="task" id="t-two"><p class="tq"><b>Two sum <i class="lv easy">Easy</i></b></p><p>Return the places of the two numbers that add up to target. There is exactly one pair. The smaller place comes first.</p><ul class="exs"><li><code>twoSum([2, 7, 11, 15], 9)</code> gives <code>[0, 1]</code></li><li><code>twoSum([3, 2, 4], 6)</code> gives <code>[1, 2]</code></li></ul><noscript><pre><span class="k">int</span>[] twoSum(<span class="k">int</span>[] nums, <span class="k">int</span> target) {
+  Map&lt;Integer, Integer&gt; where = <span class="k">new</span> HashMap&lt;&gt;();
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; nums.length; i++) {
+    Integer j = where.get(target - nums[i]);
+    <span class="k">if</span> (j != <span class="k">null</span>) <span class="k">return</span> <span class="k">new</span> <span class="k">int</span>[]{j, i};
+    where.put(nums[i], i);
+  }
+  <span class="k">return</span> <span class="k">new</span> <span class="k">int</span>[0];
+}</pre></noscript><script type="application/json">{"id":"t-two","title":"Two sum","level":"easy","hints":["For each number you know exactly which partner it needs.","Keep a map from number to place. Look for the partner before you put the number in."],"tests":[[[[2,7,11,15],9],[0,1]],[[[3,2,4],6],[1,2]],[[[3,3],6],[0,1]],[[[-1,-2,-3,-4,-5],-8],[2,4]],[[[0,4,3,0],0],[0,3]]],"sol":"int[] twoSum(int[] nums, int target) {\n  Map\u003cInteger, Integer> where = new HashMap\u003c>();\n  for (int i = 0; i \u003c nums.length; i++) {\n    Integer j = where.get(target - nums[i]);\n    if (j != null) return new int[]{j, i};\n    where.put(nums[i], i);\n  }\n  return new int[0];\n}","js":"function twoSum(nums, target) {\n  const where = new Map();\n  for (let i = 0; i \u003c nums.length; i++) {\n    const need = target - nums[i];\n    if (where.has(need)) return [where.get(need), i];\n    where.set(nums[i], i);\n  }\n  return [];\n}","fn":"int[] twoSum(int[] nums, int target)","after":"O(n) time and O(n) space, instead of O(n²) for all pairs."}</script></div><div class="task" id="t-anagrams"><p class="tq"><b>Group the anagrams <i class="lv medium">Medium</i></b></p><p>Put words together that have the same letters. The order of the groups and inside of the groups doesn’t matter.</p><ul class="exs"><li><code>groups([&quot;eat&quot;, &quot;tea&quot;, &quot;tan&quot;, &quot;ate&quot;, &quot;nat&quot;, &quot;bat&quot;])</code> gives <code>[[&quot;eat&quot;, &quot;tea&quot;, &quot;ate&quot;], [&quot;tan&quot;, &quot;nat&quot;], [&quot;bat&quot;]]</code></li><li><code>groups([&quot;&quot;])</code> gives <code>[[&quot;&quot;]]</code></li></ul><noscript><pre>List&lt;List&lt;String&gt;&gt; groups(String[] words) {
+  Map&lt;String, List&lt;String&gt;&gt; map = <span class="k">new</span> HashMap&lt;&gt;();
+  <span class="k">for</span> (String w : words) {
+    <span class="k">char</span>[] c = w.toCharArray();
+    Arrays.sort(c);
+    map.computeIfAbsent(<span class="k">new</span> String(c), k -&gt; <span class="k">new</span> ArrayList&lt;&gt;()).add(w);
+  }
+  <span class="k">return</span> <span class="k">new</span> ArrayList&lt;&gt;(map.values());
+}</pre></noscript><script type="application/json">{"id":"t-anagrams","title":"Group the anagrams","level":"medium","hints":["What do “eat” and “tea” have in common that you could use as a key?","The sorted letters: aet."],"tests":[[[["eat","tea","tan","ate","nat","bat"]],[["eat","tea","ate"],["tan","nat"],["bat"]]],[[[""]],[[""]]],[[["a"]],[["a"]]],[[["ab","ba","abb"]],[["ab","ba"],["abb"]]]],"sol":"List\u003cList\u003cString>> groups(String[] words) {\n  Map\u003cString, List\u003cString>> map = new HashMap\u003c>();\n  for (String w : words) {\n    char[] c = w.toCharArray();\n    Arrays.sort(c);\n    map.computeIfAbsent(new String(c), k -> new ArrayList\u003c>()).add(w);\n  }\n  return new ArrayList\u003c>(map.values());\n}","js":"function groups(words) {\n  const map = new Map();\n  for (const w of words) {\n    const key = [...w].sort().join('');\n    if (!map.has(key)) map.set(key, []);\n    map.get(key).push(w);\n  }\n  return [...map.values()];\n}","fn":"List\u003cList\u003cString>> groups(String[] words)","any":"deep","after":"n words with up to k letters: O(n · k log k). With letter counts as a key it is O(n · k)."}</script></div><div class="task" id="t-streak"><p class="tq"><b>Longest run of numbers <i class="lv medium">Medium</i></b></p><p>The list isn’t sorted. How long is the longest run of numbers that follow each other, such as 1, 2, 3, 4? Aim for O(n), so don’t sort.</p><ul class="exs"><li><code>longestRun([100, 4, 200, 1, 3, 2])</code> gives <code>4</code></li><li><code>longestRun([0, 3, 7, 2, 5, 8, 4, 6, 0, 1])</code> gives <code>9</code></li></ul><noscript><pre><span class="k">int</span> longestRun(<span class="k">int</span>[] nums) {
+  Set&lt;Integer&gt; set = <span class="k">new</span> HashSet&lt;&gt;();
+  <span class="k">for</span> (<span class="k">int</span> x : nums) set.add(x);
+  <span class="k">int</span> best = 0;
+  <span class="k">for</span> (<span class="k">int</span> x : set) {
+    <span class="k">if</span> (set.contains(x - 1)) <span class="k">continue</span>;       <span class="c">// not the start of a run</span>
+    <span class="k">int</span> end = x;
+    <span class="k">while</span> (set.contains(end + 1)) end++;
+    best = Math.max(best, end - x + 1);
+  }
+  <span class="k">return</span> best;
+}</pre></noscript><script type="application/json">{"id":"t-streak","title":"Longest run of numbers","level":"medium","hints":["Put everything into a set. Then “is x + 1 there?” costs O(1).","Only start to count at the beginning of a run: when x - 1 is not in the set."],"tests":[[[[100,4,200,1,3,2]],4],[[[0,3,7,2,5,8,4,6,0,1]],9],[[[]],0],[[[1,1,1]],1],[[[-1,0,1,5]],3]],"sol":"int longestRun(int[] nums) {\n  Set\u003cInteger> set = new HashSet\u003c>();\n  for (int x : nums) set.add(x);\n  int best = 0;\n  for (int x : set) {\n    if (set.contains(x - 1)) continue;       // not the start of a run\n    int end = x;\n    while (set.contains(end + 1)) end++;\n    best = Math.max(best, end - x + 1);\n  }\n  return best;\n}","js":"function longestRun(nums) {\n  const set = new Set(nums);\n  let best = 0;\n  for (const x of set) {\n    if (set.has(x - 1)) continue;            // not the start of a run\n    let end = x;\n    while (set.has(end + 1)) end++;\n    best = Math.max(best, end - x + 1);\n  }\n  return best;\n}","fn":"int longestRun(int[] nums)","after":"O(n). There is a loop in a loop, but every number is only visited twice."}</script></div><div class="task" id="t-subsum"><p class="tq"><b>Parts with sum k <i class="lv medium">Medium</i></b></p><p>How many parts of the list (neighbours) add up to exactly k? Numbers can be negative.</p><ul class="exs"><li><code>countParts([1, 1, 1], 2)</code> gives <code>2</code></li><li><code>countParts([1, 2, 3], 3)</code> gives <code>2</code></li></ul><noscript><pre><span class="k">int</span> countParts(<span class="k">int</span>[] nums, <span class="k">int</span> k) {
+  Map&lt;Integer, Integer&gt; seen = <span class="k">new</span> HashMap&lt;&gt;();
+  seen.put(0, 1);
+  <span class="k">int</span> total = 0, count = 0;
+  <span class="k">for</span> (<span class="k">int</span> x : nums) {
+    total += x;
+    count += seen.getOrDefault(total - k, 0);
+    seen.merge(total, 1, Integer::sum);
+  }
+  <span class="k">return</span> count;
+}</pre></noscript><script type="application/json">{"id":"t-subsum","title":"Parts with sum k","level":"medium","hints":["Think of the running total. A part from i to j has the sum total(j) - total(i - 1).","At each place ask: how often did I see the total (now - k) before?","Start the map with “total 0 was seen once”, for parts that begin at the start."],"tests":[[[[1,1,1],2],2],[[[1,2,3],3],2],[[[1,-1,0],0],3],[[[5],5],1],[[[3,4,7,2,-3,1,4,2],7],4]],"sol":"int countParts(int[] nums, int k) {\n  Map\u003cInteger, Integer> seen = new HashMap\u003c>();\n  seen.put(0, 1);\n  int total = 0, count = 0;\n  for (int x : nums) {\n    total += x;\n    count += seen.getOrDefault(total - k, 0);\n    seen.merge(total, 1, Integer::sum);\n  }\n  return count;\n}","js":"function countParts(nums, k) {\n  const seen = new Map([[0, 1]]);\n  let total = 0, count = 0;\n  for (const x of nums) {\n    total += x;\n    count += seen.get(total - k) || 0;\n    seen.set(total, (seen.get(total) || 0) + 1);\n  }\n  return count;\n}","fn":"int countParts(int[] nums, int k)","after":"O(n) time and space. Prefix sums plus a hash map: a very common pair."}</script></div><div class="quiz" data-quiz="two-different-keys-have-the-same-hash-code-what-happens-in-the-map"><p class="qz">Two different keys have the same hash code. What happens in the map?</p><div class="opts"><button type="button" data-ok="0" data-why="Only if equals also says that they are the same.">The second one replaces the first one</button><button type="button" data-ok="1" data-why="Right. That is a collision, and it is normal.">Both are kept in the same bucket and told apart with equals</button><button type="button" data-ok="0" data-why="Collisions happen all the time.">There is an error</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How does a hash map work?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>It calculates a number from the key with a hash function and takes it modulo the table size. That gives a bucket. In the bucket it compares the few entries with equals. If the table gets too full, by default at 75 percent in Java, it doubles and the entries move. On average get and put are O(1).</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a collision and how is it solved?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Two keys land in the same bucket. Either each bucket holds a list (chaining, as in Java, which turns long lists into trees), or the map looks for the next free place (open addressing).</p></div></details>
+<details class="qa often"><summary><span class="qt">When do you use a set and when a map?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A set if I only want to know whether something is there. A map if I need something along with it: the place, the number, the group.</p></div></details>
+<details class="qa "><summary><span class="qt">Why can’t I use a changing object as a key?</span></summary><div class="ans"><p>Its hash code changes, so the map looks in a different bucket and doesn’t find it any more. Keys should be immutable.</p></div></details>
+<details class="qa next"><summary><span class="qt">Two sum if the list is sorted?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Then two pointers from both ends find it in O(n) with O(1) extra space. No map needed.</p></div></details>
+<details class="qa next"><summary><span class="qt">When is a sorted map better?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>If I need order: the smallest key, the next bigger key, or all keys in a range. TreeMap does that in O(log n). A hash map can’t.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="hash">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="arrays.html"><small>Previous</small>Arrays and strings</a><a rel="next" href="pointers.html"><small>Next</small>Two pointers</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="coding-field-guide"></script>
+<script src="judge.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

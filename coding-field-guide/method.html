@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to solve coding interview problems · Coding Problems Field Guide</title>
+<meta name="description" content="A calm way to solve any coding problem in an interview: understand, example, simple way, better way, code, test.">
+<meta property="og:title" content="How to solve coding interview problems · Coding Problems Field Guide">
+<meta property="og:description" content="A calm way to solve any coding problem in an interview: understand, example, simple way, better way, code, test.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/coding-field-guide/method">
+<meta property="og:image" content="https://yashgandhi.app/coding-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coding Problems Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/coding-field-guide/method">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How to solve coding interview problems · Coding Problems Field Guide","description":"A calm way to solve any coding problem in an interview: understand, example, simple way, better way, code, test.","url":"https://yashgandhi.app/coding-field-guide/method","image":"https://yashgandhi.app/coding-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Coding Problems Field Guide","item":"https://yashgandhi.app/coding-field-guide/"},{"@type":"ListItem","position":3,"name":"How to solve a problem","item":"https://yashgandhi.app/coding-field-guide/method"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%235b3fb0%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDSA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="method">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Coding Problems Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Before you start</p><a href="method.html" aria-current="page" data-ch="method"><span class="n">1</span><span>How to solve a problem</span></a><a href="bigo.html" data-ch="bigo"><span class="n">2</span><span>How fast is it?</span></a><p class="part">Rows and lookups</p><a href="arrays.html" data-ch="arrays"><span class="n">3</span><span>Arrays and strings</span></a><a href="hash.html" data-ch="hash"><span class="n">4</span><span>Hash maps</span></a><a href="pointers.html" data-ch="pointers"><span class="n">5</span><span>Two pointers</span></a><a href="window.html" data-ch="window"><span class="n">6</span><span>Sliding window</span></a><a href="binary.html" data-ch="binary"><span class="n">7</span><span>Binary search</span></a><a href="sorting.html" data-ch="sorting"><span class="n">8</span><span>Sorting and intervals</span></a><p class="part">Chains and trees</p><a href="stack.html" data-ch="stack"><span class="n">9</span><span>Stacks and queues</span></a><a href="lists.html" data-ch="lists"><span class="n">10</span><span>Linked lists</span></a><a href="trees.html" data-ch="trees"><span class="n">11</span><span>Trees</span></a><a href="bst.html" data-ch="bst"><span class="n">12</span><span>Search trees</span></a><a href="heap.html" data-ch="heap"><span class="n">13</span><span>Heaps</span></a><a href="trie.html" data-ch="trie"><span class="n">14</span><span>Tries</span></a><p class="part">Exploring</p><a href="backtrack.html" data-ch="backtrack"><span class="n">15</span><span>Backtracking</span></a><a href="graphs.html" data-ch="graphs"><span class="n">16</span><span>Graphs</span></a><a href="paths.html" data-ch="paths"><span class="n">17</span><span>Orders, ways, groups</span></a><p class="part">Clever choices</p><a href="greedy.html" data-ch="greedy"><span class="n">18</span><span>Greedy</span></a><a href="dp.html" data-ch="dp"><span class="n">19</span><span>Dynamic programming</span></a><a href="grid.html" data-ch="grid"><span class="n">20</span><span>DP with tables</span></a><a href="bits.html" data-ch="bits"><span class="n">21</span><span>Bits and numbers</span></a><p class="part">Get ready</p><a href="which.html" data-ch="which"><span class="n">22</span><span>Which pattern fits?</span></a><a href="design.html" data-ch="design"><span class="n">23</span><span>Build your own structure</span></a><a href="mock.html" data-ch="mock"><span class="n">24</span><span>Mixed problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 1 of 24</p>
+<h1>How to solve a problem</h1>
+<p class="lede">Don’t run. Look at the map first.</p>
+<div class="langbar"><span>Show the code in</span></div>
+<p class="jump">On this page: <a href="#what-the-interviewer-wants-to-see">What the interviewer wants to see</a> <a href="#six-steps">Six steps</a> <a href="#one-problem-all-six-steps">One problem, all six steps</a> <a href="#how-the-problems-on-this-page-work">How the problems on this page work</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You are in a new city and look for a restaurant. You can start to run. Or you look at the map for one minute and then walk. In a coding interview most people run. The ones who look at the map first arrive earlier.</p></div><h2 id="what-the-interviewer-wants-to-see">What the interviewer wants to see</h2><p>It isn’t only “does the code work”. Interviewers mostly look at four things:</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">They look at</th><th scope="col">Good sign</th></tr></thead><tbody><tr><th scope="row">Understanding</th><td data-l="Good sign">you ask about empty input, size and special cases</td></tr><tr><th scope="row">Thinking</th><td data-l="Good sign">you compare two ways and say what each one costs</td></tr><tr><th scope="row">Code</th><td data-l="Good sign">clear names, small parts, it runs</td></tr><tr><th scope="row">Checking</th><td data-l="Good sign">you test with an example yourself and find your own mistakes</td></tr></tbody></table></div><p>A person who finds a simple solution, explains it well and improves it with a hint often does better than someone who types the perfect answer in silence.</p><h2 id="six-steps">Six steps</h2><section class="demo" data-demo="steps"></section><ol><li><strong>Repeat</strong> the problem in your own words. Ask questions: Can it be empty? Are there negative numbers? How big is it? Is it sorted?</li><li><strong>Example</strong> by hand. A small one, on paper. Watch what your head does.</li><li><strong>Simple way first.</strong> “I could try all pairs. That is O(n²).” Now you have something.</li><li><strong>Better way.</strong> Ask: What do I calculate twice? What would I like to know at once? Would sorting help?</li><li><strong>Code</strong> it, while you say what you are doing.</li><li><strong>Test</strong> with your example and with a nasty one: empty, one element, all the same.</li></ol><div class="note tip"><strong>Remember</strong><p>Say the simple way out loud, even if it is slow. It shows that you understood, and you have a safety net.</p></div><h2 id="one-problem-all-six-steps">One problem, all six steps</h2><p>“Give me the second biggest number in a list.”</p><ul><li><strong>Repeat and ask:</strong> Does the biggest count twice in <code>[5, 5, 3]</code>? Let’s say: we want the second biggest <strong>different</strong> number, so 3. And if there is none? Return -1.</li><li><strong>Example:</strong> <code>[4, 9, 7]</code> gives 7.</li><li><strong>Simple way:</strong> sort, then walk back from the end. Costs O(n log n).</li><li><strong>Better way:</strong> walk once and remember two numbers, the best and the second best. O(n).</li><li><strong>Code and test:</strong></li></ul><div class="box" data-run><div class="lbl"><span>Walk once, remember two</span></div><pre class="java" tabindex="0"><span class="k">int</span> second(<span class="k">int</span>[] nums) {
+  <span class="k">int</span> best = -1, next = -1;                 <span class="c">// all numbers are 0 or more</span>
+  <span class="k">for</span> (<span class="k">int</span> x : nums) {
+    <span class="k">if</span> (x &gt; best) { next = best; best = x; }
+    <span class="k">else</span> <span class="k">if</span> (x &gt; next &amp;&amp; x &lt; best) next = x;
+  }
+  <span class="k">return</span> next;
+}
+<span class="k">void</span> main() {
+  System.out.println(second(<span class="k">new</span> <span class="k">int</span>[]{4, 9, 7}));
+  System.out.println(second(<span class="k">new</span> <span class="k">int</span>[]{5, 5, 3}));
+  System.out.println(second(<span class="k">new</span> <span class="k">int</span>[]{2}));
+}</pre><pre class="js" tabindex="0"><span class="k">function</span> second(nums) {
+  <span class="k">let</span> best = -1, next = -1;                 <span class="c">// all numbers are 0 or more</span>
+  <span class="k">for</span> (<span class="k">const</span> x <span class="k">of</span> nums) {
+    <span class="k">if</span> (x &gt; best) { next = best; best = x; }
+    <span class="k">else</span> <span class="k">if</span> (x &gt; next &amp;&amp; x &lt; best) next = x;
+  }
+  <span class="k">return</span> next;
+}
+console.log(second([4, 9, 7]));
+console.log(second([5, 5, 3]));
+console.log(second([2]));</pre><div class="out"><div class="o">7
+3
+-1</div></div></div><h2 id="how-the-problems-on-this-page-work">How the problems on this page work</h2><p>Every problem has examples, hints and tests. Choose Java or JavaScript, write your answer, and press “Check my answer”. Your code runs here in the browser. Try for 20 minutes before you look at the solution. If you have to look, no problem: read it, close it, and write it yourself. Come back to it after three days.</p><div class="task" id="t-second"><p class="tq"><b>Second biggest <i class="lv easy">Easy</i></b></p><p>Return the second biggest different number. All numbers are 0 or more. If there is no second one, return -1.</p><ul class="exs"><li><code>secondBiggest([4, 9, 7])</code> gives <code>7</code></li><li><code>secondBiggest([5, 5, 3])</code> gives <code>3</code></li></ul><noscript><pre><span class="k">int</span> secondBiggest(<span class="k">int</span>[] nums) {
+  <span class="k">int</span> best = -1, next = -1;
+  <span class="k">for</span> (<span class="k">int</span> x : nums) {
+    <span class="k">if</span> (x &gt; best) { next = best; best = x; }
+    <span class="k">else</span> <span class="k">if</span> (x &gt; next &amp;&amp; x &lt; best) next = x;
+  }
+  <span class="k">return</span> next;
+}</pre></noscript><script type="application/json">{"id":"t-second","title":"Second biggest","level":"easy","hints":["You need to remember two numbers while you walk.","When you find a new best, the old best becomes the second best."],"tests":[[[[4,9,7]],7],[[[5,5,3]],3],[[[2]],-1],[[[]],-1],[[[8,8]],-1],[[[1,2,3,4]],3],[[[0,6]],0]],"sol":"int secondBiggest(int[] nums) {\n  int best = -1, next = -1;\n  for (int x : nums) {\n    if (x > best) { next = best; best = x; }\n    else if (x > next && x \u003c best) next = x;\n  }\n  return next;\n}","js":"function secondBiggest(nums) {\n  let best = -1, next = -1;\n  for (const x of nums) {\n    if (x > best) { next = best; best = x; }\n    else if (x > next && x \u003c best) next = x;\n  }\n  return next;\n}","fn":"int secondBiggest(int[] nums)","after":"One walk: O(n) time, O(1) space."}</script></div><div class="task" id="t-fizz"><p class="tq"><b>FizzBuzz <i class="lv easy">Easy</i></b></p><p>For the numbers from 1 to n, return a list of texts: <code>Fizz</code> if the number can be divided by 3, <code>Buzz</code> for 5, <code>FizzBuzz</code> for both, else the number itself.</p><ul class="exs"><li><code>fizzBuzz(5)</code> gives <code>[&quot;1&quot;, &quot;2&quot;, &quot;Fizz&quot;, &quot;4&quot;, &quot;Buzz&quot;]</code></li><li><code>fizzBuzz(1)</code> gives <code>[&quot;1&quot;]</code></li></ul><noscript><pre>List&lt;String&gt; fizzBuzz(<span class="k">int</span> n) {
+  List&lt;String&gt; out = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">for</span> (<span class="k">int</span> i = 1; i &lt;= n; i++) {
+    String s = <span class="s">&quot;&quot;</span>;
+    <span class="k">if</span> (i % 3 == 0) s += <span class="s">&quot;Fizz&quot;</span>;
+    <span class="k">if</span> (i % 5 == 0) s += <span class="s">&quot;Buzz&quot;</span>;
+    out.add(s.isEmpty() ? String.valueOf(i) : s);
+  }
+  <span class="k">return</span> out;
+}</pre></noscript><script type="application/json">{"id":"t-fizz","title":"FizzBuzz","level":"easy","hints":["Which case do you have to check first?","Check for 15 before 3 and 5. Or put the text together from two parts."],"tests":[[[5],["1","2","Fizz","4","Buzz"]],[[1],["1"]],[[15],["1","2","Fizz","4","Buzz","Fizz","7","8","Fizz","Buzz","11","Fizz","13","14","FizzBuzz"]]],"sol":"List\u003cString> fizzBuzz(int n) {\n  List\u003cString> out = new ArrayList\u003c>();\n  for (int i = 1; i \u003c= n; i++) {\n    String s = \"\";\n    if (i % 3 == 0) s += \"Fizz\";\n    if (i % 5 == 0) s += \"Buzz\";\n    out.add(s.isEmpty() ? String.valueOf(i) : s);\n  }\n  return out;\n}","js":"function fizzBuzz(n) {\n  const out = [];\n  for (let i = 1; i \u003c= n; i++) {\n    let s = '';\n    if (i % 3 === 0) s += 'Fizz';\n    if (i % 5 === 0) s += 'Buzz';\n    out.push(s || String(i));\n  }\n  return out;\n}","fn":"List\u003cString> fizzBuzz(int n)","after":"O(n). A warm-up question: they look at clean code, not at cleverness."}</script></div><div class="quiz" data-quiz="the-interviewer-gives-you-a-problem-what-do-you-do-first"><p class="qz">The interviewer gives you a problem. What do you do first?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. Two minutes here can save ten later.">Repeat it in your own words and ask about special cases</button><button type="button" data-ok="0" data-why="Fast code for the wrong problem helps nobody.">Start typing, time is short</button><button type="button" data-ok="0" data-why="If you do know it, say so honestly, and still explain it.">Say that you know the answer already</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What do you do when you are stuck?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Say it out loud: “I am stuck at this point”. Then go back to a small example and do it by hand. Ask what information is missing or calculated twice. Go through the usual helpers: a hash map, sorting, two pointers, a stack. Taking a hint is fine. Silence is worse than a hint.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you test your code without a computer?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>I take a small example and go through the code line by line, and write down the variables. Then the edge cases: empty, one element, duplicates, negative numbers, already sorted, and very big values.</p></div></details>
+<details class="qa "><summary><span class="qt">Should I mention the slow solution?</span></summary><div class="ans"><p>Yes, in one or two sentences with its cost. It shows understanding and gives a base to improve. I only code it if I don’t find a better one in time.</p></div></details>
+<details class="qa "><summary><span class="qt">What if I already know the problem?</span></summary><div class="ans"><p>Say so. Then the interviewer can choose another one or see how well you explain. Pretending to discover it is easy to notice.</p></div></details>
+<details class="qa next"><summary><span class="qt">How much should I talk while coding?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Short sentences about decisions: “I use a map here, because I need to look up quickly”. Not every line. If you need quiet to think, say “give me a minute”.</p></div></details>
+<details class="qa next"><summary><span class="qt">Which language should I use?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The one you know best. You want to think about the problem, not about syntax. You should know its list, map, set, queue and sorting by heart.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="method">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="index.html"><small>Back to</small>Start page</a><a rel="next" href="bigo.html"><small>Next</small>How fast is it?</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="coding-field-guide"></script>
+<script src="judge.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

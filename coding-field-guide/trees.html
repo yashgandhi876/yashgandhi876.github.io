@@ -1,0 +1,141 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary trees, traversals and recursion · Coding Problems Field Guide</title>
+<meta name="description" content="Binary trees, preorder, inorder, postorder and level order, and how to think with recursion.">
+<meta property="og:title" content="Binary trees, traversals and recursion · Coding Problems Field Guide">
+<meta property="og:description" content="Binary trees, preorder, inorder, postorder and level order, and how to think with recursion.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/coding-field-guide/trees">
+<meta property="og:image" content="https://yashgandhi.app/coding-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coding Problems Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/coding-field-guide/trees">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Binary trees, traversals and recursion · Coding Problems Field Guide","description":"Binary trees, preorder, inorder, postorder and level order, and how to think with recursion.","url":"https://yashgandhi.app/coding-field-guide/trees","image":"https://yashgandhi.app/coding-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Coding Problems Field Guide","item":"https://yashgandhi.app/coding-field-guide/"},{"@type":"ListItem","position":3,"name":"Trees","item":"https://yashgandhi.app/coding-field-guide/trees"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%235b3fb0%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDSA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="trees">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Coding Problems Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Before you start</p><a href="method.html" data-ch="method"><span class="n">1</span><span>How to solve a problem</span></a><a href="bigo.html" data-ch="bigo"><span class="n">2</span><span>How fast is it?</span></a><p class="part">Rows and lookups</p><a href="arrays.html" data-ch="arrays"><span class="n">3</span><span>Arrays and strings</span></a><a href="hash.html" data-ch="hash"><span class="n">4</span><span>Hash maps</span></a><a href="pointers.html" data-ch="pointers"><span class="n">5</span><span>Two pointers</span></a><a href="window.html" data-ch="window"><span class="n">6</span><span>Sliding window</span></a><a href="binary.html" data-ch="binary"><span class="n">7</span><span>Binary search</span></a><a href="sorting.html" data-ch="sorting"><span class="n">8</span><span>Sorting and intervals</span></a><p class="part">Chains and trees</p><a href="stack.html" data-ch="stack"><span class="n">9</span><span>Stacks and queues</span></a><a href="lists.html" data-ch="lists"><span class="n">10</span><span>Linked lists</span></a><a href="trees.html" aria-current="page" data-ch="trees"><span class="n">11</span><span>Trees</span></a><a href="bst.html" data-ch="bst"><span class="n">12</span><span>Search trees</span></a><a href="heap.html" data-ch="heap"><span class="n">13</span><span>Heaps</span></a><a href="trie.html" data-ch="trie"><span class="n">14</span><span>Tries</span></a><p class="part">Exploring</p><a href="backtrack.html" data-ch="backtrack"><span class="n">15</span><span>Backtracking</span></a><a href="graphs.html" data-ch="graphs"><span class="n">16</span><span>Graphs</span></a><a href="paths.html" data-ch="paths"><span class="n">17</span><span>Orders, ways, groups</span></a><p class="part">Clever choices</p><a href="greedy.html" data-ch="greedy"><span class="n">18</span><span>Greedy</span></a><a href="dp.html" data-ch="dp"><span class="n">19</span><span>Dynamic programming</span></a><a href="grid.html" data-ch="grid"><span class="n">20</span><span>DP with tables</span></a><a href="bits.html" data-ch="bits"><span class="n">21</span><span>Bits and numbers</span></a><p class="part">Get ready</p><a href="which.html" data-ch="which"><span class="n">22</span><span>Which pattern fits?</span></a><a href="design.html" data-ch="design"><span class="n">23</span><span>Build your own structure</span></a><a href="mock.html" data-ch="mock"><span class="n">24</span><span>Mixed problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 11 of 24</p>
+<h1>Trees</h1>
+<p class="lede">Every branch is a small tree.</p>
+<div class="langbar"><span>Show the code in</span></div>
+<p class="jump">On this page: <a href="#words-you-need">Words you need</a> <a href="#think-with-recursion">Think with recursion</a> <a href="#four-ways-to-walk">Four ways to walk</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A company: the boss has two managers, each manager has people below. If you want to know how many people work there, you don’t count everyone yourself. You ask both managers: “How many are in your part?” They ask the same below. Then you add up: left + right + 1. That is all there is to thinking about trees.</p></div><h2 id="words-you-need">Words you need</h2><ul><li><strong>Root</strong>: the top node. <strong>Leaf</strong>: a node without children.</li><li><strong>Depth</strong>: how many steps down from the root. <strong>Height</strong>: how deep the deepest leaf is.</li><li><strong>Binary tree</strong>: each node has at most two children, left and right.</li><li><strong>Balanced</strong>: left and right are about equally deep. Then the height is about log₂(n).</li></ul><p>In the examples a tree is written level by level: <code>[3, 9, 20, null, null, 15, 7]</code>. <code>null</code> means: nobody here.</p><h2 id="think-with-recursion">Think with recursion</h2><p>Three questions solve most tree problems:</p><ol><li>What do I say for <strong>no node</strong> (<code>null</code>)?</li><li>What do I ask my <strong>left and right</strong> child?</li><li>How do I make <strong>my</strong> answer from both?</li></ol><section class="demo" data-demo="height"></section><div class="box" data-run><div class="lbl"><span>How deep is the tree?</span></div><pre class="java" tabindex="0"><span class="k">int</span> depth(TreeNode n) {
+  <span class="k">if</span> (n == <span class="k">null</span>) <span class="k">return</span> 0;                              <span class="c">// 1. nobody here</span>
+  <span class="k">return</span> 1 + Math.max(depth(n.left), depth(n.right));   <span class="c">// 2. ask both, 3. take the deeper one</span>
+}
+<span class="k">void</span> main() {
+  TreeNode root = <span class="k">new</span> TreeNode(3, <span class="k">new</span> TreeNode(9), <span class="k">new</span> TreeNode(20, <span class="k">new</span> TreeNode(15), <span class="k">new</span> TreeNode(7)));
+  System.out.println(depth(root));
+}</pre><pre class="js" tabindex="0"><span class="k">function</span> depth(n) {
+  <span class="k">if</span> (!n) <span class="k">return</span> 0;                                     <span class="c">// 1. nobody here</span>
+  <span class="k">return</span> 1 + Math.max(depth(n.left), depth(n.right));   <span class="c">// 2. ask both, 3. take the deeper one</span>
+}
+<span class="k">const</span> root = <span class="k">new</span> TreeNode(3, <span class="k">new</span> TreeNode(9), <span class="k">new</span> TreeNode(20, <span class="k">new</span> TreeNode(15), <span class="k">new</span> TreeNode(7)));
+console.log(depth(root));</pre><div class="out"><div class="o">3</div></div></div><div class="note tip"><strong>Remember</strong><p>Trust the call. Don’t follow it down in your head. Believe that <code>depth(n.left)</code> is right, and only write your own small step.</p></div><h2 id="four-ways-to-walk">Four ways to walk</h2><section class="demo" data-demo="walks"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">Name</th><th scope="col">Order</th><th scope="col">Good for</th></tr></thead><tbody><tr><th scope="row">Preorder</th><td data-l="Order">me, left, right</td><td data-l="Good for">copy a tree, write it down</td></tr><tr><th scope="row">Inorder</th><td data-l="Order">left, me, right</td><td data-l="Good for">sorted output of a <a href="bst.html">search tree</a></td></tr><tr><th scope="row">Postorder</th><td data-l="Order">left, right, me</td><td data-l="Good for">delete, sizes, heights</td></tr><tr><th scope="row">Level order</th><td data-l="Order">row by row</td><td data-l="Good for">shortest way, view from the side</td></tr></tbody></table></div><p>The first three go into the depth (<strong>DFS</strong>) and use the call stack. The last one goes wide (<strong>BFS</strong>) and uses a queue.</p><div class="box" data-run><div class="lbl"><span>Level by level with a queue</span></div><pre class="java" tabindex="0"><span class="k">void</span> main() {
+  TreeNode root = <span class="k">new</span> TreeNode(3, <span class="k">new</span> TreeNode(9), <span class="k">new</span> TreeNode(20, <span class="k">new</span> TreeNode(15), <span class="k">new</span> TreeNode(7)));
+  Queue&lt;TreeNode&gt; queue = <span class="k">new</span> ArrayDeque&lt;&gt;(List.<span class="k">of</span>(root));
+  <span class="k">while</span> (!queue.isEmpty()) {
+    StringBuilder row = <span class="k">new</span> StringBuilder();
+    <span class="k">for</span> (<span class="k">int</span> k = queue.size(); k &gt; 0; k--) {          <span class="c">// exactly this row</span>
+      TreeNode n = queue.poll();
+      row.append(n.val).append(<span class="s">&quot; &quot;</span>);
+      <span class="k">if</span> (n.left != <span class="k">null</span>) queue.add(n.left);
+      <span class="k">if</span> (n.right != <span class="k">null</span>) queue.add(n.right);
+    }
+    System.out.println(row.toString().trim());
+  }
+}</pre><pre class="js" tabindex="0"><span class="k">const</span> root = <span class="k">new</span> TreeNode(3, <span class="k">new</span> TreeNode(9), <span class="k">new</span> TreeNode(20, <span class="k">new</span> TreeNode(15), <span class="k">new</span> TreeNode(7)));
+<span class="k">let</span> row = [root];
+<span class="k">while</span> (row.length) {
+  console.log(row.map(n =&gt; n.val).join(<span class="s">' '</span>));
+  row = row.flatMap(n =&gt; [n.left, n.right]).filter(Boolean);   <span class="c">// the next row</span>
+}</pre><div class="out"><div class="o">3
+9 20
+15 7</div></div></div><div class="task" id="t-invert"><p class="tq"><b>Mirror a tree <i class="lv easy">Easy</i></b></p><p>Swap left and right everywhere and return the root.</p><ul class="exs"><li><code>mirror([4, 2, 7, 1, 3, 6, 9])</code> gives <code>[4, 7, 2, 9, 6, 3, 1]</code></li><li><code>mirror([2, 1, 3])</code> gives <code>[2, 3, 1]</code></li></ul><noscript><pre>TreeNode mirror(TreeNode root) {
+  <span class="k">if</span> (root == <span class="k">null</span>) <span class="k">return</span> <span class="k">null</span>;
+  TreeNode left = mirror(root.left);
+  root.left = mirror(root.right);
+  root.right = left;
+  <span class="k">return</span> root;
+}</pre></noscript><script type="application/json">{"id":"t-invert","title":"Mirror a tree","level":"easy","hints":["What do you do for no node?","Mirror both children, then swap them."],"tests":[[[[4,2,7,1,3,6,9]],[4,7,2,9,6,3,1]],[[[2,1,3]],[2,3,1]],[[[]],[]],[[[1,2]],[1,null,2]]],"sol":"TreeNode mirror(TreeNode root) {\n  if (root == null) return null;\n  TreeNode left = mirror(root.left);\n  root.left = mirror(root.right);\n  root.right = left;\n  return root;\n}","js":"function mirror(root) {\n  if (!root) return null;\n  [root.left, root.right] = [mirror(root.right), mirror(root.left)];\n  return root;\n}","fn":"TreeNode mirror(TreeNode root)","after":"O(n) time: each node once. O(height) space for the calls."}</script></div><div class="task" id="t-levels"><p class="tq"><b>Row by row <i class="lv medium">Medium</i></b></p><p>Return the values row by row, from top to bottom, each row from left to right.</p><ul class="exs"><li><code>rows([3, 9, 20, null, null, 15, 7])</code> gives <code>[[3], [9, 20], [15, 7]]</code></li><li><code>rows([1])</code> gives <code>[[1]]</code></li></ul><noscript><pre>List&lt;List&lt;Integer&gt;&gt; rows(TreeNode root) {
+  List&lt;List&lt;Integer&gt;&gt; out = <span class="k">new</span> ArrayList&lt;&gt;();
+  Queue&lt;TreeNode&gt; queue = <span class="k">new</span> ArrayDeque&lt;&gt;();
+  <span class="k">if</span> (root != <span class="k">null</span>) queue.add(root);
+  <span class="k">while</span> (!queue.isEmpty()) {
+    List&lt;Integer&gt; row = <span class="k">new</span> ArrayList&lt;&gt;();
+    <span class="k">for</span> (<span class="k">int</span> k = queue.size(); k &gt; 0; k--) {
+      TreeNode n = queue.poll();
+      row.add(n.val);
+      <span class="k">if</span> (n.left != <span class="k">null</span>) queue.add(n.left);
+      <span class="k">if</span> (n.right != <span class="k">null</span>) queue.add(n.right);
+    }
+    out.add(row);
+  }
+  <span class="k">return</span> out;
+}</pre></noscript><script type="application/json">{"id":"t-levels","title":"Row by row","level":"medium","hints":["Use a queue. At the start of a round, exactly one row is in it.","Note the size first, then take out exactly that many."],"tests":[[[[3,9,20,null,null,15,7]],[[3],[9,20],[15,7]]],[[[1]],[[1]]],[[[]],[]],[[[1,2,3,4,null,null,5]],[[1],[2,3],[4,5]]]],"sol":"List\u003cList\u003cInteger>> rows(TreeNode root) {\n  List\u003cList\u003cInteger>> out = new ArrayList\u003c>();\n  Queue\u003cTreeNode> queue = new ArrayDeque\u003c>();\n  if (root != null) queue.add(root);\n  while (!queue.isEmpty()) {\n    List\u003cInteger> row = new ArrayList\u003c>();\n    for (int k = queue.size(); k > 0; k--) {\n      TreeNode n = queue.poll();\n      row.add(n.val);\n      if (n.left != null) queue.add(n.left);\n      if (n.right != null) queue.add(n.right);\n    }\n    out.add(row);\n  }\n  return out;\n}","js":"function rows(root) {\n  const out = [];\n  let row = root ? [root] : [];\n  while (row.length) {\n    out.push(row.map(n => n.val));\n    row = row.flatMap(n => [n.left, n.right]).filter(Boolean);\n  }\n  return out;\n}","fn":"List\u003cList\u003cInteger>> rows(TreeNode root)","after":"O(n) time and space."}</script></div><div class="task" id="t-balanced"><p class="tq"><b>Is it balanced? <i class="lv easy">Easy</i></b></p><p>A tree is balanced if, at every node, left and right differ in height by at most 1. Check it in O(n).</p><ul class="exs"><li><code>balanced([3, 9, 20, null, null, 15, 7])</code> gives <code>true</code></li><li><code>balanced([1, 2, 2, 3, 3, null, null, 4, 4])</code> gives <code>false</code></li></ul><noscript><pre><span class="k">boolean</span> balanced(TreeNode root) { <span class="k">return</span> height(root) &gt;= 0; }
+<span class="k">int</span> height(TreeNode n) {                       <span class="c">// -1 means: not balanced</span>
+  <span class="k">if</span> (n == <span class="k">null</span>) <span class="k">return</span> 0;
+  <span class="k">int</span> l = height(n.left), r = height(n.right);
+  <span class="k">if</span> (l &lt; 0 || r &lt; 0 || Math.abs(l - r) &gt; 1) <span class="k">return</span> -1;
+  <span class="k">return</span> 1 + Math.max(l, r);
+}</pre></noscript><script type="application/json">{"id":"t-balanced","title":"Is it balanced?","level":"easy","hints":["The simple way asks for the height at each node again and again. That can cost O(n²).","Let the height function return -1 as soon as something is out of balance."],"tests":[[[[3,9,20,null,null,15,7]],true],[[[1,2,2,3,3,null,null,4,4]],false],[[[]],true],[[[1,null,2,null,3]],false],[[[1,2,3,4]],true]],"sol":"boolean balanced(TreeNode root) { return height(root) >= 0; }\nint height(TreeNode n) {                       // -1 means: not balanced\n  if (n == null) return 0;\n  int l = height(n.left), r = height(n.right);\n  if (l \u003c 0 || r \u003c 0 || Math.abs(l - r) > 1) return -1;\n  return 1 + Math.max(l, r);\n}","js":"function balanced(root) {\n  const height = n => {                        // -1 means: not balanced\n    if (!n) return 0;\n    const l = height(n.left), r = height(n.right);\n    if (l \u003c 0 || r \u003c 0 || Math.abs(l - r) > 1) return -1;\n    return 1 + Math.max(l, r);\n  };\n  return height(root) >= 0;\n}","fn":"boolean balanced(TreeNode root)","after":"O(n): one walk from the bottom up."}</script></div><div class="task" id="t-diameter"><p class="tq"><b>The longest way <i class="lv easy">Easy</i></b></p><p>How many steps has the longest way between any two nodes? It doesn’t have to go through the root.</p><ul class="exs"><li><code>longestWay([1, 2, 3, 4, 5])</code> gives <code>3</code></li><li><code>longestWay([1, 2])</code> gives <code>1</code></li></ul><noscript><pre><span class="k">int</span> best;
+<span class="k">int</span> longestWay(TreeNode root) {
+  best = 0;
+  height(root);
+  <span class="k">return</span> best;
+}
+<span class="k">int</span> height(TreeNode n) {
+  <span class="k">if</span> (n == <span class="k">null</span>) <span class="k">return</span> 0;
+  <span class="k">int</span> l = height(n.left), r = height(n.right);
+  best = Math.max(best, l + r);
+  <span class="k">return</span> 1 + Math.max(l, r);
+}</pre></noscript><script type="application/json">{"id":"t-diameter","title":"The longest way","level":"easy","hints":["The longest way has a highest node. From there it goes down on the left and on the right.","While you calculate heights, look at left height + right height at each node, and keep the biggest."],"tests":[[[[1,2,3,4,5]],3],[[[1,2]],1],[[[1]],0],[[[]],0],[[[1,2,null,3,4,5,null,null,6]],4]],"sol":"int best;\nint longestWay(TreeNode root) {\n  best = 0;\n  height(root);\n  return best;\n}\nint height(TreeNode n) {\n  if (n == null) return 0;\n  int l = height(n.left), r = height(n.right);\n  best = Math.max(best, l + r);\n  return 1 + Math.max(l, r);\n}","js":"function longestWay(root) {\n  let best = 0;\n  const height = n => {\n    if (!n) return 0;\n    const l = height(n.left), r = height(n.right);\n    best = Math.max(best, l + r);\n    return 1 + Math.max(l, r);\n  };\n  height(root);\n  return best;\n}","fn":"int longestWay(TreeNode root)","after":"O(n). The function returns the height, but on the side it collects the best value. This trick comes back often."}</script></div><div class="task" id="t-maxpath"><p class="tq"><b>The best path sum <i class="lv hard">Hard</i></b></p><p>A path goes from node to node, up and down, and uses each node at most once. Numbers can be negative. Find the biggest sum of a path with at least one node.</p><ul class="exs"><li><code>bestPath([1, 2, 3])</code> gives <code>6</code></li><li><code>bestPath([-10, 9, 20, null, null, 15, 7])</code> gives <code>42</code></li></ul><noscript><pre><span class="k">int</span> best;
+<span class="k">int</span> bestPath(TreeNode root) {
+  best = Integer.MIN_VALUE;
+  down(root);
+  <span class="k">return</span> best;
+}
+<span class="k">int</span> down(TreeNode n) {
+  <span class="k">if</span> (n == <span class="k">null</span>) <span class="k">return</span> 0;
+  <span class="k">int</span> l = Math.max(0, down(n.left)), r = Math.max(0, down(n.right));
+  best = Math.max(best, n.val + l + r);
+  <span class="k">return</span> n.val + Math.max(l, r);
+}</pre></noscript><script type="application/json">{"id":"t-maxpath","title":"The best path sum","level":"hard","hints":["It is like the longest way, with sums instead of steps.","To the parent you can only give one side: me + the better child. For the best value you may use both.","A negative side is worse than none: max(0, side)."],"tests":[[[[1,2,3]],6],[[[-10,9,20,null,null,15,7]],42],[[[-3]],-3],[[[2,-1]],2],[[[5,4,8,11,null,13,4,7,2,null,null,null,1]],48]],"sol":"int best;\nint bestPath(TreeNode root) {\n  best = Integer.MIN_VALUE;\n  down(root);\n  return best;\n}\nint down(TreeNode n) {\n  if (n == null) return 0;\n  int l = Math.max(0, down(n.left)), r = Math.max(0, down(n.right));\n  best = Math.max(best, n.val + l + r);\n  return n.val + Math.max(l, r);\n}","js":"function bestPath(root) {\n  let best = -Infinity;\n  const down = n => {\n    if (!n) return 0;\n    const l = Math.max(0, down(n.left)), r = Math.max(0, down(n.right));\n    best = Math.max(best, n.val + l + r);\n    return n.val + Math.max(l, r);\n  };\n  down(root);\n  return best;\n}","fn":"int bestPath(TreeNode root)","after":"O(n) time."}</script></div><div class="quiz" data-quiz="you-want-to-know-the-size-of-every-folder-on-a-disk-including-subfolders-which-order-do-you-need"><p class="qz">You want to know the size of every folder on a disk, including subfolders. Which order do you need?</p><div class="opts"><button type="button" data-ok="0" data-why="You don’t know the size of the subfolders yet.">Preorder: me first</button><button type="button" data-ok="1" data-why="Right. A folder can only add up when its subfolders are done.">Postorder: children first, then me</button><button type="button" data-ok="0" data-why="From top to bottom you are always too early.">Level order</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What are preorder, inorder and postorder?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Three orders of a depth-first walk. The name says when the node itself comes: before, between, or after its children. Inorder gives sorted values in a search tree. Postorder fits if a node needs the results of its children.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between BFS and DFS on a tree?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>DFS goes down one branch to the end, with recursion or a stack. BFS goes row by row with a queue. DFS needs memory for the height, BFS for the widest row. For the shortest way to a node I take BFS.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you approach a tree problem?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>I think of one node: what do I return for null, what do I need from left and right, and how do I combine it? And I ask if the answer goes up to the parent or if I collect it on the side.</p></div></details>
+<details class="qa "><summary><span class="qt">What does a walk over a tree cost?</span></summary><div class="ans"><p>O(n) time, because each node is visited once. O(h) space for the call stack: log n if it is balanced, n if it is a chain.</p></div></details>
+<details class="qa next"><summary><span class="qt">Can you walk a tree without recursion?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Yes, with my own stack. For preorder: pop a node, push right, then left. That helps with very deep trees, where recursion would overflow the stack.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you save a tree as text and read it back?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Preorder with a mark for null, for example “1,2,#,#,3,#,#”. For reading I go through the parts in the same order and build recursively. Inorder alone isn’t enough, because different trees can give the same text.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="trees">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="lists.html"><small>Previous</small>Linked lists</a><a rel="next" href="bst.html"><small>Next</small>Search trees</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="coding-field-guide"></script>
+<script src="judge.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
