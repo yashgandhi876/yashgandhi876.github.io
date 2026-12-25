@@ -1,0 +1,204 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dependency injection, IoC and beans in Spring · Spring Boot Field Guide</title>
+<meta name="description" content="Beans, the container, inversion of control, and why constructor injection is the best way.">
+<meta property="og:title" content="Dependency injection, IoC and beans in Spring · Spring Boot Field Guide">
+<meta property="og:description" content="Beans, the container, inversion of control, and why constructor injection is the best way.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/beans">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/beans">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Dependency injection, IoC and beans in Spring · Spring Boot Field Guide","description":"Beans, the container, inversion of control, and why constructor injection is the best way.","url":"https://yashgandhi.app/spring-boot-field-guide/beans","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"Beans and injection","item":"https://yashgandhi.app/spring-boot-field-guide/beans"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="beans">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" aria-current="page" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 2 of 23</p>
+<h1>Beans and injection</h1>
+<p class="lede">Don’t build the oven. Ask for one.</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#the-problem-with-new">The problem with <code>new</code></a> <a href="#beans-and-the-container">Beans and the container</a> <a href="#three-ways-to-inject">Three ways to inject</a> <a href="#one-object-for-all">One object for all</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A cook doesn't build the oven. Somebody puts an oven in the kitchen, and the cook uses it. In the same way your class shouldn't build the things it needs. It says &quot;I need a mailer&quot;, and Spring brings one. That is dependency injection.</p></div><h2 id="the-problem-with-new">The problem with <code>new</code></h2><p>Look at this class. It creates its own helper.</p><div class="box"><div class="lbl"><span>The class builds what it needs</span></div><pre tabindex="0"><span class="k">class</span> OrderService {
+  <span class="k">private</span> <span class="k">final</span> Mailer mailer = <span class="k">new</span> SmtpMailer(<span class="s">&quot;mail.shop.com&quot;</span>, 25);
+}</pre><div class="out"></div></div><p>Now the class is glued to one kind of mailer. You can't send text messages instead. In a test it would send real mails. And if <code>SmtpMailer</code> needs one more value, you must change every class that creates one.</p><p>The other way: the class only says what it needs. Somebody from outside brings it in.</p><div class="box" data-run><div class="lbl"><span>The class asks, Spring brings</span></div><pre tabindex="0"><span class="k">interface</span> Mailer { <span class="k">void</span> send(String text); }
+
+<span class="d">@Component</span>
+<span class="k">class</span> SmtpMailer <span class="k">implements</span> Mailer {
+  <span class="k">public</span> <span class="k">void</span> send(String text) { System.out.println(<span class="s">&quot;mail: &quot;</span> + text); }
+}
+
+<span class="d">@Service</span>
+<span class="k">class</span> OrderService {
+  <span class="k">private</span> <span class="k">final</span> Mailer mailer;
+
+  OrderService(Mailer mailer) {          <span class="c">// here Spring puts it in</span>
+    <span class="k">this</span>.mailer = mailer;
+  }
+  <span class="k">void</span> order(String what) { mailer.send(<span class="s">&quot;You ordered &quot;</span> + what); }
+}
+
+<span class="k">void</span> demo(OrderService orders) {
+  orders.order(<span class="s">&quot;tea&quot;</span>);
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">mail: You ordered tea</span></div></div></div><p>Two names for this, and interviews ask for both:</p><ul><li><strong>Inversion of control</strong> (IoC) is the idea: not your class decides when things are created, but the framework. &quot;Don't call us, we call you.&quot;</li><li><strong>Dependency injection</strong> (DI) is how Spring does it: what a class depends on is handed in from outside.</li></ul><p>In these boxes, a method like <code>demo</code> runs after the start. Spring gives it the beans that it asks for.</p><h2 id="beans-and-the-container">Beans and the container</h2><p>A <strong>bean</strong> is simply an object that Spring created and looks after. The box where they live is the <strong>container</strong>. In code it is called <code>ApplicationContext</code>.</p><section class="demo" data-demo="wiring"></section><p>How does an object become a bean? Two ways:</p><ul><li><strong>Put an annotation on your class</strong>: <code>@Component</code>, or one of its friends. Spring finds it by searching (component scan).</li><li>**Write a method with <code>@Bean</code>**, for classes that aren't yours, or that need special steps. Such methods stand in a class with <code>@Configuration</code>.</li></ul><div class="box" data-run><div class="lbl"><span>A bean from a method</span></div><pre tabindex="0"><span class="k">class</span> Clock2 {                              <span class="c">// imagine this class is from a library</span>
+  <span class="k">private</span> <span class="k">final</span> String zone;
+  Clock2(String zone) { <span class="k">this</span>.zone = zone; }
+  String zone() { <span class="k">return</span> zone; }
+}
+
+<span class="d">@Configuration</span>
+<span class="k">class</span> TimeConfig {
+  <span class="d">@Bean</span>
+  Clock2 indianClock() { <span class="k">return</span> <span class="k">new</span> Clock2(<span class="s">&quot;Asia/Kolkata&quot;</span>); }
+}
+
+<span class="k">void</span> demo(Clock2 clock) {
+  System.out.println(clock.zone());
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">Asia/Kolkata</span></div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Annotation</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row"><code>@Component</code></th><td data-l="Meaning">a bean, nothing more said</td></tr><tr><th scope="row"><code>@Service</code></th><td data-l="Meaning">a bean with business rules</td></tr><tr><th scope="row"><code>@Repository</code></th><td data-l="Meaning">a bean that talks to a database. Database errors are turned into Spring's exceptions</td></tr><tr><th scope="row"><code>@Controller</code></th><td data-l="Meaning">a bean that answers web requests with pages</td></tr><tr><th scope="row"><code>@RestController</code></th><td data-l="Meaning">the same, but the return value itself is the answer (usually JSON)</td></tr><tr><th scope="row"><code>@Configuration</code></th><td data-l="Meaning">a bean whose <code>@Bean</code> methods make other beans</td></tr></tbody></table></div><p><code>@Service</code> does nothing that <code>@Component</code> doesn't. It is a sign for people. That is still worth something.</p><h2 id="three-ways-to-inject">Three ways to inject</h2><div class="box" data-run><div class="lbl"><span>Constructor, setter, field</span></div><pre tabindex="0"><span class="d">@Component</span> <span class="k">class</span> Tea { <span class="k">public</span> String toString() { <span class="k">return</span> <span class="s">&quot;tea&quot;</span>; } }
+
+<span class="d">@Component</span>
+<span class="k">class</span> ByConstructor {
+  <span class="k">final</span> Tea tea;
+  ByConstructor(Tea tea) { <span class="k">this</span>.tea = tea; }
+}
+<span class="d">@Component</span>
+<span class="k">class</span> BySetter {
+  Tea tea;
+  <span class="d">@Autowired</span> <span class="k">void</span> setTea(Tea tea) { <span class="k">this</span>.tea = tea; }
+}
+<span class="d">@Component</span>
+<span class="k">class</span> ByField {
+  <span class="d">@Autowired</span> Tea tea;
+}
+
+<span class="k">void</span> demo(ByConstructor a, BySetter b, ByField c) {
+  System.out.println(a.tea + <span class="s">&quot; &quot;</span> + b.tea + <span class="s">&quot; &quot;</span> + c.tea);
+  System.out.println(a.tea == c.tea);        <span class="c">// the very same object</span>
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">tea tea tea</span><span class="ln">true</span></div></div></div><div class="note tip"><strong>Remember</strong><p>Use the constructor. The field can be <code>final</code>, the object is never half ready, and a test can simply write <code>new OrderService(fakeMailer)</code>. With one constructor you don't even need <code>@Autowired</code>.</p></div><p>Field injection looks short, but it hides things. A class with nine <code>@Autowired</code> fields looks harmless. A constructor with nine parameters shouts: &quot;I do too much!&quot;</p><p>Watch what happens in a normal test, without Spring:</p><div class="box" data-run><div class="lbl"><span>A test needs no Spring</span></div><pre tabindex="0"><span class="k">interface</span> Mailer { <span class="k">void</span> send(String text); }
+<span class="d">@Component</span> <span class="k">class</span> RealMailer <span class="k">implements</span> Mailer {
+  <span class="k">public</span> <span class="k">void</span> send(String text) { System.out.println(<span class="s">&quot;REAL MAIL &quot;</span> + text); }
+}
+<span class="d">@Service</span> <span class="k">class</span> Orders {
+  <span class="k">private</span> <span class="k">final</span> Mailer mailer;
+  Orders(Mailer mailer) { <span class="k">this</span>.mailer = mailer; }
+  <span class="k">void</span> order(String what) { mailer.send(what); }
+}
+
+<span class="k">void</span> test() {
+  List&lt;String&gt; sent = <span class="k">new</span> ArrayList&lt;&gt;();
+  Orders orders = <span class="k">new</span> Orders(text -&gt; sent.add(text));   <span class="c">// a fake, by hand</span>
+  orders.order(<span class="s">&quot;tea&quot;</span>);
+  System.out.println(sent);
+}</pre><div class="out"><div class="in">test()</div><div class="o"><span class="ln">[tea]</span></div></div></div><h2 id="one-object-for-all">One object for all</h2><p>Normally there is <strong>one</strong> object of each bean, and everybody shares it. That is called singleton scope. You saw it above: <code>a.tea == c.tea</code> was <code>true</code>.</p><div class="note warn"><strong>Watch out</strong><p>Because everybody shares it, never keep the data of one user in a field of a bean. Two requests at the same time would overwrite each other. Keep such data in local variables and parameters.</p></div><div class="quiz" data-quiz="a-service-has-the-field-private-string-currentuser-set-at-the-start-of-each-request-what-can-happen"><p class="qz">A <code>@Service</code> has the field <code>private String currentUser;</code>, set at the start of each request. What can happen?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. There is one object, but many threads. B's request overwrites the field while A's is still running.">User A sees data of user B</button><button type="button" data-ok="0" data-why="No. By default there is exactly one object for all requests.">Nothing, every request has its own service object</button><button type="button" data-ok="0" data-why="Spring can't know what the field means. It says nothing, and that makes the mistake dangerous.">Spring reports an error at the start</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-d1"><p class="tq"><b>Try it</b> <code>Greeter</code> builds its <code>Clock</code> itself. Change it so that Spring brings the <code>Clock</code> in through the constructor. The field should be <code>final</code>.</p><noscript><pre><span class="d">@Component</span>
+<span class="k">class</span> Clock {
+  String now() { <span class="k">return</span> <span class="s">&quot;10:00&quot;</span>; }
+}
+<span class="d">@Service</span>
+<span class="k">class</span> Greeter {
+  <span class="k">private</span> <span class="k">final</span> Clock clock;
+  Greeter(Clock clock) { <span class="k">this</span>.clock = clock; }
+  String greet() { <span class="k">return</span> <span class="s">&quot;Hello, it is &quot;</span> + clock.now(); }
+}
+</pre></noscript><script type="application/json">{"id":"t-d1","q":"`Greeter` builds its `Clock` itself. Change it so that Spring brings the `Clock` in through the constructor. The field should be `final`.","sol":"@Component\nclass Clock {\n  String now() { return \"10:00\"; }\n}\n@Service\nclass Greeter {\n  private final Clock clock;\n  Greeter(Clock clock) { this.clock = clock; }\n  String greet() { return \"Hello, it is \" + clock.now(); }\n}\n","hint":"Remove \"= new Clock()\". Add a constructor Greeter(Clock clock). Clock must become a bean.","test":["not new Clock | Greeter should not build the clock itself.","has final Clock | Make the field final."],"start":"class Clock {\n  String now() { return \"10:00\"; }\n}\n@Service\nclass Greeter {\n  private Clock clock = new Clock();\n  String greet() { return \"Hello, it is \" + clock.now(); }\n}","check":"void check(Greeter g, Clock c) { System.out.println(g.greet()); }"}</script></div><div class="task" id="t-d2"><p class="tq"><b>Try it</b> <code>Printer</code> comes from a library, so you can't put an annotation on it. Make a bean of it with the paper size <code>A4</code>.</p><noscript><pre><span class="k">class</span> Printer {
+  <span class="k">private</span> <span class="k">final</span> String paper;
+  Printer(String paper) { <span class="k">this</span>.paper = paper; }
+  String paper() { <span class="k">return</span> paper; }
+}
+<span class="d">@Configuration</span>
+<span class="k">class</span> PrinterConfig {
+  <span class="d">@Bean</span>
+  Printer printer() { <span class="k">return</span> <span class="k">new</span> Printer(<span class="s">&quot;A4&quot;</span>); }
+}
+</pre></noscript><script type="application/json">{"id":"t-d2","q":"`Printer` comes from a library, so you can't put an annotation on it. Make a bean of it with the paper size `A4`.","sol":"class Printer {\n  private final String paper;\n  Printer(String paper) { this.paper = paper; }\n  String paper() { return paper; }\n}\n@Configuration\nclass PrinterConfig {\n  @Bean\n  Printer printer() { return new Printer(\"A4\"); }\n}\n","hint":"A class with @Configuration, and in it a method with @Bean that returns new Printer(\"A4\").","start":"class Printer {\n  private final String paper;\n  Printer(String paper) { this.paper = paper; }\n  String paper() { return paper; }\n}","check":"void check(Printer p) { System.out.println(p.paper()); }"}</script></div><div class="note say"><strong>Say it in an interview</strong><p>&quot;Inversion of control means the container creates and connects my objects. Dependency injection is how: a class names what it needs in the constructor. That makes it loosely coupled and easy to test.&quot;</p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is dependency injection, and why is it useful?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A class doesn't create the objects it needs. They are handed in, usually through the constructor. So the class depends on an interface and not on one implementation. You can exchange parts, share one object, and give fakes in tests.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is inversion of control?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Normally your code creates objects and calls libraries. With IoC the framework is in charge: it creates your objects, connects them, and calls your methods at the right time. Dependency injection is the most common form of it.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a bean?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>An object that is created, connected and managed by the Spring container. You get one through an annotation such as <code>@Component</code> on a class, or through a <code>@Bean</code> method.</p></div></details>
+<details class="qa often"><summary><span class="qt">Which kind of injection do you prefer, and why?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Constructor injection. Fields can be final, the object can't exist without its dependencies, circular dependencies show up at the start, and tests can call the constructor without Spring. Setter injection fits optional things. Field injection I avoid.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>@Component</code> and <code>@Bean</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>@Component</code> stands on a class of mine and is found by scanning. <code>@Bean</code> stands on a method, and the returned object becomes the bean. I use <code>@Bean</code> for classes from libraries and when creating the object needs code.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>@Component</code>, <code>@Service</code>, <code>@Repository</code> and <code>@Controller</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>All of them make a bean. <code>@Service</code> only documents the role. <code>@Repository</code> also switches on the translation of database exceptions into Spring's <code>DataAccessException</code> family. <code>@Controller</code> is found by Spring's web part, which looks there for request mappings.</p></div></details>
+<details class="qa "><summary><span class="qt">Difference between <code>BeanFactory</code> and <code>ApplicationContext</code>?</span></summary><div class="ans"><p><code>BeanFactory</code> is the basic container and creates beans when they are asked for. <code>ApplicationContext</code> builds on it: it creates singletons at the start, and adds events, messages in several languages, and access to settings. In practice you always use the <code>ApplicationContext</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">Is <code>@Autowired</code> needed on a constructor?</span></summary><div class="ans"><p>Not if the class has only one constructor. With several constructors you mark the one that Spring should use.</p></div></details>
+<details class="qa "><summary><span class="qt">Is a singleton bean thread-safe?</span></summary><div class="ans"><p>Not by itself. Spring only makes sure there is one object. If it has no fields that change, it is safe. If it has, you need the same care as in any Java program with threads.</p></div></details>
+<details class="qa next"><summary><span class="qt">Why does Spring create all beans at the start and not when they are first used?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Mistakes show up immediately: a missing bean or a wrong setting stops the start and not a customer's order on Saturday night. And the first request isn't slow. With <code>@Lazy</code> you can change it for single beans.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="beans">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="basics.html"><small>Previous</small>What Spring Boot does</a><a rel="next" href="choose.html"><small>Next</small>Which bean?</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

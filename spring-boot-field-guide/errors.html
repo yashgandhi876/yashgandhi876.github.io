@@ -1,0 +1,196 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation and @ControllerAdvice in Spring Boot · Spring Boot Field Guide</title>
+<meta name="description" content="Checking input with @Valid, one place for exceptions, ProblemDetail, and what the outside may see.">
+<meta property="og:title" content="Validation and @ControllerAdvice in Spring Boot · Spring Boot Field Guide">
+<meta property="og:description" content="Checking input with @Valid, one place for exceptions, ProblemDetail, and what the outside may see.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/errors">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/errors">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Validation and @ControllerAdvice in Spring Boot · Spring Boot Field Guide","description":"Checking input with @Valid, one place for exceptions, ProblemDetail, and what the outside may see.","url":"https://yashgandhi.app/spring-boot-field-guide/errors","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"Checking and errors","item":"https://yashgandhi.app/spring-boot-field-guide/errors"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="errors">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" aria-current="page" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 9 of 23</p>
+<h1>Checking and errors</h1>
+<p class="lede">The bouncer and the complaints desk.</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#checking-at-the-door">Checking at the door</a> <a href="#one-desk-for-all-exceptions">One desk for all exceptions</a> <a href="#saying-what-was-wrong">Saying what was wrong</a> <a href="#what-the-outside-may-see">What the outside may see</a> <a href="#which-kind-of-exception">Which kind of exception?</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>At a club there is a bouncer. No ticket, no entry. Inside there is one desk for complaints, not one at every table. Your program needs both: somebody who checks at the door, and one place for problems.</p></div><h2 id="checking-at-the-door">Checking at the door</h2><p>You write the rules on the fields. <code>@Valid</code> says: check it before my method is called.</p><div class="box" data-run><div class="lbl"><span>Rules on a record</span></div><pre tabindex="0"><span class="k">record</span> SignUp(
+  <span class="d">@NotBlank</span> String name,
+  <span class="d">@Email</span> <span class="d">@NotNull</span> String mail,
+  <span class="d">@Min</span>(18) <span class="k">int</span> age,
+  <span class="d">@Size</span>(min = 8, max = 50) String password
+) {}
+
+<span class="d">@RestController</span> <span class="k">class</span> C {
+  <span class="d">@PostMapping</span>(<span class="s">&quot;/users&quot;</span>)
+  String add(<span class="d">@Valid</span> <span class="d">@RequestBody</span> SignUp in) { <span class="k">return</span> <span class="s">&quot;welcome &quot;</span> + in.name(); }
+}
+<span class="f">=== run</span>
+<span class="k">POST</span> /users {<span class="s">&quot;name&quot;</span>: <span class="s">&quot;Asha&quot;</span>, <span class="s">&quot;mail&quot;</span>: <span class="s">&quot;a@x.com&quot;</span>, <span class="s">&quot;age&quot;</span>: 30, <span class="s">&quot;password&quot;</span>: <span class="s">&quot;sunshine1&quot;</span>}
+<span class="k">POST</span> /users {<span class="s">&quot;name&quot;</span>: <span class="s">&quot; &quot;</span>, <span class="s">&quot;mail&quot;</span>: <span class="s">&quot;nope&quot;</span>, <span class="s">&quot;age&quot;</span>: 7, <span class="s">&quot;password&quot;</span>: <span class="s">&quot;short&quot;</span>}</pre><div class="out"><div class="in">→ POST /users {&quot;name&quot;: &quot;Asha&quot;, &quot;mail&quot;: &quot;a@x.com&quot;, &quot;age&quot;: 30, &quot;password&quot;: &quot;sunshine1&quot;}</div><div class="o"><span class="st s2">200 OK</span><span class="ln">welcome Asha</span></div><div class="in">→ POST /users {&quot;name&quot;: &quot; &quot;, &quot;mail&quot;: &quot;nope&quot;, &quot;age&quot;: 7, &quot;password&quot;: &quot;short&quot;}</div><div class="o"><span class="st s4">400 Bad Request</span><span class="ln">{&quot;timestamp&quot;:&quot;2026-12-25T10:00:00.000Z&quot;,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;path&quot;:&quot;/users&quot;}</span></div></div></div><p>The second request gets a 400, and your method never saw it. But the answer is poor: it doesn't say what was wrong. We change that in a moment.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Rule</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row"><code>@NotNull</code></th><td data-l="Meaning">must be there, may be empty</td></tr><tr><th scope="row"><code>@NotEmpty</code></th><td data-l="Meaning">also not empty</td></tr><tr><th scope="row"><code>@NotBlank</code></th><td data-l="Meaning">also not only spaces (for text)</td></tr><tr><th scope="row"><code>@Size(min, max)</code></th><td data-l="Meaning">length of a text or a list</td></tr><tr><th scope="row"><code>@Min</code>, <code>@Max</code>, <code>@Positive</code></th><td data-l="Meaning">numbers</td></tr><tr><th scope="row"><code>@Email</code>, <code>@Pattern(regexp = …)</code></th><td data-l="Meaning">form of a text</td></tr><tr><th scope="row"><code>@Past</code>, <code>@Future</code></th><td data-l="Meaning">dates</td></tr></tbody></table></div><div class="note warn"><strong>Watch out</strong><p>Two things people forget. Without <code>@Valid</code> nothing is checked, and nobody complains. And for an object inside of an object you need <code>@Valid</code> again on that field.</p></div><h2 id="one-desk-for-all-exceptions">One desk for all exceptions</h2><p>If your code throws an exception and nobody catches it, Spring answers 500. A class with <code>@RestControllerAdvice</code> is the complaints desk for all controllers:</p><div class="box" data-run><div class="lbl"><span>From exception to answer</span></div><pre tabindex="0"><span class="k">class</span> BookNotFound <span class="k">extends</span> RuntimeException {
+  BookNotFound(<span class="k">long</span> id) { <span class="k">super</span>(<span class="s">&quot;There is no book &quot;</span> + id); }
+}
+
+<span class="d">@Service</span> <span class="k">class</span> Books {
+  String find(<span class="k">long</span> id) {
+    <span class="k">if</span> (id != 1) <span class="k">throw</span> <span class="k">new</span> BookNotFound(id);
+    <span class="k">return</span> <span class="s">&quot;Tea&quot;</span>;
+  }
+}
+<span class="d">@RestController</span> <span class="k">class</span> BookController {
+  <span class="k">private</span> <span class="k">final</span> Books books;
+  BookController(Books books) { <span class="k">this</span>.books = books; }
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/books/{id}&quot;</span>) String one(<span class="d">@PathVariable</span> <span class="k">long</span> id) { <span class="k">return</span> books.find(id); }
+}
+
+<span class="d">@RestControllerAdvice</span>
+<span class="k">class</span> ErrorDesk {
+  <span class="d">@ExceptionHandler</span>
+  ProblemDetail handle(BookNotFound e) {
+    ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.getMessage());
+    problem.setTitle(<span class="s">&quot;Book not found&quot;</span>);
+    <span class="k">return</span> problem;
+  }
+}
+<span class="f">=== run</span>
+<span class="k">GET</span> /books/1
+<span class="k">GET</span> /books/5</pre><div class="out"><div class="in">→ GET /books/1</div><div class="o"><span class="st s2">200 OK</span><span class="ln">Tea</span></div><div class="in">→ GET /books/5</div><div class="o"><span class="st s4">404 Not Found</span><span class="ln">{&quot;detail&quot;:&quot;There is no book 5&quot;,&quot;status&quot;:404,&quot;title&quot;:&quot;Book not found&quot;}</span></div></div></div><p>Look how clean the controller stays. No <code>try</code>, no <code>if</code>. The service speaks its own language (&quot;there is no such book&quot;), and the desk translates that into HTTP.</p><p><code>ProblemDetail</code> is an agreed form for errors (RFC 9457). All your services can answer in the same way, and clients need to learn it only once.</p><section class="demo" data-demo="exceptions"></section><h2 id="saying-what-was-wrong">Saying what was wrong</h2><div class="box" data-run><div class="lbl"><span>All mistakes at once</span></div><pre tabindex="0"><span class="k">record</span> SignUp(<span class="d">@NotBlank</span> String name, <span class="d">@Min</span>(18) <span class="k">int</span> age) {}
+
+<span class="d">@RestController</span> <span class="k">class</span> C {
+  <span class="d">@PostMapping</span>(<span class="s">&quot;/users&quot;</span>) String add(<span class="d">@Valid</span> <span class="d">@RequestBody</span> SignUp in) { <span class="k">return</span> <span class="s">&quot;welcome&quot;</span>; }
+}
+<span class="d">@RestControllerAdvice</span> <span class="k">class</span> ErrorDesk {
+  <span class="d">@ExceptionHandler</span>
+  ResponseEntity&lt;Map&lt;String, String&gt;&gt; handle(MethodArgumentNotValidException e) {
+    Map&lt;String, String&gt; errors = <span class="k">new</span> TreeMap&lt;&gt;();
+    e.getBindingResult().getFieldErrors()
+        .forEach(f -&gt; errors.put(f.getField(), f.getDefaultMessage()));
+    <span class="k">return</span> ResponseEntity.badRequest().body(errors);
+  }
+}
+<span class="f">=== run</span>
+<span class="k">POST</span> /users {<span class="s">&quot;name&quot;</span>: <span class="s">&quot;&quot;</span>, <span class="s">&quot;age&quot;</span>: 7}</pre><div class="out"><div class="in">→ POST /users {&quot;name&quot;: &quot;&quot;, &quot;age&quot;: 7}</div><div class="o"><span class="st s4">400 Bad Request</span><span class="ln">{&quot;age&quot;:&quot;must be greater than or equal to 18&quot;,&quot;name&quot;:&quot;must not be blank&quot;}</span></div></div></div><p>Tell all mistakes at once. Nobody likes to fill in a form five times.</p><h2 id="what-the-outside-may-see">What the outside may see</h2><div class="box" data-run><div class="lbl"><span>An unexpected mistake</span></div><pre tabindex="0"><span class="d">@RestController</span> <span class="k">class</span> C {
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/report&quot;</span>) String report() {
+    <span class="k">throw</span> <span class="k">new</span> IllegalStateException(<span class="s">&quot;password for db.internal is wrong&quot;</span>);
+  }
+}
+<span class="f">=== run</span>
+<span class="k">GET</span> /report</pre><div class="out"><div class="in">→ GET /report</div><div class="o"><span class="st s5">500 Internal Server Error</span><span class="ln">{&quot;timestamp&quot;:&quot;2026-12-25T10:00:00.000Z&quot;,&quot;status&quot;:500,&quot;error&quot;:&quot;Internal Server Error&quot;,&quot;path&quot;:&quot;/report&quot;}</span><span class="bad">in the log: IllegalStateException: password for db.internal is wrong</span></div></div></div><p>The user sees only &quot;Internal Server Error&quot;. The text about the database stays in the log. That is on purpose: details help attackers. Give the user a number, write the same number in the log, and support can find it.</p><h2 id="which-kind-of-exception">Which kind of exception?</h2><ul><li><strong>Your own unchecked exceptions</strong> (<code>extends RuntimeException</code>) for business problems: <code>BookNotFound</code>, <code>SeatTaken</code>.</li><li><code>ResponseStatusException</code> is good for a quick case in a controller. In a service it is out of place, because the service then knows about HTTP.</li><li>Spring's own exceptions for wrong input already have fitting codes.</li></ul><div class="quiz" data-quiz="where-do-you-check-that-a-mail-address-isn-t-used-yet"><p class="qz">Where do you check that a mail address isn't used yet?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. The service gives a nice message. The database makes sure it holds even if two people come at the same moment.">In the service, and with a unique rule in the database</button><button type="button" data-ok="0" data-why="It could ask the database, but two requests at the same time would both hear “free”.">With an annotation on the record is enough</button><button type="button" data-ok="0" data-why="Good for quick help, but anybody can send requests without your page.">In the browser</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-e1"><p class="tq"><b>Try it</b> <code>POST /orders</code> should only accept orders with a <code>product</code> that isn't blank, and a <code>count</code> from 1 to 100. Wrong ones get 400.</p><noscript><pre><span class="k">record</span> NewOrder(<span class="d">@NotBlank</span> String product, <span class="d">@Min</span>(1) <span class="d">@Max</span>(100) <span class="k">int</span> count) {}
+
+<span class="d">@RestController</span> <span class="k">class</span> Orders {
+  <span class="d">@PostMapping</span>(<span class="s">&quot;/orders&quot;</span>)
+  String add(<span class="d">@Valid</span> <span class="d">@RequestBody</span> NewOrder order) { <span class="k">return</span> <span class="s">&quot;ok&quot;</span>; }
+}
+</pre></noscript><script type="application/json">{"id":"t-e1","q":"`POST /orders` should only accept orders with a `product` that isn't blank, and a `count` from 1 to 100. Wrong ones get 400.","sol":"record NewOrder(@NotBlank String product, @Min(1) @Max(100) int count) {}\n\n@RestController class Orders {\n  @PostMapping(\"/orders\")\n  String add(@Valid @RequestBody NewOrder order) { return \"ok\"; }\n}\n","hint":"Annotations on the record, and @Valid in front of @RequestBody.","start":"record NewOrder(String product, int count) {}\n\n@RestController class Orders {\n  @PostMapping(\"/orders\")\n  String add(@RequestBody NewOrder order) { return \"ok\"; }\n}","check":"=== run\nPOST /orders {\"product\": \"tea\", \"count\": 1}\nPOST /orders {\"product\": \"tea\", \"count\": 100}\nPOST /orders {\"product\": \"tea\", \"count\": 101}\nPOST /orders {\"product\": \"  \", \"count\": 5}\nPOST /orders {\"product\": \"tea\", \"count\": 0}"}</script></div><div class="task" id="t-e2"><p class="tq"><b>Try it</b> The service throws <code>OutOfStock</code>. Turn it into <strong>409 Conflict</strong> with a <code>ProblemDetail</code>, whose detail is the message of the exception. Don't touch the controller.</p><noscript><pre><span class="k">class</span> OutOfStock <span class="k">extends</span> RuntimeException {
+  OutOfStock(String what) { <span class="k">super</span>(what + <span class="s">&quot; is sold out&quot;</span>); }
+}
+<span class="d">@RestController</span> <span class="k">class</span> Shop {
+  <span class="d">@PostMapping</span>(<span class="s">&quot;/buy/{what}&quot;</span>)
+  String buy(<span class="d">@PathVariable</span> String what) {
+    <span class="k">if</span> (what.equals(<span class="s">&quot;tea&quot;</span>)) <span class="k">throw</span> <span class="k">new</span> OutOfStock(what);
+    <span class="k">return</span> <span class="s">&quot;sold&quot;</span>;
+  }
+}
+<span class="d">@RestControllerAdvice</span> <span class="k">class</span> Desk {
+  <span class="d">@ExceptionHandler</span>
+  ProblemDetail handle(OutOfStock e) {
+    <span class="k">return</span> ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());
+  }
+}
+</pre></noscript><script type="application/json">{"id":"t-e2","q":"The service throws `OutOfStock`. Turn it into **409 Conflict** with a `ProblemDetail`, whose detail is the message of the exception. Don't touch the controller.","sol":"class OutOfStock extends RuntimeException {\n  OutOfStock(String what) { super(what + \" is sold out\"); }\n}\n@RestController class Shop {\n  @PostMapping(\"/buy/{what}\")\n  String buy(@PathVariable String what) {\n    if (what.equals(\"tea\")) throw new OutOfStock(what);\n    return \"sold\";\n  }\n}\n@RestControllerAdvice class Desk {\n  @ExceptionHandler\n  ProblemDetail handle(OutOfStock e) {\n    return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, e.getMessage());\n  }\n}\n","hint":"@RestControllerAdvice with an @ExceptionHandler method. HttpStatus.CONFLICT.","start":"class OutOfStock extends RuntimeException {\n  OutOfStock(String what) { super(what + \" is sold out\"); }\n}\n@RestController class Shop {\n  @PostMapping(\"/buy/{what}\")\n  String buy(@PathVariable String what) {\n    if (what.equals(\"tea\")) throw new OutOfStock(what);\n    return \"sold\";\n  }\n}","check":"=== run\nPOST /buy/tea\nPOST /buy/milk"}</script></div><div class="note say"><strong>Say it in an interview</strong><p>&quot;Services throw business exceptions and know nothing about HTTP. One <code>@RestControllerAdvice</code> turns them into status codes, with <code>ProblemDetail</code> as the common form.&quot;</p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do you handle exceptions in Spring Boot?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>With one class annotated with <code>@RestControllerAdvice</code> and methods with <code>@ExceptionHandler</code>. It maps my business exceptions to status codes and a common error form, usually <code>ProblemDetail</code>. Unknown exceptions become 500 with a general text and a full entry in the log.</p></div></details>
+<details class="qa often"><summary><span class="qt">How does validation work?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Annotations from Jakarta Validation stand on the fields, and <code>@Valid</code> on the parameter starts the check. Hibernate Validator does it. If something is wrong, Spring throws <code>MethodArgumentNotValidException</code> and answers 400 before the controller method runs.</p></div></details>
+<details class="qa often"><summary><span class="qt">Difference between <code>@NotNull</code>, <code>@NotEmpty</code> and <code>@NotBlank</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>@NotNull</code> only forbids null. <code>@NotEmpty</code> also forbids empty text or an empty list. <code>@NotBlank</code> is for text and also forbids text made of only spaces.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>@Valid</code> and <code>@Validated</code>?</span></summary><div class="ans"><p><code>@Valid</code> is from the standard and goes into nested objects. <code>@Validated</code> is from Spring. It can check groups of rules, and on a class it switches on checks of method parameters through a proxy.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you write your own rule?</span></summary><div class="ans"><p>An annotation with <code>@Constraint(validatedBy = …)</code> and a class that implements <code>ConstraintValidator</code>, with the method <code>isValid</code>. A good example is a rule over two fields, such as &quot;end after start&quot;. It stands on the class.</p></div></details>
+<details class="qa "><summary><span class="qt">Which handler wins if several fit?</span></summary><div class="ans"><p>First the controller's own <code>@ExceptionHandler</code>, then the advice classes in their order. Inside of one class the handler whose exception type is closest to the thrown one.</p></div></details>
+<details class="qa "><summary><span class="qt">Where should validation happen?</span></summary><div class="ans"><p>In several places, with different jobs. The controller checks the form: is it a number, is it there? The service checks business rules: may this customer order? The database has the last word: unique, not null, foreign keys.</p></div></details>
+<details class="qa next"><summary><span class="qt">Why does an exception in a filter not reach <code>@RestControllerAdvice</code>?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Filters run before the DispatcherServlet, and the advice belongs to it. An exception there goes to the server and then to <code>/error</code>. For security there are separate places: <code>AuthenticationEntryPoint</code> and <code>AccessDeniedHandler</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">400 or 422 for a rule that was broken?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Both are used. 400 is what Spring does by default. 422 says more exactly: I could read it, but the content doesn't work. More important than the choice is that all of your services do the same.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="errors">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="web.html"><small>Previous</small>Requests and answers</a><a rel="next" href="layers.html"><small>Next</small>Layers, DTOs, filters</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

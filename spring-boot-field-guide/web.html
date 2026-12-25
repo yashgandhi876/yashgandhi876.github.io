@@ -1,0 +1,211 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring MVC: DispatcherServlet and REST · Spring Boot Field Guide</title>
+<meta name="description" content="The way of a request through Spring MVC, @RequestParam and @RequestBody, JSON, status codes and REST design.">
+<meta property="og:title" content="Spring MVC: DispatcherServlet and REST · Spring Boot Field Guide">
+<meta property="og:description" content="The way of a request through Spring MVC, @RequestParam and @RequestBody, JSON, status codes and REST design.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/web">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/web">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Spring MVC: DispatcherServlet and REST · Spring Boot Field Guide","description":"The way of a request through Spring MVC, @RequestParam and @RequestBody, JSON, status codes and REST design.","url":"https://yashgandhi.app/spring-boot-field-guide/web","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"Requests and answers","item":"https://yashgandhi.app/spring-boot-field-guide/web"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="web">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" aria-current="page" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 8 of 23</p>
+<h1>Requests and answers</h1>
+<p class="lede">A receptionist who knows every room.</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#the-way-of-a-request">The way of a request</a> <a href="#getting-things-out-of-a-request">Getting things out of a request</a> <a href="#json-by-itself">JSON by itself</a> <a href="#status-codes-the-short-answer-before-the-long-one">Status codes: the short answer before the long one</a> <a href="#rest-in-one-minute">REST in one minute</a> <a href="#many-requests-at-once">Many requests at once</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>At the entrance of a big hotel stands one receptionist. Every guest comes there first. The receptionist looks at the wish, knows which room is responsible, and leads the guest there. In Spring this person is called <strong>DispatcherServlet</strong>.</p></div><h2 id="the-way-of-a-request">The way of a request</h2><section class="demo" data-demo="request"></section><ol><li>The web server (Tomcat) takes the request and gives it a thread.</li><li><strong>Filters</strong> may look at it first, for example Spring Security.</li><li>The <strong>DispatcherServlet</strong> asks: which method fits <code>GET /books/7</code>?</li><li>It gets the parameters ready: turns <code>&quot;7&quot;</code> into a number, JSON into an object.</li><li>It calls <strong>your method</strong>.</li><li>The return value is turned into JSON and sent back.</li></ol><p>You only write number five.</p><h2 id="getting-things-out-of-a-request">Getting things out of a request</h2><div class="box" data-run><div class="lbl"><span>Four places where data can be</span></div><pre tabindex="0"><span class="k">record</span> NewBook(String title, <span class="k">int</span> price) {}
+
+<span class="d">@RestController</span>
+<span class="d">@RequestMapping</span>(<span class="s">&quot;/books&quot;</span>)
+<span class="k">class</span> BookController {
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/{id}&quot;</span>)
+  String one(<span class="d">@PathVariable</span> <span class="k">long</span> id) { <span class="k">return</span> <span class="s">&quot;book &quot;</span> + id; }
+
+  <span class="d">@GetMapping</span>
+  String search(<span class="d">@RequestParam</span> String q, <span class="d">@RequestParam</span>(defaultValue = <span class="s">&quot;1&quot;</span>) <span class="k">int</span> page) {
+    <span class="k">return</span> <span class="s">&quot;search &quot;</span> + q + <span class="s">&quot;, page &quot;</span> + page;
+  }
+  <span class="d">@PostMapping</span>
+  String add(<span class="d">@RequestBody</span> NewBook book) { <span class="k">return</span> <span class="s">&quot;added &quot;</span> + book; }
+
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/lang&quot;</span>)
+  String lang(<span class="d">@RequestHeader</span>(name = <span class="s">&quot;Accept-Language&quot;</span>, defaultValue = <span class="s">&quot;en&quot;</span>) String lang) { <span class="k">return</span> lang; }
+}
+<span class="f">=== run</span>
+<span class="k">GET</span> /books/7
+<span class="k">GET</span> /books?q=tea
+<span class="k">GET</span> /books?q=tea&amp;page=3
+<span class="k">POST</span> /books {<span class="s">&quot;title&quot;</span>: <span class="s">&quot;Salt&quot;</span>, <span class="s">&quot;price&quot;</span>: 15}
+<span class="k">GET</span> /books/lang</pre><div class="out"><div class="in">→ GET /books/7</div><div class="o"><span class="st s2">200 OK</span><span class="ln">book 7</span></div><div class="in">→ GET /books?q=tea</div><div class="o"><span class="st s2">200 OK</span><span class="ln">search tea, page 1</span></div><div class="in">→ GET /books?q=tea&amp;page=3</div><div class="o"><span class="st s2">200 OK</span><span class="ln">search tea, page 3</span></div><div class="in">→ POST /books {&quot;title&quot;: &quot;Salt&quot;, &quot;price&quot;: 15}</div><div class="o"><span class="st s2">200 OK</span><span class="ln">added NewBook[title=Salt, price=15]</span></div><div class="in">→ GET /books/lang</div><div class="o"><span class="st s2">200 OK</span><span class="ln">en</span></div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Annotation</th><th scope="col">Where the value stands</th><th scope="col">Use it for</th></tr></thead><tbody><tr><th scope="row"><code>@PathVariable</code></th><td data-l="Where the value stands">in the path: <code>/books/7</code></td><td data-l="Use it for"><strong>which</strong> thing</td></tr><tr><th scope="row"><code>@RequestParam</code></th><td data-l="Where the value stands">after the <code>?</code>: <code>?q=tea&amp;page=3</code></td><td data-l="Use it for">filter, sort, page</td></tr><tr><th scope="row"><code>@RequestBody</code></th><td data-l="Where the value stands">in the body, as JSON</td><td data-l="Use it for">new or changed data</td></tr><tr><th scope="row"><code>@RequestHeader</code></th><td data-l="Where the value stands">in the headers</td><td data-l="Use it for">extra information</td></tr></tbody></table></div><p>If something doesn't fit, Spring answers <code>400 Bad Request</code> before your method is called:</p><div class="box" data-run><div class="lbl"><span>Wrong input never reaches you</span></div><pre tabindex="0"><span class="d">@RestController</span> <span class="k">class</span> C {
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/double&quot;</span>) <span class="k">int</span> twice(<span class="d">@RequestParam</span> <span class="k">int</span> n) { <span class="k">return</span> n * 2; }
+}
+<span class="f">=== run</span>
+<span class="k">GET</span> /<span class="k">double</span>?n=4
+<span class="k">GET</span> /<span class="k">double</span>?n=four
+<span class="k">GET</span> /<span class="k">double</span>
+<span class="k">POST</span> /<span class="k">double</span>?n=4</pre><div class="out"><div class="in">→ GET /double?n=4</div><div class="o"><span class="st s2">200 OK</span><span class="ln">8</span></div><div class="in">→ GET /double?n=four</div><div class="o"><span class="st s4">400 Bad Request</span><span class="ln">{&quot;timestamp&quot;:&quot;2026-12-25T10:00:00.000Z&quot;,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;path&quot;:&quot;/double&quot;}</span></div><div class="in">→ GET /double</div><div class="o"><span class="st s4">400 Bad Request</span><span class="ln">{&quot;timestamp&quot;:&quot;2026-12-25T10:00:00.000Z&quot;,&quot;status&quot;:400,&quot;error&quot;:&quot;Bad Request&quot;,&quot;path&quot;:&quot;/double&quot;}</span></div><div class="in">→ POST /double?n=4</div><div class="o"><span class="st s4">405 Method Not Allowed</span><span class="ln">{&quot;timestamp&quot;:&quot;2026-12-25T10:00:00.000Z&quot;,&quot;status&quot;:405,&quot;error&quot;:&quot;Method Not Allowed&quot;,&quot;path&quot;:&quot;/double&quot;}</span></div></div></div><h2 id="json-by-itself">JSON by itself</h2><p>Return an object, and Spring makes JSON from it. A library called <strong>Jackson</strong> does the work. For a record it takes all parts, for a class the public getters.</p><div class="box" data-run><div class="lbl"><span>Objects become JSON</span></div><pre tabindex="0"><span class="k">record</span> Book(<span class="k">long</span> id, String title, List&lt;String&gt; tags) {}
+
+<span class="k">class</span> Person {
+  <span class="k">private</span> <span class="k">final</span> String name = <span class="s">&quot;Asha&quot;</span>;
+  <span class="k">private</span> <span class="k">final</span> String password = <span class="s">&quot;secret&quot;</span>;
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> <span class="k">boolean</span> isActive() { <span class="k">return</span> <span class="k">true</span>; }
+}
+<span class="d">@RestController</span> <span class="k">class</span> C {
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/book&quot;</span>) Book book() { <span class="k">return</span> <span class="k">new</span> Book(1, <span class="s">&quot;Tea&quot;</span>, List.of(<span class="s">&quot;food&quot;</span>, <span class="s">&quot;asia&quot;</span>)); }
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/person&quot;</span>) Person person() { <span class="k">return</span> <span class="k">new</span> Person(); }
+}
+<span class="f">=== run</span>
+<span class="k">GET</span> /book
+<span class="k">GET</span> /person</pre><div class="out"><div class="in">→ GET /book</div><div class="o"><span class="st s2">200 OK</span><span class="ln">{&quot;id&quot;:1,&quot;title&quot;:&quot;Tea&quot;,&quot;tags&quot;:[&quot;food&quot;,&quot;asia&quot;]}</span></div><div class="in">→ GET /person</div><div class="o"><span class="st s2">200 OK</span><span class="ln">{&quot;active&quot;:true,&quot;name&quot;:&quot;Asha&quot;}</span></div></div></div><p><code>password</code> has no getter, so it isn't in the answer. Don't rely on that. Use a separate record for the outside, more about it in <a href="layers.html">layers</a>.</p><h2 id="status-codes-the-short-answer-before-the-long-one">Status codes: the short answer before the long one</h2><div class="box" data-run><div class="lbl"><span>The right code and a Location</span></div><pre tabindex="0"><span class="k">record</span> Book(Long id, String title) {}
+
+<span class="d">@RestController</span>
+<span class="d">@RequestMapping</span>(<span class="s">&quot;/books&quot;</span>)
+<span class="k">class</span> BookController {
+  <span class="k">private</span> <span class="k">final</span> Map&lt;Long, Book&gt; books = <span class="k">new</span> TreeMap&lt;&gt;(Map.of(1L, <span class="k">new</span> Book(1L, <span class="s">&quot;Tea&quot;</span>)));
+
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/{id}&quot;</span>)
+  ResponseEntity&lt;Book&gt; one(<span class="d">@PathVariable</span> Long id) {
+    Book book = books.get(id);
+    <span class="k">return</span> book == <span class="k">null</span> ? ResponseEntity.notFound().build() : ResponseEntity.ok(book);
+  }
+  <span class="d">@PostMapping</span>
+  ResponseEntity&lt;Book&gt; add(<span class="d">@RequestBody</span> Book in) {
+    Book saved = <span class="k">new</span> Book(2L, in.title());
+    books.put(2L, saved);
+    <span class="k">return</span> ResponseEntity.created(URI.create(<span class="s">&quot;/books/2&quot;</span>)).body(saved);
+  }
+  <span class="d">@DeleteMapping</span>(<span class="s">&quot;/{id}&quot;</span>)
+  <span class="d">@ResponseStatus</span>(HttpStatus.NO_CONTENT)
+  <span class="k">void</span> remove(<span class="d">@PathVariable</span> Long id) { books.remove(id); }
+}
+<span class="f">=== run</span>
+<span class="k">GET</span> /books/1
+<span class="k">POST</span> /books {<span class="s">&quot;title&quot;</span>: <span class="s">&quot;Salt&quot;</span>}
+<span class="k">GET</span> /books/2
+<span class="k">DELETE</span> /books/2
+<span class="k">GET</span> /books/2</pre><div class="out"><div class="in">→ GET /books/1</div><div class="o"><span class="st s2">200 OK</span><span class="ln">{&quot;id&quot;:1,&quot;title&quot;:&quot;Tea&quot;}</span></div><div class="in">→ POST /books {&quot;title&quot;: &quot;Salt&quot;}</div><div class="o"><span class="st s2">201 Created</span><span class="ln">Location: /books/2</span><span class="ln">{&quot;id&quot;:2,&quot;title&quot;:&quot;Salt&quot;}</span></div><div class="in">→ GET /books/2</div><div class="o"><span class="st s2">200 OK</span><span class="ln">{&quot;id&quot;:2,&quot;title&quot;:&quot;Salt&quot;}</span></div><div class="in">→ DELETE /books/2</div><div class="o"><span class="st s2">204 No Content</span></div><div class="in">→ GET /books/2</div><div class="o"><span class="st s4">404 Not Found</span></div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row">200, 201, 204</th><td data-l="Meaning">fine; created (with <code>Location</code>); fine, and there is nothing to say</td></tr><tr><th scope="row">400, 422</th><td data-l="Meaning">your request makes no sense</td></tr><tr><th scope="row">401, 403</th><td data-l="Meaning">I don't know you; I know you, but you may not</td></tr><tr><th scope="row">404, 409</th><td data-l="Meaning">not there; conflicts with what is there</td></tr><tr><th scope="row">500, 503</th><td data-l="Meaning">my mistake; I'm overloaded or being repaired</td></tr></tbody></table></div><p>The rule: <strong>4 means you, 5 means me.</strong></p><h2 id="rest-in-one-minute">REST in one minute</h2><p>Addresses are <strong>things</strong>, the method says <strong>what to do</strong>.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Good</th><th scope="col">Not so good</th></tr></thead><tbody><tr><th scope="row"><code>GET /orders/5</code></th><td data-l="Not so good"><code>GET /getOrder?id=5</code></td></tr><tr><th scope="row"><code>POST /orders</code></th><td data-l="Not so good"><code>POST /createOrder</code></td></tr><tr><th scope="row"><code>DELETE /orders/5</code></th><td data-l="Not so good"><code>GET /orders/5/delete</code></td></tr></tbody></table></div><ul><li><code>GET</code> changes nothing. <code>PUT</code> and <code>DELETE</code> may be repeated without harm. <code>POST</code> may not: twice means two orders.</li><li><code>PUT</code> replaces the whole thing, <code>PATCH</code> changes a part.</li></ul><p>A <code>GET</code> that deletes is dangerous. Browsers and search engines follow links in advance.</p><div class="quiz" data-quiz="a-client-sends-the-same-put-books-7-twice-because-the-first-answer-got-lost-how-bad-is-that"><p class="qz">A client sends the same <code>PUT /books/7</code> twice, because the first answer got lost. How bad is that?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. PUT is idempotent: “the book should be like this” is still true the second time.">Not bad, the result is the same as after one</button><button type="button" data-ok="0" data-why="That would happen with POST /books.">There are now two books</button><button type="button" data-ok="0" data-why="Only if you check versions. A plain repetition isn't a conflict.">The second one must fail with 409</button></div><p class="why" role="status" hidden></p></div><h2 id="many-requests-at-once">Many requests at once</h2><p>Each request has its own thread. While your method waits for a database, this thread waits as well. Tomcat has 200 threads by default. If all wait, the next guest stands in the queue.</p><p>Since Java 21 there are <strong>virtual threads</strong>. They cost almost nothing, and waiting is free. One line switches them on:</p><div class="box"><div class="lbl"><span>Virtual threads for requests</span></div><pre tabindex="0"><span class="k">spring:</span>
+<span class="k">  threads:</span>
+<span class="k">    virtual:</span>
+<span class="k">      enabled:</span> <span class="k">true</span></pre><div class="out"></div></div><div class="task" id="t-w1"><p class="tq"><b>Try it</b> Write <code>GET /greet</code>. The parameter <code>name</code> is optional, without it the answer is <code>Hello guest</code>. With it, <code>Hello</code> and the name.</p><noscript><pre><span class="d">@RestController</span>
+<span class="k">class</span> Greeter {
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/greet&quot;</span>)
+  String greet(<span class="d">@RequestParam</span>(defaultValue = <span class="s">&quot;guest&quot;</span>) String name) { <span class="k">return</span> <span class="s">&quot;Hello &quot;</span> + name; }
+}
+</pre></noscript><script type="application/json">{"id":"t-w1","q":"Write `GET /greet`. The parameter `name` is optional, without it the answer is `Hello guest`. With it, `Hello` and the name.","sol":"@RestController\nclass Greeter {\n  @GetMapping(\"/greet\")\n  String greet(@RequestParam(defaultValue = \"guest\") String name) { return \"Hello \" + name; }\n}\n","hint":"@RequestParam(defaultValue = \"guest\") String name","start":"@RestController\nclass Greeter {\n\n}","check":"=== run\nGET /greet\nGET /greet?name=Asha"}</script></div><div class="task" id="t-w2"><p class="tq"><b>Try it</b> A list of notes. <code>POST /notes</code> with <code>{&quot;text&quot;: &quot;…&quot;}</code> answers <strong>201</strong> with the header <code>Location: /notes/1</code> (then <code>/2</code> …) and the note with its id. <code>GET /notes/{id}</code> answers the note or <strong>404</strong>.</p><noscript><pre><span class="k">record</span> Note(Integer id, String text) {}
+
+<span class="d">@RestController</span>
+<span class="d">@RequestMapping</span>(<span class="s">&quot;/notes&quot;</span>)
+<span class="k">class</span> NoteController {
+  <span class="k">private</span> <span class="k">final</span> List&lt;Note&gt; notes = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  <span class="d">@PostMapping</span>
+  ResponseEntity&lt;Note&gt; add(<span class="d">@RequestBody</span> Note in) {
+    Note note = <span class="k">new</span> Note(notes.size() + 1, in.text());
+    notes.add(note);
+    <span class="k">return</span> ResponseEntity.created(URI.create(<span class="s">&quot;/notes/&quot;</span> + note.id())).body(note);
+  }
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/{id}&quot;</span>)
+  ResponseEntity&lt;Note&gt; one(<span class="d">@PathVariable</span> <span class="k">int</span> id) {
+    <span class="k">if</span> (id &lt; 1 || id &gt; notes.size()) <span class="k">return</span> ResponseEntity.notFound().build();
+    <span class="k">return</span> ResponseEntity.ok(notes.get(id - 1));
+  }
+}
+</pre></noscript><script type="application/json">{"id":"t-w2","q":"A list of notes. `POST /notes` with `{\"text\": \"…\"}` answers **201** with the header `Location: /notes/1` (then `/2` …) and the note with its id. `GET /notes/{id}` answers the note or **404**.","sol":"record Note(Integer id, String text) {}\n\n@RestController\n@RequestMapping(\"/notes\")\nclass NoteController {\n  private final List\u003cNote> notes = new ArrayList\u003c>();\n\n  @PostMapping\n  ResponseEntity\u003cNote> add(@RequestBody Note in) {\n    Note note = new Note(notes.size() + 1, in.text());\n    notes.add(note);\n    return ResponseEntity.created(URI.create(\"/notes/\" + note.id())).body(note);\n  }\n  @GetMapping(\"/{id}\")\n  ResponseEntity\u003cNote> one(@PathVariable int id) {\n    if (id \u003c 1 || id > notes.size()) return ResponseEntity.notFound().build();\n    return ResponseEntity.ok(notes.get(id - 1));\n  }\n}\n","hint":"ResponseEntity.created(URI.create(\"/notes/\" + id)).body(note) and ResponseEntity.notFound().build()","start":"record Note(Integer id, String text) {}\n\n@RestController\n@RequestMapping(\"/notes\")\nclass NoteController {\n  private final List\u003cNote> notes = new ArrayList\u003c>();\n\n  @PostMapping\n  Note add(@RequestBody Note in) {\n    Note note = new Note(notes.size() + 1, in.text());\n    notes.add(note);\n    return note;\n  }\n}","check":"=== run\nPOST /notes {\"text\": \"milk\"}\nPOST /notes {\"text\": \"eggs\"}\nGET /notes/2\nGET /notes/9"}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What happens between a request arriving and your controller method?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Tomcat accepts it and takes a thread. The filter chain runs, for example security. The DispatcherServlet asks the handler mappings for the fitting method, runs interceptors, converts parameters and body with argument resolvers and message converters, and calls the method. The return value goes back through a message converter as JSON.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>@Controller</code> and <code>@RestController</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>@RestController</code> is <code>@Controller</code> plus <code>@ResponseBody</code>. The return value is the body of the answer. With plain <code>@Controller</code> a returned text is the name of a page (view) that a template engine draws.</p></div></details>
+<details class="qa often"><summary><span class="qt"><code>@RequestParam</code>, <code>@PathVariable</code>, <code>@RequestBody</code>: when which?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Path variable to name one thing, <code>/books/7</code>. Request parameter for options such as filter and page. Request body for structured data in POST, PUT and PATCH.</p></div></details>
+<details class="qa often"><summary><span class="qt">Which HTTP methods are idempotent?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>GET, HEAD, PUT and DELETE. Calling them several times leaves the same state as calling once. POST isn't, and PATCH doesn't have to be. For POST you can use an idempotency key, so that repeating an order doesn't order twice.</p></div></details>
+<details class="qa "><summary><span class="qt">PUT or PATCH?</span></summary><div class="ans"><p>PUT sends the complete new state. What is missing gets emptied. PATCH sends only the changes. For PATCH you must be able to tell &quot;not sent&quot; from &quot;sent as null&quot;, and that needs some care in Java.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you version an API?</span></summary><div class="ans"><p>Common ways: in the path (<code>/v1/books</code>), in a header, or in a parameter. The path is the easiest to see and to test. Spring 7 supports versions directly with <code>@GetMapping(version = &quot;1.1&quot;)</code>. Better than many versions: only add fields, never change their meaning.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you handle a big list?</span></summary><div class="ans"><p>In pages, with <code>Pageable</code>. Always with an upper limit for the size. For endless lists that change a lot, continue after the last seen id (keyset paging) rather than with page numbers.</p></div></details>
+<details class="qa next"><summary><span class="qt">Is a controller thread-safe?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>It is a singleton, and many threads call it at the same time. It is safe as long as it has no changing fields. The map in the example above would be a mistake in real life. There you use a database, or at least a <code>ConcurrentHashMap</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">Virtual threads or WebFlux?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Both help when many requests wait for other systems. Virtual threads keep the simple style: one line after the other. WebFlux is reactive, a different way of writing that runs through all of the code. For most services virtual threads are now the easier choice. Reactive streams still fit for data that flows without end.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="web">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="aop.html"><small>Previous</small>Proxies and aspects</a><a rel="next" href="errors.html"><small>Next</small>Checking and errors</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

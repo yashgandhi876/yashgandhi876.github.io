@@ -1,0 +1,218 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Security explained: filter chain, roles · Spring Boot Field Guide</title>
+<meta name="description" content="Authentication and authorization, the filter chain, 401 and 403, passwords, CSRF and method security.">
+<meta property="og:title" content="Spring Security explained: filter chain, roles · Spring Boot Field Guide">
+<meta property="og:description" content="Authentication and authorization, the filter chain, 401 and 403, passwords, CSRF and method security.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/security">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/security">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Spring Security explained: filter chain, roles · Spring Boot Field Guide","description":"Authentication and authorization, the filter chain, 401 and 403, passwords, CSRF and method security.","url":"https://yashgandhi.app/spring-boot-field-guide/security","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"Security","item":"https://yashgandhi.app/spring-boot-field-guide/security"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="security">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" aria-current="page" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 19 of 23</p>
+<h1>Security</h1>
+<p class="lede">Who are you? And may you?</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#the-filter-chain">The filter chain</a> <a href="#passwords">Passwords</a> <a href="#who-is-asking">Who is asking?</a> <a href="#rules-at-the-method">Rules at the method</a> <a href="#session-or-token">Session or token?</a> <a href="#csrf-and-cors">CSRF and CORS</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>At an airport there are two checks. First: who are you? You show your passport. Then: may you enter here? For that you need a boarding pass for this gate. The first is called <strong>authentication</strong>, the second <strong>authorization</strong>. A passport alone doesn't get you on the plane.</p></div><h2 id="the-filter-chain">The filter chain</h2><p>Spring Security stands <strong>before</strong> your controllers. It is a row of <a href="layers.html">filters</a>, each with a small job. A request that isn't allowed never reaches your code.</p><section class="demo" data-demo="chain"></section><p>As soon as the starter is in the project, <strong>everything</strong> is locked. You then say what may be open. That is the right order: whoever forgets something has a closed door and not an open one.</p><div class="box" data-run><div class="lbl"><span>Three doors</span></div><pre tabindex="0"><span class="d">@Configuration</span>
+<span class="k">class</span> SecurityConfig {
+  <span class="d">@Bean</span> SecurityFilterChain chain(HttpSecurity http) <span class="k">throws</span> Exception {
+    <span class="k">return</span> http
+      .csrf(c -&gt; c.disable())                              <span class="c">// see further down</span>
+      .authorizeHttpRequests(a -&gt; a
+        .requestMatchers(<span class="s">&quot;/menu&quot;</span>).permitAll()
+        .requestMatchers(<span class="s">&quot;/admin/**&quot;</span>).hasRole(<span class="s">&quot;ADMIN&quot;</span>)
+        .anyRequest().authenticated())
+      .httpBasic(Customizer.withDefaults())
+      .build();
+  }
+  <span class="d">@Bean</span> UserDetailsService users(PasswordEncoder enc) {
+    <span class="k">return</span> <span class="k">new</span> InMemoryUserDetailsManager(
+      User.withUsername(<span class="s">&quot;asha&quot;</span>).password(enc.encode(<span class="s">&quot;tea&quot;</span>)).roles(<span class="s">&quot;USER&quot;</span>).build(),
+      User.withUsername(<span class="s">&quot;boss&quot;</span>).password(enc.encode(<span class="s">&quot;salt&quot;</span>)).roles(<span class="s">&quot;ADMIN&quot;</span>).build());
+  }
+  <span class="d">@Bean</span> PasswordEncoder encoder() { <span class="k">return</span> <span class="k">new</span> BCryptPasswordEncoder(); }
+}
+<span class="d">@RestController</span> <span class="k">class</span> C {
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/menu&quot;</span>)        String menu()                { <span class="k">return</span> <span class="s">&quot;tea, salt&quot;</span>; }
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/me&quot;</span>)          String me(Authentication who) { <span class="k">return</span> <span class="s">&quot;you are &quot;</span> + who.getName(); }
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/admin/money&quot;</span>) String money()               { <span class="k">return</span> <span class="s">&quot;a lot&quot;</span>; }
+}
+<span class="f">=== run</span>
+<span class="k">GET</span> /menu
+<span class="k">GET</span> /me
+<span class="k">asha:wrong@ GET</span> /me
+<span class="k">asha:tea@ GET</span> /me
+<span class="k">asha:tea@ GET</span> /admin/money
+<span class="k">boss:salt@ GET</span> /admin/money</pre><div class="out"><div class="in">→ GET /menu</div><div class="o"><span class="st s2">200 OK</span><span class="ln">tea, salt</span></div><div class="in">→ GET /me</div><div class="o"><span class="st s4">401 Unauthorized</span></div><div class="in">→ asha:wrong@ GET /me</div><div class="o"><span class="st s4">401 Unauthorized</span></div><div class="in">→ asha:tea@ GET /me</div><div class="o"><span class="st s2">200 OK</span><span class="ln">you are asha</span></div><div class="in">→ asha:tea@ GET /admin/money</div><div class="o"><span class="st s4">403 Forbidden</span><span class="ln">{&quot;timestamp&quot;:&quot;2026-12-25T10:00:00.000Z&quot;,&quot;status&quot;:403,&quot;error&quot;:&quot;Forbidden&quot;,&quot;path&quot;:&quot;/admin/money&quot;}</span></div><div class="in">→ boss:salt@ GET /admin/money</div><div class="o"><span class="st s2">200 OK</span><span class="ln">a lot</span></div></div></div><ul><li><strong>401 Unauthorized</strong>: I don't know who you are.</li><li><strong>403 Forbidden</strong>: I know you, but you may not.</li></ul><div class="note warn"><strong>Watch out</strong><p>The rules are read from top to bottom, and the <strong>first</strong> fitting one wins. <code>anyRequest()</code> always comes last.</p></div><h2 id="passwords">Passwords</h2><p>A password is never stored. Not even encrypted, because what is encrypted can be decrypted. Store a <strong>hash</strong>: a one-way street. At login you hash again and compare.</p><div class="box" data-run><div class="lbl"><span>A hash with salt</span></div><pre tabindex="0"><span class="d">@Configuration</span> <span class="k">class</span> Enc {
+  <span class="d">@Bean</span> PasswordEncoder encoder() { <span class="k">return</span> <span class="k">new</span> BCryptPasswordEncoder(); }
+}
+<span class="k">void</span> demo(PasswordEncoder enc) {
+  String one = enc.encode(<span class="s">&quot;tea&quot;</span>);
+  String two = enc.encode(<span class="s">&quot;tea&quot;</span>);
+  System.out.println(<span class="s">&quot;same text, same hash?  &quot;</span> + one.equals(two));
+  System.out.println(<span class="s">&quot;does tea fit?          &quot;</span> + enc.matches(<span class="s">&quot;tea&quot;</span>, one));
+  System.out.println(<span class="s">&quot;does coffee fit?       &quot;</span> + enc.matches(<span class="s">&quot;coffee&quot;</span>, one));
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">same text, same hash?  false</span><span class="ln">does tea fit?          true</span><span class="ln">does coffee fit?       false</span></div></div></div><p>The same password twice, two different hashes. BCrypt mixes in something random, the <strong>salt</strong>. So an attacker can't use prepared lists. And BCrypt is <strong>slow on purpose</strong>: you don't notice a tenth of a second at login, but somebody who wants to try a billion passwords does.</p><h2 id="who-is-asking">Who is asking?</h2><p>After the check the user is kept in the <code>SecurityContext</code>, for this one request, tied to the thread. You get it as a parameter <code>Authentication</code>, or anywhere through <code>SecurityContextHolder</code>. Tied to the thread also means: in an <code>@Async</code> method it is missing.</p><h2 id="rules-at-the-method">Rules at the method</h2><p>Addresses alone aren't enough. &quot;Asha may see <strong>her own</strong> orders&quot; doesn't fit into an address rule. This is what method security is for:</p><div class="box" data-run><div class="lbl"><span>Only your own things</span></div><pre tabindex="0"><span class="d">@Configuration</span>
+<span class="d">@EnableMethodSecurity</span>
+<span class="k">class</span> SecurityConfig {
+  <span class="d">@Bean</span> SecurityFilterChain chain(HttpSecurity http) <span class="k">throws</span> Exception {
+    <span class="k">return</span> http.authorizeHttpRequests(a -&gt; a.anyRequest().authenticated())
+      .httpBasic(Customizer.withDefaults()).build();
+  }
+  <span class="d">@Bean</span> UserDetailsService users(PasswordEncoder enc) {
+    <span class="k">return</span> <span class="k">new</span> InMemoryUserDetailsManager(
+      User.withUsername(<span class="s">&quot;asha&quot;</span>).password(enc.encode(<span class="s">&quot;tea&quot;</span>)).roles(<span class="s">&quot;USER&quot;</span>).build(),
+      User.withUsername(<span class="s">&quot;boss&quot;</span>).password(enc.encode(<span class="s">&quot;salt&quot;</span>)).roles(<span class="s">&quot;ADMIN&quot;</span>).build());
+  }
+  <span class="d">@Bean</span> PasswordEncoder encoder() { <span class="k">return</span> <span class="k">new</span> BCryptPasswordEncoder(); }
+}
+<span class="d">@Service</span> <span class="k">class</span> Orders {
+  <span class="d">@PreAuthorize</span>(<span class="s">&quot;#owner == authentication.name or hasRole('ADMIN')&quot;</span>)
+  String of(String owner) { <span class="k">return</span> <span class="s">&quot;orders of &quot;</span> + owner; }
+}
+<span class="d">@RestController</span> <span class="k">class</span> C {
+  <span class="k">private</span> <span class="k">final</span> Orders orders;
+  C(Orders orders) { <span class="k">this</span>.orders = orders; }
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/orders/{owner}&quot;</span>) String of(<span class="d">@PathVariable</span> String owner) { <span class="k">return</span> orders.of(owner); }
+}
+<span class="f">=== run</span>
+<span class="k">asha:tea@ GET</span> /orders/asha
+<span class="k">asha:tea@ GET</span> /orders/ben
+<span class="k">boss:salt@ GET</span> /orders/ben</pre><div class="out"><div class="in">→ asha:tea@ GET /orders/asha</div><div class="o"><span class="st s2">200 OK</span><span class="ln">orders of asha</span></div><div class="in">→ asha:tea@ GET /orders/ben</div><div class="o"><span class="st s4">403 Forbidden</span><span class="ln">{&quot;timestamp&quot;:&quot;2026-12-25T10:00:00.000Z&quot;,&quot;status&quot;:403,&quot;error&quot;:&quot;Forbidden&quot;,&quot;path&quot;:&quot;/orders/ben&quot;}</span></div><div class="in">→ boss:salt@ GET /orders/ben</div><div class="o"><span class="st s2">200 OK</span><span class="ln">orders of ben</span></div></div></div><p>If you forget this check, anybody who is logged in can simply change the number in the address and read the data of others. This hole is called <strong>IDOR</strong> or broken access control. In the OWASP list of the most common web weaknesses it stands in first place.</p><p><code>@PreAuthorize</code> works through a <a href="aop.html">proxy</a>. So the inner-call trap is here, too, and here it is a security hole.</p><h2 id="session-or-token">Session or token?</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Session with cookie</th><th scope="col">Token (JWT)</th></tr></thead><tbody><tr><th scope="row">Where is the state?</th><td data-l="Session with cookie">on the server</td><td data-l="Token (JWT)">in the token itself</td></tr><tr><th scope="row">Log out</th><td data-l="Session with cookie">delete the session, done</td><td data-l="Token (JWT)">hard, the token stays valid until it ends</td></tr><tr><th scope="row">Several servers</th><td data-l="Session with cookie">need a shared store</td><td data-l="Token (JWT)">each can check it alone</td></tr><tr><th scope="row">Fits</th><td data-l="Session with cookie">websites with a login</td><td data-l="Token (JWT)">APIs, apps, many services</td></tr></tbody></table></div><p>With tokens your app is a <strong>resource server</strong>: it only checks the signature. Login is done by somebody else, for example Keycloak, with OAuth 2 and OpenID Connect. How a token is built and what can go wrong is in the <a href="https://yashgandhi.app/jwt-field-guide/">JWT guide</a>.</p><h2 id="csrf-and-cors">CSRF and CORS</h2><p>Two short names that are always mixed up.</p><p><strong>CSRF</strong> is an attack. You are logged in at your bank. You open a bad page. It secretly sends a form to your bank, and the browser adds your cookie by itself. Protection: a secret value that only the real page knows. Spring Security does this by default for everything that changes data. If the login travels <strong>not</strong> in a cookie but in a header, the attack isn't possible, and you may switch the protection off.</p><p><strong>CORS</strong> isn't an attack, but a rule of the browser: a page from <code>a.com</code> may not read answers from <code>b.com</code>, unless <code>b.com</code> allows it. If your Angular app runs under a different address than the API, you allow exactly this address.</p><section class="demo" data-demo="csrf"></section><div class="quiz" data-quiz="your-api-is-used-only-with-a-token-in-the-authorization-header-never-with-cookies-do-you-need-csrf-protection"><p class="qz">Your API is used only with a token in the <code>Authorization</code> header, never with cookies. Do you need CSRF protection?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. The browser doesn't add this header by itself, so a foreign page can't misuse it.">No</button><button type="button" data-ok="0" data-why="It is needed where the browser sends the login by itself: cookies and basic login.">Yes, always</button><button type="button" data-ok="0" data-why="GET must never change anything, so it isn't protected anyway.">Only for GET</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-z1"><p class="tq"><b>Try it</b> <code>/prices</code> should be open to all. Everything under <code>/stock/</code> is only for the role <code>STAFF</code>. For the rest you need to be logged in.</p><noscript><pre><span class="d">@Configuration</span> <span class="k">class</span> Sec {
+  <span class="d">@Bean</span> SecurityFilterChain chain(HttpSecurity http) <span class="k">throws</span> Exception {
+    <span class="k">return</span> http
+      .authorizeHttpRequests(a -&gt; a
+        .requestMatchers(<span class="s">&quot;/prices&quot;</span>).permitAll()
+        .requestMatchers(<span class="s">&quot;/stock/**&quot;</span>).hasRole(<span class="s">&quot;STAFF&quot;</span>)
+        .anyRequest().authenticated())
+      .httpBasic(Customizer.withDefaults()).build();
+  }
+  <span class="d">@Bean</span> UserDetailsService users(PasswordEncoder e) {
+    <span class="k">return</span> <span class="k">new</span> InMemoryUserDetailsManager(
+      User.withUsername(<span class="s">&quot;asha&quot;</span>).password(e.encode(<span class="s">&quot;pw&quot;</span>)).roles(<span class="s">&quot;USER&quot;</span>).build(),
+      User.withUsername(<span class="s">&quot;ben&quot;</span>).password(e.encode(<span class="s">&quot;pw&quot;</span>)).roles(<span class="s">&quot;STAFF&quot;</span>).build());
+  }
+  <span class="d">@Bean</span> PasswordEncoder encoder() { <span class="k">return</span> <span class="k">new</span> BCryptPasswordEncoder(); }
+}
+<span class="d">@RestController</span> <span class="k">class</span> C {
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/prices&quot;</span>) String prices() { <span class="k">return</span> <span class="s">&quot;prices&quot;</span>; }
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/stock/tea&quot;</span>) String stock() { <span class="k">return</span> <span class="s">&quot;stock&quot;</span>; }
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/cart&quot;</span>) String cart() { <span class="k">return</span> <span class="s">&quot;cart&quot;</span>; }
+}
+</pre></noscript><script type="application/json">{"id":"t-z1","q":"`/prices` should be open to all. Everything under `/stock/` is only for the role `STAFF`. For the rest you need to be logged in.","sol":"@Configuration class Sec {\n  @Bean SecurityFilterChain chain(HttpSecurity http) throws Exception {\n    return http\n      .authorizeHttpRequests(a -> a\n        .requestMatchers(\"/prices\").permitAll()\n        .requestMatchers(\"/stock/**\").hasRole(\"STAFF\")\n        .anyRequest().authenticated())\n      .httpBasic(Customizer.withDefaults()).build();\n  }\n  @Bean UserDetailsService users(PasswordEncoder e) {\n    return new InMemoryUserDetailsManager(\n      User.withUsername(\"asha\").password(e.encode(\"pw\")).roles(\"USER\").build(),\n      User.withUsername(\"ben\").password(e.encode(\"pw\")).roles(\"STAFF\").build());\n  }\n  @Bean PasswordEncoder encoder() { return new BCryptPasswordEncoder(); }\n}\n@RestController class C {\n  @GetMapping(\"/prices\") String prices() { return \"prices\"; }\n  @GetMapping(\"/stock/tea\") String stock() { return \"stock\"; }\n  @GetMapping(\"/cart\") String cart() { return \"cart\"; }\n}\n","hint":"Three lines: requestMatchers(\"/prices\").permitAll(), requestMatchers(\"/stock/**\").hasRole(\"STAFF\"), anyRequest().authenticated()","start":"@Configuration class Sec {\n  @Bean SecurityFilterChain chain(HttpSecurity http) throws Exception {\n    return http\n      .authorizeHttpRequests(a -> a\n        .anyRequest().permitAll())\n      .httpBasic(Customizer.withDefaults()).build();\n  }\n  @Bean UserDetailsService users(PasswordEncoder e) {\n    return new InMemoryUserDetailsManager(\n      User.withUsername(\"asha\").password(e.encode(\"pw\")).roles(\"USER\").build(),\n      User.withUsername(\"ben\").password(e.encode(\"pw\")).roles(\"STAFF\").build());\n  }\n  @Bean PasswordEncoder encoder() { return new BCryptPasswordEncoder(); }\n}\n@RestController class C {\n  @GetMapping(\"/prices\") String prices() { return \"prices\"; }\n  @GetMapping(\"/stock/tea\") String stock() { return \"stock\"; }\n  @GetMapping(\"/cart\") String cart() { return \"cart\"; }\n}","check":"=== run\nGET /prices\nGET /cart\nasha:pw@ GET /cart\nasha:pw@ GET /stock/tea\nben:pw@ GET /stock/tea"}</script></div><div class="task" id="t-z2"><p class="tq"><b>Try it</b> Everybody who is logged in can read all letters. Allow it only for the receiver, that is, when <code>owner</code> is the logged-in name. Use method security.</p><noscript><pre><span class="d">@Configuration</span> <span class="d">@EnableMethodSecurity</span> <span class="k">class</span> Sec {
+  <span class="d">@Bean</span> SecurityFilterChain chain(HttpSecurity http) <span class="k">throws</span> Exception {
+    <span class="k">return</span> http.authorizeHttpRequests(a -&gt; a.anyRequest().authenticated())
+      .httpBasic(Customizer.withDefaults()).build();
+  }
+  <span class="d">@Bean</span> UserDetailsService users(PasswordEncoder e) {
+    <span class="k">return</span> <span class="k">new</span> InMemoryUserDetailsManager(User.withUsername(<span class="s">&quot;asha&quot;</span>).password(e.encode(<span class="s">&quot;pw&quot;</span>)).roles(<span class="s">&quot;USER&quot;</span>).build());
+  }
+  <span class="d">@Bean</span> PasswordEncoder encoder() { <span class="k">return</span> <span class="k">new</span> BCryptPasswordEncoder(); }
+}
+<span class="d">@Service</span> <span class="k">class</span> Letters {
+  <span class="d">@PreAuthorize</span>(<span class="s">&quot;#owner == authentication.name&quot;</span>)
+  String read(String owner) { <span class="k">return</span> <span class="s">&quot;a letter for &quot;</span> + owner; }
+}
+<span class="d">@RestController</span> <span class="k">class</span> C {
+  <span class="k">private</span> <span class="k">final</span> Letters letters;
+  C(Letters letters) { <span class="k">this</span>.letters = letters; }
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/letters/{owner}&quot;</span>) String read(<span class="d">@PathVariable</span> String owner) { <span class="k">return</span> letters.read(owner); }
+}
+</pre></noscript><script type="application/json">{"id":"t-z2","q":"Everybody who is logged in can read all letters. Allow it only for the receiver, that is, when `owner` is the logged-in name. Use method security.","sol":"@Configuration @EnableMethodSecurity class Sec {\n  @Bean SecurityFilterChain chain(HttpSecurity http) throws Exception {\n    return http.authorizeHttpRequests(a -> a.anyRequest().authenticated())\n      .httpBasic(Customizer.withDefaults()).build();\n  }\n  @Bean UserDetailsService users(PasswordEncoder e) {\n    return new InMemoryUserDetailsManager(User.withUsername(\"asha\").password(e.encode(\"pw\")).roles(\"USER\").build());\n  }\n  @Bean PasswordEncoder encoder() { return new BCryptPasswordEncoder(); }\n}\n@Service class Letters {\n  @PreAuthorize(\"#owner == authentication.name\")\n  String read(String owner) { return \"a letter for \" + owner; }\n}\n@RestController class C {\n  private final Letters letters;\n  C(Letters letters) { this.letters = letters; }\n  @GetMapping(\"/letters/{owner}\") String read(@PathVariable String owner) { return letters.read(owner); }\n}\n","hint":"@EnableMethodSecurity on the configuration, and @PreAuthorize(\"#owner == authentication.name\") on the method.","start":"@Configuration class Sec {\n  @Bean SecurityFilterChain chain(HttpSecurity http) throws Exception {\n    return http.authorizeHttpRequests(a -> a.anyRequest().authenticated())\n      .httpBasic(Customizer.withDefaults()).build();\n  }\n  @Bean UserDetailsService users(PasswordEncoder e) {\n    return new InMemoryUserDetailsManager(User.withUsername(\"asha\").password(e.encode(\"pw\")).roles(\"USER\").build());\n  }\n  @Bean PasswordEncoder encoder() { return new BCryptPasswordEncoder(); }\n}\n@Service class Letters {\n  String read(String owner) { return \"a letter for \" + owner; }\n}\n@RestController class C {\n  private final Letters letters;\n  C(Letters letters) { this.letters = letters; }\n  @GetMapping(\"/letters/{owner}\") String read(@PathVariable String owner) { return letters.read(owner); }\n}","check":"=== run\nasha:pw@ GET /letters/asha\nasha:pw@ GET /letters/ben"}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between authentication and authorization?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Authentication finds out who you are, for example with a password or a token. If it fails: 401. Authorization decides what you may do. If it fails: 403.</p></div></details>
+<details class="qa often"><summary><span class="qt">How does Spring Security work inside?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>As a chain of servlet filters in front of the DispatcherServlet. They read the login, ask the <code>AuthenticationManager</code>, store the result in the <code>SecurityContext</code>, and at the end the <code>AuthorizationFilter</code> checks the rules. Method security works in addition with proxies.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you store passwords?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Only as a slow hash with salt: BCrypt, Argon2 or scrypt, through a <code>PasswordEncoder</code>. Never in plain text, never encrypted so that it can be reversed, and never with a fast hash such as SHA-256 alone.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you secure a REST API with JWT?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>As an OAuth 2 resource server: the filter reads the token from the header, checks signature, expiry and issuer, and makes roles out of the claims. No session, CSRF off, HTTPS always. Short lifetime, plus a refresh token.</p></div></details>
+<details class="qa "><summary><span class="qt">What is CSRF, and when may you switch the protection off?</span></summary><div class="ans"><p>A foreign page makes the browser of a logged-in user send a request, and the cookie goes along by itself. If the API doesn't use cookies or another login that the browser adds by itself, the protection isn't needed.</p></div></details>
+<details class="qa "><summary><span class="qt">What is CORS?</span></summary><div class="ans"><p>A rule in the browser. JavaScript from one origin may read answers of another origin only if that one allows it with headers. It protects users in the browser, not the server. curl doesn't care about it.</p></div></details>
+<details class="qa "><summary><span class="qt"><code>hasRole(&quot;ADMIN&quot;)</code> or <code>hasAuthority(&quot;ROLE_ADMIN&quot;)</code>?</span></summary><div class="ans"><p>They mean the same. <code>hasRole</code> adds the prefix <code>ROLE_</code>. Roles are for groups of people, authorities can also be fine permissions, such as <code>book:write</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you prevent IDOR?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Check the ownership on every access, not only the login: in the query (<code>where id = :id and owner = :me</code>) or with <code>@PreAuthorize</code>. Ids that can't be guessed make it harder, but don't replace the check.</p></div></details>
+<details class="qa next"><summary><span class="qt">403 or 404 for somebody else's data?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>403 is honest, but tells that the thing exists. For sensitive data 404 is better. Whatever you choose, do it the same way everywhere.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="security">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="speed.html"><small>Previous</small>Fast enough</a><a rel="next" href="events.html"><small>Next</small>Events and background work</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

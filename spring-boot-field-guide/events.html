@@ -1,0 +1,206 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring events, @Async, @Scheduled and retry · Spring Boot Field Guide</title>
+<meta name="description" content="Events between modules, work after the commit, @Async and its traps, schedules, and trying again.">
+<meta property="og:title" content="Spring events, @Async, @Scheduled and retry · Spring Boot Field Guide">
+<meta property="og:description" content="Events between modules, work after the commit, @Async and its traps, schedules, and trying again.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/events">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/events">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Spring events, @Async, @Scheduled and retry · Spring Boot Field Guide","description":"Events between modules, work after the commit, @Async and its traps, schedules, and trying again.","url":"https://yashgandhi.app/spring-boot-field-guide/events","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"Events and background work","item":"https://yashgandhi.app/spring-boot-field-guide/events"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="events">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" aria-current="page" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 20 of 23</p>
+<h1>Events and background work</h1>
+<p class="lede">Ring the bell, and go on.</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#the-chain-reaction">The chain reaction</a> <a href="#only-when-it-is-really-certain">Only when it is really certain</a> <a href="#in-the-background-async">In the background: @Async</a> <a href="#at-fixed-times-scheduled">At fixed times: @Scheduled</a> <a href="#trying-again">Trying again</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>At school a bell rings. It doesn't know who is listening. Children run out, teachers drink tea, the cook puts the soup on the table. Nobody had to give the bell a list. An <strong>event</strong> in Spring is such a bell.</p></div><h2 id="the-chain-reaction">The chain reaction</h2><p>A new customer signs up. A mail should go out, points should be added, the statistics should count. Without events <code>SignUp</code> knows all of them:</p><div class="box"><div class="lbl"><span>Everything hangs on everything</span></div><pre tabindex="0"><span class="k">class</span> SignUp {
+  SignUp(Mailer mailer, Points points, Stats stats, Crm crm, …) { … }
+}</pre><div class="out"></div></div><p>With events it only says what happened:</p><div class="box" data-run><div class="lbl"><span>One bell, two listeners</span></div><pre tabindex="0"><span class="k">record</span> CustomerJoined(String name) {}
+
+<span class="d">@Service</span> <span class="k">class</span> SignUp {
+  <span class="k">private</span> <span class="k">final</span> ApplicationEventPublisher events;
+  SignUp(ApplicationEventPublisher events) { <span class="k">this</span>.events = events; }
+  <span class="k">void</span> <span class="k">join</span>(String name) {
+    System.out.println(name + <span class="s">&quot; is saved&quot;</span>);
+    events.publishEvent(<span class="k">new</span> CustomerJoined(name));
+    System.out.println(<span class="s">&quot;join is done&quot;</span>);
+  }
+}
+<span class="d">@Component</span> <span class="k">class</span> Mailer {
+  <span class="d">@EventListener</span> <span class="k">void</span> welcome(CustomerJoined e) { System.out.println(<span class="s">&quot;  mail to &quot;</span> + e.name()); }
+}
+<span class="d">@Component</span> <span class="k">class</span> Points {
+  <span class="d">@EventListener</span> <span class="k">void</span> start(CustomerJoined e) { System.out.println(<span class="s">&quot;  10 points for &quot;</span> + e.name()); }
+}
+<span class="k">void</span> demo(SignUp signUp) { signUp.<span class="k">join</span>(<span class="s">&quot;Asha&quot;</span>); }</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">Asha is saved</span><span class="ln">  mail to Asha</span><span class="ln">  10 points for Asha</span><span class="ln">join is done</span></div></div></div><p>If something new is to happen tomorrow, you write a new listener. <code>SignUp</code> stays as it is.</p><p>Look at the order. &quot;join is done&quot; comes <strong>last</strong>. Events in Spring are normally ordinary method calls: the same thread, one after the other. If a listener throws an exception, <code>join</code> gets it.</p><section class="demo" data-demo="events"></section><h2 id="only-when-it-is-really-certain">Only when it is really certain</h2><p>The mail goes out, and then the transaction is rolled back. Now there is a mail about a customer who doesn't exist. For this there is <code>@TransactionalEventListener</code>. It waits for the commit.</p><div class="box" data-run><div class="lbl"><span>Before and after the commit</span></div><pre tabindex="0"><span class="f">=== with bank</span>
+<span class="k">record</span> Paid(String who, <span class="k">int</span> amount) {}
+
+<span class="d">@Service</span> <span class="k">class</span> Cash {
+  <span class="k">private</span> <span class="k">final</span> Accounts accounts; <span class="k">private</span> <span class="k">final</span> ApplicationEventPublisher events;
+  Cash(Accounts accounts, ApplicationEventPublisher events) { <span class="k">this</span>.accounts = accounts; <span class="k">this</span>.events = events; }
+  <span class="d">@Transactional</span>
+  <span class="k">void</span> pay(String who, <span class="k">int</span> amount) {
+    Account a = accounts.findByOwner(who);
+    events.publishEvent(<span class="k">new</span> Paid(who, amount));
+    <span class="k">if</span> (a.money &lt; amount) <span class="k">throw</span> <span class="k">new</span> IllegalStateException(<span class="s">&quot;not enough&quot;</span>);
+    a.money -= amount;
+  }
+}
+<span class="d">@Component</span> <span class="k">class</span> Listener {
+  <span class="d">@EventListener</span> <span class="k">void</span> now(Paid p) { System.out.println(<span class="s">&quot;at once:      &quot;</span> + p); }
+  <span class="d">@TransactionalEventListener</span> <span class="k">void</span> later(Paid p) { System.out.println(<span class="s">&quot;after commit: &quot;</span> + p); }
+}
+<span class="k">void</span> works(Cash cash) { cash.pay(<span class="s">&quot;Asha&quot;</span>, 30); }
+<span class="k">void</span> fails(Cash cash) { cash.pay(<span class="s">&quot;Ben&quot;</span>, 999); }</pre><div class="out"><div class="in">works()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> a1_0.id,a1_0.money,a1_0.owner <b>from</b> account a1_0 <b>where</b> a1_0.owner=?</span><span class="ln">at once:      Paid[who=Asha, amount=30]</span><span class="sql"><i>SQL</i><b>update</b> account <b>set</b> money=?,owner=? <b>where</b> id=?</span><span class="ln">after commit: Paid[who=Asha, amount=30]</span></div><div class="in">fails()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> a1_0.id,a1_0.money,a1_0.owner <b>from</b> account a1_0 <b>where</b> a1_0.owner=?</span><span class="ln">at once:      Paid[who=Ben, amount=999]</span><span class="bad">✕ IllegalStateException: not enough</span></div></div></div><p>At Ben, only the hasty listener spoke. The careful one kept quiet, because there was no commit.</p><div class="note warn"><strong>Watch out</strong><p>In a listener after the commit the old transaction is already over. If you want to write to the database there, you need a new one: <code>REQUIRES_NEW</code>.</p></div><h2 id="in-the-background-async">In the background: @Async</h2><div class="box" data-run><div class="lbl"><span>The caller doesn't wait</span></div><pre tabindex="0"><span class="d">@Configuration</span> <span class="d">@EnableAsync</span> <span class="k">class</span> AsyncConfig {}
+
+<span class="d">@Service</span> <span class="k">class</span> Reports {
+  <span class="d">@Async</span> <span class="k">void</span> build(String name) <span class="k">throws</span> InterruptedException {
+    Thread.sleep(50);
+    System.out.println(<span class="s">&quot;report &quot;</span> + name + <span class="s">&quot; is ready&quot;</span>);
+  }
+}
+<span class="k">void</span> demo(Reports reports) <span class="k">throws</span> Exception {
+  reports.build(<span class="s">&quot;sales&quot;</span>);
+  System.out.println(<span class="s">&quot;thank you, you will hear from us&quot;</span>);
+  Thread.sleep(150);
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">thank you, you will hear from us</span><span class="ln">report sales is ready</span></div></div></div><p>What you need to know about <code>@Async</code>:</p><ul><li>It is a <a href="aop.html">proxy</a> again: a call from the same class runs normally, without a second thread.</li><li>An exception in a <code>void</code> method reaches nobody. It only goes into the log. With <code>CompletableFuture</code> as the return type you get it back.</li><li>Transaction and logged-in user <strong>don't</strong> go along into the other thread.</li><li>When the app stops, waiting jobs are lost. What must not get lost belongs into a queue such as Kafka, or into a table.</li></ul><h2 id="at-fixed-times-scheduled">At fixed times: @Scheduled</h2><div class="box"><div class="lbl"><span>Three ways</span></div><pre tabindex="0"><span class="d">@Scheduled</span>(fixedDelay = 60_000)              <span class="c">// one minute after the END of the last run</span>
+<span class="d">@Scheduled</span>(fixedRate = 60_000)               <span class="c">// every minute, counted from the start</span>
+<span class="d">@Scheduled</span>(cron = <span class="s">&quot;0 30 6 * * MON-FRI&quot;</span>)      <span class="c">// Monday to Friday at 6:30</span></pre><div class="out"></div></div><p>The cron line in Spring has <strong>six</strong> fields: second, minute, hour, day, month, weekday.</p><section class="demo" data-demo="cron"></section><div class="note warn"><strong>Watch out</strong><p>If your app runs three times, the job also runs three times. Three bills for each customer. Use a lock in the database (ShedLock), or let the job run outside, for example as a Kubernetes CronJob.</p></div><h2 id="trying-again">Trying again</h2><p>A network has hiccups. A second try often helps.</p><div class="box" data-run><div class="lbl"><span>The third time works</span></div><pre tabindex="0"><span class="d">@Configuration</span> <span class="d">@EnableResilientMethods</span> <span class="k">class</span> ResilienceConfig {}
+
+<span class="d">@Service</span> <span class="k">class</span> Weather {
+  <span class="k">int</span> calls = 0;
+  <span class="d">@Retryable</span>(maxRetries = 3, delay = 10)
+  String today() {
+    calls++;
+    System.out.println(<span class="s">&quot;call &quot;</span> + calls);
+    <span class="k">if</span> (calls &lt; 3) <span class="k">throw</span> <span class="k">new</span> IllegalStateException(<span class="s">&quot;no answer&quot;</span>);
+    <span class="k">return</span> <span class="s">&quot;sunny&quot;</span>;
+  }
+}
+<span class="k">void</span> demo(Weather weather) { System.out.println(weather.today()); }</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">call 1</span><span class="ln">call 2</span><span class="ln">call 3</span><span class="ln">sunny</span></div></div></div><p>Since Spring 7 this is built in. Before, you needed the extra project Spring Retry. Two rules:</p><ol><li>Only repeat what may happen twice. Repeating a payment needs an idempotency key.</li><li>Wait longer each time (<code>multiplier = 2</code>), and mix in a bit of chance (<code>jitter</code>). Otherwise all clients come back at the same moment.</li></ol><p>If the other side is down for longer, trying again only makes it worse. Then a <strong>circuit breaker</strong> helps: after many errors it opens and answers &quot;no&quot; at once, and lets one test through now and then. Resilience4j brings it.</p><div class="quiz" data-quiz="after-an-order-a-mail-should-go-out-which-is-the-safest-way"><p class="qz">After an order a mail should go out. Which is the safest way?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. Even if the server falls over right after the commit, the row is still there.">Write a row into an outbox table in the same transaction, and a job sends it</button><button type="button" data-ok="0" data-why="It sends even if the order is rolled back.">@EventListener</button><button type="button" data-ok="0" data-why="Good in most cases. But if the app dies between commit and mail, the mail is lost.">@TransactionalEventListener with @Async</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-v1"><p class="tq"><b>Try it</b> Replace the direct call: <code>Shop.buy</code> should publish the event <code>Bought(item)</code>, and <code>Stock</code> should listen for it. <code>Shop</code> must no longer know <code>Stock</code>.</p><noscript><pre><span class="k">record</span> Bought(String item) {}
+<span class="d">@Component</span> <span class="k">class</span> Stock {
+  <span class="d">@EventListener</span>
+  <span class="k">void</span> takeOut(Bought e) { System.out.println(<span class="s">&quot;one &quot;</span> + e.item() + <span class="s">&quot; less&quot;</span>); }
+}
+<span class="d">@Service</span> <span class="k">class</span> Shop {
+  <span class="k">private</span> <span class="k">final</span> ApplicationEventPublisher events;
+  Shop(ApplicationEventPublisher events) { <span class="k">this</span>.events = events; }
+  <span class="k">void</span> buy(String item) {
+    System.out.println(<span class="s">&quot;sold &quot;</span> + item);
+    events.publishEvent(<span class="k">new</span> Bought(item));
+  }
+}
+</pre></noscript><script type="application/json">{"id":"t-v1","q":"Replace the direct call: `Shop.buy` should publish the event `Bought(item)`, and `Stock` should listen for it. `Shop` must no longer know `Stock`.","sol":"record Bought(String item) {}\n@Component class Stock {\n  @EventListener\n  void takeOut(Bought e) { System.out.println(\"one \" + e.item() + \" less\"); }\n}\n@Service class Shop {\n  private final ApplicationEventPublisher events;\n  Shop(ApplicationEventPublisher events) { this.events = events; }\n  void buy(String item) {\n    System.out.println(\"sold \" + item);\n    events.publishEvent(new Bought(item));\n  }\n}\n","hint":"ApplicationEventPublisher in the constructor, publishEvent(new Bought(item)), and @EventListener in Stock.","test":["not Shop\\(Stock | Shop must not get Stock any more."],"start":"record Bought(String item) {}\n@Component class Stock {\n  void takeOut(String item) { System.out.println(\"one \" + item + \" less\"); }\n}\n@Service class Shop {\n  private final Stock stock;\n  Shop(Stock stock) { this.stock = stock; }\n  void buy(String item) {\n    System.out.println(\"sold \" + item);\n    stock.takeOut(item);\n  }\n}","check":"void check(Shop s) { s.buy(\"tea\"); }\nvoid two(ApplicationEventPublisher p) { p.publishEvent(new Bought(\"salt\")); }"}</script></div><div class="task" id="t-v2"><p class="tq"><b>Try it</b> The mail goes out although the order fails. Send it only after a successful commit.</p><noscript><pre><span class="f">=== with bank</span>
+<span class="k">record</span> Ordered(String who) {}
+<span class="d">@Service</span> <span class="k">class</span> Orders {
+  <span class="k">private</span> <span class="k">final</span> Accounts accounts;
+  <span class="k">private</span> <span class="k">final</span> ApplicationEventPublisher events;
+  Orders(Accounts accounts, ApplicationEventPublisher events) { <span class="k">this</span>.accounts = accounts; <span class="k">this</span>.events = events; }
+  <span class="d">@Transactional</span>
+  <span class="k">void</span> order(String who, <span class="k">int</span> price) {
+    Account a = accounts.findByOwner(who);
+    a.money -= price;
+    events.publishEvent(<span class="k">new</span> Ordered(who));
+    <span class="k">if</span> (a.money &lt; 0) <span class="k">throw</span> <span class="k">new</span> IllegalStateException(<span class="s">&quot;no money&quot;</span>);
+  }
+}
+<span class="d">@Component</span> <span class="k">class</span> Mailer {
+  <span class="d">@TransactionalEventListener</span> <span class="k">void</span> send(Ordered o) { System.out.println(<span class="s">&quot;mail to &quot;</span> + o.who()); }
+}
+</pre></noscript><script type="application/json">{"id":"t-v2","q":"The mail goes out although the order fails. Send it only after a successful commit.","sol":"=== with bank\nrecord Ordered(String who) {}\n@Service class Orders {\n  private final Accounts accounts;\n  private final ApplicationEventPublisher events;\n  Orders(Accounts accounts, ApplicationEventPublisher events) { this.accounts = accounts; this.events = events; }\n  @Transactional\n  void order(String who, int price) {\n    Account a = accounts.findByOwner(who);\n    a.money -= price;\n    events.publishEvent(new Ordered(who));\n    if (a.money \u003c 0) throw new IllegalStateException(\"no money\");\n  }\n}\n@Component class Mailer {\n  @TransactionalEventListener void send(Ordered o) { System.out.println(\"mail to \" + o.who()); }\n}\n","hint":"@TransactionalEventListener instead of @EventListener","start":"=== with bank\nrecord Ordered(String who) {}\n@Service class Orders {\n  private final Accounts accounts;\n  private final ApplicationEventPublisher events;\n  Orders(Accounts accounts, ApplicationEventPublisher events) { this.accounts = accounts; this.events = events; }\n  @Transactional\n  void order(String who, int price) {\n    Account a = accounts.findByOwner(who);\n    a.money -= price;\n    events.publishEvent(new Ordered(who));\n    if (a.money \u003c 0) throw new IllegalStateException(\"no money\");\n  }\n}\n@Component class Mailer {\n  @EventListener void send(Ordered o) { System.out.println(\"mail to \" + o.who()); }\n}","check":"void check(Orders o) {\n  o.order(\"Asha\", 10);\n  try { o.order(\"Ben\", 500); } catch (IllegalStateException e) { System.out.println(\"failed\"); }\n}"}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do events work in Spring?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A bean publishes an object with <code>ApplicationEventPublisher</code>. All methods with <code>@EventListener</code> whose parameter fits are called. By default in the same thread and in the same transaction, one after the other. That loosens the coupling between parts of an app.</p></div></details>
+<details class="qa often"><summary><span class="qt">What does <code>@TransactionalEventListener</code> do?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>It holds the event back until a certain moment of the transaction, normally after the commit. So mails or messages only go out if the data is really stored. Without a running transaction the listener isn't called at all, unless you set <code>fallbackExecution</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">How does <code>@Async</code> work, and what are the traps?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A proxy hands the method to a thread pool. Traps: inner calls, lost exceptions with <code>void</code>, no transaction, no security context in the new thread, and lost jobs when stopping. In Boot the pool uses 8 threads with an endless queue, or virtual threads if they are switched on.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>fixedRate</code> and <code>fixedDelay</code>?</span></summary><div class="ans"><p><code>fixedRate</code> counts from start to start, <code>fixedDelay</code> from the end to the next start. By default there is only one thread for all jobs. One slow job delays all the others.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you stop a scheduled job from running on every instance?</span></summary><div class="ans"><p>With a lock in the database, for example ShedLock, with Quartz in a cluster, or by moving the job out, for example to a Kubernetes CronJob.</p></div></details>
+<details class="qa "><summary><span class="qt">Spring events or Kafka?</span></summary><div class="ans"><p>Spring events stay inside one app and in memory. If the app dies, they are gone. Kafka stores messages, connects several services, and can repeat them. For the way in between there is the outbox, or the event registry of Spring Modulith.</p></div></details>
+<details class="qa next"><summary><span class="qt">When is trying again harmful?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>If the action isn't idempotent, if the error is permanent (400, wrong password), or if the other side is overloaded. Then use a limit, growing pauses with jitter, and a circuit breaker.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is backpressure on <code>@Async</code>?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Tasks come in faster than they are done. With an endless queue memory grows until it bursts. Set a limit for the queue and decide what happens when it is full, for example the caller does it itself (<code>CallerRunsPolicy</code>). Spring 7 also has <code>@ConcurrencyLimit</code>.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="events">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="security.html"><small>Previous</small>Security</a><a rel="next" href="testing.html"><small>Next</small>Testing</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Boot configuration, profiles, @Value · Spring Boot Field Guide</title>
+<meta name="description" content="application.yaml, @Value and @ConfigurationProperties, profiles, and which source of settings wins.">
+<meta property="og:title" content="Spring Boot configuration, profiles, @Value · Spring Boot Field Guide">
+<meta property="og:description" content="application.yaml, @Value and @ConfigurationProperties, profiles, and which source of settings wins.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/config">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/config">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Spring Boot configuration, profiles, @Value · Spring Boot Field Guide","description":"application.yaml, @Value and @ConfigurationProperties, profiles, and which source of settings wins.","url":"https://yashgandhi.app/spring-boot-field-guide/config","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"Settings and profiles","item":"https://yashgandhi.app/spring-boot-field-guide/config"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="config">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" aria-current="page" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 6 of 23</p>
+<h1>Settings and profiles</h1>
+<p class="lede">One machine, another sticker for each office.</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#settings-live-outside-of-the-code">Settings live outside of the code</a> <a href="#many-values-that-belong-together">Many values that belong together</a> <a href="#profiles-another-sticker-for-each-place">Profiles: another sticker for each place</a> <a href="#who-wins">Who wins?</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>The same coffee machine stands in three offices. The machine is the same, but each one has another sticker: water hardness, language, price. Your program should be like that. One build for all, and the stickers are outside.</p></div><h2 id="settings-live-outside-of-the-code">Settings live outside of the code</h2><p>Boot reads <code>application.yaml</code> (or <code>application.properties</code>, the same in another writing). With <code>@Value</code> you get one value:</p><div class="box" data-run><div class="lbl"><span>One value</span></div><pre tabindex="0"><span class="d">@Service</span>
+<span class="k">class</span> Shop {
+  <span class="d">@Value</span>(<span class="s">&quot;${shop.name}&quot;</span>) String name;
+  <span class="d">@Value</span>(<span class="s">&quot;${shop.max-items:10}&quot;</span>) <span class="k">int</span> max;      <span class="c">// 10 if nobody says something</span>
+}
+<span class="k">void</span> demo(Shop shop) {
+  System.out.println(shop.name + <span class="s">&quot;, up to &quot;</span> + shop.max + <span class="s">&quot; items&quot;</span>);
+}
+<span class="f">=== application.yaml</span>
+<span class="k">shop:</span>
+<span class="k">  name:</span> Tea House</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">Tea House, up to 10 items</span></div></div></div><p>Without the part after <code>:</code>, a missing setting stops the start. That is good. An app that starts with a missing address causes trouble later, at a worse time.</p><h2 id="many-values-that-belong-together">Many values that belong together</h2><p>With five settings, <code>@Value</code> becomes messy. Better: one small class for the whole group.</p><div class="box" data-run><div class="lbl"><span>A record for the group</span></div><pre tabindex="0"><span class="d">@ConfigurationProperties</span>(<span class="s">&quot;mail&quot;</span>)
+<span class="k">record</span> MailSettings(String host, <span class="k">int</span> port, Duration timeout, List&lt;String&gt; copyTo,
+                    <span class="d">@DefaultValue</span>(<span class="s">&quot;false&quot;</span>) <span class="k">boolean</span> secure) {}
+
+<span class="k">void</span> demo(MailSettings mail) {
+  System.out.println(mail);
+}
+<span class="f">=== application.yaml</span>
+<span class="k">mail:</span>
+<span class="k">  host:</span> mail.shop.com
+<span class="k">  port:</span> 25
+<span class="k">  timeout:</span> 5s
+<span class="k">  copy-to:</span>
+    - boss<span class="d">@shop</span>.com
+    - log<span class="d">@shop</span>.com</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">MailSettings[host=mail.shop.com, port=25, timeout=PT5S, copyTo=[boss@shop.com, log@shop.com], secure=false]</span></div></div></div><ul><li>Boot turns text into the right type: <code>5s</code> becomes a <code>Duration</code>, the list becomes a <code>List</code>.</li><li>The writing is relaxed: <code>copy-to</code>, <code>copyTo</code> and <code>COPYTO</code> all fit the field <code>copyTo</code>.</li><li>With <code>@Validated</code> you can check values at the start:</li></ul><div class="box" data-run><div class="lbl"><span>A wrong setting stops the start</span></div><pre tabindex="0"><span class="d">@ConfigurationProperties</span>(<span class="s">&quot;mail&quot;</span>)
+<span class="d">@Validated</span>
+<span class="k">record</span> MailSettings(<span class="d">@NotBlank</span> String host, <span class="d">@Min</span>(1) <span class="k">int</span> port) {}
+<span class="f">=== application.yaml</span>
+<span class="k">mail:</span>
+<span class="k">  host:</span> <span class="s">&quot;&quot;</span>
+<span class="k">  port:</span> 25</pre><div class="out"><div class="in">the app starts</div><div class="o"><span class="bad">The app didn’t start: BindValidationException: Binding validation errors on mail</span></div></div></div><p>In a real project Boot must know such classes. Put <code>@ConfigurationPropertiesScan</code> on the start class. (Our boxes do that.)</p><h2 id="profiles-another-sticker-for-each-place">Profiles: another sticker for each place</h2><p>A <strong>profile</strong> is a name for a situation, for example <code>dev</code>, <code>test</code> or <code>prod</code>. The file <code>application-prod.yaml</code> is laid over the normal one if the profile <code>prod</code> is active.</p><div class="box" data-run><div class="lbl"><span>Dev and prod</span></div><pre tabindex="0"><span class="k">interface</span> Sms { String send(); }
+<span class="d">@Component</span> <span class="d">@Profile</span>(<span class="s">&quot;prod&quot;</span>)  <span class="k">class</span> RealSms <span class="k">implements</span> Sms { <span class="k">public</span> String send() { <span class="k">return</span> <span class="s">&quot;sent for real&quot;</span>; } }
+<span class="d">@Component</span> <span class="d">@Profile</span>(<span class="s">&quot;!prod&quot;</span>) <span class="k">class</span> FakeSms <span class="k">implements</span> Sms { <span class="k">public</span> String send() { <span class="k">return</span> <span class="s">&quot;only printed&quot;</span>; } }
+
+<span class="d">@Component</span> <span class="k">class</span> Info {
+  Info(<span class="d">@Value</span>(<span class="s">&quot;${db.host}&quot;</span>) String host, <span class="d">@Value</span>(<span class="s">&quot;${db.pool}&quot;</span>) <span class="k">int</span> pool, Sms sms) {
+    System.out.println(host + <span class="s">&quot;, pool &quot;</span> + pool + <span class="s">&quot;, &quot;</span> + sms.send());
+  }
+}
+<span class="f">=== application.yaml</span>
+<span class="k">db:</span>
+<span class="k">  host:</span> localhost
+<span class="k">  pool:</span> 5
+<span class="f">=== application-prod.yaml</span>
+<span class="k">db:</span>
+<span class="k">  host:</span> db.shop.com
+<span class="f">=== args</span>
+<span class="c">--spring.profiles.active=prod</span></pre><div class="out"><div class="in">the app starts</div><div class="o"><span class="ln">db.shop.com, pool 5, sent for real</span></div></div></div><p>Look at the pool: <code>application-prod.yaml</code> doesn't mention it, so the 5 of the normal file stays. Now press Edit and delete the last line.</p><h2 id="who-wins">Who wins?</h2><p>The same setting can stand in several places. The later one in this list wins:</p><section class="demo" data-demo="sources"></section><div class="box" data-run><div class="lbl"><span>The command line beats the file</span></div><pre tabindex="0"><span class="k">void</span> demo(Environment env) {
+  System.out.println(env.getProperty(<span class="s">&quot;shop.name&quot;</span>));
+}
+<span class="f">=== application.yaml</span>
+<span class="k">shop:</span>
+<span class="k">  name:</span> <span class="k">from</span> the file
+<span class="f">=== args</span>
+<span class="c">--shop.name=from-the-command-line</span></pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">from-the-command-line</span></div></div></div><div class="note tip"><strong>Remember</strong><p>The idea behind it: the closer to the running program, the stronger. A file inside of the jar is far away. An environment variable of the server is closer. An argument at the start is the closest.</p></div><p>Environment variables can't contain dots. So Boot translates: <code>SHOP_NAME</code> fits <code>shop.name</code>. This is how settings get into containers.</p><div class="note warn"><strong>Watch out</strong><p>Passwords don't belong in <code>application.yaml</code> in Git, not even in a private one. Give them as an environment variable, or from a secret store such as Vault or the one of your cloud.</p></div><div class="quiz" data-quiz="application-yaml-says-port-8080-application-prod-yaml-8081-and-the-server-has-server-port-9000-profile-prod-is-active-which-port"><p class="qz"><code>application.yaml</code> says port 8080, <code>application-prod.yaml</code> 8081, and the server has <code>SERVER_PORT=9000</code>. Profile <code>prod</code> is active. Which port?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. Environment variables stand above all files.">9000</button><button type="button" data-ok="0" data-why="The profile file beats the normal file, but the environment variable beats both.">8081</button><button type="button" data-ok="0" data-why="That is the weakest of the three.">8080</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-c1"><p class="tq"><b>Try it</b> Make a record <code>ShopSettings</code> for the group <code>shop</code> with <code>name</code>, <code>open</code> (a <code>boolean</code>) and <code>rounds</code> (an <code>int</code> that is <code>3</code> if nobody sets it).</p><noscript><pre><span class="d">@ConfigurationProperties</span>(<span class="s">&quot;shop&quot;</span>)
+<span class="k">record</span> ShopSettings(String name, <span class="k">boolean</span> open, <span class="d">@DefaultValue</span>(<span class="s">&quot;3&quot;</span>) <span class="k">int</span> rounds) {}
+<span class="f">=== application.yaml</span>
+<span class="k">shop:</span>
+<span class="k">  name:</span> Corner
+<span class="k">  open:</span> <span class="k">true</span>
+</pre></noscript><script type="application/json">{"id":"t-c1","q":"Make a record `ShopSettings` for the group `shop` with `name`, `open` (a `boolean`) and `rounds` (an `int` that is `3` if nobody sets it).","sol":"@ConfigurationProperties(\"shop\")\nrecord ShopSettings(String name, boolean open, @DefaultValue(\"3\") int rounds) {}\n=== application.yaml\nshop:\n  name: Corner\n  open: true\n","hint":"@ConfigurationProperties(\"shop\") record ShopSettings(String name, boolean open, @DefaultValue(\"3\") int rounds) {}","start":"\n=== application.yaml\nshop:\n  name: Corner\n  open: true","check":"void check(ShopSettings s) { System.out.println(s.name() + \" \" + s.open() + \" \" + s.rounds()); }"}</script></div><div class="task" id="t-c2"><p class="tq"><b>Try it</b> In the profile <code>test</code> the price list should come from <code>FixedPrices</code>, everywhere else from <code>LivePrices</code>.</p><noscript><pre><span class="k">interface</span> Prices { <span class="k">int</span> tea(); }
+<span class="d">@Component</span> <span class="d">@Profile</span>(<span class="s">&quot;!test&quot;</span>) <span class="k">class</span> LivePrices <span class="k">implements</span> Prices { <span class="k">public</span> <span class="k">int</span> tea() { <span class="k">return</span> 13; } }
+<span class="d">@Component</span> <span class="d">@Profile</span>(<span class="s">&quot;test&quot;</span>) <span class="k">class</span> FixedPrices <span class="k">implements</span> Prices { <span class="k">public</span> <span class="k">int</span> tea() { <span class="k">return</span> 10; } }
+<span class="f">=== args</span>
+<span class="c">--spring.profiles.active=test</span>
+</pre></noscript><script type="application/json">{"id":"t-c2","q":"In the profile `test` the price list should come from `FixedPrices`, everywhere else from `LivePrices`.","sol":"interface Prices { int tea(); }\n@Component @Profile(\"!test\") class LivePrices implements Prices { public int tea() { return 13; } }\n@Component @Profile(\"test\") class FixedPrices implements Prices { public int tea() { return 10; } }\n=== args\n--spring.profiles.active=test\n","hint":"@Profile(\"test\") and @Profile(\"!test\")","test":["has @Profile\\(\"!test\"\\) | What should happen without the profile test?"],"start":"interface Prices { int tea(); }\n@Component class LivePrices implements Prices { public int tea() { return 13; } }\n@Component class FixedPrices implements Prices { public int tea() { return 10; } }\n=== args\n--spring.profiles.active=test","check":"void check(Prices p) { System.out.println(p.tea()); }"}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt"><code>@Value</code> or <code>@ConfigurationProperties</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>@Value</code> for a single value. <code>@ConfigurationProperties</code> for a group: it has types, relaxed names, validation, and it is easy to test, because it is a normal record. For more than two or three values I always take the second.</p></div></details>
+<details class="qa often"><summary><span class="qt">What are profiles?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Named sets of settings and beans, for example dev and prod. <code>application-prod.yaml</code> adds to or overrides the normal file. <code>@Profile(&quot;prod&quot;)</code> makes a bean exist only there. You activate one with <code>spring.profiles.active</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">In which order does Boot read settings?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>From weak to strong: defaults in code, <code>application.yaml</code> in the jar, the profile file, the same files outside of the jar, environment variables, Java system properties, command line arguments. The stronger one overrides.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you handle secrets?</span></summary><div class="ans"><p>Not in the repository. As an environment variable or a mounted file from the platform, or from a vault. Boot can import such sources with <code>spring.config.import</code>. I also make sure they don't appear in logs or in Actuator.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>.properties</code> and <code>.yaml</code>?</span></summary><div class="ans"><p>Only the form. YAML shows groups by indentation and can hold several documents in one file. Properties are simple lines and harder to break. If both exist in the same place, <code>.properties</code> wins.</p></div></details>
+<details class="qa "><summary><span class="qt">One build or one build per environment?</span></summary><div class="ans"><p>One. The same jar goes from test to production, only the settings change. Otherwise you test something else than what you deliver.</p></div></details>
+<details class="qa next"><summary><span class="qt">Can you change a setting without a restart?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Not by default, values are read at the start. Spring Cloud has <code>@RefreshScope</code> for it. Often a restart with rolling updates is simpler and safer. For switches that change often, a table or a feature flag service is better.</p></div></details>
+<details class="qa next"><summary><span class="qt">Why does a typing mistake in <code>application.yaml</code> give no error?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Boot can't know if an unknown name belongs to someone else, so it ignores it. Validation with <code>@NotNull</code> helps, because then the correct name is missing. The configuration processor also gives your editor completion and warnings.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="config">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="auto.html"><small>Previous</small>Auto-configuration</a><a rel="next" href="aop.html"><small>Next</small>Proxies and aspects</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

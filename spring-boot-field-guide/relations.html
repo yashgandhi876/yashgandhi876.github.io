@@ -1,0 +1,231 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@OneToMany, mappedBy, cascade and orphanRemoval · Spring Boot Field Guide</title>
+<meta name="description" content="Relations between entities, the owning side, cascade types, orphanRemoval, @ManyToMany and join tables.">
+<meta property="og:title" content="@OneToMany, mappedBy, cascade and orphanRemoval · Spring Boot Field Guide">
+<meta property="og:description" content="Relations between entities, the owning side, cascade types, orphanRemoval, @ManyToMany and join tables.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/relations">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/relations">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"@OneToMany, mappedBy, cascade and orphanRemoval · Spring Boot Field Guide","description":"Relations between entities, the owning side, cascade types, orphanRemoval, @ManyToMany and join tables.","url":"https://yashgandhi.app/spring-boot-field-guide/relations","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"Relations","item":"https://yashgandhi.app/spring-boot-field-guide/relations"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="relations">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" aria-current="page" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 13 of 23</p>
+<h1>Relations</h1>
+<p class="lede">Who holds the string?</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#many-books-one-author">Many books, one author</a> <a href="#cascade-what-goes-along">Cascade: what goes along</a> <a href="#many-to-many">Many to many</a> <a href="#one-to-one">One to one</a> <a href="#a-list-without-mappedby">A list without <code>mappedBy</code></a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A child has a balloon on a string. Who is tied to whom? Both belong together, but only one holds the string. With tables it is the same. The book has the column <code>author_id</code>. The book holds the string.</p></div><h2 id="many-books-one-author">Many books, one author</h2><p>In the table there is only one fact: <code>book.author_id</code>. In Java there can be two ways to look: <code>book.author</code> and <code>author.books</code>.</p><div class="box"><div class="lbl"><span>Both sides</span></div><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY)
+  Author author;                                 <span class="c">// holds the string: column author_id</span>
+}
+<span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>)
+  List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();          <span class="c">// only looks</span>
+}</pre><div class="out"></div></div><p><code>mappedBy = &quot;author&quot;</code> means: &quot;I don't have a column. Look at the field <code>author</code> in <code>Book</code>.&quot; The side <strong>without</strong> <code>mappedBy</code> is the <strong>owning side</strong>. Only this side is written.</p><section class="demo" data-demo="owner"></section><div class="box" data-run><div class="lbl"><span>Only the owner counts</span></div><pre tabindex="0"><span class="f">=== with books</span>
+<span class="k">void</span> wrong(Authors authors, Books books, TransactionTemplate tx) {
+  tx.executeWithoutResult(s -&gt; {
+    Author chen = authors.findById(3L).get();
+    Book tea = books.findById(1L).get();
+    chen.getBooks().add(tea);                    <span class="c">// the side that only looks</span>
+    System.out.println(<span class="s">&quot;end of the first try&quot;</span>);
+  });
+}
+<span class="k">void</span> right(Authors authors, Books books, TransactionTemplate tx) {
+  tx.executeWithoutResult(s -&gt; {
+    books.findById(1L).get().author = authors.getReferenceById(3L);
+    System.out.println(<span class="s">&quot;end of the second try&quot;</span>);
+  });
+}</pre><div class="out"><div class="in">wrong()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> a1_0.id,a1_0.name <b>from</b> author a1_0 <b>where</b> a1_0.id=?</span><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="ln">end of the first try</span></div><div class="in">right()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="ln">end of the second try</span><span class="sql"><i>SQL</i><b>update</b> book <b>set</b> author_id=?,price=?,sold=?,title=? <b>where</b> id=?</span></div></div></div><p>After the first try there is <strong>no</strong> <code>update</code>. After the second there is. The list of the author is only a view.</p><p>To keep both sides in order, people write a small helper method into the parent:</p><div class="box"><div class="lbl"><span>The helper method</span></div><pre tabindex="0"><span class="k">void</span> addBook(Book book) {
+  books.add(book);            <span class="c">// for Java</span>
+  book.author = <span class="k">this</span>;         <span class="c">// for the database</span>
+}</pre><div class="out"></div></div><h2 id="cascade-what-goes-along">Cascade: what goes along</h2><p>Without cascade each entity must be saved by itself. If you forget one, this happens:</p><div class="box" data-run><div class="lbl"><span>An unknown author</span></div><pre tabindex="0"><span class="f">=== with books</span>
+<span class="k">void</span> demo(Books books) {
+  books.save(<span class="k">new</span> Book(<span class="s">&quot;Moon&quot;</span>, 9, <span class="k">new</span> Author(<span class="s">&quot;Dora&quot;</span>)));   <span class="c">// Dora was never saved</span>
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> <b>next value for</b> book_seq</span><span class="bad">✕ InvalidDataAccessApiUsageException: org.hibernate.TransientPropertyValueException: Persistent instance of 'app.Book' references an unsaved transient instance of 'app.Author' (persist the transient instance before flushing) [app.Book.author -&gt; app.Author]</span></div></div></div><p>With <code>cascade</code> you say: what I do with the parent, do it with the children.</p><div class="box" data-run><div class="lbl"><span>Parent and children together</span></div><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Invoice {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;invoice&quot;</span>, cascade = CascadeType.ALL, orphanRemoval = <span class="k">true</span>)
+  List&lt;Line&gt; lines = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">void</span> add(String text) { Line l = <span class="k">new</span> Line(); l.text = text; l.invoice = <span class="k">this</span>; lines.add(l); }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Line {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String text;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Invoice invoice;
+}
+<span class="k">interface</span> Invoices <span class="k">extends</span> JpaRepository&lt;Invoice, Long&gt; {}
+
+<span class="k">void</span> create(Invoices invoices) {
+  Invoice i = <span class="k">new</span> Invoice();
+  i.add(<span class="s">&quot;tea&quot;</span>);
+  i.add(<span class="s">&quot;milk&quot;</span>);
+  invoices.save(i);                              <span class="c">// one save, three inserts</span>
+}
+<span class="k">void</span> takeOneOut(Invoices invoices, TransactionTemplate tx) {
+  tx.executeWithoutResult(s -&gt; invoices.findById(1L).get().lines.remove(0));
+}
+<span class="k">void</span> deleteAll(Invoices invoices) { invoices.deleteById(1L); }</pre><div class="out"><div class="in">create()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> <b>next value for</b> invoice_seq</span><span class="sql"><i>SQL</i><b>select</b> <b>next value for</b> line_seq</span><span class="sql"><i>SQL</i><b>select</b> <b>next value for</b> line_seq</span><span class="sql"><i>SQL</i><b>insert into</b> invoice (id) <b>values</b> (?)</span><span class="sql"><i>SQL</i><b>insert into</b> line (invoice_id,text,id) <b>values</b> (?,?,?)</span><span class="sql"><i>SQL</i><b>insert into</b> line (invoice_id,text,id) <b>values</b> (?,?,?)</span></div><div class="in">takeOneOut()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> i1_0.id <b>from</b> invoice i1_0 <b>where</b> i1_0.id=?</span><span class="sql"><i>SQL</i><b>select</b> l1_0.invoice_id,l1_0.id,l1_0.text <b>from</b> line l1_0 <b>where</b> l1_0.invoice_id=?</span><span class="sql"><i>SQL</i><b>delete</b> <b>from</b> line <b>where</b> id=?</span></div><div class="in">deleteAll()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> i1_0.id <b>from</b> invoice i1_0 <b>where</b> i1_0.id=?</span><span class="sql"><i>SQL</i><b>select</b> l1_0.invoice_id,l1_0.id,l1_0.text <b>from</b> line l1_0 <b>where</b> l1_0.invoice_id=?</span><span class="sql"><i>SQL</i><b>delete</b> <b>from</b> line <b>where</b> id=?</span><span class="sql"><i>SQL</i><b>delete</b> <b>from</b> invoice <b>where</b> id=?</span></div></div></div><ul><li><code>cascade = ALL</code>: save, merge and delete go down to the lines.</li><li><code>orphanRemoval = true</code>: a line that is taken out of the list is deleted. It has no parent any more, it is an orphan.</li></ul><div class="note tip"><strong>Remember</strong><p>Use cascade and orphanRemoval only where the child can't live without the parent: invoice and line, order and item. <strong>Not</strong> from book to author. Otherwise deleting one book deletes the author.</p></div><h2 id="many-to-many">Many to many</h2><p>A student has many courses, a course many students. A column isn't enough. A third table is needed, the <strong>join table</strong>.</p><div class="box" data-run><div class="lbl"><span>A table in between</span></div><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Student {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@ManyToMany</span> Set&lt;Course&gt; courses = <span class="k">new</span> HashSet&lt;&gt;();
+  Student() {}
+  Student(String name) { <span class="k">this</span>.name = name; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Course {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  Course() {}
+  Course(String title) { <span class="k">this</span>.title = title; }
+}
+<span class="k">interface</span> Students <span class="k">extends</span> JpaRepository&lt;Student, Long&gt; {}
+<span class="k">interface</span> Courses <span class="k">extends</span> JpaRepository&lt;Course, Long&gt; {}
+
+<span class="k">void</span> <span class="k">join</span>(Students students, Courses courses) {
+  Course java = courses.save(<span class="k">new</span> Course(<span class="s">&quot;Java&quot;</span>));
+  Student asha = <span class="k">new</span> Student(<span class="s">&quot;Asha&quot;</span>);
+  asha.courses.add(java);
+  students.save(asha);
+}
+<span class="k">void</span> leave(Students students, TransactionTemplate tx) {
+  tx.executeWithoutResult(s -&gt; students.findById(1L).get().courses.clear());
+}</pre><div class="out"><div class="in">join()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> <b>next value for</b> course_seq</span><span class="sql"><i>SQL</i><b>insert into</b> course (title,id) <b>values</b> (?,?)</span><span class="sql"><i>SQL</i><b>select</b> <b>next value for</b> student_seq</span><span class="sql"><i>SQL</i><b>insert into</b> student (name,id) <b>values</b> (?,?)</span><span class="sql"><i>SQL</i><b>insert into</b> student_courses (student_id,courses_id) <b>values</b> (?,?)</span></div><div class="in">leave()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> s1_0.id,s1_0.name <b>from</b> student s1_0 <b>where</b> s1_0.id=?</span><span class="sql"><i>SQL</i><b>select</b> c1_0.student_id,c1_1.id,c1_1.title <b>from</b> student_courses c1_0 <b>join</b> course c1_1 <b>on</b> c1_1.id=c1_0.courses_id <b>where</b> c1_0.student_id=?</span><span class="sql"><i>SQL</i><b>delete</b> <b>from</b> student_courses <b>where</b> student_id=?</span></div></div></div><p>Take a <code>Set</code> here, not a <code>List</code>. With a <code>List</code>, Hibernate deletes <strong>all</strong> rows of the join table when you remove one, and writes the rest again.</p><p>In real life the relation itself often has data: since when? which grade? Then make the table in between an entity of its own: <code>Enrollment</code> with two <code>@ManyToOne</code>. Experienced people do that nearly always.</p><h2 id="one-to-one">One to one</h2><p>A user has one profile. The column stands at one of them. Usual is at the child (<code>profile.user_id</code>), often with <code>@MapsId</code>, so that both have the same id. Attention: the side <strong>without</strong> the column can't be lazy in a simple way. Hibernate must look into the other table to know if there is one at all.</p><h2 id="a-list-without-mappedby">A list without <code>mappedBy</code></h2><div class="box" data-run><div class="lbl"><span>Unidirectional, and more SQL than you think</span></div><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Box {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  <span class="d">@OneToMany</span>(cascade = CascadeType.ALL) List&lt;Toy&gt; toys = <span class="k">new</span> ArrayList&lt;&gt;();
+}
+<span class="d">@Entity</span> <span class="k">class</span> Toy {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  Toy() {}
+  Toy(String name) { <span class="k">this</span>.name = name; }
+}
+<span class="k">interface</span> Boxes <span class="k">extends</span> JpaRepository&lt;Box, Long&gt; {}
+
+<span class="k">void</span> demo(Boxes boxes) {
+  Box b = <span class="k">new</span> Box();
+  b.toys.add(<span class="k">new</span> Toy(<span class="s">&quot;car&quot;</span>));
+  b.toys.add(<span class="k">new</span> Toy(<span class="s">&quot;ball&quot;</span>));
+  boxes.save(b);
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> <b>next value for</b> box_seq</span><span class="sql"><i>SQL</i><b>select</b> <b>next value for</b> toy_seq</span><span class="sql"><i>SQL</i><b>select</b> <b>next value for</b> toy_seq</span><span class="sql"><i>SQL</i><b>insert into</b> box (id) <b>values</b> (?)</span><span class="sql"><i>SQL</i><b>insert into</b> toy (name,id) <b>values</b> (?,?)</span><span class="sql"><i>SQL</i><b>insert into</b> toy (name,id) <b>values</b> (?,?)</span><span class="sql"><i>SQL</i><b>insert into</b> box_toys (box_id,toys_id) <b>values</b> (?,?)</span><span class="sql"><i>SQL</i><b>insert into</b> box_toys (box_id,toys_id) <b>values</b> (?,?)</span></div></div></div><p>Hibernate made an additional table <code>box_toys</code>, although a column would do. So: let the <code>@ManyToOne</code> side hold the relation, and give the list <code>mappedBy</code>.</p><div class="quiz" data-quiz="you-take-a-book-out-of-author-books-there-is-cascade-all-but-no-orphanremoval-what-happens-in-the-database"><p class="qz">You take a book out of <code>author.books</code>. There is <code>cascade = ALL</code>, but no <code>orphanRemoval</code>. What happens in the database?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. The list is only the viewing side. The book still has its &lt;code&gt;author_id&lt;/code&gt;.">Nothing</button><button type="button" data-ok="0" data-why="That would need &lt;code&gt;orphanRemoval = true&lt;/code&gt;.">The book is deleted</button><button type="button" data-ok="0" data-why="Only if you also set &lt;code&gt;book.author = null&lt;/code&gt;."><code>author_id</code> becomes null</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-r1"><p class="tq"><b>Try it</b> An <code>Order1</code> with its items should be saved with one <code>save</code>, and an item that is removed from the list should disappear from the database.</p><noscript><pre><span class="d">@Entity</span> <span class="k">class</span> Order1 {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;order1&quot;</span>, cascade = CascadeType.ALL, orphanRemoval = <span class="k">true</span>)
+  List&lt;Item&gt; items = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">void</span> add(Item i) { items.add(i); i.order1 = <span class="k">this</span>; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Item {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Order1 order1;
+  Item() {}
+  Item(String name) { <span class="k">this</span>.name = name; }
+}
+<span class="k">interface</span> Orders <span class="k">extends</span> JpaRepository&lt;Order1, Long&gt; {}
+<span class="k">interface</span> Items <span class="k">extends</span> JpaRepository&lt;Item, Long&gt; {}
+</pre></noscript><script type="application/json">{"id":"t-r1","q":"An `Order1` with its items should be saved with one `save`, and an item that is removed from the list should disappear from the database.","sol":"@Entity class Order1 {\n  @Id @GeneratedValue Long id;\n  @OneToMany(mappedBy = \"order1\", cascade = CascadeType.ALL, orphanRemoval = true)\n  List\u003cItem> items = new ArrayList\u003c>();\n  void add(Item i) { items.add(i); i.order1 = this; }\n}\n@Entity class Item {\n  @Id @GeneratedValue Long id;\n  String name;\n  @ManyToOne(fetch = FetchType.LAZY) Order1 order1;\n  Item() {}\n  Item(String name) { this.name = name; }\n}\ninterface Orders extends JpaRepository\u003cOrder1, Long> {}\ninterface Items extends JpaRepository\u003cItem, Long> {}\n","hint":"@OneToMany(mappedBy = \"order1\", cascade = CascadeType.ALL, orphanRemoval = true)","start":"@Entity class Order1 {\n  @Id @GeneratedValue Long id;\n  @OneToMany(mappedBy = \"order1\")\n  List\u003cItem> items = new ArrayList\u003c>();\n  void add(Item i) { items.add(i); i.order1 = this; }\n}\n@Entity class Item {\n  @Id @GeneratedValue Long id;\n  String name;\n  @ManyToOne(fetch = FetchType.LAZY) Order1 order1;\n  Item() {}\n  Item(String name) { this.name = name; }\n}\ninterface Orders extends JpaRepository\u003cOrder1, Long> {}\ninterface Items extends JpaRepository\u003cItem, Long> {}","check":"void check(Orders orders, Items items, TransactionTemplate tx) {\n  Order1 o = new Order1(); o.add(new Item(\"tea\")); o.add(new Item(\"milk\")); orders.save(o);\n  System.out.println(items.count());\n  tx.executeWithoutResult(s -> orders.findById(1L).get().items.remove(0));\n  System.out.println(items.count());\n}"}</script></div><div class="task" id="t-r2"><p class="tq"><b>Try it</b> <code>move</code> should give a book to another author, but nothing arrives in the database. Repair it. The list of the new author should also be right inside of the transaction.</p><noscript><pre><span class="f">=== with books</span>
+<span class="d">@Service</span> <span class="k">class</span> Mover {
+  <span class="k">private</span> <span class="k">final</span> Books books;
+  <span class="k">private</span> <span class="k">final</span> Authors authors;
+  Mover(Books books, Authors authors) { <span class="k">this</span>.books = books; <span class="k">this</span>.authors = authors; }
+
+  <span class="d">@Transactional</span>
+  <span class="k">void</span> move(Long bookId, Long authorId) {
+    Book book = books.findById(bookId).orElseThrow();
+    Author to = authors.findById(authorId).orElseThrow();
+    to.getBooks().add(book);
+    book.author = to;
+  }
+}
+</pre></noscript><script type="application/json">{"id":"t-r2","q":"`move` should give a book to another author, but nothing arrives in the database. Repair it. The list of the new author should also be right inside of the transaction.","sol":"=== with books\n@Service class Mover {\n  private final Books books;\n  private final Authors authors;\n  Mover(Books books, Authors authors) { this.books = books; this.authors = authors; }\n\n  @Transactional\n  void move(Long bookId, Long authorId) {\n    Book book = books.findById(bookId).orElseThrow();\n    Author to = authors.findById(authorId).orElseThrow();\n    to.getBooks().add(book);\n    book.author = to;\n  }\n}\n","hint":"The book holds the string: book.author = to.","start":"=== with books\n@Service class Mover {\n  private final Books books;\n  private final Authors authors;\n  Mover(Books books, Authors authors) { this.books = books; this.authors = authors; }\n\n  @Transactional\n  void move(Long bookId, Long authorId) {\n    Book book = books.findById(bookId).orElseThrow();\n    Author to = authors.findById(authorId).orElseThrow();\n    to.getBooks().add(book);\n  }\n}","check":"void check(Mover m, Books b, TransactionTemplate tx) {\n  m.move(1L, 2L);\n  tx.executeWithoutResult(s -> System.out.println(b.findById(1L).get().getAuthor().getName()));\n}"}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What does <code>mappedBy</code> mean?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>This side isn't the owner. The relation is stored by the named field on the other side. Changes on the <code>mappedBy</code> side alone are not written to the database.</p></div></details>
+<details class="qa often"><summary><span class="qt">Which side is the owning side?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The one whose table has the foreign key. With <code>@OneToMany</code> and <code>@ManyToOne</code> it is always the many side. With <code>@ManyToMany</code> you choose, and the other one gets <code>mappedBy</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>CascadeType.REMOVE</code> and <code>orphanRemoval</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>REMOVE</code> deletes the children when the <strong>parent</strong> is deleted. <code>orphanRemoval</code> also deletes a child when it is only taken <strong>out of the list</strong>.</p></div></details>
+<details class="qa "><summary><span class="qt">Which cascade types are there?</span></summary><div class="ans"><p>PERSIST, MERGE, REMOVE, REFRESH, DETACH, and ALL for all of them. I use ALL for real parent and child, PERSIST and MERGE sometimes, and REMOVE never on <code>@ManyToMany</code> or <code>@ManyToOne</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you map a many-to-many relation with extra columns?</span></summary><div class="ans"><p>With an entity of its own for the join table, for example <code>Enrollment</code>, with <code>@ManyToOne</code> to both sides and the extra fields. The id can be its own number, or made of both keys with <code>@EmbeddedId</code> and <code>@MapsId</code>.</p></div></details>
+<details class="qa "><summary><span class="qt"><code>List</code> or <code>Set</code> for collections?</span></summary><div class="ans"><p>For <code>@OneToMany</code> with <code>mappedBy</code> a <code>List</code> is fine. For <code>@ManyToMany</code> a <code>Set</code>, because removing from a <code>List</code> rewrites the whole join table. And two <code>List</code>s can't be fetched with joins in one query (MultipleBagFetchException).</p></div></details>
+<details class="qa next"><summary><span class="qt">What happens when an entity with relations is turned into JSON?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Author has books, each book has its author, that one has books. It runs in circles until it breaks. <code>@JsonIgnore</code> or <code>@JsonManagedReference</code> stop it. The better answer is a DTO.</p></div></details>
+<details class="qa next"><summary><span class="qt">Would you map every relation in both directions?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>No. I start with <code>@ManyToOne</code> only. The list on the other side I add only if it is really used and stays small. An author with 50,000 books should not have a list, but a query with pages.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="relations">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="context.html"><small>Previous</small>The persistence context</a><a rel="next" href="loading.html"><small>Next</small>Lazy loading and N+1</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Boot in production: Actuator, shutdown · Spring Boot Field Guide</title>
+<meta name="description" content="Health checks, metrics, logs, graceful shutdown, virtual threads, timeouts and fast start.">
+<meta property="og:title" content="Spring Boot in production: Actuator, shutdown · Spring Boot Field Guide">
+<meta property="og:description" content="Health checks, metrics, logs, graceful shutdown, virtual threads, timeouts and fast start.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/prod">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/prod">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Spring Boot in production: Actuator, shutdown · Spring Boot Field Guide","description":"Health checks, metrics, logs, graceful shutdown, virtual threads, timeouts and fast start.","url":"https://yashgandhi.app/spring-boot-field-guide/prod","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"In production","item":"https://yashgandhi.app/spring-boot-field-guide/prod"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="prod">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" aria-current="page" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 22 of 23</p>
+<h1>In production</h1>
+<p class="lede">A dashboard, brakes, and a spare wheel.</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#actuator-the-dashboard">Actuator: the dashboard</a> <a href="#alive-or-ready">Alive or ready?</a> <a href="#seeing-what-happens">Seeing what happens</a> <a href="#logging-properly">Logging properly</a> <a href="#stopping-in-good-order">Stopping in good order</a> <a href="#timeouts-everywhere">Timeouts, everywhere</a> <a href="#what-a-good-list-for-going-live-contains">What a good list for going live contains</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Driving a car in the yard is easy. On the motorway you need mirrors, a fuel gauge and a warning light. A running app needs the same: something that shows how it is doing, and rules for starting and stopping.</p></div><h2 id="actuator-the-dashboard">Actuator: the dashboard</h2><p>With the starter <code>actuator</code> the app gets a few more addresses:</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Address</th><th scope="col">Tells</th></tr></thead><tbody><tr><th scope="row"><code>/actuator/health</code></th><td data-l="Tells">am I well?</td></tr><tr><th scope="row"><code>/actuator/metrics</code></th><td data-l="Tells">numbers: requests, memory, connections</td></tr><tr><th scope="row"><code>/actuator/prometheus</code></th><td data-l="Tells">the same in the format for Prometheus</td></tr><tr><th scope="row"><code>/actuator/loggers</code></th><td data-l="Tells">change the log level while running</td></tr><tr><th scope="row"><code>/actuator/env</code>, <code>/heapdump</code>, <code>/threaddump</code></th><td data-l="Tells">inner things</td></tr></tbody></table></div><div class="note warn"><strong>Watch out</strong><p>By default only <code>health</code> can be reached from outside. Keep it like that. <code>env</code> and <code>heapdump</code> can give away passwords. Put the rest on a separate port or behind a login.</p></div><h2 id="alive-or-ready">Alive or ready?</h2><p>Kubernetes asks two different questions:</p><ul><li><strong>Liveness</strong>: are you still alive? If not, it <strong>restarts</strong> the app.</li><li><strong>Readiness</strong>: can you take work? If not, it sends <strong>no requests</strong> for the moment.</li></ul><section class="demo" data-demo="probes"></section><p>The classic mistake: the database is down, and the check for liveness says &quot;sick&quot;. Kubernetes restarts all apps, again and again. That helps nobody, because the database is the problem. In the liveness check, never ask for other systems.</p><h2 id="seeing-what-happens">Seeing what happens</h2><p>Three kinds of traces, together they are called <strong>observability</strong>:</p><ul><li><strong>Metrics</strong>: numbers over time. &quot;How many errors per minute?&quot; Good for alarms.</li><li><strong>Logs</strong>: single events with text. &quot;What exactly happened at order 5120?&quot;</li><li><strong>Traces</strong>: the way of one request through all services, with times. &quot;Where do the 3 seconds go?&quot;</li></ul><p>In Spring, Micrometer collects metrics and traces. A <strong>trace id</strong> connects them: it stands in every log line and travels with calls to other services. So you find everything that belongs to one request.</p><p>Averages lie. If 95 requests take 10 ms and 5 take 4 seconds, the average looks fine: 210 ms. Look at the <strong>percentiles</strong>: the p99 says how it feels for the slowest of a hundred.</p><section class="demo" data-demo="percentile"></section><h2 id="logging-properly">Logging properly</h2><div class="box"><div class="lbl"><span>Good and bad</span></div><pre tabindex="0">log.info(<span class="s">&quot;Order &quot;</span> + order + <span class="s">&quot; saved&quot;</span>);              <span class="c">// builds the text even if nobody reads it</span>
+log.info(<span class="s">&quot;Order {} saved&quot;</span>, order.id());             <span class="c">// better</span>
+log.error(<span class="s">&quot;Payment for {} failed&quot;</span>, id, exception);  <span class="c">// exception last: with the whole stack trace</span></pre><div class="out"></div></div><ul><li><strong>ERROR</strong>: somebody must do something. <strong>WARN</strong>: strange, but it goes on. <strong>INFO</strong>: important steps. <strong>DEBUG</strong>: for finding mistakes.</li><li>No passwords, no tokens, no card numbers.</li><li>An exception is logged <strong>once</strong>, where it is handled. Not at each floor.</li></ul><h2 id="stopping-in-good-order">Stopping in good order</h2><p>At each release the old app is stopped. What about requests that are running? <strong>Graceful shutdown</strong>: the app takes nothing new, finishes what is running (up to 30 seconds), and only then closes connections. In Boot it is switched on. For that to work, the container has to pass on the stop signal, see <a href="../docker-field-guide/">Docker with Kubernetes</a>.</p><h2 id="timeouts-everywhere">Timeouts, everywhere</h2><p>The most dangerous other system isn't the one that is down, but the one that answers <strong>slowly</strong>. Each of your threads waits there, until none is left. And then you are down as well. So every call to the outside needs a timeout:</p><section class="demo" data-demo="cascade"></section><div class="box"><div class="lbl"><span>Timeouts for calls to other services</span></div><pre tabindex="0"><span class="k">spring:</span>
+<span class="k">  http:</span>
+<span class="k">    clients:</span>
+<span class="k">      connect-timeout:</span> 1s
+<span class="k">      read-timeout:</span> 3s</pre><div class="out"></div></div><p>Together with trying again, circuit breakers and a fallback (&quot;show the price of yesterday&quot;) an app stays usable even if a neighbour is sick.</p><h2 id="what-a-good-list-for-going-live-contains">What a good list for going live contains</h2><ol><li>Secrets come from the environment, not from Git.</li><li><code>ddl-auto</code> is <code>validate</code> or <code>none</code>, changes come from Flyway or Liquibase.</li><li>Timeouts on all outside calls, limits on pools and queues.</li><li>Health checks for alive and ready, graceful shutdown.</li><li>Metrics, logs and an alarm on what users feel: errors and slowness.</li><li>A tried way back to the version before.</li></ol><div class="quiz" data-quiz="the-database-is-gone-for-two-minutes-what-should-the-checks-say"><p class="qz">The database is gone for two minutes. What should the checks say?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. No restart, but also no new requests. When the database is back, it goes on by itself.">Alive: yes. Ready: no</button><button type="button" data-ok="0" data-why="Then all apps are restarted, and they come up at the same time and storm the database.">Both no</button><button type="button" data-ok="0" data-why="Then users get errors, although another instance might still work.">Both yes</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-h1"><p class="tq"><b>Try it</b> A log line for each request is needed: a filter that prints the method, the address and the status <strong>after</strong> the answer, like <code>GET /tea 200</code>.</p><noscript><pre><span class="d">@Component</span> <span class="k">class</span> AccessLog <span class="k">extends</span> OncePerRequestFilter {
+  <span class="k">protected</span> <span class="k">void</span> doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain)
+      <span class="k">throws</span> ServletException, IOException {
+    chain.doFilter(req, res);
+    System.out.println(req.getMethod() + <span class="s">&quot; &quot;</span> + req.getRequestURI() + <span class="s">&quot; &quot;</span> + res.getStatus());
+  }
+}
+<span class="d">@RestController</span> <span class="k">class</span> C {
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/tea&quot;</span>) String tea() { <span class="k">return</span> <span class="s">&quot;tea&quot;</span>; }
+  <span class="d">@PostMapping</span>(<span class="s">&quot;/tea&quot;</span>) <span class="d">@ResponseStatus</span>(HttpStatus.CREATED) String more() { <span class="k">return</span> <span class="s">&quot;more&quot;</span>; }
+}
+</pre></noscript><script type="application/json">{"id":"t-h1","q":"A log line for each request is needed: a filter that prints the method, the address and the status **after** the answer, like `GET /tea 200`.","sol":"@Component class AccessLog extends OncePerRequestFilter {\n  protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain)\n      throws ServletException, IOException {\n    chain.doFilter(req, res);\n    System.out.println(req.getMethod() + \" \" + req.getRequestURI() + \" \" + res.getStatus());\n  }\n}\n@RestController class C {\n  @GetMapping(\"/tea\") String tea() { return \"tea\"; }\n  @PostMapping(\"/tea\") @ResponseStatus(HttpStatus.CREATED) String more() { return \"more\"; }\n}\n","hint":"Extend OncePerRequestFilter. First chain.doFilter(req, res), then print.","start":"@Component class AccessLog extends OncePerRequestFilter {\n  protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain)\n      throws ServletException, IOException {\n    chain.doFilter(req, res);\n  }\n}\n@RestController class C {\n  @GetMapping(\"/tea\") String tea() { return \"tea\"; }\n  @PostMapping(\"/tea\") @ResponseStatus(HttpStatus.CREATED) String more() { return \"more\"; }\n}","check":"=== run\nGET /tea\nPOST /tea"}</script></div><div class="task" id="t-h2"><p class="tq"><b>Try it</b> The rate service fails now and then. Try again up to 2 times. If it still doesn't work, <code>price</code> should answer with the last known rate <strong>80</strong>, instead of failing.</p><noscript><pre><span class="d">@Configuration</span> <span class="d">@EnableResilientMethods</span> <span class="k">class</span> Conf {}
+<span class="d">@Service</span> <span class="k">class</span> Rates {
+  <span class="k">int</span> calls = 0;
+  <span class="d">@Retryable</span>(maxRetries = 2, delay = 5)
+  <span class="k">int</span> rate() {
+    calls++;
+    System.out.println(<span class="s">&quot;call &quot;</span> + calls);
+    <span class="k">throw</span> <span class="k">new</span> IllegalStateException(<span class="s">&quot;down&quot;</span>);
+  }
+}
+<span class="d">@Service</span> <span class="k">class</span> Shop {
+  <span class="k">private</span> <span class="k">final</span> Rates rates;
+  Shop(Rates rates) { <span class="k">this</span>.rates = rates; }
+  <span class="k">int</span> price() {
+    <span class="k">try</span> { <span class="k">return</span> rates.rate(); }
+    <span class="k">catch</span> (RuntimeException e) { <span class="k">return</span> 80; }
+  }
+}
+</pre></noscript><script type="application/json">{"id":"t-h2","q":"The rate service fails now and then. Try again up to 2 times. If it still doesn't work, `price` should answer with the last known rate **80**, instead of failing.","sol":"@Configuration @EnableResilientMethods class Conf {}\n@Service class Rates {\n  int calls = 0;\n  @Retryable(maxRetries = 2, delay = 5)\n  int rate() {\n    calls++;\n    System.out.println(\"call \" + calls);\n    throw new IllegalStateException(\"down\");\n  }\n}\n@Service class Shop {\n  private final Rates rates;\n  Shop(Rates rates) { this.rates = rates; }\n  int price() {\n    try { return rates.rate(); }\n    catch (RuntimeException e) { return 80; }\n  }\n}\n","hint":"@EnableResilientMethods on a configuration, @Retryable(maxRetries = 2, delay = 5) on rate(), and try/catch in Shop.price.","start":"@Service class Rates {\n  int calls = 0;\n  int rate() {\n    calls++;\n    System.out.println(\"call \" + calls);\n    throw new IllegalStateException(\"down\");\n  }\n}\n@Service class Shop {\n  private final Rates rates;\n  Shop(Rates rates) { this.rates = rates; }\n  int price() { return rates.rate(); }\n}","check":"void check(Shop shop) { System.out.println(shop.price()); }"}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is Spring Boot Actuator?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A module with ready-made addresses for operations: health, metrics, log levels, thread dumps and more. Only health is open to the web by default. The others must be opened on purpose and protected.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between liveness and readiness?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Liveness: is the process broken, so that only a restart helps? Readiness: can it take requests right now? Problems with other systems belong at most in readiness, never in liveness.</p></div></details>
+<details class="qa often"><summary><span class="qt">What are metrics, logs and traces?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Metrics are numbers over time, good for alarms and trends. Logs are single events with details. Traces show one request across all services. A shared trace id connects them.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you roll out a new version without a break?</span></summary><div class="ans"><p>Several instances, exchanged one after the other, with readiness checks and graceful shutdown. The database must work with the old and the new version at the same time. So first add a column, then use it, and remove the old one only in a later release.</p></div></details>
+<details class="qa "><summary><span class="qt">What happens if a called service becomes very slow?</span></summary><div class="ans"><p>Without a timeout my threads and connections wait, and in the end my app stands still too. Timeouts, limits per neighbour (bulkhead), a circuit breaker and a fallback prevent this chain reaction.</p></div></details>
+<details class="qa "><summary><span class="qt">An app needs more and more memory. What do you do?</span></summary><div class="ans"><p>Look at the curve after garbage collections. If it goes up, take a heap dump and see with a tool such as Eclipse MAT what holds the objects. Typical: caches without limits, static collections, <code>ThreadLocal</code>s that nobody cleans up, a huge persistence context.</p></div></details>
+<details class="qa next"><summary><span class="qt">Why do you look at p99 and not at the average?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>An average hides the slow ones. And a page with 20 calls hits the slowest one percent quite often: 1 − 0.99²⁰, so around 18 percent of pages. That is what users feel.</p></div></details>
+<details class="qa next"><summary><span class="qt">When does a native image pay off?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>For things that start often and briefly, such as functions, or if memory is expensive. It starts in fractions of a second. In return the build takes minutes, reflection must be known beforehand, and at long full load the JVM is often faster.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="prod">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="testing.html"><small>Previous</small>Testing</a><a rel="next" href="problems.html"><small>Next</small>Problems and design</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring AOP, proxies and self-invocation · Spring Boot Field Guide</title>
+<meta name="description" content="What a proxy is, how aspects work, and why @Transactional does nothing when a method calls its neighbour.">
+<meta property="og:title" content="Spring AOP, proxies and self-invocation · Spring Boot Field Guide">
+<meta property="og:description" content="What a proxy is, how aspects work, and why @Transactional does nothing when a method calls its neighbour.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/aop">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/aop">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Spring AOP, proxies and self-invocation · Spring Boot Field Guide","description":"What a proxy is, how aspects work, and why @Transactional does nothing when a method calls its neighbour.","url":"https://yashgandhi.app/spring-boot-field-guide/aop","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"Proxies and aspects","item":"https://yashgandhi.app/spring-boot-field-guide/aop"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="aop">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" aria-current="page" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 7 of 23</p>
+<h1>Proxies and aspects</h1>
+<p class="lede">The assistant at the door, and the back door.</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#the-assistant-at-the-door">The assistant at the door</a> <a href="#writing-your-own-aspect">Writing your own aspect</a> <a href="#the-back-door-self-invocation">The back door: self-invocation</a> <a href="#what-a-proxy-can-t-do">What a proxy can't do</a> <a href="#two-ways-to-build-a-proxy">Two ways to build a proxy</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A famous person has an assistant at the door. Everybody who wants something must pass the assistant. &quot;Your ID, please.&quot; &quot;I'll write down the time.&quot; Only then you get in. The famous person does nothing but the real work. In Spring this assistant is called a <strong>proxy</strong>.</p></div><p>This is the most important chapter for understanding Spring. <code>@Transactional</code>, <code>@Async</code>, <code>@Cacheable</code> and <code>@PreAuthorize</code> all work with this one trick. And all of them have the same trap.</p><h2 id="the-assistant-at-the-door">The assistant at the door</h2><p>A proxy is an object that looks like your bean from outside. It has the same methods. When Spring sees that a bean needs something extra, it puts the <strong>proxy</strong> into the container and not your object. All others get the proxy.</p><div class="box" data-run><div class="lbl"><span>Who is really there?</span></div><pre tabindex="0"><span class="d">@Service</span> <span class="k">class</span> Plain { <span class="k">void</span> work() {} }
+<span class="d">@Service</span> <span class="k">class</span> Special { <span class="d">@Transactional</span> <span class="k">void</span> work() {} }
+
+<span class="k">void</span> demo(Plain a, Special b) {
+  System.out.println(a.getClass().getSimpleName());
+  System.out.println(b.getClass().getSimpleName());
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">Plain</span><span class="ln">Special$$SpringCGLIB$$0</span></div></div></div><p>The second name is strange. <code>Special$$SpringCGLIB$$0</code> is a class that Spring made while starting. It is a <strong>subclass</strong> of <code>Special</code>. Each of its methods does something before and after, and then calls your real object.</p><section class="demo" data-demo="proxy"></section><h2 id="writing-your-own-aspect">Writing your own aspect</h2><p>Suppose you want to know how long each method takes. You could write the same three lines into forty methods. Or you write them once, and say where they apply. That is <strong>aspect-oriented programming</strong> (AOP).</p><div class="box" data-run><div class="lbl"><span>One rule for many methods</span></div><pre tabindex="0"><span class="d">@Aspect</span>
+<span class="d">@Component</span>
+<span class="k">class</span> Watch {
+  <span class="d">@Around</span>(<span class="s">&quot;execution(* app.*Service.*(..))&quot;</span>)
+  Object log(ProceedingJoinPoint call) <span class="k">throws</span> Throwable {
+    System.out.println(<span class="s">&quot;&gt; &quot;</span> + call.getSignature().getName());
+    <span class="k">try</span> {
+      <span class="k">return</span> call.proceed();                       <span class="c">// now the real method</span>
+    } <span class="k">finally</span> {
+      System.out.println(<span class="s">&quot;&lt; &quot;</span> + call.getSignature().getName());
+    }
+  }
+}
+
+<span class="d">@Service</span> <span class="k">class</span> TeaService {
+  String cook(String kind) { System.out.println(<span class="s">&quot;  cooking &quot;</span> + kind); <span class="k">return</span> kind + <span class="s">&quot; tea&quot;</span>; }
+}
+
+<span class="k">void</span> demo(TeaService tea) { System.out.println(tea.cook(<span class="s">&quot;mint&quot;</span>)); }</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">&gt; cook</span><span class="ln">  cooking mint</span><span class="ln">&lt; cook</span><span class="ln">mint tea</span></div></div></div><p>The words you need:</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Word</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row"><strong>Aspect</strong></th><td data-l="Meaning">the class with the extra behaviour</td></tr><tr><th scope="row"><strong>Advice</strong></th><td data-l="Meaning">the extra code itself, with its time: <code>@Before</code>, <code>@After</code>, <code>@AfterReturning</code>, <code>@AfterThrowing</code>, <code>@Around</code></td></tr><tr><th scope="row"><strong>Pointcut</strong></th><td data-l="Meaning">the rule that says for which methods it applies</td></tr><tr><th scope="row"><strong>Join point</strong></th><td data-l="Meaning">one place where it can apply. In Spring always a method call</td></tr></tbody></table></div><p><code>execution(* app.*Service.*(..))</code> reads like this: any return type, in the package <code>app</code>, classes whose name ends with <code>Service</code>, any method, any parameters.</p><p>Often an annotation of your own is clearer than a rule about names. You see it right at the method:</p><div class="box" data-run><div class="lbl"><span>Your own annotation</span></div><pre tabindex="0"><span class="d">@Retention</span>(RetentionPolicy.RUNTIME)
+<span class="d">@interface</span> Audited { String value(); }
+
+<span class="d">@Aspect</span> <span class="d">@Component</span> <span class="k">class</span> AuditAspect {
+  <span class="d">@AfterReturning</span>(<span class="s">&quot;@annotation(audited)&quot;</span>)
+  <span class="k">void</span> write(JoinPoint call, Audited audited) {
+    System.out.println(<span class="s">&quot;audit: &quot;</span> + audited.value() + <span class="s">&quot; &quot;</span> + Arrays.toString(call.getArgs()));
+  }
+}
+<span class="d">@Service</span> <span class="k">class</span> Accounts {
+  <span class="d">@Audited</span>(<span class="s">&quot;closed&quot;</span>) <span class="k">void</span> close(<span class="k">int</span> id) { System.out.println(<span class="s">&quot;closing &quot;</span> + id); }
+  <span class="k">void</span> look(<span class="k">int</span> id) { System.out.println(<span class="s">&quot;looking at &quot;</span> + id); }
+}
+<span class="k">void</span> demo(Accounts a) { a.look(7); a.close(7); }</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">looking at 7</span><span class="ln">closing 7</span><span class="ln">audit: closed [7]</span></div></div></div><p>Good uses: logs, timing, permissions, transactions, trying again. Bad use: business rules. Nobody finds them there.</p><h2 id="the-back-door-self-invocation">The back door: self-invocation</h2><p>Now the trap that comes up in almost every interview. The assistant stands at the <strong>front</strong> door. What if somebody who is already inside talks to somebody else inside?</p><div class="box" data-run><div class="lbl"><span>The inner call has no assistant</span></div><pre tabindex="0"><span class="d">@Aspect</span> <span class="d">@Component</span> <span class="k">class</span> Watch {
+  <span class="d">@Before</span>(<span class="s">&quot;execution(* app.Mail.*(..))&quot;</span>)
+  <span class="k">void</span> before(JoinPoint call) { System.out.println(<span class="s">&quot;assistant sees &quot;</span> + call.getSignature().getName()); }
+}
+<span class="d">@Service</span> <span class="k">class</span> Mail {
+  <span class="k">void</span> sendAll() {
+    send(<span class="s">&quot;a@x.com&quot;</span>);              <span class="c">// the same as this.send(...)</span>
+    send(<span class="s">&quot;b@x.com&quot;</span>);
+  }
+  <span class="k">void</span> send(String to) { System.out.println(<span class="s">&quot;  to &quot;</span> + to); }
+}
+<span class="k">void</span> demo(Mail mail) {
+  mail.sendAll();
+  mail.send(<span class="s">&quot;c@x.com&quot;</span>);
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">assistant sees sendAll</span><span class="ln">  to a@x.com</span><span class="ln">  to b@x.com</span><span class="ln">assistant sees send</span><span class="ln">  to c@x.com</span></div></div></div><p><code>sendAll</code> was seen. The two <code>send</code> calls inside of it were <strong>not</strong>. <code>this</code> is your real object, not the proxy. The call never passes the door.</p><div class="note tip"><strong>Remember</strong><p>If a method calls its neighbour in the same class, all annotations that work with proxies are ignored: <code>@Transactional</code>, <code>@Async</code>, <code>@Cacheable</code>, <code>@Retryable</code>, <code>@PreAuthorize</code>. No error, no warning.</p></div><section class="demo" data-demo="selfcall"></section><p>What to do:</p><ol><li><strong>Move the method to another bean.</strong> That is nearly always the best. Often the class was doing two jobs anyway.</li><li>Use a template in the code, such as <code>TransactionTemplate</code>. Then you need no proxy.</li><li>Let the bean inject itself (<code>@Lazy Mail self</code>) and call <code>self.send()</code>. It works, but looks odd.</li></ol><h2 id="what-a-proxy-can-t-do">What a proxy can't do</h2><ul><li>**<code>private</code> methods**: a subclass doesn't see them.</li><li>**<code>final</code> methods and classes**: a subclass can't override them.</li><li>**<code>static</code> methods**: they don't belong to an object.</li><li>**Calls in the constructor or in <code>@PostConstruct</code>**: the proxy isn't there yet.</li></ul><p>A <code>final</code> method is nasty. The call lands on the proxy object itself, and its fields are empty:</p><div class="box" data-run><div class="lbl"><span>A final method on a proxy</span></div><pre tabindex="0"><span class="d">@Service</span> <span class="k">class</span> Counter {
+  <span class="k">private</span> <span class="k">final</span> List&lt;String&gt; names = List.of(<span class="s">&quot;Asha&quot;</span>, <span class="s">&quot;Ben&quot;</span>);
+  <span class="d">@Transactional</span> <span class="k">int</span> open()   { <span class="k">return</span> names.size(); }
+  <span class="k">final</span> Object closed() { <span class="k">return</span> names; }
+}
+<span class="k">void</span> demo(Counter c) {
+  System.out.println(c.open());
+  System.out.println(c.closed());
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">2</span><span class="ln">null</span></div></div></div><p><code>null</code>, although the field is <code>final</code> and filled. The proxy was created without calling your constructor. So its own copy of the field stays empty.</p><h2 id="two-ways-to-build-a-proxy">Two ways to build a proxy</h2><ul><li><strong>CGLIB</strong>: a subclass, made at the start. Works for normal classes. It is what Boot uses.</li><li><strong>JDK dynamic proxy</strong>: part of Java, works only for interfaces. Spring Data uses it for repositories. That is why you can write only an interface and still get an object.</li></ul><div class="quiz" data-quiz="placeorder-has-no-annotation-it-calls-save-in-the-same-class-which-is-transactional-a-controller-calls-placeorder-is-there-a-transaction-in-save"><p class="qz"><code>placeOrder()</code> has no annotation. It calls <code>save()</code> in the same class, which is <code>@Transactional</code>. A controller calls <code>placeOrder()</code>. Is there a transaction in <code>save()</code>?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. The call from inside doesn't pass the proxy. Put &lt;code&gt;@Transactional&lt;/code&gt; on &lt;code&gt;placeOrder&lt;/code&gt;, or move &lt;code&gt;save&lt;/code&gt; to another bean.">No</button><button type="button" data-ok="0" data-why="The annotation is only a note. It needs somebody at the door who reads it.">Yes, the annotation is on it</button><button type="button" data-ok="0" data-why="Visibility doesn't help here. The problem is that the proxy is not asked.">Only if <code>save()</code> is public</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-p1"><p class="tq"><b>Try it</b> Write the aspect <code>Guard</code>: before <strong>every</strong> method of <code>Safe</code>, print <code>check</code> and the name of the method, like <code>check open</code>.</p><noscript><pre><span class="d">@Aspect</span> <span class="d">@Component</span>
+<span class="k">class</span> Guard {
+  <span class="d">@Before</span>(<span class="s">&quot;execution(* app.Safe.*(..))&quot;</span>)
+  <span class="k">void</span> check(JoinPoint p) { System.out.println(<span class="s">&quot;check &quot;</span> + p.getSignature().getName()); }
+}
+<span class="d">@Service</span> <span class="k">class</span> Safe {
+  <span class="k">void</span> open() { System.out.println(<span class="s">&quot;open&quot;</span>); }
+  <span class="k">void</span> close() { System.out.println(<span class="s">&quot;closed&quot;</span>); }
+}
+</pre></noscript><script type="application/json">{"id":"t-p1","q":"Write the aspect `Guard`: before **every** method of `Safe`, print `check` and the name of the method, like `check open`.","sol":"@Aspect @Component\nclass Guard {\n  @Before(\"execution(* app.Safe.*(..))\")\n  void check(JoinPoint p) { System.out.println(\"check \" + p.getSignature().getName()); }\n}\n@Service class Safe {\n  void open() { System.out.println(\"open\"); }\n  void close() { System.out.println(\"closed\"); }\n}\n","hint":"@Before(\"execution(* app.Safe.*(..))\") with a parameter JoinPoint p. The name: p.getSignature().getName().","start":"@Aspect @Component\nclass Guard {\n\n}\n@Service class Safe {\n  void open() { System.out.println(\"open\"); }\n  void close() { System.out.println(\"closed\"); }\n}","check":"void check(Safe s) { s.open(); s.close(); }"}</script></div><div class="task" id="t-p2"><p class="tq"><b>Try it</b> <code>importAll</code> calls <code>importOne</code> in the same class, so <code>importOne</code> has no transaction. Repair it by moving <code>importOne</code> into its own bean <code>RowImporter</code>. The method stays <code>@Transactional</code>.</p><noscript><pre><span class="d">@Service</span> <span class="k">class</span> Importer {
+  <span class="k">private</span> <span class="k">final</span> RowImporter one;
+  Importer(RowImporter one) { <span class="k">this</span>.one = one; }
+  <span class="k">void</span> importAll(<span class="k">int</span> rows) {
+    <span class="k">for</span> (<span class="k">int</span> i = 1; i &lt;= rows; i++) one.importOne(i);
+  }
+}
+<span class="d">@Service</span> <span class="k">class</span> RowImporter {
+  <span class="d">@Transactional</span>
+  <span class="k">void</span> importOne(<span class="k">int</span> row) {
+    System.out.println(row + <span class="s">&quot; &quot;</span> + TransactionSynchronizationManager.isActualTransactionActive());
+  }
+}
+</pre></noscript><script type="application/json">{"id":"t-p2","q":"`importAll` calls `importOne` in the same class, so `importOne` has no transaction. Repair it by moving `importOne` into its own bean `RowImporter`. The method stays `@Transactional`.","sol":"@Service class Importer {\n  private final RowImporter one;\n  Importer(RowImporter one) { this.one = one; }\n  void importAll(int rows) {\n    for (int i = 1; i \u003c= rows; i++) one.importOne(i);\n  }\n}\n@Service class RowImporter {\n  @Transactional\n  void importOne(int row) {\n    System.out.println(row + \" \" + TransactionSynchronizationManager.isActualTransactionActive());\n  }\n}\n","hint":"@Service class RowImporter with the method. Importer gets it through the constructor.","start":"@Service class Importer {\n  void importAll(int rows) {\n    for (int i = 1; i \u003c= rows; i++) importOne(i);\n  }\n  @Transactional\n  void importOne(int row) {\n    System.out.println(row + \" \" + TransactionSynchronizationManager.isActualTransactionActive());\n  }\n}","check":"void check(Importer i, RowImporter r) { i.importAll(2); }"}</script></div><div class="note say"><strong>Say it in an interview</strong><p>&quot;Spring puts a proxy in front of the bean. Transactions, caching, async and security are done by this proxy. A call inside of the same class goes to <code>this</code>, so it bypasses the proxy and the annotation has no effect.&quot;</p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is AOP, and where does Spring use it?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A way to write things that are needed in many places, such as logs or transactions, once and apart from the business code. Spring uses it for <code>@Transactional</code>, <code>@Cacheable</code>, <code>@Async</code>, <code>@Retryable</code> and method security.</p></div></details>
+<details class="qa often"><summary><span class="qt">Why does <code>@Transactional</code> not work when I call the method from the same class?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Because Spring works with a proxy around the bean. Only calls from outside pass the proxy. A call on <code>this</code> goes directly to the real object. I move the method to another bean, or use <code>TransactionTemplate</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between a JDK proxy and a CGLIB proxy?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A JDK proxy implements interfaces and is part of Java. CGLIB creates a subclass, so it also works without an interface, but not for <code>final</code> classes or methods. Spring Boot uses CGLIB by default. Repositories are JDK proxies.</p></div></details>
+<details class="qa "><summary><span class="qt">Explain aspect, advice, pointcut and join point.</span></summary><div class="ans"><p>The aspect is the class. The advice is the code that should run, for example before a method. The pointcut is the rule that picks the methods. A join point is a place where advice can run, in Spring always a method execution.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>@Around</code> and <code>@Before</code>?</span></summary><div class="ans"><p><code>@Before</code> runs before the method and can only stop it with an exception. <code>@Around</code> surrounds it. It decides whether to call it at all, can change arguments and the result, and must call <code>proceed()</code> itself.</p></div></details>
+<details class="qa "><summary><span class="qt">In which order do several aspects run?</span></summary><div class="ans"><p>By <code>@Order</code>: the smallest number is the outermost layer. It goes in first and comes out last, like the skins of an onion. For example a retry must be outside of the transaction, so that each attempt gets a new one.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is the difference between Spring AOP and AspectJ?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Spring AOP works with proxies while the program runs, only for beans, only for method calls. AspectJ changes the bytecode. It can also reach fields, constructors, private methods and inner calls. It needs an additional build step or agent. Spring borrows the annotations of AspectJ.</p></div></details>
+<details class="qa next"><summary><span class="qt">How would you find out in a running app if a call went through the proxy?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Look at the stack trace: there are lines with <code>CglibAopProxy</code> or <code>TransactionInterceptor</code>. For transactions, <code>TransactionSynchronizationManager.isActualTransactionActive()</code> tells it, or a debug log of <code>org.springframework.transaction</code>.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="aop">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="config.html"><small>Previous</small>Settings and profiles</a><a rel="next" href="web.html"><small>Next</small>Requests and answers</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

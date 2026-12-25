@@ -1,0 +1,208 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring bean lifecycle and bean scopes · Spring Boot Field Guide</title>
+<meta name="description" content="The life of a bean, @PostConstruct and @PreDestroy, singleton, prototype and request scope, and the prototype trap.">
+<meta property="og:title" content="Spring bean lifecycle and bean scopes · Spring Boot Field Guide">
+<meta property="og:description" content="The life of a bean, @PostConstruct and @PreDestroy, singleton, prototype and request scope, and the prototype trap.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/life">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/life">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Spring bean lifecycle and bean scopes · Spring Boot Field Guide","description":"The life of a bean, @PostConstruct and @PreDestroy, singleton, prototype and request scope, and the prototype trap.","url":"https://yashgandhi.app/spring-boot-field-guide/life","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"Life and scopes","item":"https://yashgandhi.app/spring-boot-field-guide/life"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="life">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" aria-current="page" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 4 of 23</p>
+<h1>Life and scopes</h1>
+<p class="lede">Hired, at work, goodbye.</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#from-birth-to-goodbye">From birth to goodbye</a> <a href="#something-to-do-at-the-start">Something to do at the start</a> <a href="#scopes-how-many-objects">Scopes: how many objects?</a> <a href="#the-famous-trap-prototype-inside-a-singleton">The famous trap: prototype inside a singleton</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A bean has a life, like an employee. Hired, given a desk, introduced to the team, at work, and one day a goodbye with the keys handed back. At some of these moments Spring lets you say something.</p></div><h2 id="from-birth-to-goodbye">From birth to goodbye</h2><div class="box" data-run><div class="lbl"><span>All the moments, in order</span></div><pre tabindex="0"><span class="d">@Component</span>
+<span class="k">class</span> Phone {
+  Phone() { System.out.println(<span class="s">&quot;1 constructor&quot;</span>); }
+
+  <span class="d">@Autowired</span>
+  <span class="k">void</span> setLine(Line line) { System.out.println(<span class="s">&quot;2 dependencies come in&quot;</span>); }
+
+  <span class="d">@PostConstruct</span>
+  <span class="k">void</span> ready() { System.out.println(<span class="s">&quot;3 @PostConstruct: everything is there&quot;</span>); }
+
+  <span class="d">@PreDestroy</span>
+  <span class="k">void</span> bye() { System.out.println(<span class="s">&quot;4 @PreDestroy: clean up&quot;</span>); }
+}
+<span class="d">@Component</span> <span class="k">class</span> Line {}
+
+<span class="k">void</span> work(Phone phone) { System.out.println(<span class="s">&quot;... at work ...&quot;</span>); }</pre><div class="out"><div class="in">the app starts</div><div class="o"><span class="ln">1 constructor</span><span class="ln">2 dependencies come in</span><span class="ln">3 @PostConstruct: everything is there</span></div><div class="in">work()</div><div class="o"><span class="ln">... at work ...</span></div><div class="in">the app stops</div><div class="o"><span class="ln">4 @PreDestroy: clean up</span></div></div></div><ul><li><code>@PostConstruct</code> is for things that need the injected parts, such as loading a small list or checking settings.</li><li><code>@PreDestroy</code> is for giving things back: close a connection, send the last messages.</li></ul><section class="demo" data-demo="life"></section><div class="note warn"><strong>Watch out</strong><p><code>@PreDestroy</code> only runs if the app stops in an orderly way. After <code>kill -9</code> or a power cut nobody says goodbye. Never rely on it for saving important data.</p></div><p>Between step 3 and &quot;at work&quot; something else happens. Spring may put the bean into a wrapper, a <strong>proxy</strong>, for example if it has <code>@Transactional</code> methods. The chapter about <a href="aop.html">proxies</a> shows how.</p><h2 id="something-to-do-at-the-start">Something to do at the start</h2><div class="box" data-run><div class="lbl"><span>After everything is ready</span></div><pre tabindex="0"><span class="d">@Component</span>
+<span class="k">class</span> Welcome <span class="k">implements</span> CommandLineRunner {
+  <span class="k">public</span> <span class="k">void</span> run(String... args) {
+    System.out.println(<span class="s">&quot;runner, with &quot;</span> + args.length + <span class="s">&quot; arguments&quot;</span>);
+  }
+}
+<span class="d">@Component</span>
+<span class="k">class</span> Listener {
+  <span class="d">@EventListener</span>
+  <span class="k">void</span> on(ApplicationReadyEvent e) { System.out.println(<span class="s">&quot;ready for requests&quot;</span>); }
+}
+<span class="f">=== args</span>
+<span class="k">import</span> --fast=<span class="k">true</span></pre><div class="out"><div class="in">the app starts</div><div class="o"><span class="ln">runner, with 2 arguments</span><span class="ln">ready for requests</span></div></div></div><p>A <code>CommandLineRunner</code> runs once, after all beans exist. If it throws an exception, the app stops. That is good for &quot;without this it makes no sense to start&quot;. Don't do long work here, because the app only counts as ready afterwards.</p><h2 id="scopes-how-many-objects">Scopes: how many objects?</h2><p>A <strong>scope</strong> says how long an object lives, and who shares it.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Scope</th><th scope="col">One object per</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row"><code>singleton</code> (normal)</th><td data-l="One object per">container</td><td data-l="Example">services, repositories</td></tr><tr><th scope="row"><code>prototype</code></th><td data-l="One object per">request to the container</td><td data-l="Example">an object with its own state, made fresh</td></tr><tr><th scope="row"><code>request</code></th><td data-l="One object per">web request</td><td data-l="Example">the user of this request</td></tr><tr><th scope="row"><code>session</code></th><td data-l="One object per">login session</td><td data-l="Example">a shopping basket</td></tr></tbody></table></div><div class="box" data-run><div class="lbl"><span>Singleton and prototype</span></div><pre tabindex="0"><span class="d">@Component</span> <span class="k">class</span> Shared { }
+<span class="d">@Component</span> <span class="d">@Scope</span>(<span class="s">&quot;prototype&quot;</span>) <span class="k">class</span> Fresh { }
+
+<span class="k">void</span> demo(ApplicationContext context) {
+  System.out.println(context.getBean(Shared.<span class="k">class</span>) == context.getBean(Shared.<span class="k">class</span>));
+  System.out.println(context.getBean(Fresh.<span class="k">class</span>) == context.getBean(Fresh.<span class="k">class</span>));
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">true</span><span class="ln">false</span></div></div></div><h2 id="the-famous-trap-prototype-inside-a-singleton">The famous trap: prototype inside a singleton</h2><div class="box" data-run><div class="lbl"><span>Not as fresh as you think</span></div><pre tabindex="0"><span class="d">@Component</span> <span class="d">@Scope</span>(<span class="s">&quot;prototype&quot;</span>)
+<span class="k">class</span> Ticket {
+  <span class="k">static</span> <span class="k">int</span> count = 0;
+  <span class="k">final</span> <span class="k">int</span> number = ++count;
+}
+<span class="d">@Service</span>
+<span class="k">class</span> Desk {
+  <span class="k">private</span> <span class="k">final</span> Ticket ticket;
+  Desk(Ticket ticket) { <span class="k">this</span>.ticket = ticket; }
+  <span class="k">int</span> next() { <span class="k">return</span> ticket.number; }
+}
+<span class="k">void</span> demo(Desk desk) {
+  System.out.println(desk.next() + <span class="s">&quot; &quot;</span> + desk.next() + <span class="s">&quot; &quot;</span> + desk.next());
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">1 1 1</span></div></div></div><p>Always the same number. <code>Desk</code> is created <strong>once</strong>, so a <code>Ticket</code> is injected <strong>once</strong>. The word prototype doesn't mean &quot;new for every call&quot;. It means &quot;new each time somebody asks the container&quot;.</p><p>So ask the container each time:</p><div class="box" data-run><div class="lbl"><span>Ask again for each ticket</span></div><pre tabindex="0"><span class="d">@Component</span> <span class="d">@Scope</span>(<span class="s">&quot;prototype&quot;</span>)
+<span class="k">class</span> Ticket {
+  <span class="k">static</span> <span class="k">int</span> count = 0;
+  <span class="k">final</span> <span class="k">int</span> number = ++count;
+}
+<span class="d">@Service</span>
+<span class="k">class</span> Desk {
+  <span class="k">private</span> <span class="k">final</span> ObjectProvider&lt;Ticket&gt; tickets;
+  Desk(ObjectProvider&lt;Ticket&gt; tickets) { <span class="k">this</span>.tickets = tickets; }
+  <span class="k">int</span> next() { <span class="k">return</span> tickets.getObject().number; }
+}
+<span class="k">void</span> demo(Desk desk) {
+  System.out.println(desk.next() + <span class="s">&quot; &quot;</span> + desk.next() + <span class="s">&quot; &quot;</span> + desk.next());
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">1 2 3</span></div></div></div><p>For <code>request</code> and <code>session</code> Spring solves the same problem in another way. <code>@RequestScope</code> injects a stand-in. With every call the stand-in looks for the object of the current request.</p><div class="box" data-run><div class="lbl"><span>One object per request</span></div><pre tabindex="0"><span class="d">@Component</span> <span class="d">@RequestScope</span>
+<span class="k">class</span> Basket {
+  <span class="k">private</span> <span class="k">int</span> items;
+  <span class="k">public</span> <span class="k">int</span> add() { <span class="k">return</span> ++items; }
+}
+<span class="d">@RestController</span> <span class="k">class</span> Shop {
+  <span class="k">private</span> <span class="k">final</span> Basket basket;
+  Shop(Basket basket) { <span class="k">this</span>.basket = basket; }
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/add&quot;</span>) String add() { basket.add(); <span class="k">return</span> <span class="s">&quot;items: &quot;</span> + basket.add(); }
+}
+<span class="f">=== run</span>
+<span class="k">GET</span> /add
+<span class="k">GET</span> /add</pre><div class="out"><div class="in">→ GET /add</div><div class="o"><span class="st s2">200 OK</span><span class="ln">items: 2</span></div><div class="in">→ GET /add</div><div class="o"><span class="st s2">200 OK</span><span class="ln">items: 2</span></div></div></div><p>Both requests say 2. The second one got a new basket.</p><div class="note warn"><strong>Watch out</strong><p>Spring doesn't call <code>@PreDestroy</code> on prototype beans. It hands them over and forgets them. If such an object holds something open, you must close it yourself.</p></div><div class="quiz" data-quiz="a-singleton-gets-a-prototype-bean-through-its-constructor-how-many-objects-of-the-prototype-does-this-singleton-use-in-its-life"><p class="qz">A singleton gets a prototype bean through its constructor. How many objects of the prototype does this singleton use in its life?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. Injection happens once, when the singleton is created.">Exactly one</button><button type="button" data-ok="0" data-why="Only if you ask the container each time, for example with ObjectProvider.">A new one per method call</button><button type="button" data-ok="0" data-why="There is no such scope unless you write it yourself.">One per thread</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-l1"><p class="tq"><b>Try it</b> <code>Menu</code> should load its dishes from <code>Kitchen</code> as soon as everything is there, and print <code>closed</code> when the app stops.</p><noscript><pre><span class="d">@Component</span> <span class="k">class</span> Kitchen {
+  List&lt;String&gt; dishes() { <span class="k">return</span> List.of(<span class="s">&quot;dal&quot;</span>, <span class="s">&quot;rice&quot;</span>); }
+}
+<span class="d">@Component</span> <span class="k">class</span> Menu {
+  <span class="k">private</span> <span class="k">final</span> Kitchen kitchen;
+  List&lt;String&gt; dishes = <span class="k">new</span> ArrayList&lt;&gt;();
+  Menu(Kitchen kitchen) { <span class="k">this</span>.kitchen = kitchen; }
+
+  <span class="d">@PostConstruct</span>
+  <span class="k">void</span> load() { dishes.addAll(kitchen.dishes()); }
+  <span class="d">@PreDestroy</span>
+  <span class="k">void</span> close() { System.out.println(<span class="s">&quot;closed&quot;</span>); }
+}
+</pre></noscript><script type="application/json">{"id":"t-l1","q":"`Menu` should load its dishes from `Kitchen` as soon as everything is there, and print `closed` when the app stops.","sol":"@Component class Kitchen {\n  List\u003cString> dishes() { return List.of(\"dal\", \"rice\"); }\n}\n@Component class Menu {\n  private final Kitchen kitchen;\n  List\u003cString> dishes = new ArrayList\u003c>();\n  Menu(Kitchen kitchen) { this.kitchen = kitchen; }\n\n  @PostConstruct\n  void load() { dishes.addAll(kitchen.dishes()); }\n  @PreDestroy\n  void close() { System.out.println(\"closed\"); }\n}\n","hint":"One method with @PostConstruct, one with @PreDestroy.","start":"@Component class Kitchen {\n  List\u003cString> dishes() { return List.of(\"dal\", \"rice\"); }\n}\n@Component class Menu {\n  private final Kitchen kitchen;\n  List\u003cString> dishes = new ArrayList\u003c>();\n  Menu(Kitchen kitchen) { this.kitchen = kitchen; }\n\n  void load() { dishes.addAll(kitchen.dishes()); }\n  void close() { System.out.println(\"closed\"); }\n}","check":"void check(Menu m) { System.out.println(m.dishes); }"}</script></div><div class="task" id="t-l2"><p class="tq"><b>Try it</b> Every order needs its own <code>Receipt</code>. At the moment all lines land on one receipt. Repair it without <code>new Receipt()</code>.</p><noscript><pre><span class="d">@Component</span> <span class="d">@Scope</span>(<span class="s">&quot;prototype&quot;</span>)
+<span class="k">class</span> Receipt {
+  <span class="k">private</span> <span class="k">final</span> List&lt;String&gt; lines = <span class="k">new</span> ArrayList&lt;&gt;();
+  Receipt add(String line) { lines.add(line); <span class="k">return</span> <span class="k">this</span>; }
+  <span class="k">public</span> String toString() { <span class="k">return</span> lines.toString(); }
+}
+<span class="d">@Service</span>
+<span class="k">class</span> Shop {
+  <span class="k">private</span> <span class="k">final</span> ObjectProvider&lt;Receipt&gt; receipts;
+  Shop(ObjectProvider&lt;Receipt&gt; receipts) { <span class="k">this</span>.receipts = receipts; }
+  Receipt buy(String what) { <span class="k">return</span> receipts.getObject().add(what); }
+}
+</pre></noscript><script type="application/json">{"id":"t-l2","q":"Every order needs its own `Receipt`. At the moment all lines land on one receipt. Repair it without `new Receipt()`.","sol":"@Component @Scope(\"prototype\")\nclass Receipt {\n  private final List\u003cString> lines = new ArrayList\u003c>();\n  Receipt add(String line) { lines.add(line); return this; }\n  public String toString() { return lines.toString(); }\n}\n@Service\nclass Shop {\n  private final ObjectProvider\u003cReceipt> receipts;\n  Shop(ObjectProvider\u003cReceipt> receipts) { this.receipts = receipts; }\n  Receipt buy(String what) { return receipts.getObject().add(what); }\n}\n","hint":"@Scope(\"prototype\") on Receipt, and ObjectProvider\u003cReceipt> in the service.","test":["not new Receipt | Let Spring create the receipt."],"start":"@Component\nclass Receipt {\n  private final List\u003cString> lines = new ArrayList\u003c>();\n  Receipt add(String line) { lines.add(line); return this; }\n  public String toString() { return lines.toString(); }\n}\n@Service\nclass Shop {\n  private final Receipt receipt;\n  Shop(Receipt receipt) { this.receipt = receipt; }\n  Receipt buy(String what) { return receipt.add(what); }\n}","check":"void check(Shop s) { System.out.println(s.buy(\"tea\")); System.out.println(s.buy(\"milk\")); }"}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What scopes does Spring have?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Singleton (one per container, the default) and prototype (a new one each time the container is asked). In web apps also request, session, application and websocket.</p></div></details>
+<details class="qa often"><summary><span class="qt">Describe the life of a bean.</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Spring creates it with the constructor, injects the remaining dependencies, calls the <code>Aware</code> methods, then <code>@PostConstruct</code> and <code>afterPropertiesSet</code>. Bean post-processors can wrap it in a proxy. Then it is in use. When the container closes, <code>@PreDestroy</code> and <code>destroy</code> are called.</p></div></details>
+<details class="qa often"><summary><span class="qt">What happens if you inject a prototype bean into a singleton?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The singleton gets one object and keeps it. For a fresh one per use, inject <code>ObjectProvider&lt;X&gt;</code> and call <code>getObject()</code>, or use a <code>@Lookup</code> method.</p></div></details>
+<details class="qa "><summary><span class="qt">Is a Spring singleton the same as the singleton pattern?</span></summary><div class="ans"><p>No. The pattern means one object per class in the whole program, protected by a private constructor. A Spring singleton is one object per bean and per container. There can be two beans of the same class, and in a test you can create as many as you like.</p></div></details>
+<details class="qa "><summary><span class="qt">Why not do the work in the constructor instead of <code>@PostConstruct</code>?</span></summary><div class="ans"><p>With constructor injection you often can. But dependencies that come by setter or field aren't there yet in the constructor. And constructors that do heavy work make tests difficult.</p></div></details>
+<details class="qa "><summary><span class="qt">How does a request-scoped bean get into a singleton controller?</span></summary><div class="ans"><p>As a proxy. The controller holds a stand-in forever. With each call the stand-in finds the real object that belongs to the current request.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is a <code>BeanPostProcessor</code>?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>A bean that may look at every other bean while it is created, before and after its init methods, and may exchange it. Much of Spring works like that: <code>@Autowired</code>, <code>@PostConstruct</code>, and the proxies for <code>@Transactional</code> and <code>@Async</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt"><code>CommandLineRunner</code>, <code>@PostConstruct</code> or <code>ApplicationReadyEvent</code>: which one for what?</span><span class="tag">Follow-up</span></summary><div class="ans"><p><code>@PostConstruct</code> for the bean itself, when only its dependencies are needed. The runner for a job at the start that may use everything, and whose failure should stop the app. The ready event for things that should begin when requests are already accepted, for example warming up a cache.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="life">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="choose.html"><small>Previous</small>Which bean?</a><a rel="next" href="auto.html"><small>Next</small>Auto-configuration</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

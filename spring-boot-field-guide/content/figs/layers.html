@@ -1,0 +1,3 @@
+<figure class="fig" role="img" aria-label="Three layers from top to bottom. The controller speaks HTTP, the service knows the rules, the repository knows the database. Calls only go down.">
+<div class="lay"><div><b>Controller</b><span>GET /price/tea, 200, JSON</span></div><i>↓ calls ↑ returns</i><div class="m"><b>Service</b><span>members pay 10 percent less. The transaction starts here.</span></div><i>↓ calls ↑ returns</i><div><b>Repository</b><span>select … from item where name = ?</span></div></div>
+<figcaption>Each layer knows only the one below it. Never the one above.</figcaption></figure>

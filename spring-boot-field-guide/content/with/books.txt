@@ -1,0 +1,32 @@
+@Entity class Author {
+  @Id @GeneratedValue Long id;
+  String name;
+  @OneToMany(mappedBy = "author") List<Book> books = new ArrayList<>();
+
+  Author() {}
+  Author(String name) { this.name = name; }
+  public Long getId() { return id; }
+  public String getName() { return name; }
+  public List<Book> getBooks() { return books; }
+}
+@Entity class Book {
+  @Id @GeneratedValue Long id;
+  String title;
+  int price;
+  boolean sold;
+  @ManyToOne(fetch = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, int price, Author author) { this.title = title; this.price = price; this.author = author; }
+  public Long getId() { return id; }
+  public String getTitle() { return title; }
+  public int getPrice() { return price; }
+  public Author getAuthor() { return author; }
+}
+interface Authors extends JpaRepository<Author, Long> {}
+interface Books extends JpaRepository<Book, Long> {}
+=== import.sql
+insert into author (id, name) values (1, 'Asha'), (2, 'Ben'), (3, 'Chen');
+insert into book (id, title, price, sold, author_id) values (1, 'Tea', 12, false, 1), (2, 'Rain', 20, false, 1), (3, 'Maps', 35, true, 2), (4, 'Stars', 8, false, 2), (5, 'Salt', 15, false, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;

@@ -1,0 +1,185 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hibernate persistence context and entity states · Spring Boot Field Guide</title>
+<meta name="description" content="The persistence context, dirty checking, the four entity states, flush, merge and persist.">
+<meta property="og:title" content="Hibernate persistence context and entity states · Spring Boot Field Guide">
+<meta property="og:description" content="The persistence context, dirty checking, the four entity states, flush, merge and persist.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/context">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/context">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Hibernate persistence context and entity states · Spring Boot Field Guide","description":"The persistence context, dirty checking, the four entity states, flush, merge and persist.","url":"https://yashgandhi.app/spring-boot-field-guide/context","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"The persistence context","item":"https://yashgandhi.app/spring-boot-field-guide/context"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="context">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" aria-current="page" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 12 of 23</p>
+<h1>The persistence context</h1>
+<p class="lede">A desk where Hibernate watches every paper.</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#the-desk">The desk</a> <a href="#changes-save-themselves">Changes save themselves</a> <a href="#four-states">Four states</a> <a href="#persist-and-merge">persist and merge</a> <a href="#when-does-sql-go-out">When does SQL go out?</a> <a href="#a-full-desk-is-slow">A full desk is slow</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Imagine a clerk with a desk. You ask for a file, the clerk gets it from the archive and puts it on the desk. If you ask again, it is still lying there. When you write something into it, the clerk sees it. In the evening all changed files go back to the archive. You never said &quot;save&quot;. This desk is the <strong>persistence context</strong>.</p></div><p>Whoever understands this chapter understands Hibernate. Most strange effects have their cause here.</p><h2 id="the-desk">The desk</h2><p>Normally the desk exists as long as a transaction. In the boxes we use a <code>TransactionTemplate</code>: everything in its curly braces is one transaction.</p><div class="box" data-run><div class="lbl"><span>Asked twice, read once</span></div><pre tabindex="0"><span class="f">=== with books</span>
+<span class="k">void</span> demo(Books books, TransactionTemplate tx) {
+  tx.executeWithoutResult(s -&gt; {
+    Book a = books.findById(1L).get();
+    Book b = books.findById(1L).get();
+    System.out.println(<span class="s">&quot;same object: &quot;</span> + (a == b));
+  });
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="ln">same object: true</span></div></div></div><p>One <code>select</code>, although we asked twice. And both variables point to the <strong>same</strong> object. For each row there is at most one object on the desk. People also call it the <strong>first-level cache</strong>.</p><h2 id="changes-save-themselves">Changes save themselves</h2><div class="box" data-run><div class="lbl"><span>No save, and still an update</span></div><pre tabindex="0"><span class="f">=== with books</span>
+<span class="d">@Service</span> <span class="k">class</span> PriceService {
+  <span class="k">private</span> <span class="k">final</span> Books books;
+  PriceService(Books books) { <span class="k">this</span>.books = books; }
+
+  <span class="d">@Transactional</span>
+  <span class="k">void</span> raise(Long id, <span class="k">int</span> by) {
+    Book book = books.findById(id).orElseThrow();
+    book.price = book.price + by;
+    System.out.println(<span class="s">&quot;method ends&quot;</span>);
+  }                                            <span class="c">// no books.save(book)!</span>
+}
+<span class="k">void</span> demo(PriceService prices) { prices.raise(1L, 5); }</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="ln">method ends</span><span class="sql"><i>SQL</i><b>update</b> book <b>set</b> author_id=?,price=?,sold=?,title=? <b>where</b> id=?</span></div></div></div><p>The <code>update</code> comes after &quot;method ends&quot;. When Hibernate reads a row, it keeps a copy of the values, a <strong>snapshot</strong>. At the end it compares. What is different is written. That is called <strong>dirty checking</strong>.</p><div class="note tip"><strong>Remember</strong><p><code>save()</code> on an object that lies on the desk does nothing. You need it only for new objects.</p></div><section class="demo" data-demo="desk"></section><h2 id="four-states">Four states</h2><section class="demo" data-demo="states"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">State</th><th scope="col">Meaning</th><th scope="col">How it gets there</th></tr></thead><tbody><tr><th scope="row"><strong>transient</strong> (new)</th><td data-l="Meaning">a normal object, Hibernate doesn't know it</td><td data-l="How it gets there"><code>new Book()</code></td></tr><tr><th scope="row"><strong>managed</strong></th><td data-l="Meaning">lies on the desk, changes are seen</td><td data-l="How it gets there"><code>persist</code>, <code>find</code>, a query</td></tr><tr><th scope="row"><strong>detached</strong></th><td data-l="Meaning">was on the desk, but the desk is gone</td><td data-l="How it gets there">end of the transaction, <code>detach</code>, <code>clear</code></td></tr><tr><th scope="row"><strong>removed</strong></th><td data-l="Meaning">will be deleted at the end</td><td data-l="How it gets there"><code>remove</code></td></tr></tbody></table></div><p>The one that causes trouble is <strong>detached</strong>:</p><div class="box" data-run><div class="lbl"><span>Outside of the transaction nobody watches</span></div><pre tabindex="0"><span class="f">=== with books</span>
+<span class="k">void</span> demo(Books books) {
+  Book book = books.findById(1L).get();         <span class="c">// the desk exists only inside of findById</span>
+  book.price = 99;
+  System.out.println(<span class="s">&quot;in the database: &quot;</span> + books.findById(1L).get().price);
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="ln">in the database: 12</span></div></div></div><p>The object looks the same. But there is no clerk any more who sees the change.</p><h2 id="persist-and-merge">persist and merge</h2><ul><li><code>persist(x)</code>: puts a <strong>new</strong> object on the desk. <code>x</code> itself is managed from now on.</li><li><code>merge(x)</code>: for a <strong>detached</strong> object. Hibernate loads the row, copies the values of <code>x</code> over, and returns <strong>another</strong> object. <code>x</code> itself stays detached.</li></ul><div class="box" data-run><div class="lbl"><span>merge gives back another object</span></div><pre tabindex="0"><span class="f">=== with books</span>
+<span class="k">void</span> demo(Books books, EntityManager em, TransactionTemplate tx) {
+  Book old = books.findById(1L).get();          <span class="c">// detached</span>
+  old.price = 50;
+  tx.executeWithoutResult(s -&gt; {
+    Book managed = em.merge(old);
+    System.out.println(<span class="s">&quot;same object: &quot;</span> + (managed == old));
+    old.price = 1;                              <span class="c">// nobody sees this</span>
+  });
+  System.out.println(books.findById(1L).get().price);
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="ln">same object: false</span><span class="sql"><i>SQL</i><b>update</b> book <b>set</b> author_id=?,price=?,sold=?,title=? <b>where</b> id=?</span><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="ln">50</span></div></div></div><p><code>books.save(x)</code> decides by itself: no id yet means <code>persist</code>, otherwise <code>merge</code>. So always go on with what <code>save</code> <strong>returns</strong>.</p><div class="note warn"><strong>Watch out</strong><p>A <code>merge</code> copies <strong>everything</strong>. If a client sent only the title and the rest is <code>null</code>, you overwrite the rest with <code>null</code>. Better load the entity and change only what is meant.</p></div><h2 id="when-does-sql-go-out">When does SQL go out?</h2><p>Hibernate collects and sends as late as possible. This sending is called <strong>flush</strong>. It happens:</p><ol><li>before the commit,</li><li>before a query, so that it sees your changes,</li><li>when you call <code>flush()</code>.</li></ol><div class="box" data-run><div class="lbl"><span>A query forces the changes out</span></div><pre tabindex="0"><span class="f">=== with books</span>
+<span class="k">void</span> demo(EntityManager em, TransactionTemplate tx) {
+  tx.executeWithoutResult(s -&gt; {
+    em.persist(<span class="k">new</span> Book(<span class="s">&quot;Fire&quot;</span>, 9, <span class="k">null</span>));
+    System.out.println(<span class="s">&quot;persisted, but no insert yet&quot;</span>);
+    Long n = em.createQuery(<span class="s">&quot;select count(b) from Book b&quot;</span>, Long.<span class="k">class</span>).getSingleResult();
+    System.out.println(<span class="s">&quot;books: &quot;</span> + n);
+  });
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> <b>next value for</b> book_seq</span><span class="ln">persisted, but no insert yet</span><span class="sql"><i>SQL</i><b>insert into</b> book (author_id,price,sold,title,id) <b>values</b> (?,?,?,?,?)</span><span class="sql"><i>SQL</i><b>select</b> <b>count</b>(b1_0.id) <b>from</b> book b1_0</span><span class="ln">books: 6</span></div></div></div><p>Flush isn't commit. After a flush the rows are in the database, but only your transaction sees them. A rollback takes them back.</p><h2 id="a-full-desk-is-slow">A full desk is slow</h2><p>If you load 100,000 rows in one transaction, all of them lie on the desk, each with its snapshot. Memory gets tight, and each flush compares all of them. For big jobs work in pieces: every 1,000 rows <code>flush()</code> and <code>clear()</code>.</p><p>For pure reading take <code>@Transactional(readOnly = true)</code>. Then Hibernate skips the comparison at the end.</p><div class="box" data-run><div class="lbl"><span>readOnly doesn't write</span></div><pre tabindex="0"><span class="f">=== with books</span>
+<span class="k">void</span> demo(Books books, TransactionTemplate tx) {
+  tx.setReadOnly(<span class="k">true</span>);
+  tx.executeWithoutResult(s -&gt; {
+    books.findById(1L).get().price = 1000;
+  });
+  System.out.println(books.findById(1L).get().price);
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="ln">12</span></div></div></div><div class="quiz" data-quiz="in-a-transactional-method-you-load-a-book-change-the-title-for-a-preview-only-and-return-the-text-what-happens"><p class="qz">In a <code>@Transactional</code> method you load a book, change the title for a preview only, and return the text. What happens?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. The object was managed. Hibernate doesn't know that you only wanted a preview. Work with a copy or a DTO.">The new title lands in the database</button><button type="button" data-ok="0" data-why="Dirty checking needs no &lt;code&gt;save&lt;/code&gt;.">Nothing, because <code>save</code> wasn't called</button><button type="button" data-ok="0" data-why="There is no such check.">An exception, because <code>save</code> is missing</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-k1"><p class="tq"><b>Try it</b> <code>rename</code> should work, but the change gets lost. Repair it <strong>without</strong> calling <code>save</code>.</p><noscript><pre><span class="f">=== with books</span>
+<span class="d">@Service</span> <span class="k">class</span> Library {
+  <span class="k">private</span> <span class="k">final</span> Books books;
+  Library(Books books) { <span class="k">this</span>.books = books; }
+
+  <span class="d">@Transactional</span>
+  <span class="k">void</span> rename(Long id, String title) {
+    Book book = books.findById(id).orElseThrow();
+    book.title = title;
+  }
+}
+</pre></noscript><script type="application/json">{"id":"t-k1","q":"`rename` should work, but the change gets lost. Repair it **without** calling `save`.","sol":"=== with books\n@Service class Library {\n  private final Books books;\n  Library(Books books) { this.books = books; }\n\n  @Transactional\n  void rename(Long id, String title) {\n    Book book = books.findById(id).orElseThrow();\n    book.title = title;\n  }\n}\n","hint":"The object must be managed when you change it. What keeps the desk open for the whole method?","test":["not \\.save\\( | It works without save."],"start":"=== with books\n@Service class Library {\n  private final Books books;\n  Library(Books books) { this.books = books; }\n\n  void rename(Long id, String title) {\n    Book book = books.findById(id).orElseThrow();\n    book.title = title;\n  }\n}","check":"void check(Library l, Books b) { l.rename(2L, \"Storm\"); System.out.println(b.findById(2L).get().title); }"}</script></div><div class="task" id="t-k2"><p class="tq"><b>Try it</b> A client sends only a new price. This code overwrites title and author with nothing. Repair it: change only the price. Everything in one transaction.</p><noscript><pre><span class="f">=== with books</span>
+<span class="k">record</span> PriceChange(Long id, <span class="k">int</span> price) {}
+<span class="d">@Service</span> <span class="k">class</span> Editor {
+  <span class="k">private</span> <span class="k">final</span> Books books;
+  Editor(Books books) { <span class="k">this</span>.books = books; }
+
+  <span class="d">@Transactional</span>
+  <span class="k">void</span> change(PriceChange in) {
+    Book book = books.findById(in.id()).orElseThrow();
+    book.price = in.price();
+  }
+}
+</pre></noscript><script type="application/json">{"id":"t-k2","q":"A client sends only a new price. This code overwrites title and author with nothing. Repair it: change only the price. Everything in one transaction.","sol":"=== with books\nrecord PriceChange(Long id, int price) {}\n@Service class Editor {\n  private final Books books;\n  Editor(Books books) { this.books = books; }\n\n  @Transactional\n  void change(PriceChange in) {\n    Book book = books.findById(in.id()).orElseThrow();\n    book.price = in.price();\n  }\n}\n","hint":"Load the book, set the price. No new Book, no save.","start":"=== with books\nrecord PriceChange(Long id, int price) {}\n@Service class Editor {\n  private final Books books;\n  Editor(Books books) { this.books = books; }\n\n  void change(PriceChange in) {\n    Book book = new Book();\n    book.id = in.id();\n    book.price = in.price();\n    books.save(book);\n  }\n}","check":"void check(Editor e, Books b) {\n  e.change(new PriceChange(3L, 1));\n  Book x = b.findById(3L).get();\n  System.out.println(x.title + \" \" + x.price);\n}"}</script></div><div class="note say"><strong>Say it in an interview</strong><p>&quot;The persistence context is Hibernate's workspace for one transaction. Each row is there at most once. At flush time Hibernate compares every managed entity with its snapshot and writes the differences. So managed entities need no save.&quot;</p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the persistence context?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The set of entities that Hibernate manages at the moment, normally for one transaction. It guarantees one object per row, works as first-level cache, and notices changes by dirty checking.</p></div></details>
+<details class="qa often"><summary><span class="qt">Which states can an entity have?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Transient (new, unknown to Hibernate), managed (in the persistence context, changes are tracked), detached (was managed, context is closed), and removed (marked for deletion).</p></div></details>
+<details class="qa often"><summary><span class="qt">What is dirty checking?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>At flush Hibernate compares the current values of each managed entity with the snapshot from loading. If something is different, it makes an update. That is why changes are saved without calling <code>save</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>persist</code>, <code>merge</code> and Spring Data's <code>save</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>persist</code> makes a new object managed. <code>merge</code> copies a detached object into a managed one and returns that. <code>save</code> calls <code>persist</code> if the entity is new, that means without an id, and otherwise <code>merge</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between flush and commit?</span></summary><div class="ans"><p>Flush sends the collected SQL to the database, inside the running transaction. Commit ends the transaction and makes everything final. After a flush a rollback is still possible.</p></div></details>
+<details class="qa "><summary><span class="qt">What does <code>getReferenceById</code> do?</span></summary><div class="ans"><p>It returns a stand-in (proxy) without asking the database. Good if you only need the reference, for example to set <code>book.author</code>. The row is only read when you use another field. If it doesn't exist, you get the exception at that moment.</p></div></details>
+<details class="qa "><summary><span class="qt">Why does <code>update</code> contain all columns, though only one has changed?</span></summary><div class="ans"><p>So Hibernate can prepare the statement once and use it again and again. With <code>@DynamicUpdate</code> it writes only the changed columns. That can pay off for very wide tables.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is the difference between first-level and second-level cache?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The first level is the persistence context: per transaction, always on. The second level is shared by the whole app, must be switched on, and needs a cache provider. It fits data that is read often and rarely changed.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you import a million rows with JPA?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>In pieces: switch on JDBC batches, persist, and every few hundred or thousand rows flush and clear. Ids from a sequence. Often it is wiser to use <code>JdbcTemplate</code> in batches or the import command of the database.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="context">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="entities.html"><small>Previous</small>Entities and repositories</a><a rel="next" href="relations.html"><small>Next</small>Relations</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

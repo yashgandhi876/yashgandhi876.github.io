@@ -1,0 +1,179 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Boot testing: MockMvc, slices, mocks · Spring Boot Field Guide</title>
+<meta name="description" content="Unit tests without Spring, slices such as @WebMvcTest and @DataJpaTest, mocks, and Testcontainers.">
+<meta property="og:title" content="Spring Boot testing: MockMvc, slices, mocks · Spring Boot Field Guide">
+<meta property="og:description" content="Unit tests without Spring, slices such as @WebMvcTest and @DataJpaTest, mocks, and Testcontainers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/testing">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/testing">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Spring Boot testing: MockMvc, slices, mocks · Spring Boot Field Guide","description":"Unit tests without Spring, slices such as @WebMvcTest and @DataJpaTest, mocks, and Testcontainers.","url":"https://yashgandhi.app/spring-boot-field-guide/testing","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"Testing","item":"https://yashgandhi.app/spring-boot-field-guide/testing"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="testing">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" aria-current="page" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 21 of 23</p>
+<h1>Testing</h1>
+<p class="lede">Small tests often, big tests a few.</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#the-pyramid">The pyramid</a> <a href="#unit-test-no-spring-at-all">Unit test: no Spring at all</a> <a href="#stand-ins-mock-stub-fake">Stand-ins: mock, stub, fake</a> <a href="#slices-a-layer-with-spring">Slices: a layer with Spring</a> <a href="#real-database-testcontainers">Real database: Testcontainers</a> <a href="#why-are-the-tests-so-slow">Why are the tests so slow?</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A pilot practises the emergency landing in a simulator and not with passengers. You can crash a hundred times, it costs nothing, and you learn. Tests are the simulator for your code. The more real the simulator, the more expensive. So you need several kinds.</p></div><h2 id="the-pyramid">The pyramid</h2><section class="demo" data-demo="pyramid"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">Kind</th><th scope="col">Starts</th><th scope="col">How fast</th><th scope="col">Finds</th></tr></thead><tbody><tr><th scope="row"><strong>Unit test</strong></th><td data-l="Starts">nothing, only your class</td><td data-l="How fast">thousandths of a second</td><td data-l="Finds">mistakes in rules</td></tr><tr><th scope="row"><strong>Slice test</strong></th><td data-l="Starts">one layer of Spring</td><td data-l="How fast">a second or two</td><td data-l="Finds">wrong addresses, wrong queries</td></tr><tr><th scope="row"><strong>Full test</strong></th><td data-l="Starts">the whole app, with a real database</td><td data-l="How fast">many seconds</td><td data-l="Finds">things that don't fit together</td></tr></tbody></table></div><p>Many small ones, a few big ones.</p><h2 id="unit-test-no-spring-at-all">Unit test: no Spring at all</h2><p>The most important insight: for most tests you need <strong>no</strong> Spring. With <a href="beans.html">constructor injection</a> your class is a normal class. You call <code>new</code> and put in something fake.</p><div class="box" data-run><div class="lbl"><span>A test by hand</span></div><pre tabindex="0"><span class="k">interface</span> Mailer { <span class="k">void</span> send(String to); }
+
+<span class="d">@Component</span> <span class="k">class</span> RealMailer <span class="k">implements</span> Mailer {
+  <span class="k">public</span> <span class="k">void</span> send(String to) { <span class="k">throw</span> <span class="k">new</span> IllegalStateException(<span class="s">&quot;no mail server here!&quot;</span>); }
+}
+<span class="d">@Service</span> <span class="k">class</span> SignUp {
+  <span class="k">private</span> <span class="k">final</span> Mailer mailer;
+  SignUp(Mailer mailer) { <span class="k">this</span>.mailer = mailer; }
+  <span class="k">boolean</span> <span class="k">join</span>(String mail) {
+    <span class="k">if</span> (!mail.contains(<span class="s">&quot;@&quot;</span>)) <span class="k">return</span> <span class="k">false</span>;
+    mailer.send(mail);
+    <span class="k">return</span> <span class="k">true</span>;
+  }
+}
+<span class="k">void</span> test() {
+  List&lt;String&gt; sent = <span class="k">new</span> ArrayList&lt;&gt;();
+  SignUp signUp = <span class="k">new</span> SignUp(to -&gt; sent.add(to));        <span class="c">// a fake mailer in half a line</span>
+
+  System.out.println(<span class="s">&quot;good mail: &quot;</span> + signUp.<span class="k">join</span>(<span class="s">&quot;a@x.com&quot;</span>));
+  System.out.println(<span class="s">&quot;bad mail:  &quot;</span> + signUp.<span class="k">join</span>(<span class="s">&quot;nope&quot;</span>));
+  System.out.println(<span class="s">&quot;sent:      &quot;</span> + sent);
+}</pre><div class="out"><div class="in">test()</div><div class="o"><span class="ln">good mail: true</span><span class="ln">bad mail:  false</span><span class="ln">sent:      [a@x.com]</span></div></div></div><p>No real mail went out, no server was needed, and it took no time. In a real project the same looks like this, with JUnit, AssertJ and Mockito:</p><div class="box"><div class="lbl"><span>The same with JUnit and Mockito</span></div><pre tabindex="0"><span class="d">@ExtendWith</span>(MockitoExtension.<span class="k">class</span>)
+<span class="k">class</span> SignUpTest {
+  <span class="d">@Mock</span> Mailer mailer;
+  <span class="d">@InjectMocks</span> SignUp signUp;
+
+  <span class="d">@Test</span>
+  <span class="k">void</span> sendsNoMailToAWrongAddress() {
+    assertThat(signUp.<span class="k">join</span>(<span class="s">&quot;nope&quot;</span>)).isFalse();
+    verify(mailer, never()).send(any());
+  }
+}</pre><div class="out"></div></div><p>A test has three parts: <strong>prepare, do, check</strong>. And its name says what should be true. If it goes red, you want to know what is broken without reading it.</p><h2 id="stand-ins-mock-stub-fake">Stand-ins: mock, stub, fake</h2><ul><li><strong>Stub</strong>: gives a fixed answer. &quot;The rate is 88.&quot;</li><li><strong>Mock</strong>: also remembers what was called. &quot;Was a mail sent?&quot;</li><li><strong>Fake</strong>: a small thing that really works, for example a store with a <code>Map</code>.</li></ul><p>Don't replace everything. If a test only checks that A calls B and B calls C, it breaks with every rebuild and finds no mistake.</p><h2 id="slices-a-layer-with-spring">Slices: a layer with Spring</h2><div class="box"><div class="lbl"><span>Three common slices</span></div><pre tabindex="0"><span class="d">@WebMvcTest</span>(BookController.<span class="k">class</span>)   <span class="c">// only web: addresses, JSON, validation, security</span>
+<span class="k">class</span> BookControllerTest {
+  <span class="d">@Autowired</span> MockMvcTester mvc;
+  <span class="d">@MockitoBean</span> Books books;         <span class="c">// the service is replaced</span>
+
+  <span class="d">@Test</span> <span class="k">void</span> unknownBookIs404() {
+    <span class="k">when</span>(books.find(9)).thenThrow(<span class="k">new</span> BookNotFound(9));
+    assertThat(mvc.get().uri(<span class="s">&quot;/books/9&quot;</span>)).hasStatus(404);
+  }
+}
+
+<span class="d">@DataJpaTest</span>                        <span class="c">// only database: entities, repositories, queries</span>
+<span class="d">@JsonTest</span>                           <span class="c">// only JSON</span></pre><div class="out"></div></div><p><code>@DataJpaTest</code> rolls back after each test, so that the tests don't disturb each other. That has a dark side: without a commit there may be no flush, and then a broken rule in the database isn't noticed. Call <code>flush()</code> in the test.</p><section class="demo" data-demo="slices"></section><h2 id="real-database-testcontainers">Real database: Testcontainers</h2><p>Many people test with H2, a small database in memory. It is fast, but it isn't PostgreSQL. What works there can break in production. <strong>Testcontainers</strong> starts a real PostgreSQL in Docker for the test and throws it away afterwards.</p><div class="box"><div class="lbl"><span>A real database for the test</span></div><pre tabindex="0"><span class="d">@SpringBootTest</span>
+<span class="d">@Testcontainers</span>
+<span class="k">class</span> OrderFlowTest {
+  <span class="d">@Container</span> <span class="d">@ServiceConnection</span>
+  <span class="k">static</span> PostgreSQLContainer db = <span class="k">new</span> PostgreSQLContainer(<span class="s">&quot;postgres:18&quot;</span>);
+}</pre><div class="out"></div></div><p><code>@ServiceConnection</code> tells Boot the address and password. You don't have to write any of it down.</p><h2 id="why-are-the-tests-so-slow">Why are the tests so slow?</h2><p>Spring keeps a started app and uses it again for the next test class, but only if the settings are <strong>exactly the same</strong>. Every different <code>@MockitoBean</code> and every other profile starts a new app. 40 different combinations are 40 starts. Take one common base class for full tests, and <code>@DirtiesContext</code> only in emergencies.</p><div class="quiz" data-quiz="a-discount-rule-with-six-cases-should-be-tested-which-kind-of-test"><p class="qz">A discount rule with six cases should be tested. Which kind of test?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. No Spring, no database. JUnit's &lt;code&gt;@ParameterizedTest&lt;/code&gt; runs one test with many values.">A unit test with six rows of values</button><button type="button" data-ok="0" data-why="It works, but costs seconds for something that takes a millisecond.">A @SpringBootTest per case</button><button type="button" data-ok="0" data-why="The rule has nothing to do with the web.">@WebMvcTest</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-j1"><p class="tq"><b>Try it</b> <code>Greeter</code> creates its clock itself, so nobody can test it. Give it the clock through the constructor, so that the check can put in a fixed hour.</p><noscript><pre><span class="k">interface</span> Hour { <span class="k">int</span> now(); }
+
+<span class="d">@Component</span> <span class="k">class</span> RealHour <span class="k">implements</span> Hour {
+  <span class="k">public</span> <span class="k">int</span> now() { <span class="k">return</span> LocalTime.now().getHour(); }
+}
+<span class="d">@Service</span> <span class="k">class</span> Greeter {
+  <span class="k">private</span> <span class="k">final</span> Hour hour;
+  Greeter(Hour hour) { <span class="k">this</span>.hour = hour; }
+  String greet() { <span class="k">return</span> hour.now() &lt; 12 ? <span class="s">&quot;Good morning&quot;</span> : <span class="s">&quot;Good day&quot;</span>; }
+}
+</pre></noscript><script type="application/json">{"id":"t-j1","q":"`Greeter` creates its clock itself, so nobody can test it. Give it the clock through the constructor, so that the check can put in a fixed hour.","sol":"interface Hour { int now(); }\n\n@Component class RealHour implements Hour {\n  public int now() { return LocalTime.now().getHour(); }\n}\n@Service class Greeter {\n  private final Hour hour;\n  Greeter(Hour hour) { this.hour = hour; }\n  String greet() { return hour.now() \u003c 12 ? \"Good morning\" : \"Good day\"; }\n}\n","hint":"interface Hour has the method now(). Greeter(Hour hour) { this.hour = hour; }","start":"interface Hour { int now(); }\n\n@Component class RealHour implements Hour {\n  public int now() { return LocalTime.now().getHour(); }\n}\n@Service class Greeter {\n  private final Hour hour = new RealHour();\n  String greet() { return hour.now() \u003c 12 ? \"Good morning\" : \"Good day\"; }\n}","check":"void check() {\n  System.out.println(new Greeter(() -> 8).greet());\n  System.out.println(new Greeter(() -> 15).greet());\n}"}</script></div><div class="task" id="t-j2"><p class="tq"><b>Try it</b> Write the fake store <code>FakeStock</code>, which works with a <code>Map</code> and implements <code>Stock</code>. <code>put</code> stores, <code>count</code> returns the number, or 0 if the thing is unknown.</p><noscript><pre><span class="k">interface</span> Stock {
+  <span class="k">void</span> put(String item, <span class="k">int</span> n);
+  <span class="k">int</span> count(String item);
+}
+<span class="k">class</span> FakeStock <span class="k">implements</span> Stock {
+  <span class="k">private</span> <span class="k">final</span> Map&lt;String, Integer&gt; rows = <span class="k">new</span> HashMap&lt;&gt;();
+  <span class="k">public</span> <span class="k">void</span> put(String item, <span class="k">int</span> n) { rows.put(item, n); }
+  <span class="k">public</span> <span class="k">int</span> count(String item) { <span class="k">return</span> rows.getOrDefault(item, 0); }
+}
+</pre></noscript><script type="application/json">{"id":"t-j2","q":"Write the fake store `FakeStock`, which works with a `Map` and implements `Stock`. `put` stores, `count` returns the number, or 0 if the thing is unknown.","sol":"interface Stock {\n  void put(String item, int n);\n  int count(String item);\n}\nclass FakeStock implements Stock {\n  private final Map\u003cString, Integer> rows = new HashMap\u003c>();\n  public void put(String item, int n) { rows.put(item, n); }\n  public int count(String item) { return rows.getOrDefault(item, 0); }\n}\n","hint":"rows.getOrDefault(item, 0)","start":"interface Stock {\n  void put(String item, int n);\n  int count(String item);\n}\nclass FakeStock implements Stock {\n  public void put(String item, int n) { }\n  public int count(String item) { return 0; }\n}","check":"void check() {\n  Stock s = new FakeStock();\n  s.put(\"tea\", 3);\n  s.put(\"tea\", 5);\n  System.out.println(s.count(\"tea\") + \" \" + s.count(\"salt\"));\n}"}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between a unit test and an integration test?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A unit test checks one class without Spring and with stand-ins for everything around it. An integration test checks whether several parts work together, with a Spring context and often a real database. The first are fast and many, the second slow and few.</p></div></details>
+<details class="qa often"><summary><span class="qt">What do <code>@SpringBootTest</code>, <code>@WebMvcTest</code> and <code>@DataJpaTest</code> do?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>@SpringBootTest</code> starts the whole app. <code>@WebMvcTest</code> only the web layer, services must be replaced. <code>@DataJpaTest</code> only the JPA part, each test in a transaction that is rolled back.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>@Mock</code> and <code>@MockitoBean</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>@Mock</code> comes from Mockito and makes a stand-in without Spring. <code>@MockitoBean</code> puts the stand-in into the Spring context and replaces the real bean there. It took over from Boot's <code>@MockBean</code>, which was removed in Boot 4.</p></div></details>
+<details class="qa "><summary><span class="qt">Mock or stub?</span></summary><div class="ans"><p>A stub gives prepared answers, and you check the result. With a mock you check whether and how it was called. I prefer checking results. Calls only where the call <strong>is</strong> the result, for example sending a mail.</p></div></details>
+<details class="qa "><summary><span class="qt">Why Testcontainers instead of H2?</span></summary><div class="ans"><p>Because the test then runs against the same database as production, with the same SQL dialect, the same locks and the same migrations. H2 has other rules and hides mistakes.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you test a method with <code>@Transactional</code>?</span></summary><div class="ans"><p>Its rules in a unit test. That it really rolls back, in a test with a real database, and <strong>without</strong> <code>@Transactional</code> on the test itself. Otherwise the outer transaction of the test hides the behaviour.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you speed up a slow test suite?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>More unit tests instead of <code>@SpringBootTest</code>, few different contexts so that the cache works, one shared container for all test classes, run in parallel. First measure which contexts are started.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you test code with time or chance?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Hand in a <code>Clock</code> or a source of random numbers through the constructor, and use a fixed one in the test. For things in the background, wait with Awaitility until the condition is true, not with <code>Thread.sleep</code>.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="testing">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="events.html"><small>Previous</small>Events and background work</a><a rel="next" href="prod.html"><small>Next</small>In production</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

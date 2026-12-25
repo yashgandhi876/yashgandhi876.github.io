@@ -1,0 +1,172 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hibernate performance, caching, connection pool · Spring Boot Field Guide</title>
+<meta name="description" content="Connection pools, batches, @Cacheable, the first and second level cache, and how to find slow parts.">
+<meta property="og:title" content="Hibernate performance, caching, connection pool · Spring Boot Field Guide">
+<meta property="og:description" content="Connection pools, batches, @Cacheable, the first and second level cache, and how to find slow parts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/speed">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/speed">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Hibernate performance, caching, connection pool · Spring Boot Field Guide","description":"Connection pools, batches, @Cacheable, the first and second level cache, and how to find slow parts.","url":"https://yashgandhi.app/spring-boot-field-guide/speed","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"Fast enough","item":"https://yashgandhi.app/spring-boot-field-guide/speed"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="speed">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" aria-current="page" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 18 of 23</p>
+<h1>Fast enough</h1>
+<p class="lede">Measure first, then make it faster.</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#first-measure-then-change">First measure, then change</a> <a href="#inserts-in-packs">Inserts in packs</a> <a href="#the-connection-pool">The connection pool</a> <a href="#cache-remember-the-answer">Cache: remember the answer</a> <a href="#hibernate-s-second-level-cache">Hibernate's second-level cache</a> <a href="#doing-things-at-the-same-time">Doing things at the same time</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A cook doesn't walk to the cellar for every single onion. They bring the whole net. And what is needed all the time lies next to the stove. That is all there is to a fast app: fewer trips, less luggage, and the frequent things close by.</p></div><h2 id="first-measure-then-change">First measure, then change</h2><p>Most slow Spring apps are slow because of the database. And there it is nearly always one of these:</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Problem</th><th scope="col">Sign</th><th scope="col">Cure</th></tr></thead><tbody><tr><th scope="row">N+1</th><td data-l="Sign">many short equal queries</td><td data-l="Cure"><code>join fetch</code>, projection, see <a href="loading.html">loading</a></td></tr><tr><th scope="row">missing index</th><td data-l="Sign">one slow query, and slower with each month</td><td data-l="Cure">an index on the columns in <code>where</code> and <code>join</code></td></tr><tr><th scope="row">too much data</th><td data-l="Sign">huge lists, a lot of memory</td><td data-l="Cure">pages, projections</td></tr><tr><th scope="row">pool is empty</th><td data-l="Sign">everything waits, although the database is bored</td><td data-l="Cure">shorter transactions</td></tr><tr><th scope="row">the same question again and again</th><td data-l="Sign">equal queries, equal answers</td><td data-l="Cure">a cache</td></tr></tbody></table></div><p>Turn on the SQL log, look at one request, and count. That takes five minutes and finds more than a day of guessing.</p><h2 id="inserts-in-packs">Inserts in packs</h2><p>1,000 <code>insert</code>s are 1,000 trips. With JDBC batches 50 of them travel together.</p><div class="box"><div class="lbl"><span>Batches</span></div><pre tabindex="0"><span class="k">spring:</span>
+<span class="k">  jpa:</span>
+<span class="k">    properties:</span>
+<span class="k">      hibernate:</span>
+<span class="k">        jdbc.batch_size:</span> 50       <span class="c"> # 50 statements per trip</span>
+<span class="k">        order_inserts:</span> <span class="k">true</span>       <span class="c"> # equal ones next to each other</span></pre><div class="out"></div></div><section class="demo" data-demo="batch"></section><p>Works only if the ids come from a <strong>sequence</strong>. With <code>IDENTITY</code> Hibernate must send each insert at once, to learn the id. And for sequences it gets 50 ids in advance, so it doesn't have to ask each time:</p><div class="box" data-run><div class="lbl"><span>Three inserts, two questions for ids</span></div><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Line {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+}
+<span class="k">void</span> demo(EntityManager em, TransactionTemplate tx) {
+  tx.executeWithoutResult(s -&gt; {
+    <span class="k">for</span> (<span class="k">int</span> i = 1; i &lt;= 3; i++) em.persist(<span class="k">new</span> Line());
+    System.out.println(<span class="s">&quot;now the inserts:&quot;</span>);
+  });
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> <b>next value for</b> line_seq</span><span class="sql"><i>SQL</i><b>select</b> <b>next value for</b> line_seq</span><span class="ln">now the inserts:</span><span class="sql"><i>SQL</i><b>insert into</b> line (id) <b>values</b> (?)</span><span class="sql"><i>SQL</i><b>insert into</b> line (id) <b>values</b> (?)</span><span class="sql"><i>SQL</i><b>insert into</b> line (id) <b>values</b> (?)</span></div></div></div><p>At the first persist Hibernate gets a number, at the second it fills its supply up to 50. After that it is quiet for a long time.</p><h2 id="the-connection-pool">The connection pool</h2><p>Opening a connection to the database is expensive. So an app keeps some of them open and lends them out. This is the <strong>pool</strong>, in Boot it is <strong>HikariCP</strong>. By default it has <strong>10</strong> connections.</p><section class="demo" data-demo="pool"></section><p>Ten? With 200 threads? Yes. If a query takes 5 milliseconds, one connection can do 200 per second, ten can do 2,000. A bigger pool often makes it slower, because the database has only a few cores.</p><p>The pool runs dry when connections are held too long: slow queries, or somebody calls a web service in the middle of a transaction. Then you read <code>Connection is not available, request timed out after 30000ms</code>. The answer isn't &quot;make it bigger&quot;, but &quot;who holds it for so long?&quot;.</p><h2 id="cache-remember-the-answer">Cache: remember the answer</h2><div class="box" data-run><div class="lbl"><span>The second time is free</span></div><pre tabindex="0"><span class="d">@Configuration</span> <span class="d">@EnableCaching</span> <span class="k">class</span> CacheConfig {}
+
+<span class="d">@Service</span> <span class="k">class</span> Rates {
+  <span class="d">@Cacheable</span>(<span class="s">&quot;rates&quot;</span>)
+  <span class="k">int</span> rate(String currency) {
+    System.out.println(<span class="s">&quot;  asking the bank for &quot;</span> + currency);
+    <span class="k">return</span> 88;
+  }
+  <span class="d">@CacheEvict</span>(value = <span class="s">&quot;rates&quot;</span>, key = <span class="s">&quot;#currency&quot;</span>)
+  <span class="k">void</span> changed(String currency) { System.out.println(<span class="s">&quot;  throwing away &quot;</span> + currency); }
+}
+<span class="k">void</span> demo(Rates rates) {
+  System.out.println(rates.rate(<span class="s">&quot;USD&quot;</span>));
+  System.out.println(rates.rate(<span class="s">&quot;USD&quot;</span>));
+  rates.changed(<span class="s">&quot;USD&quot;</span>);
+  System.out.println(rates.rate(<span class="s">&quot;USD&quot;</span>));
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">  asking the bank for USD</span><span class="ln">88</span><span class="ln">88</span><span class="ln">  throwing away USD</span><span class="ln">  asking the bank for USD</span><span class="ln">88</span></div></div></div><p>At the second call the method didn't run at all. The <a href="aop.html">proxy</a> had the answer already.</p><ul><li><code>@Cacheable</code>: if it is there, take it. Otherwise run the method and remember.</li><li><code>@CacheEvict</code>: throw it away.</li><li><code>@CachePut</code>: always run, and store the result.</li></ul><p>There are two hard questions about caches. <strong>When</strong> is an entry too old? And <strong>who</strong> throws it away when the data changes? Always give entries a maximum age, so that a mistake heals by itself.</p><p>The simple cache in memory exists once per running app. With three instances you have three, and they can say different things. A shared one is Redis, see the <a href="../redis-field-guide/">Redis guide</a>.</p><div class="note warn"><strong>Watch out</strong><p>Don't put entities into a cache. They are detached, drag lazy relations along, and are shared by many threads. Cache DTOs.</p></div><h2 id="hibernate-s-second-level-cache">Hibernate's second-level cache</h2><p>The desk (first level) belongs to one transaction. The <strong>second-level cache</strong> belongs to the whole app: <code>findById</code> looks there first. It fits data such as countries and categories, which is read often and hardly changes. You need <code>@Cache</code> on the entity and a cache provider. Many teams leave it out and cache on the service level, because there you see what happens.</p><h2 id="doing-things-at-the-same-time">Doing things at the same time</h2><p>If an answer needs three things from three slow systems, don't wait one after the other:</p><div class="box" data-run><div class="lbl"><span>Three at once</span></div><pre tabindex="0"><span class="d">@Configuration</span> <span class="d">@EnableAsync</span> <span class="k">class</span> AsyncConfig {}
+
+<span class="d">@Service</span> <span class="k">class</span> Slow {
+  <span class="d">@Async</span> CompletableFuture&lt;Integer&gt; price() { <span class="k">return</span> CompletableFuture.completedFuture(10); }
+  <span class="d">@Async</span> CompletableFuture&lt;Integer&gt; tax()   { <span class="k">return</span> CompletableFuture.completedFuture(2); }
+}
+<span class="k">void</span> demo(Slow slow) <span class="k">throws</span> Exception {
+  CompletableFuture&lt;Integer&gt; price = slow.price();       <span class="c">// both are running now</span>
+  CompletableFuture&lt;Integer&gt; tax = slow.tax();
+  System.out.println(price.get() + tax.get());
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">12</span></div></div></div><div class="quiz" data-quiz="a-page-is-slow-the-log-shows-one-query-with-3-seconds-select-from-orders-where-customer-id-on-40-million-rows-what-do-you-do-first"><p class="qz">A page is slow. The log shows one query with 3 seconds: <code>select … from orders where customer_id = ?</code> on 40 million rows. What do you do first?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. Without it the database reads the whole table each time. With it, a few pages.">An index on <code>customer_id</code></button><button type="button" data-ok="0" data-why="It hides the problem. The first call for each customer stays slow.">A cache</button><button type="button" data-ok="0" data-why="Then more slow queries run at once, and it gets worse.">A bigger connection pool</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-s1"><p class="tq"><b>Try it</b> <code>load</code> is expensive and is called all the time with the same id. Let the result be remembered, and thrown away when <code>rename</code> is called for this id.</p><noscript><pre><span class="d">@Configuration</span> <span class="d">@EnableCaching</span> <span class="k">class</span> CacheConfig {}
+<span class="d">@Service</span> <span class="k">class</span> Names {
+  <span class="k">private</span> <span class="k">final</span> Map&lt;Integer, String&gt; rows = <span class="k">new</span> HashMap&lt;&gt;(Map.of(1, <span class="s">&quot;Asha&quot;</span>));
+
+  <span class="d">@Cacheable</span>(<span class="s">&quot;names&quot;</span>)
+  String load(<span class="k">int</span> id) {
+    System.out.println(<span class="s">&quot;loading &quot;</span> + id);
+    <span class="k">return</span> rows.get(id);
+  }
+  <span class="d">@CacheEvict</span>(value = <span class="s">&quot;names&quot;</span>, key = <span class="s">&quot;#id&quot;</span>)
+  <span class="k">void</span> rename(<span class="k">int</span> id, String name) { rows.put(id, name); }
+}
+</pre></noscript><script type="application/json">{"id":"t-s1","q":"`load` is expensive and is called all the time with the same id. Let the result be remembered, and thrown away when `rename` is called for this id.","sol":"@Configuration @EnableCaching class CacheConfig {}\n@Service class Names {\n  private final Map\u003cInteger, String> rows = new HashMap\u003c>(Map.of(1, \"Asha\"));\n\n  @Cacheable(\"names\")\n  String load(int id) {\n    System.out.println(\"loading \" + id);\n    return rows.get(id);\n  }\n  @CacheEvict(value = \"names\", key = \"#id\")\n  void rename(int id, String name) { rows.put(id, name); }\n}\n","hint":"@Cacheable(\"names\") and @CacheEvict(value = \"names\", key = \"#id\"). And @EnableCaching on a configuration class.","start":"@Service class Names {\n  private final Map\u003cInteger, String> rows = new HashMap\u003c>(Map.of(1, \"Asha\"));\n\n  String load(int id) {\n    System.out.println(\"loading \" + id);\n    return rows.get(id);\n  }\n  void rename(int id, String name) { rows.put(id, name); }\n}","check":"void check(Names n) {\n  n.load(1); System.out.println(n.load(1));\n  n.rename(1, \"Ben\");\n  System.out.println(n.load(1));\n}"}</script></div><div class="task" id="t-s2"><p class="tq"><b>Try it</b> <code>report</code> loads all books with all columns, only to add up the prices. Let the database do it: <strong>one</strong> query that returns one number.</p><noscript><pre><span class="f">=== with books</span>
+<span class="k">interface</span> Shop <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {
+  <span class="d">@Query</span>(<span class="s">&quot;select sum(b.price) from Book b&quot;</span>) <span class="k">long</span> total();
+}
+<span class="d">@Service</span> <span class="k">class</span> Report {
+  <span class="k">private</span> <span class="k">final</span> Shop shop;
+  Report(Shop shop) { <span class="k">this</span>.shop = shop; }
+  <span class="k">long</span> report() { <span class="k">return</span> shop.total(); }
+}
+</pre></noscript><script type="application/json">{"id":"t-s2","q":"`report` loads all books with all columns, only to add up the prices. Let the database do it: **one** query that returns one number.","sol":"=== with books\ninterface Shop extends JpaRepository\u003cBook, Long> {\n  @Query(\"select sum(b.price) from Book b\") long total();\n}\n@Service class Report {\n  private final Shop shop;\n  Report(Shop shop) { this.shop = shop; }\n  long report() { return shop.total(); }\n}\n","hint":"@Query(\"select sum(b.price) from Book b\") long total();","start":"=== with books\ninterface Shop extends JpaRepository\u003cBook, Long> {}\n@Service class Report {\n  private final Shop shop;\n  Report(Shop shop) { this.shop = shop; }\n  long report() {\n    long sum = 0;\n    for (Book b : shop.findAll()) sum += b.price;\n    return sum;\n  }\n}","check":"void check(Report r) { System.out.println(r.report()); }"}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">An endpoint is slow. How do you go about it?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Measure first: traces or logs show where the time goes. Count the SQL statements, look at the slowest with <code>explain</code>. Usual findings are N+1, a missing index, too many rows, or waiting for a connection. Change one thing, and measure again.</p></div></details>
+<details class="qa often"><summary><span class="qt">How does caching with <code>@Cacheable</code> work?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A proxy makes a key out of the arguments and looks into the cache. On a hit the method isn't called. Otherwise the result is stored. Calls from the same class bypass the proxy, and so the cache.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between first-level and second-level cache?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The first level is the persistence context, one per transaction, always there. The second level is shared by all sessions, optional, and needs a provider. In addition there is the query cache, which only remembers ids and rarely pays off.</p></div></details>
+<details class="qa "><summary><span class="qt">How big should a connection pool be?</span></summary><div class="ans"><p>Smaller than most think. A known starting point from PostgreSQL is cores times two plus the number of disks. Then measure. And count all instances together: 20 apps with 10 each are 200 connections.</p></div></details>
+<details class="qa "><summary><span class="qt">What happens when the pool is exhausted?</span></summary><div class="ans"><p>Threads wait, by default up to 30 seconds, then there is an exception. Reasons are long transactions, calls to other systems inside of them, open session in view, or connections that were never given back. Hikari's leak detection helps to find them.</p></div></details>
+<details class="qa "><summary><span class="qt">Why do batch inserts not work with IDENTITY?</span></summary><div class="ans"><p>The id is made by the insert itself. Hibernate needs it at once for the persistence context, so it can't collect inserts.</p></div></details>
+<details class="qa next"><summary><span class="qt">Many requests miss the same expired cache entry at once. What happens?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>All of them go to the database together, a cache stampede. <code>@Cacheable(sync = true)</code> lets one thread per app load, and the others wait. Also useful: spread out the expiry times, or refresh before they end.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you make a Spring Boot app start faster?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Leave out starters you don't need, the AOT cache of the JVM (Java 24 and newer), Spring AOT, or a native image with GraalVM. Native starts in a fraction of a second, but building takes long, and reflection must be announced. Mostly worth it for functions that start often.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="speed">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="locks.html"><small>Previous</small>Two at the same time</a><a rel="next" href="security.html"><small>Next</small>Security</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Data JPA queries, projections, paging · Spring Boot Field Guide</title>
+<meta name="description" content="Method names as queries, JPQL, projections, Page and Slice, bulk updates and native queries.">
+<meta property="og:title" content="Spring Data JPA queries, projections, paging · Spring Boot Field Guide">
+<meta property="og:description" content="Method names as queries, JPQL, projections, Page and Slice, bulk updates and native queries.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/queries">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/queries">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Spring Data JPA queries, projections, paging · Spring Boot Field Guide","description":"Method names as queries, JPQL, projections, Page and Slice, bulk updates and native queries.","url":"https://yashgandhi.app/spring-boot-field-guide/queries","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"Asking questions","item":"https://yashgandhi.app/spring-boot-field-guide/queries"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="queries">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" aria-current="page" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 15 of 23</p>
+<h1>Asking questions</h1>
+<p class="lede">Say what you want. In a name or in a sentence.</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#1-the-name-of-the-method-is-the-question">1. The name of the method is the question</a> <a href="#2-jpql-sql-for-objects">2. JPQL: SQL for objects</a> <a href="#3-only-what-you-need-projections">3. Only what you need: projections</a> <a href="#4-real-sql">4. Real SQL</a> <a href="#pages">Pages</a> <a href="#many-rows-with-one-command">Many rows with one command</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>In a library you can say to the librarian: &quot;Everything by Chen under 20 rupees, sorted by title, only the first page.&quot; You don't say on which shelf it stands. In this chapter you learn four ways to ask such a question, from very short to very exact.</p></div><h2 id="1-the-name-of-the-method-is-the-question">1. The name of the method is the question</h2><div class="box" data-run><div class="lbl"><span>Spring Data reads the name</span></div><pre tabindex="0"><span class="f">=== with books</span>
+<span class="k">interface</span> Shop <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {
+  List&lt;Book&gt; findByTitle(String title);
+  List&lt;Book&gt; findByPriceLessThanOrderByPrice(<span class="k">int</span> price);
+  List&lt;Book&gt; findByAuthorNameAndSoldFalse(String name);
+  <span class="k">boolean</span> existsByTitle(String title);
+  <span class="k">long</span> countBySoldTrue();
+}
+<span class="k">void</span> demo(Shop shop) {
+  <span class="k">for</span> (Book b : shop.findByPriceLessThanOrderByPrice(16)) System.out.println(b.title + <span class="s">&quot; &quot;</span> + b.price);
+  System.out.println(shop.findByAuthorNameAndSoldFalse(<span class="s">&quot;Ben&quot;</span>).size());
+  System.out.println(shop.existsByTitle(<span class="s">&quot;Tea&quot;</span>) + <span class="s">&quot; &quot;</span> + shop.countBySoldTrue());
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.price&lt;? <b>order by</b> b1_0.price</span><span class="ln">Stars 8</span><span class="ln">Tea 12</span><span class="ln">Salt 15</span><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>left join</b> author a1_0 <b>on</b> a1_0.id=b1_0.author_id <b>where</b> a1_0.name=? <b>and</b> b1_0.sold=false</span><span class="ln">1</span><span class="sql"><i>SQL</i><b>select</b> b1_0.id <b>from</b> book b1_0 <b>where</b> b1_0.title=? <b>fetch first</b> ? <b>rows only</b></span><span class="sql"><i>SQL</i><b>select</b> <b>count</b>(b1_0.id) <b>from</b> book b1_0 <b>where</b> b1_0.sold=true</span><span class="ln">true 1</span></div></div></div><p>At the start Spring takes the name apart: <code>find</code> … <code>By</code> … <code>Price</code> <code>LessThan</code> … <code>OrderBy</code> <code>Price</code>. <code>AuthorName</code> goes over the relation: from the book to the author to the name. That becomes a join.</p><section class="demo" data-demo="names"></section><p>If you mistype a field, the app doesn't even start. That is good: better now than at night.</p><div class="box" data-run><div class="lbl"><span>A typo is found at the start</span></div><pre tabindex="0"><span class="f">=== with books</span>
+<span class="k">interface</span> Shop <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {
+  List&lt;Book&gt; findByTitel(String title);
+}</pre><div class="out"><div class="in">the app starts</div><div class="o"><span class="bad">The app didn’t start: PropertyReferenceException: No property 'titel' found for type 'Book'; Did you mean 'title'</span></div></div></div><p>More than two conditions make a name like <code>findByAuthorNameAndSoldFalseAndPriceLessThanOrderByTitle</code>. Nobody wants to read that. Then comes way 2.</p><h2 id="2-jpql-sql-for-objects">2. JPQL: SQL for objects</h2><p>JPQL looks like SQL. But it speaks of <strong>classes and fields</strong>, not of tables and columns.</p><div class="box" data-run><div class="lbl"><span>A query of your own</span></div><pre tabindex="0"><span class="f">=== with books</span>
+<span class="k">interface</span> Shop <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {
+  <span class="d">@Query</span>(<span class="s">&quot;select b from Book b where b.price between :low and :high and b.sold = false order by b.title&quot;</span>)
+  List&lt;Book&gt; onSale(<span class="k">int</span> low, <span class="k">int</span> high);
+
+  <span class="d">@Query</span>(<span class="s">&quot;select a.name, count(b) from Author a left join a.books b group by a.name order by a.name&quot;</span>)
+  List&lt;Object[]&gt; perAuthor();
+}
+<span class="k">void</span> demo(Shop shop) {
+  shop.onSale(10, 20).forEach(b -&gt; System.out.println(b.title));
+  shop.perAuthor().forEach(row -&gt; System.out.println(row[0] + <span class="s">&quot;: &quot;</span> + row[1]));
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.price <b>between</b> ? <b>and</b> ? <b>and</b> b1_0.sold=false <b>order by</b> b1_0.title</span><span class="ln">Rain</span><span class="ln">Salt</span><span class="ln">Tea</span><span class="sql"><i>SQL</i><b>select</b> a1_0.name,<b>count</b>(b1_0.id) <b>from</b> author a1_0 <b>left join</b> book b1_0 <b>on</b> a1_0.id=b1_0.author_id <b>group by</b> a1_0.name <b>order by</b> a1_0.name</span><span class="ln">Asha: 2</span><span class="ln">Ben: 2</span><span class="ln">Chen: 1</span></div></div></div><div class="note warn"><strong>Watch out</strong><p>Never glue a query together with <code>+</code>: <code>&quot;… where title = '&quot; + input + &quot;'&quot;</code>. With a tricky input somebody can then read your whole database. That is <strong>SQL injection</strong>. With parameters such as <code>:low</code> it can't happen, because the value travels separately.</p></div><h2 id="3-only-what-you-need-projections">3. Only what you need: projections</h2><p>A list shows title and author. Why load everything? A <strong>projection</strong> gets only these columns.</p><div class="box" data-run><div class="lbl"><span>A record as the result</span></div><pre tabindex="0"><span class="f">=== with books</span>
+<span class="k">record</span> BookRow(String title, String author) {}
+
+<span class="k">interface</span> Shop <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {
+  <span class="d">@Query</span>(<span class="s">&quot;select new app.BookRow(b.title, a.name) from Book b join b.author a where b.sold = false&quot;</span>)
+  List&lt;BookRow&gt; rows();
+}
+<span class="k">void</span> demo(Shop shop) { shop.rows().forEach(System.out::println); }</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> b1_0.title,a1_0.name <b>from</b> book b1_0 <b>join</b> author a1_0 <b>on</b> a1_0.id=b1_0.author_id <b>where</b> b1_0.sold=false</span><span class="ln">BookRow[title=Tea, author=Asha]</span><span class="ln">BookRow[title=Rain, author=Asha]</span><span class="ln">BookRow[title=Stars, author=Ben]</span><span class="ln">BookRow[title=Salt, author=Chen]</span></div></div></div><p>Compare the <code>select</code> with the ones before: only two columns. Nothing lands on the <a href="context.html">desk</a>, no snapshots, no N+1. For lists and reports that is the best way.</p><div class="note tip"><strong>Remember</strong><p>Entities are for changing. Projections are for showing.</p></div><h2 id="4-real-sql">4. Real SQL</h2><p><code>@Query(value = &quot;…&quot;, nativeQuery = true)</code> sends your SQL as it is. You need it for things that only your database can do: window functions, JSON columns, full-text search. Next to JPA you can also use <code>JdbcClient</code>, if you want nothing but SQL.</p><h2 id="pages">Pages</h2><p>Never return &quot;all&quot;. Today there are 50 rows, in a year 5 million.</p><div class="box" data-run><div class="lbl"><span>One page and the total</span></div><pre tabindex="0"><span class="f">=== with books</span>
+<span class="k">void</span> demo(Books books) {
+  Page&lt;Book&gt; page = books.findAll(PageRequest.of(0, 2, Sort.by(<span class="s">&quot;price&quot;</span>)));
+  page.forEach(b -&gt; System.out.println(b.title + <span class="s">&quot; &quot;</span> + b.price));
+  System.out.println(page.getTotalElements() + <span class="s">&quot; books, &quot;</span> + page.getTotalPages() + <span class="s">&quot; pages&quot;</span>);
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>order by</b> b1_0.price <b>offset</b> ? <b>rows</b> <b>fetch first</b> ? <b>rows only</b></span><span class="sql"><i>SQL</i><b>select</b> <b>count</b>(b1_0.id) <b>from</b> book b1_0</span><span class="ln">Stars 8</span><span class="ln">Tea 12</span><span class="ln">5 books, 3 pages</span></div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Type</th><th scope="col">Extra query</th><th scope="col">For</th></tr></thead><tbody><tr><th scope="row"><code>Page</code></th><td data-l="Extra query">a <code>count</code> for the total</td><td data-l="For">&quot;page 3 of 12&quot;</td></tr><tr><th scope="row"><code>Slice</code></th><td data-l="Extra query">none, it reads one row more</td><td data-l="For">a &quot;load more&quot; button</td></tr><tr><th scope="row"><code>List</code></th><td data-l="Extra query">none</td><td data-l="For">you know that it is small</td></tr></tbody></table></div><p>Counting can be slower than the page itself. If nobody needs the total, take <code>Slice</code>.</p><p>And page 10,000 is slow with <code>offset</code>: the database must read and throw away everything before. For endless lists remember the last value: &quot;the next 20 after id 5120&quot;. That is <strong>keyset paging</strong>.</p><h2 id="many-rows-with-one-command">Many rows with one command</h2><div class="box" data-run><div class="lbl"><span>An update without loading</span></div><pre tabindex="0"><span class="f">=== with books</span>
+<span class="k">interface</span> Shop <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {
+  <span class="d">@Modifying</span>(clearAutomatically = <span class="k">true</span>)
+  <span class="d">@Transactional</span>
+  <span class="d">@Query</span>(<span class="s">&quot;update Book b set b.price = b.price + 1 where b.sold = false&quot;</span>)
+  <span class="k">int</span> raiseAll();
+}
+<span class="k">void</span> demo(Shop shop, TransactionTemplate tx) {
+  tx.executeWithoutResult(s -&gt; {
+    shop.findById(1L);
+    System.out.println(shop.raiseAll() + <span class="s">&quot; changed&quot;</span>);
+    System.out.println(shop.findById(1L).get().price);
+  });
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="sql"><i>SQL</i><b>update</b> book b1_0 <b>set</b> price=(b1_0.price+1) <b>where</b> b1_0.sold=false</span><span class="ln">4 changed</span><span class="sql"><i>SQL</i><b>select</b> b1_0.id,b1_0.author_id,b1_0.price,b1_0.sold,b1_0.title <b>from</b> book b1_0 <b>where</b> b1_0.id=?</span><span class="ln">13</span></div></div></div><p>One statement instead of a thousand. But it goes <strong>past</strong> the desk. Objects already loaded know nothing about it. <code>clearAutomatically</code> empties the desk, so that you read fresh values. Take the setting out and look at the price.</p><div class="quiz" data-quiz="what-does-findbyauthorname-asha-do-with-a-book-that-has-an-author-which-has-a-name"><p class="qz">What does <code>findByAuthorName(&quot;Asha&quot;)</code> do with a <code>Book</code> that has an <code>author</code>, which has a <code>name</code>?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. Spring Data follows the fields: author, then name.">It joins author and compares its name</button><button type="button" data-ok="0" data-why="Spring first looks for &lt;code&gt;authorName&lt;/code&gt;, then tries &lt;code&gt;author.name&lt;/code&gt;.">An error, because Book has no authorName</button><button type="button" data-ok="0" data-why="Never. The condition always goes into the SQL.">It loads all books and filters in Java</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-qu1"><p class="tq"><b>Try it</b> Write in <code>Shop</code> with method names only: all books <strong>not</strong> sold and <strong>more expensive</strong> than a value, the most expensive first. Name of the method: <code>findBy…OrderByPriceDesc</code>.</p><noscript><pre><span class="f">=== with books</span>
+<span class="k">interface</span> Shop <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {
+  List&lt;Book&gt; findBySoldFalseAndPriceGreaterThanOrderByPriceDesc(<span class="k">int</span> price);
+}
+<span class="d">@Service</span> <span class="k">class</span> Window {
+  <span class="k">private</span> <span class="k">final</span> Shop shop;
+  Window(Shop shop) { <span class="k">this</span>.shop = shop; }
+  List&lt;Book&gt; best(<span class="k">int</span> price) { <span class="k">return</span> shop.findBySoldFalseAndPriceGreaterThanOrderByPriceDesc(price); }
+}
+</pre></noscript><script type="application/json">{"id":"t-qu1","q":"Write in `Shop` with method names only: all books **not** sold and **more expensive** than a value, the most expensive first. Name of the method: `findBy…OrderByPriceDesc`.","sol":"=== with books\ninterface Shop extends JpaRepository\u003cBook, Long> {\n  List\u003cBook> findBySoldFalseAndPriceGreaterThanOrderByPriceDesc(int price);\n}\n@Service class Window {\n  private final Shop shop;\n  Window(Shop shop) { this.shop = shop; }\n  List\u003cBook> best(int price) { return shop.findBySoldFalseAndPriceGreaterThanOrderByPriceDesc(price); }\n}\n","hint":"findBySoldFalseAndPriceGreaterThanOrderByPriceDesc(int price)","test":["not @Query | Only with the name, without @Query."],"start":"=== with books\ninterface Shop extends JpaRepository\u003cBook, Long> {\n\n}\n@Service class Window {\n  private final Shop shop;\n  Window(Shop shop) { this.shop = shop; }\n  List\u003cBook> best(int price) { return List.of(); }\n}","check":"void check(Window w) { w.best(10).forEach(b -> System.out.println(b.title + \" \" + b.price)); }"}</script></div><div class="task" id="t-qu2"><p class="tq"><b>Try it</b> <code>cheap()</code> should give a list of <code>Offer(title, price)</code> for all books under 16, sorted by price, with <strong>one</strong> query that reads only two columns.</p><noscript><pre><span class="f">=== with books</span>
+<span class="k">record</span> Offer(String title, <span class="k">int</span> price) {}
+<span class="k">interface</span> Shop <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {
+  <span class="d">@Query</span>(<span class="s">&quot;select new app.Offer(b.title, b.price) from Book b where b.price &lt; 16 order by b.price&quot;</span>)
+  List&lt;Offer&gt; cheap();
+}
+</pre></noscript><script type="application/json">{"id":"t-qu2","q":"`cheap()` should give a list of `Offer(title, price)` for all books under 16, sorted by price, with **one** query that reads only two columns.","sol":"=== with books\nrecord Offer(String title, int price) {}\ninterface Shop extends JpaRepository\u003cBook, Long> {\n  @Query(\"select new app.Offer(b.title, b.price) from Book b where b.price \u003c 16 order by b.price\")\n  List\u003cOffer> cheap();\n}\n","hint":"select new app.Offer(b.title, b.price) from Book b where … order by b.price","start":"=== with books\nrecord Offer(String title, int price) {}\ninterface Shop extends JpaRepository\u003cBook, Long> {\n  @Query(\"select b from Book b\")\n  List\u003cBook> cheap();\n}","check":"void check(Shop s) { System.out.println(s.cheap()); }"}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How does Spring Data make a query from a method name?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>At the start it takes the name apart into a subject (<code>find</code>, <code>count</code>, <code>exists</code>, <code>delete</code>) and conditions after <code>By</code>, checks the fields against the entity, and builds the query. A wrong field name stops the start.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between JPQL, native SQL and the Criteria API?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>JPQL is text over entities and fields and independent of the database. Native SQL is sent as it is and can use special features. Criteria builds a query out of Java objects. It is wordy, but good for filters put together dynamically, usually via <code>Specification</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>Page</code> and <code>Slice</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>Page</code> knows the total number and needs an additional count query. <code>Slice</code> only knows whether there is more, because it asks for one row extra. For &quot;load more&quot; a <code>Slice</code> is enough.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you protect against SQL injection?</span></summary><div class="ans"><p>Always with bound parameters, in JPQL, native queries and JDBC. Names of columns for sorting can't be parameters, so I check them against a fixed list.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a projection?</span></summary><div class="ans"><p>A result that holds only some fields: an interface with getters, or a record. The query reads fewer columns, nothing gets managed. Good for reading.</p></div></details>
+<details class="qa "><summary><span class="qt">What must you know about <code>@Modifying</code> queries?</span></summary><div class="ans"><p>They go directly to the database and past the persistence context: no dirty checking, no cascade, no version check, no entity callbacks. So clear the context, or use them in a transaction of their own.</p></div></details>
+<details class="qa "><summary><span class="qt">What does <code>Optional</code> as a return type do?</span></summary><div class="ans"><p>It makes clear that there may be no result. If a method returns a single entity, it is <code>null</code> when nothing is found. More than one match gives an <code>IncorrectResultSizeDataAccessException</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">Why is paging with a high page number slow, and what is better?</span><span class="tag">Follow-up</span></summary><div class="ans"><p><code>offset 200000</code> makes the database walk through 200,000 rows and throw them away. Keyset paging remembers the last seen value: <code>where id &gt; :last order by id limit 20</code>. With an index that is always equally fast. You just can't jump to page 57.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you build a search with ten optional filters?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>With <code>Specification</code>: each filter is a small piece, and only the filled ones are joined with <code>and</code>. Or with Querydsl or jOOQ. Not with one query full of <code>(:x is null or …)</code>, because then the database often can't choose a good plan.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="queries">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="loading.html"><small>Previous</small>Lazy loading and N+1</a><a rel="next" href="tx.html"><small>Next</small>Transactions</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
