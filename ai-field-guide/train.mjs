@@ -1,0 +1,8 @@
+/* Learns the word pieces for the token demos (byte pair encoding) from the English text of the guides, and writes pieces.js. Run once; the examples depend on the result. */
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+const root = new URL('../', import.meta.url), text = readdirSync(root).filter(d => d.endsWith('-field-guide') && !['ai-field-guide', 'kafka-field-guide', 'jwt-field-guide'].includes(d)).sort().flatMap(d => { try { return readdirSync(new URL(d + '/content/', root)).filter(f => f.endsWith('.md')).sort().map(f => readFileSync(new URL(`${d}/content/${f}`, root), 'utf8')); } catch { return []; } }).join('\n').replace(/```[\s\S]*?```/g, '').replace(/`[^`]*`/g, '');
+const count = new Map(); for (const [w] of text.matchAll(/ ?[A-Za-z]+/g)) count.set(w, (count.get(w) || 0) + 1);
+const words = [...count].map(([w, n]) => [[...w], n]), merges = [];
+while (merges.length < 1500) { const pairs = new Map(); for (const [w, n] of words) for (let i = 0; i + 1 < w.length; i++) { const k = w[i] + '|' + w[i + 1]; pairs.set(k, (pairs.get(k) || 0) + n); }
+  const [best] = [...pairs].reduce((a, b) => b[1] > a[1] || b[1] === a[1] && b[0] < a[0] ? b : a), [x, y] = best.split('|'); merges.push(best); for (const e of words) { const w = e[0]; for (let i = 0; i + 1 < w.length; i++) if (w[i] === x && w[i + 1] === y) w.splice(i, 2, x + y); } }
+writeFileSync(new URL('pieces.js', import.meta.url), `/* Made by train.mjs: which letters and pieces are joined, most common first. */\nglobalThis.PIECES = ${JSON.stringify(merges.join('\n'))}.split('\\n');\n`); console.log(merges.length, 'merges from', count.size, 'words');

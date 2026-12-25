@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLAUDE.md, AGENTS.md, skills and hooks explained · AI Field Guide</title>
+<meta name="description" content="What belongs in an instruction file, a skill, a hook, a deny rule or a connection.">
+<meta property="og:title" content="CLAUDE.md, AGENTS.md, skills and hooks explained · AI Field Guide">
+<meta property="og:description" content="What belongs in an instruction file, a skill, a hook, a deny rule or a connection.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/ai-field-guide/rules">
+<meta property="og:image" content="https://yashgandhi.app/ai-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/ai-field-guide/rules">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"CLAUDE.md, AGENTS.md, skills and hooks explained · AI Field Guide","description":"What belongs in an instruction file, a skill, a hook, a deny rule or a connection.","url":"https://yashgandhi.app/ai-field-guide/rules","image":"https://yashgandhi.app/ai-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"AI Field Guide","item":"https://yashgandhi.app/ai-field-guide/"},{"@type":"ListItem","position":3,"name":"Say it once","item":"https://yashgandhi.app/ai-field-guide/rules"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23b81d54%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EAI%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="rules">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">AI Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How AI works</p><a href="model.html" data-ch="model"><span class="n">1</span><span>The next word</span></a><a href="tokens.html" data-ch="tokens"><span class="n">2</span><span>Tokens and memory</span></a><a href="dice.html" data-ch="dice"><span class="n">3</span><span>Why it makes things up</span></a><a href="training.html" data-ch="training"><span class="n">4</span><span>How it learns</span></a><a href="meaning.html" data-ch="meaning"><span class="n">5</span><span>A map of meanings</span></a><a href="rag.html" data-ch="rag"><span class="n">6</span><span>Answers from your documents</span></a><a href="agents.html" data-ch="agents"><span class="n">7</span><span>Agents and tools</span></a><a href="evals.html" data-ch="evals"><span class="n">8</span><span>Is it good enough?</span></a><p class="part">Working with AI</p><a href="leverage.html" data-ch="leverage"><span class="n">9</span><span>Where 10x comes from</span></a><a href="where.html" data-ch="where"><span class="n">10</span><span>Where to do the work</span></a><a href="ask.html" data-ch="ask"><span class="n">11</span><span>Ask so that it works first time</span></a><a href="plan.html" data-ch="plan"><span class="n">12</span><span>Plan the big things</span></a><a href="check.html" data-ch="check"><span class="n">13</span><span>Give it a check</span></a><a href="rules.html" aria-current="page" data-ch="rules"><span class="n">14</span><span>Say it once</span></a><a href="desk.html" data-ch="desk"><span class="n">15</span><span>Keep the desk clear</span></a><a href="effort.html" data-ch="effort"><span class="n">16</span><span>Model and effort</span></a><a href="steer.html" data-ch="steer"><span class="n">17</span><span>Steer while it works</span></a><a href="lanes.html" data-ch="lanes"><span class="n">18</span><span>Several jobs at once</span></a><a href="night.html" data-ch="night"><span class="n">19</span><span>Let it work without you</span></a><a href="safe.html" data-ch="safe"><span class="n">20</span><span>Stay safe</span></a><a href="daily.html" data-ch="daily"><span class="n">21</span><span>Prompts to copy</span></a><p class="part">Get ready</p><a href="start.html" data-ch="start"><span class="n">22</span><span>Your first ten days</span></a><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 14 of 23</p>
+<h1>Say it once</h1>
+<p class="lede">Files, skills, hooks, connections.</p>
+
+<p class="jump">On this page: <a href="#the-instruction-file">The instruction file</a> <a href="#skills-teach-it-a-job">Skills: teach it a job</a> <a href="#rules-that-can-t-be-broken">Rules that can’t be broken</a> <a href="#connections">Connections</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You tell a new colleague once where the key is. You don’t tell them every morning.</p></div><p>If you have explained the same thing twice, write it down where the AI will read it. Each kind of knowledge has its own place.</p><figure class="fig">
+<figcaption>Where each kind of knowledge belongs</figcaption>
+<div class="places">
+<div><b>Only for this job</b><span>→</span><p><strong>Your request</strong> “Use blue for this button”</p></div>
+<div><b>True for every job here</b><span>→</span><p><strong>Instruction file</strong> “Prices are stored in paise”</p></div>
+<div><b>How we do one kind of job</b><span>→</span><p><strong>Skill</strong> How we publish a release</p></div>
+<div><b>Must happen every time</b><span>→</span><p><strong>Hook</strong> Format the file after each edit</p></div>
+<div><b>Must never happen</b><span>→</span><p><strong>Deny rule</strong> Reading <code>.env</code></p></div>
+<div><b>Lives in another app</b><span>→</span><p><strong>Connection</strong> Tickets, designs, a database</p></div>
+</div></figure>
+<section class="demo" data-demo="rules"></section><h2 id="the-instruction-file">The instruction file</h2><p>Claude Code reads <code>CLAUDE.md</code>. Codex reads <code>AGENTS.md</code>. Claude Code also reads <code>AGENTS.md</code> when there is no <code>CLAUDE.md</code>, so a project that uses both tools can start with one <code>AGENTS.md</code>. Type <code>/init</code> in either tool to get a first version, then cut it down.</p><div class="code text"><div class="lbl">AGENTS.md: a good one is short</div><pre tabindex="0"># Commands
+- Install: npm install
+- Run one test file: npx vitest run path/to/file.test.ts
+- Check types: npx tsc --noEmit
+
+# How we work
+- Use the error helpers in src/lib/errors.ts. Never throw plain text.
+- src/legacy/ is still live, but don't copy its style into new code.
+
+# Traps
+- The integration tests need DATABASE_URL. See .env.example.
+- Prices are stored in paise, not rupees.</pre></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Put in</th><th scope="col">Leave out</th></tr></thead><tbody><tr><th scope="row">Commands to build, test and check</th><td data-l="Leave out">How the folders are laid out. It can look</td></tr><tr><th scope="row">Traps: “<code>legacy/</code> looks dead but isn’t”</th><td data-l="Leave out">General advice like “write clean code”</td></tr><tr><th scope="row">Decisions that are not in the code</th><td data-l="Leave out">Long steps for one kind of job. Make a skill</td></tr><tr><th scope="row">Anything you corrected twice</th><td data-l="Leave out">Rules that must never break. Make a hook</td></tr></tbody></table></div><h2 id="skills-teach-it-a-job">Skills: teach it a job</h2><p>A <strong>skill</strong> is a small folder with a <code>SKILL.md</code> that explains one job: how you release, how you write a report. The AI sees only its name and description until it needs it, so ten skills cost almost nothing.</p><div class="code text"><div class="lbl">A skill. Claude Code: .claude/skills/release/SKILL.md · Codex: .agents/skills/release/SKILL.md</div><pre tabindex="0">---
+name: release
+description: Publish a new version. Use when I say &quot;release&quot; or &quot;ship it&quot;.
+---
+1. Check that we are on main and nothing is uncommitted. If not, stop and ask.
+2. Run all tests. If one fails, stop.
+3. Raise the version number and commit it.
+4. Add one line per user-facing change to CHANGELOG.md.
+5. Create the tag, show me the summary, and wait for my yes before pushing.</pre></div><p>The easiest way to make one: do the job once together, and when it went well, say “Turn what we just did into a skill.”</p><h2 id="rules-that-can-t-be-broken">Rules that can’t be broken</h2><p>A sentence in a file is a strong hint, not a lock. For “never”, use a real lock:</p><div class="pair"><div class="code json" data-tool="claude"><div class="lbl"><span class="which" aria-hidden="true"></span>.claude/settings.json</div><pre tabindex="0">{
+  <span class="s">&quot;permissions&quot;</span>: {
+    <span class="s">&quot;allow&quot;</span>: [<span class="s">&quot;Bash(npx tsc --noEmit)&quot;</span>, <span class="s">&quot;Bash(npx vitest run *)&quot;</span>],
+    <span class="s">&quot;ask&quot;</span>: [<span class="s">&quot;Bash(git push *)&quot;</span>],
+    <span class="s">&quot;deny&quot;</span>: [<span class="s">&quot;Read(./.env)&quot;</span>, <span class="s">&quot;Read(./.env.local)&quot;</span>, <span class="s">&quot;Read(./secrets/**)&quot;</span>]
+  }
+}</pre></div><div class="code toml" data-tool="codex"><div class="lbl"><span class="which" aria-hidden="true"></span>~/.codex/config.toml</div><pre tabindex="0">model = <span class="s">&quot;gpt-6.2-sol&quot;</span>
+model_reasoning_effort = <span class="s">&quot;medium&quot;</span>
+
+<span class="c"># It may change files in this project only, and must ask for more.</span>
+sandbox_mode = <span class="s">&quot;workspace-write&quot;</span>
+approval_policy = <span class="s">&quot;on-request&quot;</span></pre></div></div><h2 id="connections">Connections</h2><p>An agent can use your other tools too. If the tool has a command, like <code>gh</code> for GitHub, that is the simplest: just say “use gh”. For others there is <strong>MCP</strong>, a standard plug between AI and apps such as Notion, Figma or your database.</p><div class="pair"><div class="code bash" data-tool="claude"><div class="lbl"><span class="which" aria-hidden="true"></span>Connect Notion to Claude Code</div><pre tabindex="0">claude mcp add --transport http notion https://mcp.notion.com/mcp</pre></div><div class="code bash" data-tool="codex"><div class="lbl"><span class="which" aria-hidden="true"></span>Connect Notion to Codex</div><pre tabindex="0">codex mcp add notion --url https://mcp.notion.com/mcp</pre></div></div><p>Connect only what you use. Each connection is one more thing the AI has to read past, and one more door into your data.</p><div class="quiz" data-quiz="never-read-the-file-with-our-passwords-where-does-this-rule-belong"><p class="qz">“Never read the file with our passwords.” Where does this rule belong?</p><div class="opts"><button type="button" data-ok="1" data-why="A lock, not a request.">In a deny rule</button><button type="button" data-ok="0" data-why="It is followed nearly always. “Nearly” isn’t enough here.">In CLAUDE.md or AGENTS.md, in capitals</button><button type="button" data-ok="0" data-why="You will forget it once.">In every request</button></div><p class="why" role="status" hidden></p></div><div class="note say"><strong>Say it in an interview</strong><p>“What is true for every job goes into the instruction file. One kind of job becomes a skill. What must always or never happen becomes a hook or a deny rule. What lives in another app gets a connection.”</p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What goes into CLAUDE.md or AGENTS.md?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>What the AI can’t find out by reading the project: the commands to test and build, traps, decisions, and anything you corrected twice. Keep it well under 200 lines.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between an instruction, a skill and a hook?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>An instruction is always read and usually followed. A skill is a job description that is read only when needed. A hook is a command that runs by itself at a fixed moment, so it can’t be forgotten.</p></div></details>
+<details class="qa "><summary><span class="qt">Claude keeps ignoring one line in my file. Should I write it in capitals?</span></summary><div class="ans"><p>No. Either the file is too long and the line gets lost, so shorten it, or the rule must never be broken, so make it a hook or a deny rule.</p></div></details>
+<details class="qa next"><summary><span class="qt">Why not put everything into one big instruction file?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>It is read with every message. It costs tokens, and the important line gets lost between the others.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="rules">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="check.html"><small>Previous</small>Give it a check</a><a rel="next" href="desk.html"><small>Next</small>Keep the desk clear</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="ai-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="pieces.js?v=2"></script>
+<script src="lab.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

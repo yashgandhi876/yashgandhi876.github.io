@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run several AI agents at once: worktrees and subagents · AI Field Guide</title>
+<meta name="description" content="How to run jobs side by side without a mess, how many you can handle, and what subagents are for.">
+<meta property="og:title" content="Run several AI agents at once: worktrees and subagents · AI Field Guide">
+<meta property="og:description" content="How to run jobs side by side without a mess, how many you can handle, and what subagents are for.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/ai-field-guide/lanes">
+<meta property="og:image" content="https://yashgandhi.app/ai-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/ai-field-guide/lanes">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Run several AI agents at once: worktrees and subagents · AI Field Guide","description":"How to run jobs side by side without a mess, how many you can handle, and what subagents are for.","url":"https://yashgandhi.app/ai-field-guide/lanes","image":"https://yashgandhi.app/ai-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"AI Field Guide","item":"https://yashgandhi.app/ai-field-guide/"},{"@type":"ListItem","position":3,"name":"Several jobs at once","item":"https://yashgandhi.app/ai-field-guide/lanes"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23b81d54%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EAI%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="lanes">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">AI Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How AI works</p><a href="model.html" data-ch="model"><span class="n">1</span><span>The next word</span></a><a href="tokens.html" data-ch="tokens"><span class="n">2</span><span>Tokens and memory</span></a><a href="dice.html" data-ch="dice"><span class="n">3</span><span>Why it makes things up</span></a><a href="training.html" data-ch="training"><span class="n">4</span><span>How it learns</span></a><a href="meaning.html" data-ch="meaning"><span class="n">5</span><span>A map of meanings</span></a><a href="rag.html" data-ch="rag"><span class="n">6</span><span>Answers from your documents</span></a><a href="agents.html" data-ch="agents"><span class="n">7</span><span>Agents and tools</span></a><a href="evals.html" data-ch="evals"><span class="n">8</span><span>Is it good enough?</span></a><p class="part">Working with AI</p><a href="leverage.html" data-ch="leverage"><span class="n">9</span><span>Where 10x comes from</span></a><a href="where.html" data-ch="where"><span class="n">10</span><span>Where to do the work</span></a><a href="ask.html" data-ch="ask"><span class="n">11</span><span>Ask so that it works first time</span></a><a href="plan.html" data-ch="plan"><span class="n">12</span><span>Plan the big things</span></a><a href="check.html" data-ch="check"><span class="n">13</span><span>Give it a check</span></a><a href="rules.html" data-ch="rules"><span class="n">14</span><span>Say it once</span></a><a href="desk.html" data-ch="desk"><span class="n">15</span><span>Keep the desk clear</span></a><a href="effort.html" data-ch="effort"><span class="n">16</span><span>Model and effort</span></a><a href="steer.html" data-ch="steer"><span class="n">17</span><span>Steer while it works</span></a><a href="lanes.html" aria-current="page" data-ch="lanes"><span class="n">18</span><span>Several jobs at once</span></a><a href="night.html" data-ch="night"><span class="n">19</span><span>Let it work without you</span></a><a href="safe.html" data-ch="safe"><span class="n">20</span><span>Stay safe</span></a><a href="daily.html" data-ch="daily"><span class="n">21</span><span>Prompts to copy</span></a><p class="part">Get ready</p><a href="start.html" data-ch="start"><span class="n">22</span><span>Your first ten days</span></a><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 18 of 23</p>
+<h1>Several jobs at once</h1>
+<p class="lede">Three pots, two hands.</p>
+
+<p class="jump">On this page: <a href="#give-each-one-its-own-copy">Give each one its own copy</a> <a href="#or-let-one-agent-have-helpers">Or let one agent have helpers</a> <a href="#what-to-run-side-by-side">What to run side by side</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>One pot on the stove, and you stand and wait for it to boil. A cook has three pots going, and only two hands.</p></div><p>While one agent works, you wait. So start a second one. This is the biggest jump in this guide, and it has a limit: <strong>you</strong> are still only one person who explains and checks.</p><section class="vid" data-cues="[0,5,14,23,29,35]"><h3>Watch: one job at a time, or three</h3><video controls playsinline preload="none" poster="media/lanes.jpg?v=2" src="media/lanes.mp4?v=2" aria-label="Watch: one job at a time, or three. No sound. The words are written below."></video><details class="how"><summary>Read it instead (40 seconds, no sound)</summary><ol><li>Three jobs. For each one you explain, the AI works, and you check.</li><li>One at a time, you spend most of the day waiting.</li><li>Now start the next job while the first one is running.</li><li>The same three jobs are done in less than half the time.</li><li>But you are one person. With too many jobs, finished work waits for you.</li><li>So add a second job first. Then make explaining and checking shorter.</li></ol></details></section><section class="demo" data-demo="lanes"></section><h2 id="give-each-one-its-own-copy">Give each one its own copy</h2><p>Two agents in the same folder overwrite each other. A <strong>worktree</strong> is a second copy of your project on its own branch, and both tools make one for you:</p><div class="pair"><div class="code bash" data-tool="claude"><div class="lbl"><span class="which" aria-hidden="true"></span>Two jobs side by side</div><pre tabindex="0">claude --worktree login-fix     <span class="c"># terminal 1</span>
+claude --worktree new-report    <span class="c"># terminal 2</span>
+claude agents                   <span class="c"># see them all on one screen</span></pre></div><div class="code bash" data-tool="codex"><div class="lbl"><span class="which" aria-hidden="true"></span>Two jobs side by side</div><pre tabindex="0">codex --worktree     <span class="c"># terminal 1</span>
+codex --worktree     <span class="c"># terminal 2</span>
+codex agents         <span class="c"># see them all on one screen</span></pre></div></div><h2 id="or-let-one-agent-have-helpers">Or let one agent have helpers</h2><p>A <strong>subagent</strong> is a helper that the main agent starts. It has its own desk and brings back only the answer. Use helpers for three things: separate jobs at the same time, reading a lot, and a review with fresh eyes. They cost extra, and they don’t make the answer smarter.</p><div class="code prompt"><div class="lbl">Ask for helpers</div><pre tabindex="0">Use three subagents at the same time. One finds every place we read the user's address, one checks how the mobile app uses it, one looks through old migrations. Each gives me at most ten lines with file names.</pre></div><div class="code text" data-tool="claude"><div class="lbl"><span class="which" aria-hidden="true"></span>.claude/agents/reviewer.md: a reviewer that can’t change anything</div><pre tabindex="0">---
+name: reviewer
+description: Reviews changed files against the spec. Use before opening a pull request.
+tools: Read, Grep, Glob
+---
+You are reviewing code you did not write. Compare the changed files with the
+spec you are given. Check that each requirement is there and that the listed
+edge cases have tests. Report only gaps that break something. Skip style.</pre></div><h2 id="what-to-run-side-by-side">What to run side by side</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Good together</th><th scope="col">Bad together</th></tr></thead><tbody><tr><th scope="row">A bug fix and a new report page</th><td data-l="Bad together">Two jobs that change the same file</td></tr><tr><th scope="row">Writing code and writing its docs page</th><td data-l="Bad together">Step 2 that needs the result of step 1</td></tr><tr><th scope="row">One builds, one reviews</th><td data-l="Bad together">Five jobs you have no time to check</td></tr></tbody></table></div><div class="quiz" data-quiz="you-have-four-agents-running-three-finished-jobs-wait-for-your-review-what-do-you-do"><p class="qz">You have four agents running. Three finished jobs wait for your review. What do you do?</p><div class="opts"><button type="button" data-ok="1" data-why="You are the narrow part now. A fifth agent only makes the pile higher.">Review, and start nothing new</button><button type="button" data-ok="0" data-why="It would also wait for you.">Start a fifth agent</button><button type="button" data-ok="0" data-why="Then nobody has looked.">Merge without looking</button></div><p class="why" role="status" hidden></p></div><div class="note say"><strong>Say it in an interview</strong><p>“I run jobs side by side that don’t touch the same files, each in its own worktree. The limit is me: when finished work waits for my review, one more agent doesn’t help.”</p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do I run two agents on the same project?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Give each one its own worktree: a separate copy on its own branch. <code>claude --worktree name</code> or <code>codex --worktree</code> makes one for you.</p></div></details>
+<details class="qa "><summary><span class="qt">How many should I run at once?</span></summary><div class="ans"><p>As many as you can explain and check. When finished work starts to wait for you, one more agent doesn’t help. For most people that is two to four.</p></div></details>
+<details class="qa "><summary><span class="qt">Do subagents give better answers?</span></summary><div class="ans"><p>Not by themselves. They help with separate jobs at the same time, with reading a lot without filling your chat, and with a fresh review. They also use more tokens.</p></div></details>
+<details class="qa next"><summary><span class="qt">When does a system with several agents go wrong?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>When the parts depend on each other. Each agent decides something that the others don’t know. One agent with a good context is often better. Split only what is really separate.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="lanes">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="steer.html"><small>Previous</small>Steer while it works</a><a rel="next" href="night.html"><small>Next</small>Let it work without you</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="ai-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="pieces.js?v=2"></script>
+<script src="lab.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
