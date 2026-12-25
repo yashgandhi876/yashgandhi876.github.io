@@ -1,0 +1,24 @@
+# Guide kit
+
+The shared parts of the single-topic guides: page template, styles, quizzes, saved progress, question filter and mock interview. `../sql-field-guide` is the example to copy.
+
+A guide is a folder beside this one with `guide.mjs` (title, colours, chapters), `content/<chapter>.md`, `content/cover.html`, `content/summary.md` and a `build.mjs` that calls `build()` from `kit.mjs`. The kit has no dependencies.
+
+## Writing format
+
+| Line | Meaning |
+|---|---|
+| `## Title` | section |
+| `= text` | "In plain words" box |
+| `> text` | "Remember" box |
+| `! text` | "Watch out" box |
+| `~ text` | "Say it in an interview" box |
+| `?* Question` | interview question that is asked often; the answer is on the lines below |
+| `? Question` | interview question |
+| `?+ Question` | question that could come next |
+| `@demo id`, `@fig id` | a live demo, or a drawing from `content/figs/` |
+| a `quiz` block | options: `* right answer \| why`, `- wrong answer \| why` |
+
+Other blocks are handled by the guide's own `build.mjs`.
+
+After a change here, rebuild and test every guide that uses the kit.
