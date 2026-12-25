@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S3 lifecycle rules explained with examples · AWS S3 Field Guide</title>
+<meta name="description" content="Write S3 lifecycle rules and see day by day what happens to an object, also with versioning and unfinished uploads.">
+<meta property="og:title" content="S3 lifecycle rules explained with examples · AWS S3 Field Guide">
+<meta property="og:description" content="Write S3 lifecycle rules and see day by day what happens to an object, also with versioning and unfinished uploads.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/s3-field-guide/lifecycle">
+<meta property="og:image" content="https://yashgandhi.app/s3-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AWS S3 Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/s3-field-guide/lifecycle">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"S3 lifecycle rules explained with examples · AWS S3 Field Guide","description":"Write S3 lifecycle rules and see day by day what happens to an object, also with versioning and unfinished uploads.","url":"https://yashgandhi.app/s3-field-guide/lifecycle","image":"https://yashgandhi.app/s3-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"AWS S3 Field Guide","item":"https://yashgandhi.app/s3-field-guide/"},{"@type":"ListItem","position":3,"name":"Lifecycle rules","item":"https://yashgandhi.app/s3-field-guide/lifecycle"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%238a4b08%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ES3%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="lifecycle">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">AWS S3 Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The basics</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What S3 is</span></a><a href="objects.html" data-ch="objects"><span class="n">2</span><span>Objects and lists</span></a><a href="consistency.html" data-ch="consistency"><span class="n">3</span><span>Who writes last?</span></a><a href="uploads.html" data-ch="uploads"><span class="n">4</span><span>Big files</span></a><p class="part">Keep and save</p><a href="versions.html" data-ch="versions"><span class="n">5</span><span>Versions and locks</span></a><a href="classes.html" data-ch="classes"><span class="n">6</span><span>Storage classes</span></a><a href="lifecycle.html" aria-current="page" data-ch="lifecycle"><span class="n">7</span><span>Lifecycle rules</span></a><p class="part">Safe</p><a href="access.html" data-ch="access"><span class="n">8</span><span>Who may come in</span></a><a href="links.html" data-ch="links"><span class="n">9</span><span>Signed links</span></a><a href="encryption.html" data-ch="encryption"><span class="n">10</span><span>Encryption</span></a><p class="part">In real life</p><a href="delivery.html" data-ch="delivery"><span class="n">11</span><span>Websites and CloudFront</span></a><a href="events.html" data-ch="events"><span class="n">12</span><span>Events and copies</span></a><a href="speed.html" data-ch="speed"><span class="n">13</span><span>Speed and big data</span></a><a href="running.html" data-ch="running"><span class="n">14</span><span>Costs, safety, errors</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">15</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 7 of 15</p>
+<h1>Lifecycle rules</h1>
+<p class="lede">A caretaker with a list.</p>
+
+<p class="jump">On this page: <a href="#a-rule">A rule</a> <a href="#only-downwards">Only downwards</a> <a href="#with-versioning">With versioning</a> <a href="#what-to-know">What to know</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A caretaker with a list. “What has been in the hall for 30 days goes to the cellar. What has been in the cellar for a year goes to the bin.” The caretaker comes once a day and never forgets.</p></div><h2 id="a-rule">A rule</h2><p>A lifecycle rule says <strong>which</strong> objects, <strong>when</strong>, and <strong>what</strong> happens. The <code>?</code> lines below are not part of the rule. They are objects that we send through it.</p><div class="box" data-run><div class="lbl"><span>Logs: cheaper after 30 days, gone after a year</span></div><pre tabindex="0">{
+  <span class="s">&quot;Rules&quot;</span>: [{
+    <span class="s">&quot;ID&quot;</span>: <span class="s">&quot;logs&quot;</span>,
+    <span class="s">&quot;Status&quot;</span>: <span class="s">&quot;Enabled&quot;</span>,
+    <span class="s">&quot;Filter&quot;</span>: { <span class="s">&quot;Prefix&quot;</span>: <span class="s">&quot;logs/&quot;</span> },
+    <span class="s">&quot;Transitions&quot;</span>: [
+      { <span class="s">&quot;Days&quot;</span>: <span class="n">30</span>, <span class="s">&quot;StorageClass&quot;</span>: <span class="s">&quot;STANDARD_IA&quot;</span> },
+      { <span class="s">&quot;Days&quot;</span>: <span class="n">90</span>, <span class="s">&quot;StorageClass&quot;</span>: <span class="s">&quot;GLACIER&quot;</span> }
+    ],
+    <span class="s">&quot;Expiration&quot;</span>: { <span class="s">&quot;Days&quot;</span>: <span class="n">365</span> }
+  }]
+}
+? logs/app.txt 5M
+? photos/goa.jpg 5M
+? logs/tiny.txt 20K</pre><div class="out"><table class="asks"><tbody><tr><td><code>logs/app.txt 5M</code></td><td><span class="st "><b>day 0</b> STANDARD</span> <span class="st "><b>day 30</b> STANDARD_IA</span> <span class="st "><b>day 90</b> GLACIER</span> <span class="st g"><b>day 365</b> gone</span></td></tr><tr><td><code>photos/goa.jpg 5M</code></td><td><span class="st "><b>day 0</b> STANDARD</span></td></tr><tr><td><code>logs/tiny.txt 20K</code></td><td><span class="st "><b>day 0</b> STANDARD</span> <span class="st g"><b>day 365</b> gone</span></td></tr></tbody></table></div></div><p>Look at the last line: small objects under <strong>128 KB don't move</strong>, because it isn't worth it. But they are deleted. Change the numbers with “Edit” and run it again.</p><section class="demo" data-demo="life"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">Part</th><th scope="col">Choices</th></tr></thead><tbody><tr><th scope="row">Filter</th><td data-l="Choices">prefix, tags, size, or several of them inside <code>And</code>; <code>{}</code> means all</td></tr><tr><th scope="row">Transitions</th><td data-l="Choices">after how many days into which class</td></tr><tr><th scope="row">Expiration</th><td data-l="Choices">after how many days it is deleted</td></tr><tr><th scope="row">Noncurrent…</th><td data-l="Choices">the same for old versions</td></tr><tr><th scope="row">AbortIncomplete…</th><td data-l="Choices">throw away unfinished uploads</td></tr></tbody></table></div><h2 id="only-downwards">Only downwards</h2><p>Objects can move from Standard towards Deep Archive, never up again. The way back is a copy. And into the two IA classes only after 30 days.</p><div class="box" data-run><div class="lbl"><span>This is refused</span></div><pre tabindex="0">{
+  <span class="s">&quot;Rules&quot;</span>: [{
+    <span class="s">&quot;Status&quot;</span>: <span class="s">&quot;Enabled&quot;</span>,
+    <span class="s">&quot;Filter&quot;</span>: {},
+    <span class="s">&quot;Transitions&quot;</span>: [{ <span class="s">&quot;Days&quot;</span>: <span class="n">10</span>, <span class="s">&quot;StorageClass&quot;</span>: <span class="s">&quot;STANDARD_IA&quot;</span> }]
+  }]
+}
+? a.txt 5M</pre><div class="out"><p class="bad">'Days' in Transition action must be greater than or equal to 30 for storageClass 'STANDARD_IA'</p></div></div><h2 id="with-versioning">With versioning</h2><p>In a versioned bucket, <code>Expiration</code> only puts a delete marker on top. Nothing gets cheaper. For the old versions you need rules of their own. They count from the day on which the version <strong>became</strong> old.</p><div class="box" data-run><div class="lbl"><span>Old versions</span></div><pre tabindex="0">{
+  <span class="s">&quot;Rules&quot;</span>: [{
+    <span class="s">&quot;Status&quot;</span>: <span class="s">&quot;Enabled&quot;</span>,
+    <span class="s">&quot;Filter&quot;</span>: {},
+    <span class="s">&quot;NoncurrentVersionExpiration&quot;</span>: { <span class="s">&quot;NoncurrentDays&quot;</span>: <span class="n">30</span>, <span class="s">&quot;NewerNoncurrentVersions&quot;</span>: <span class="n">2</span> },
+    <span class="s">&quot;AbortIncompleteMultipartUpload&quot;</span>: { <span class="s">&quot;DaysAfterInitiation&quot;</span>: <span class="n">7</span> }
+  }]
+}
+? plan.txt 1M
+? plan.txt 1M old=<span class="n">10</span> newer=<span class="n">0</span>
+? plan.txt 1M old=<span class="n">10</span> newer=<span class="n">2</span>
+? film.mp4 1G upload</pre><div class="out"><table class="asks"><tbody><tr><td><code>plan.txt 1M</code></td><td><span class="st "><b>day 0</b> STANDARD</span></td></tr><tr><td><code>plan.txt 1M old=10 newer=0</code></td><td><span class="st "><b>day 0</b> STANDARD</span> <span class="st "><b>day 10</b> old version, STANDARD</span></td></tr><tr><td><code>plan.txt 1M old=10 newer=2</code></td><td><span class="st "><b>day 0</b> STANDARD</span> <span class="st "><b>day 10</b> old version, STANDARD</span> <span class="st g"><b>day 40</b> gone</span></td></tr><tr><td><code>film.mp4 1G upload</code></td><td><span class="st "><b>day 0</b> unfinished upload</span> <span class="st g"><b>day 7</b> gone</span></td></tr></tbody></table></div></div><p><code>old=10</code> means: this version was replaced on day 10. <code>newer=2</code>: two other old versions are newer than this one. The two newest old versions are always kept, the third goes after 30 days.</p><div class="note tip"><strong>Remember</strong><p>A good beginning for almost every bucket: end unfinished uploads after 7 days, and old versions after 30.</p></div><h2 id="what-to-know">What to know</h2><ul><li>The caretaker works <strong>once a day</strong>, and counts from midnight UTC. Something may still be visible a little later. You don't pay for it any more once it is due to be deleted.</li><li>If two rules want something at the same time, deleting wins, and otherwise the cheaper class.</li><li>Deleting by rule costs nothing. Moving costs per object.</li><li>A rule also works on objects that are already there. A mistake in the prefix can delete a lot. Try with a small prefix first.</li></ul><div class="note warn"><strong>Watch out</strong><p>Setting a lifecycle configuration replaces the whole old one. If you want to add a rule, send all the rules.</p></div><div class="note say"><strong>Say it in an interview</strong><p>“I use lifecycle rules by prefix, tag or size: first cheaper classes, then deletion. In versioned buckets I need separate rules for old versions. And every bucket gets a rule for unfinished uploads.”</p></div><div class="task" id="t-l1"><p class="tq"><b>Try it</b> Write a rule for everything under <code>tmp/</code>: delete it after 7 days. Nothing else may be touched.</p><noscript><pre>{
+  <span class="s">&quot;Rules&quot;</span>: [{
+    <span class="s">&quot;Status&quot;</span>: <span class="s">&quot;Enabled&quot;</span>,
+    <span class="s">&quot;Filter&quot;</span>: { <span class="s">&quot;Prefix&quot;</span>: <span class="s">&quot;tmp/&quot;</span> },
+    <span class="s">&quot;Expiration&quot;</span>: { <span class="s">&quot;Days&quot;</span>: <span class="n">7</span> }
+  }]
+}</pre></noscript><script type="application/json">{"id":"t-l1","q":"Write a rule for everything under `tmp/`: delete it after 7 days. Nothing else may be touched.","sol":"{\n  \"Rules\": [{\n    \"Status\": \"Enabled\",\n    \"Filter\": { \"Prefix\": \"tmp/\" },\n    \"Expiration\": { \"Days\": 7 }\n  }]\n}","hint":"Filter with a Prefix, and Expiration.","start":"{\n  \"Rules\": [{\n    \"Status\": \"Enabled\",\n    \"Filter\": {}\n  }]\n}","mode":"life","asks":["tmp/a.csv 5M","tmp/b.txt 1K","report.pdf 5M"]}</script></div><div class="task" id="t-l2"><p class="tq"><b>Try it</b> Invoices have the tag <code>kind=invoice</code>. They are needed often for 60 days, then hardly ever, but at once when a customer calls: <code>GLACIER_IR</code>. After 10 years (3650 days) they are deleted.</p><noscript><pre>{
+  <span class="s">&quot;Rules&quot;</span>: [{
+    <span class="s">&quot;Status&quot;</span>: <span class="s">&quot;Enabled&quot;</span>,
+    <span class="s">&quot;Filter&quot;</span>: { <span class="s">&quot;Tag&quot;</span>: { <span class="s">&quot;Key&quot;</span>: <span class="s">&quot;kind&quot;</span>, <span class="s">&quot;Value&quot;</span>: <span class="s">&quot;invoice&quot;</span> } },
+    <span class="s">&quot;Transitions&quot;</span>: [{ <span class="s">&quot;Days&quot;</span>: <span class="n">60</span>, <span class="s">&quot;StorageClass&quot;</span>: <span class="s">&quot;GLACIER_IR&quot;</span> }],
+    <span class="s">&quot;Expiration&quot;</span>: { <span class="s">&quot;Days&quot;</span>: <span class="n">3650</span> }
+  }]
+}</pre></noscript><script type="application/json">{"id":"t-l2","q":"Invoices have the tag `kind=invoice`. They are needed often for 60 days, then hardly ever, but at once when a customer calls: `GLACIER_IR`. After 10 years (3650 days) they are deleted.","sol":"{\n  \"Rules\": [{\n    \"Status\": \"Enabled\",\n    \"Filter\": { \"Tag\": { \"Key\": \"kind\", \"Value\": \"invoice\" } },\n    \"Transitions\": [{ \"Days\": 60, \"StorageClass\": \"GLACIER_IR\" }],\n    \"Expiration\": { \"Days\": 3650 }\n  }]\n}","hint":"\"Filter\": { \"Tag\": { \"Key\": …, \"Value\": … } }","start":"{\n  \"Rules\": [{\n    \"Status\": \"Enabled\",\n    \"Filter\": {},\n    \"Transitions\": []\n  }]\n}","mode":"life","asks":["12.pdf 1M kind=invoice","13.pdf 1M kind=draft","14.pdf 1M"]}</script></div><div class="task" id="t-l3"><p class="tq"><b>Try it</b> A versioned bucket is getting expensive. Delete old versions 14 days after they were replaced, and unfinished uploads after 3 days. The current versions stay forever.</p><noscript><pre>{
+  <span class="s">&quot;Rules&quot;</span>: [{
+    <span class="s">&quot;Status&quot;</span>: <span class="s">&quot;Enabled&quot;</span>,
+    <span class="s">&quot;Filter&quot;</span>: {},
+    <span class="s">&quot;NoncurrentVersionExpiration&quot;</span>: { <span class="s">&quot;NoncurrentDays&quot;</span>: <span class="n">14</span> },
+    <span class="s">&quot;AbortIncompleteMultipartUpload&quot;</span>: { <span class="s">&quot;DaysAfterInitiation&quot;</span>: <span class="n">3</span> }
+  }]
+}</pre></noscript><script type="application/json">{"id":"t-l3","q":"A versioned bucket is getting expensive. Delete old versions 14 days after they were replaced, and unfinished uploads after 3 days. The current versions stay forever.","sol":"{\n  \"Rules\": [{\n    \"Status\": \"Enabled\",\n    \"Filter\": {},\n    \"NoncurrentVersionExpiration\": { \"NoncurrentDays\": 14 },\n    \"AbortIncompleteMultipartUpload\": { \"DaysAfterInitiation\": 3 }\n  }]\n}","hint":"NoncurrentVersionExpiration with NoncurrentDays, and AbortIncompleteMultipartUpload.","start":"{\n  \"Rules\": [{\n    \"Status\": \"Enabled\",\n    \"Filter\": {},\n    \"Expiration\": { \"Days\": 14 }\n  }]\n}","mode":"life","asks":["a.txt 1M versioned","a.txt 1M old=5 newer=0","b.mp4 1G upload"]}</script></div><div class="quiz" data-quiz="a-versioned-bucket-has-the-rule-expiration-after-30-days-the-bill-doesn-t-go-down-why"><p class="qz">A versioned bucket has the rule “Expiration after 30 days”. The bill doesn't go down. Why?</p><div class="opts"><button type="button" data-ok="1" data-why="The old versions stay. A rule with NoncurrentVersionExpiration is missing.">It only adds delete markers</button><button type="button" data-ok="0" data-why="They work once a day.">Lifecycle rules need a year</button><button type="button" data-ok="0" data-why="An empty filter means all objects.">Expiration only works with a prefix</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is a lifecycle rule?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A rule per bucket that moves objects to cheaper classes after some days, or deletes them. It chooses them by prefix, tag or size.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you delete old versions automatically?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>With <code>NoncurrentVersionExpiration</code>: so many days after they became old. Optionally the newest few are kept.</p></div></details>
+<details class="qa often"><summary><span class="qt">What does Expiration do in a versioned bucket?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>It adds a delete marker to the current version. The data stays until a rule for old versions deletes it.</p></div></details>
+<details class="qa "><summary><span class="qt">Can a rule move objects back to Standard?</span></summary><div class="ans"><p>No, only downwards. Back means copying. Intelligent-Tiering goes in both directions by itself.</p></div></details>
+<details class="qa "><summary><span class="qt">Why don't small objects move?</span></summary><div class="ans"><p>Since September 2024 objects under 128 KB stay where they are by default. The move would cost more than it saves. A size filter can change this.</p></div></details>
+<details class="qa "><summary><span class="qt">How soon does a rule work?</span></summary><div class="ans"><p>It runs once a day. A new rule can take a day or more until you see something. It also works on existing objects.</p></div></details>
+<details class="qa "><summary><span class="qt">Two rules fit the same object. Which one wins?</span></summary><div class="ans"><p>Deleting wins over moving. Between two classes the cheaper one wins.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you delete a billion objects?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>With a lifecycle rule. Deleting by rule costs no requests. One by one you would need a million requests with 1,000 keys each, and a list before that.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="lifecycle">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="classes.html"><small>Previous</small>Storage classes</a><a rel="next" href="access.html"><small>Next</small>Who may come in</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="s3-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="s3.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

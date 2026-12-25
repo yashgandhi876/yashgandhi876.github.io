@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS S3 cheat sheet for interviews · AWS S3 Field Guide</title>
+<meta name="description" content="AWS S3 on one page: numbers, storage classes, words to explain, one-line answers and the policies to know by heart.">
+<meta property="og:title" content="AWS S3 cheat sheet for interviews · AWS S3 Field Guide">
+<meta property="og:description" content="AWS S3 on one page: numbers, storage classes, words to explain, one-line answers and the policies to know by heart.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/s3-field-guide/summary">
+<meta property="og:image" content="https://yashgandhi.app/s3-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AWS S3 Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/s3-field-guide/summary">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"AWS S3 cheat sheet for interviews · AWS S3 Field Guide","description":"AWS S3 on one page: numbers, storage classes, words to explain, one-line answers and the policies to know by heart.","url":"https://yashgandhi.app/s3-field-guide/summary","image":"https://yashgandhi.app/s3-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"AWS S3 Field Guide","item":"https://yashgandhi.app/s3-field-guide/"},{"@type":"ListItem","position":3,"name":"One-page summary","item":"https://yashgandhi.app/s3-field-guide/summary"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%238a4b08%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ES3%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="summary">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">AWS S3 Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The basics</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What S3 is</span></a><a href="objects.html" data-ch="objects"><span class="n">2</span><span>Objects and lists</span></a><a href="consistency.html" data-ch="consistency"><span class="n">3</span><span>Who writes last?</span></a><a href="uploads.html" data-ch="uploads"><span class="n">4</span><span>Big files</span></a><p class="part">Keep and save</p><a href="versions.html" data-ch="versions"><span class="n">5</span><span>Versions and locks</span></a><a href="classes.html" data-ch="classes"><span class="n">6</span><span>Storage classes</span></a><a href="lifecycle.html" data-ch="lifecycle"><span class="n">7</span><span>Lifecycle rules</span></a><p class="part">Safe</p><a href="access.html" data-ch="access"><span class="n">8</span><span>Who may come in</span></a><a href="links.html" data-ch="links"><span class="n">9</span><span>Signed links</span></a><a href="encryption.html" data-ch="encryption"><span class="n">10</span><span>Encryption</span></a><p class="part">In real life</p><a href="delivery.html" data-ch="delivery"><span class="n">11</span><span>Websites and CloudFront</span></a><a href="events.html" data-ch="events"><span class="n">12</span><span>Events and copies</span></a><a href="speed.html" data-ch="speed"><span class="n">13</span><span>Speed and big data</span></a><a href="running.html" data-ch="running"><span class="n">14</span><span>Costs, safety, errors</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">15</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html" aria-current="page"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p>Read this the evening before.</p><h2 id="the-big-picture">The big picture</h2><ul><li>S3 is <strong>object storage over HTTP</strong>: bucket, key, whole objects. No folders, no partial updates.</li><li><strong>Strongly consistent</strong> since December 2020. No locks: last writer wins, unless you write conditionally.</li><li><strong>Eleven nines</strong> of durability, in at least three zones. It doesn't protect you from your own mistakes. Versioning does.</li><li>Closed at the beginning. <strong>An explicit Deny always wins.</strong></li><li>You pay for storage, requests, fetching and traffic out.</li></ul><h2 id="numbers">Numbers</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">What</th><th scope="col">How much</th></tr></thead><tbody><tr><th scope="row">Largest object</th><td data-l="How much">about 50 TB (one PUT: 5 GB)</td></tr><tr><th scope="row">Multipart</th><td data-l="How much">10,000 parts, 5 MB to 5 GB, advised from 100 MB</td></tr><tr><th scope="row">Requests per second and prefix</th><td data-l="How much">3,500 writes, 5,500 reads</td></tr><tr><th scope="row">One page of a list</th><td data-l="How much">1,000 keys</td></tr><tr><th scope="row">Presigned URL</th><td data-l="How much">at most 7 days</td></tr><tr><th scope="row">Tags per object</th><td data-l="How much">10</td></tr><tr><th scope="row">Own metadata</th><td data-l="How much">2 KB</td></tr><tr><th scope="row">Smallest billed size in IA and Glacier Instant</th><td data-l="How much">128 KB</td></tr></tbody></table></div><h2 id="which-class">Which class?</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">How it is read</th><th scope="col">Class</th></tr></thead><tbody><tr><th scope="row">often</th><td data-l="Class">Standard</td></tr><tr><th scope="row">nobody knows</th><td data-l="Class">Intelligent-Tiering</td></tr><tr><th scope="row">about once a month, at once</th><td data-l="Class">Standard-IA</td></tr><tr><th scope="row">the same, and I can make it again</th><td data-l="Class">One Zone-IA</td></tr><tr><th scope="row">about once a quarter, at once</th><td data-l="Class">Glacier Instant</td></tr><tr><th scope="row">once or twice a year, hours are fine</th><td data-l="Class">Glacier Flexible</td></tr><tr><th scope="row">hopefully never</th><td data-l="Class">Deep Archive</td></tr><tr><th scope="row">all the time, under 10 ms</th><td data-l="Class">Express One Zone</td></tr></tbody></table></div><h2 id="words-you-must-be-able-to-explain">Words you must be able to explain</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Word</th><th scope="col">In one line</th></tr></thead><tbody><tr><th scope="row">delete marker</th><td data-l="In one line">hides the object, the versions stay</td></tr><tr><th scope="row">Object Lock</th><td data-l="In one line">nobody may delete it until a date</td></tr><tr><th scope="row">lifecycle rule</th><td data-l="In one line">cheaper class or deletion after some days</td></tr><tr><th scope="row">presigned URL</th><td data-l="In one line">a signed ticket for one request and a short time</td></tr><tr><th scope="row">Block Public Access</th><td data-l="In one line">overrules every public policy</td></tr><tr><th scope="row">OAC</th><td data-l="In one line">only my CloudFront may read the bucket</td></tr><tr><th scope="row">SSE-KMS</th><td data-l="In one line">a second lock with its own rights and a log</td></tr><tr><th scope="row">CORS</th><td data-l="In one line">a rule for browsers, not access control</td></tr><tr><th scope="row">replication</th><td data-l="In one line">copies new objects, asynchronously, needs versioning</td></tr><tr><th scope="row">idempotent</th><td data-l="In one line">doing it twice changes nothing</td></tr></tbody></table></div><h2 id="one-line-answers">One-line answers</h2><ul><li><strong>IAM or bucket policy?</strong> What may I do, or who may come in.</li><li><strong>403, but I have the right?</strong> <code>/*</code>, a Deny, KMS, Block Public Access, or the key doesn't exist.</li><li><strong>Safe overwriting?</strong> <code>If-Match</code> with the ETag.</li><li><strong>Only the first one?</strong> <code>If-None-Match: *</code>.</li><li><strong>Website?</strong> Private bucket, CloudFront, OAC, fingerprints in file names.</li><li><strong>Upload from the browser?</strong> The server signs, the browser sends directly.</li><li><strong>Bill too high?</strong> Old versions, unfinished uploads, traffic, NAT gateway.</li><li><strong>Events?</strong> At least once, not in order. Queue in between, worker idempotent.</li></ul><h2 id="rules-to-know-by-heart">Rules to know by heart</h2><div class="box" data-run><div class="lbl"><span>Only HTTPS</span></div><pre tabindex="0">{
+  <span class="s">&quot;Version&quot;</span>: <span class="s">&quot;2012-10-17&quot;</span>,
+  <span class="s">&quot;Statement&quot;</span>: [{
+    <span class="s">&quot;Effect&quot;</span>: <span class="s">&quot;Deny&quot;</span>,
+    <span class="s">&quot;Principal&quot;</span>: <span class="s">&quot;*&quot;</span>,
+    <span class="s">&quot;Action&quot;</span>: <span class="s">&quot;s3:*&quot;</span>,
+    <span class="s">&quot;Resource&quot;</span>: [<span class="s">&quot;arn:aws:s3:::asha-app&quot;</span>, <span class="s">&quot;arn:aws:s3:::asha-app/*&quot;</span>],
+    <span class="s">&quot;Condition&quot;</span>: { <span class="s">&quot;Bool&quot;</span>: { <span class="s">&quot;aws:SecureTransport&quot;</span>: <span class="s">&quot;false&quot;</span> } }
+  }]
+}
+? asha GetObject asha-app/a.txt http</pre><div class="out"><table class="asks"><tbody><tr><td><code>asha GetObject asha-app/a.txt http</code></td><td><b class="n">denied</b> a Deny says no</td></tr></tbody></table></div></div><div class="box" data-run><div class="lbl"><span>Clean up</span></div><pre tabindex="0">{
+  <span class="s">&quot;Rules&quot;</span>: [{
+    <span class="s">&quot;Status&quot;</span>: <span class="s">&quot;Enabled&quot;</span>,
+    <span class="s">&quot;Filter&quot;</span>: {},
+    <span class="s">&quot;NoncurrentVersionExpiration&quot;</span>: { <span class="s">&quot;NoncurrentDays&quot;</span>: <span class="n">30</span> },
+    <span class="s">&quot;AbortIncompleteMultipartUpload&quot;</span>: { <span class="s">&quot;DaysAfterInitiation&quot;</span>: <span class="n">7</span> }
+  }]
+}
+? plan.txt 1M old=<span class="n">10</span>
+? film.mp4 1G upload</pre><div class="out"><table class="asks"><tbody><tr><td><code>plan.txt 1M old=10</code></td><td><span class="st "><b>day 0</b> STANDARD</span> <span class="st "><b>day 10</b> old version, STANDARD</span> <span class="st g"><b>day 40</b> gone</span></td></tr><tr><td><code>film.mp4 1G upload</code></td><td><span class="st "><b>day 0</b> unfinished upload</span> <span class="st g"><b>day 7</b> gone</span></td></tr></tbody></table></div></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="questions.html"><small>Previous</small>All interview questions</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="s3-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="s3.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
