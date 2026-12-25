@@ -1,0 +1,138 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java threads, synchronized, volatile and deadlock · Java Field Guide</title>
+<meta name="description" content="Threads, races, synchronized, volatile, happens-before, deadlock, wait and notify, with demos you control.">
+<meta property="og:title" content="Java threads, synchronized, volatile and deadlock · Java Field Guide">
+<meta property="og:description" content="Threads, races, synchronized, volatile, happens-before, deadlock, wait and notify, with demos you control.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/java-field-guide/threads">
+<meta property="og:image" content="https://yashgandhi.app/java-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Java Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/java-field-guide/threads">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Java threads, synchronized, volatile and deadlock · Java Field Guide","description":"Threads, races, synchronized, volatile, happens-before, deadlock, wait and notify, with demos you control.","url":"https://yashgandhi.app/java-field-guide/threads","image":"https://yashgandhi.app/java-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Java Field Guide","item":"https://yashgandhi.app/java-field-guide/"},{"@type":"ListItem","position":3,"name":"Threads and locks","item":"https://yashgandhi.app/java-field-guide/threads"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%239a4a14%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJa%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="threads">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Java Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="run.html" data-ch="run"><span class="n">1</span><span>How Java runs</span></a><a href="basics.html" data-ch="basics"><span class="n">2</span><span>The basics</span></a><a href="values.html" data-ch="values"><span class="n">3</span><span>Values and references</span></a><a href="strings.html" data-ch="strings"><span class="n">4</span><span>Strings</span></a><a href="arrays.html" data-ch="arrays"><span class="n">5</span><span>Arrays</span></a><p class="part">Objects</p><a href="oop.html" data-ch="oop"><span class="n">6</span><span>Classes and objects</span></a><a href="inherit.html" data-ch="inherit"><span class="n">7</span><span>Inheritance and interfaces</span></a><a href="equality.html" data-ch="equality"><span class="n">8</span><span>Equality and immutability</span></a><a href="data.html" data-ch="data"><span class="n">9</span><span>Records, enums and patterns</span></a><a href="exceptions.html" data-ch="exceptions"><span class="n">10</span><span>Exceptions</span></a><a href="generics.html" data-ch="generics"><span class="n">11</span><span>Generics</span></a><p class="part">The library</p><a href="collections.html" data-ch="collections"><span class="n">12</span><span>Collections</span></a><a href="hashmap.html" data-ch="hashmap"><span class="n">13</span><span>Inside HashMap</span></a><a href="lambdas.html" data-ch="lambdas"><span class="n">14</span><span>Lambdas and Optional</span></a><a href="streams.html" data-ch="streams"><span class="n">15</span><span>Streams</span></a><a href="library.html" data-ch="library"><span class="n">16</span><span>Files, dates and the web</span></a><p class="part">Many things at once</p><a href="threads.html" aria-current="page" data-ch="threads"><span class="n">17</span><span>Threads and locks</span></a><a href="concurrency.html" data-ch="concurrency"><span class="n">18</span><span>Pools, futures, virtual threads</span></a><p class="part">Inside the JVM</p><a href="memory.html" data-ch="memory"><span class="n">19</span><span>Memory and garbage collection</span></a><a href="jvm.html" data-ch="jvm"><span class="n">20</span><span>Classes, reflection and tools</span></a><p class="part">Good code</p><a href="design.html" data-ch="design"><span class="n">21</span><span>Clean design</span></a><a href="testing.html" data-ch="testing"><span class="n">22</span><span>Testing</span></a><p class="part">Get ready</p><a href="puzzles.html" data-ch="puzzles"><span class="n">23</span><span>What does it print?</span></a><a href="coding.html" data-ch="coding"><span class="n">24</span><span>The Java coding round</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 17 of 24</p>
+<h1>Threads and locks</h1>
+<p class="lede">Two cooks, one pan.</p>
+
+<p class="jump">On this page: <a href="#the-life-of-a-thread">The life of a thread</a> <a href="#the-race-count-is-three-steps">The race: count++ is three steps</a> <a href="#synchronized">synchronized</a> <a href="#volatile-seeing-the-latest-value">volatile: seeing the latest value</a> <a href="#happens-before-simply">Happens-before, simply</a> <a href="#deadlock">Deadlock</a> <a href="#wait-and-notify">wait and notify</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A <strong>thread</strong> is a cook following a recipe. With two cooks you can serve more guests, but they share one kitchen. Trouble starts when both reach for the same pan.</p></div><div class="box real"><div class="lbl"><span>Starting a thread</span><i class="tag">Run on a real Java 21</i></div><pre class="java" tabindex="0">Thread t = <span class="k">new</span> Thread(() -&gt; System.out.println(<span class="s">&quot;from &quot;</span> + Thread.currentThread().getName()), <span class="s">&quot;cook-1&quot;</span>);
+t.start();          <span class="c">// starts a new thread</span>
+t.join();           <span class="c">// wait until it has finished</span>
+t = <span class="k">new</span> Thread(() -&gt; System.out.println(<span class="s">&quot;from &quot;</span> + Thread.currentThread().getName()), <span class="s">&quot;cook-2&quot;</span>);
+t.run();            <span class="c">// mistake: just a normal method call</span></pre><div class="out"><div class="o">from cook-1
+from main</div></div></div><h2 id="the-life-of-a-thread">The life of a thread</h2><ol class="flow"><li><b>NEW</b><span>made, not started</span></li><li><b>RUNNABLE</b><span>running or ready</span></li><li><b>TERMINATED</b><span>finished</span></li></ol><p>From RUNNABLE, a thread can step aside and come back:</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">State</th><th scope="col">Why</th><th scope="col">How it comes back</th></tr></thead><tbody><tr><th scope="row">BLOCKED</th><td data-l="Why">Waits to enter a <code>synchronized</code> block</td><td data-l="How it comes back">The lock becomes free</td></tr><tr><th scope="row">WAITING</th><td data-l="Why"><code>wait()</code>, <code>join()</code>, <code>LockSupport.park()</code></td><td data-l="How it comes back"><code>notify</code>, or the other thread ends</td></tr><tr><th scope="row">TIMED_WAITING</th><td data-l="Why"><code>sleep(100)</code>, <code>wait(100)</code>, <code>join(100)</code></td><td data-l="How it comes back">The same, or the time is up</td></tr></tbody></table></div><h2 id="the-race-count-is-three-steps">The race: count++ is three steps</h2><p><code>count++</code> looks like one step. It is really <strong>read</strong>, <strong>add</strong>, <strong>write</strong>. If two threads mix these steps, one update disappears. Make it happen yourself:</p><section class="demo" data-demo="race"></section><div class="box real"><div class="lbl"><span>Broken, and two ways to fix it</span><i class="tag">Run on a real Java 21</i></div><pre class="java" tabindex="0"><span class="k">class</span> Counter {
+    <span class="k">private</span> <span class="k">int</span> safe;
+    <span class="k">final</span> AtomicInteger atomic = <span class="k">new</span> AtomicInteger();
+    synchronized <span class="k">void</span> add() { safe++; }           <span class="c">// one thread at a time</span>
+    synchronized <span class="k">int</span> get()  { <span class="k">return</span> safe; }
+}
+
+<span class="k">void</span> main() <span class="k">throws</span> Exception {
+    Counter c = <span class="k">new</span> Counter();
+    Runnable work = () -&gt; { <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 100_000; i++) { c.add(); c.atomic.incrementAndGet(); } };
+    Thread a = <span class="k">new</span> Thread(work), b = <span class="k">new</span> Thread(work);
+    a.start(); b.start();
+    a.join();  b.join();
+    System.out.println(c.get() + <span class="s">&quot; &quot;</span> + c.atomic.get());   <span class="c">// without protection it would usually be less</span>
+}</pre><div class="out"><div class="o">200000 200000</div></div></div><h2 id="synchronized">synchronized</h2><p>Every object has one built-in lock, like a bathroom with one key. <code>synchronized</code> takes the key, runs the block, and hangs the key back, even after an exception.</p><ul><li>On a normal method, the key belongs to <code>this</code>.</li><li>On a static method, it belongs to the <code>Class</code> object.</li><li>On a block, you choose: <code>synchronized (lock) { ... }</code>. Use a <code>private final Object lock</code>, so no other code can take it.</li></ul><p>All code that touches the shared data must use the <strong>same</strong> lock. Locking only the writer is not enough.</p><h2 id="volatile-seeing-the-latest-value">volatile: seeing the latest value</h2><p>Each processor core keeps notes near itself for speed. One thread may change a value while another keeps reading its old note. <code>volatile</code> says: always share the newest value.</p><div class="box real"><div class="lbl"><span>A stop button that works</span><i class="tag">Run on a real Java 21</i></div><pre class="java" tabindex="0"><span class="k">class</span> Worker <span class="k">extends</span> Thread {
+    <span class="k">private</span> volatile <span class="k">boolean</span> running = <span class="k">true</span>;      <span class="c">// without volatile, the loop may never see the change</span>
+    <span class="k">void</span> stopNow() { running = <span class="k">false</span>; }
+    @Override <span class="k">public</span> <span class="k">void</span> run() {
+        <span class="k">while</span> (running) Thread.onSpinWait();
+        System.out.println(<span class="s">&quot;stopped&quot;</span>);
+    }
+}
+
+<span class="k">void</span> main() <span class="k">throws</span> Exception {
+    Worker w = <span class="k">new</span> Worker();
+    w.start();
+    Thread.sleep(50);
+    w.stopNow();
+    w.join();
+}</pre><div class="out"><div class="o">stopped</div></div></div><p><code>volatile</code> does not make <code>count++</code> safe. It makes the steps visible, but does not join them into one.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Everyone sees the newest value</th><th scope="col">Several steps as one</th><th scope="col">Can make others wait</th></tr></thead><tbody><tr><th scope="row"><code>volatile</code></th><td data-l="Everyone sees the newest value">Yes</td><td data-l="Several steps as one">No</td><td data-l="Can make others wait">No</td></tr><tr><th scope="row"><code>AtomicInteger</code></th><td data-l="Everyone sees the newest value">Yes</td><td data-l="Several steps as one">Yes, for one variable</td><td data-l="Can make others wait">No</td></tr><tr><th scope="row"><code>synchronized</code></th><td data-l="Everyone sees the newest value">Yes</td><td data-l="Several steps as one">Yes, for a whole block</td><td data-l="Can make others wait">Yes</td></tr></tbody></table></div><h2 id="happens-before-simply">Happens-before, simply</h2><p>The Java Memory Model answers one question: when is thread B sure to see what thread A did? Only when there is a <strong>happens-before</strong> link between them. The common links:</p><ul><li>Leaving a <code>synchronized</code> block, then another thread entering one on the <strong>same</strong> lock.</li><li>Writing a <code>volatile</code> field, then reading it.</li><li><code>start()</code> comes before everything in the new thread. Everything in a thread comes before <code>join()</code> returns.</li></ul><p>Without a link, B may see old values, or see them in a strange order.</p><h2 id="deadlock">Deadlock</h2><p>Rhea holds the pan and waits for the spoon. Amit holds the spoon and waits for the pan. Nobody ever eats.</p><section class="demo" data-demo="deadlock"></section><p>Four ways out: always take locks in the <strong>same order</strong>, hold them for a short time, use <code>tryLock</code> with a time limit, or share less.</p><p>To find a deadlock in a running app, take a thread dump: <code>jcmd &lt;pid&gt; Thread.print</code>. It says “Found one Java-level deadlock” and names the threads.</p><h2 id="wait-and-notify">wait and notify</h2><p>With <code>wait()</code> a thread gives back the lock and sleeps until another thread calls <code>notifyAll()</code>. Always wait inside a <strong>loop</strong> that checks the condition again, because a thread can wake up without a reason.</p><div class="box real"><div class="lbl"><span>A shelf with one place</span><i class="tag">Run on a real Java 21</i></div><pre class="java" tabindex="0"><span class="k">class</span> Shelf {
+    <span class="k">private</span> String item;
+    synchronized <span class="k">void</span> put(String s) <span class="k">throws</span> InterruptedException {
+        <span class="k">while</span> (item != <span class="k">null</span>) wait();
+        item = s;
+        notifyAll();
+    }
+    synchronized String take() <span class="k">throws</span> InterruptedException {
+        <span class="k">while</span> (item == <span class="k">null</span>) wait();
+        String s = item;
+        item = <span class="k">null</span>;
+        notifyAll();
+        <span class="k">return</span> s;
+    }
+}
+
+<span class="k">void</span> main() <span class="k">throws</span> Exception {
+    Shelf shelf = <span class="k">new</span> Shelf();
+    Thread baker = <span class="k">new</span> Thread(() -&gt; {
+        <span class="k">try</span> { <span class="k">for</span> (String s : <span class="k">new</span> String[]{<span class="s">&quot;bun&quot;</span>, <span class="s">&quot;cake&quot;</span>}) shelf.put(s); } <span class="k">catch</span> (InterruptedException e) { }
+    });
+    baker.start();
+    System.out.println(shelf.take() + <span class="s">&quot; &quot;</span> + shelf.take());
+}</pre><div class="out"><div class="o">bun cake</div></div></div><p>In real projects use <code>BlockingQueue</code>, which does all this for you. In interviews you still need to explain it.</p><h2 id="practice">Practice</h2><div class="quiz" data-quiz="two-threads-each-add-1-to-the-same-int-1-000-times-without-a-lock-what-can-the-result-be"><p class="qz">Two threads each add 1 to the same int 1,000 times, without a lock. What can the result be?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. Each lost update makes it smaller. Sometimes it is 2,000, and that makes the bug so nasty.">Anything up to 2,000, often less</button><button type="button" data-ok="0" data-why="Only if no two steps ever mix. Nothing guarantees that.">Always 2,000</button><button type="button" data-ok="0" data-why="Java doesn’t notice a race. You simply get a wrong number.">An exception</button></div><p class="why" role="status" hidden></p></div><div class="quiz" data-quiz="the-writer-uses-synchronized-the-reader-doesn-t-is-that-enough"><p class="qz">The writer uses synchronized, the reader doesn’t. Is that enough?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. Both need the same lock, or the field must be volatile.">No. The reader may see an old value</button><button type="button" data-ok="0" data-why="Without a happens-before link the reader may never see the change.">Yes, only writing is dangerous</button><button type="button" data-ok="0" data-why="The number of readers doesn’t matter.">Yes, if there is only one reader</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-transfer"><p class="tq"><b>A fixed order for the locks <i class="lv medium">Medium</i></b></p><p>Two transfers at the same time, from 1 to 2 and from 2 to 1, can block each other forever. The cure: always lock the account with the smaller number first. Return the order in which a transfer takes its locks. For the same account twice, one lock is enough.</p><ul class="exs"><li><code>lockOrder(1, 2)</code> gives <code>[1, 2]</code></li><li><code>lockOrder(2, 1)</code> gives <code>[1, 2]</code></li></ul><noscript><pre>List&lt;Integer&gt; lockOrder(<span class="k">int</span> from, <span class="k">int</span> to) {
+  <span class="k">if</span> (from == to) <span class="k">return</span> List.<span class="k">of</span>(from);
+  <span class="k">return</span> List.<span class="k">of</span>(Math.min(from, to), Math.max(from, to));
+}</pre></noscript><script type="application/json">{"id":"t-transfer","title":"A fixed order for the locks","level":"medium","hints":["Math.min and Math.max don’t care about the direction.","Handle from == to first."],"tests":[[[1,2],[1,2]],[[2,1],[1,2]],[[7,3],[3,7]],[[4,4],[4]]],"sol":"List\u003cInteger> lockOrder(int from, int to) {\n  if (from == to) return List.of(from);\n  return List.of(Math.min(from, to), Math.max(from, to));\n}","fn":"List\u003cInteger> lockOrder(int from, int to)","after":"Both transfers now want lock 1 first. One of them waits outside, holding nothing. No circle, no deadlock."}</script></div><div class="task" id="t-interleave"><p class="tq"><b>Be the scheduler <i class="lv medium">Medium</i></b></p><p>Thread A and thread B both run <code>count++</code> once. That is read, add, write. <code>order</code> says who makes the next step, for example <code>ABABAB</code>. Return the final count. It starts at 0.</p><ul class="exs"><li><code>race(&quot;AAABBB&quot;)</code> gives <code>2</code></li><li><code>race(&quot;ABABAB&quot;)</code> gives <code>1</code></li></ul><noscript><pre><span class="k">int</span> race(String order) {
+  <span class="k">int</span> count = 0;
+  <span class="k">int</span>[] copy = <span class="k">new</span> <span class="k">int</span>[2], step = <span class="k">new</span> <span class="k">int</span>[2];
+  <span class="k">for</span> (<span class="k">char</span> c : order.toCharArray()) {
+    <span class="k">int</span> t = c - <span class="s">'A'</span>;
+    <span class="k">if</span> (step[t] == 0) copy[t] = count;
+    <span class="k">else</span> <span class="k">if</span> (step[t] == 1) copy[t]++;
+    <span class="k">else</span> count = copy[t];
+    step[t]++;
+  }
+  <span class="k">return</span> count;
+}</pre></noscript><script type="application/json">{"id":"t-interleave","title":"Be the scheduler","level":"medium","hints":["Each thread has its own copy and its own step number.","Step 1: copy = count. Step 2: copy++. Step 3: count = copy."],"tests":[[["AAABBB"],2],[["ABABAB"],1],[["AABBAB"],1],[["BBBAAA"],2]],"sol":"int race(String order) {\n  int count = 0;\n  int[] copy = new int[2], step = new int[2];\n  for (char c : order.toCharArray()) {\n    int t = c - 'A';\n    if (step[t] == 0) copy[t] = count;\n    else if (step[t] == 1) copy[t]++;\n    else count = copy[t];\n    step[t]++;\n  }\n  return count;\n}","fn":"int race(String order)","after":"Only if one thread finishes before the other one reads, both updates count. A lock forces exactly that."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between a process and a thread?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A process is a running program with its own memory. Threads live inside a process and share its heap, while each has its own stack.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between start() and run()?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>start()</code> makes a new thread, and that thread calls <code>run()</code>. Calling <code>run()</code> yourself is a normal method call in the current thread. Calling <code>start()</code> twice throws <code>IllegalThreadStateException</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a race condition?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The result depends on which thread happens to run first. The usual cause is several steps, like read, add, write, on shared data with no protection.</p></div></details>
+<details class="qa often"><summary><span class="qt">synchronized vs volatile?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>volatile</code> makes reads and writes of one field visible to all threads. <code>synchronized</code> also lets only one thread at a time run a block, so several steps act as one.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a deadlock? How do you prevent it?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Threads wait for each other’s locks forever. Take locks in one fixed order, hold them briefly, and use <code>tryLock</code> with a timeout.</p></div></details>
+<details class="qa often"><summary><span class="qt">wait() vs sleep()?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>wait()</code> belongs to Object, must be called while holding that object’s lock, and releases it. <code>sleep()</code> belongs to Thread, works anywhere, and keeps every lock it holds.</p></div></details>
+<details class="qa often"><summary><span class="qt">Runnable vs Callable?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>Runnable.run()</code> returns nothing and cannot throw checked exceptions. <code>Callable.call()</code> returns a value and can. A <code>Callable</code> goes to an executor, which gives you a <code>Future</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a daemon thread?</span></summary><div class="ans"><p>A helper thread. The JVM exits when only daemon threads are left, without waiting for them. Virtual threads are always daemon threads.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you stop a thread?</span></summary><div class="ans"><p>Ask it politely: call <code>interrupt()</code>, and let its code check <code>Thread.interrupted()</code> or handle <code>InterruptedException</code> and finish. <code>Thread.stop()</code> no longer works.</p></div></details>
+<details class="qa "><summary><span class="qt">What should you do in catch (InterruptedException e)?</span></summary><div class="ans"><p>Finish the work and pass the signal on: rethrow it, or call <code>Thread.currentThread().interrupt()</code>. Do not leave the block empty in real code.</p></div></details>
+<details class="qa "><summary><span class="qt">notify vs notifyAll?</span></summary><div class="ans"><p><code>notify</code> wakes one waiting thread, chosen by the JVM. <code>notifyAll</code> wakes all, and each checks its condition. <code>notifyAll</code> is the safer choice.</p></div></details>
+<details class="qa "><summary><span class="qt">What are livelock and starvation?</span></summary><div class="ans"><p>Livelock: threads keep reacting to each other and make no progress, like two people stepping aside in a corridor. Starvation: a thread never gets its turn because others always go first.</p></div></details>
+<details class="qa "><summary><span class="qt">What is ThreadLocal, and what is its danger?</span></summary><div class="ans"><p>A variable with a separate value for each thread. In a pool the thread lives on, so the old value stays: call <code>remove()</code> in <code>finally</code>. Java 25 adds <code>ScopedValue</code>, which cleans up by itself.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="threads">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="library.html"><small>Previous</small>Files, dates and the web</a><a rel="next" href="concurrency.html"><small>Next</small>Pools, futures, virtual threads</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="java-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=2"></script>
+<script src="../guide-kit/java/lab.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

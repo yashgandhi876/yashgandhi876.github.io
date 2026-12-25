@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java String, string pool and StringBuilder · Java Field Guide</title>
+<meta name="description" content="Why strings never change, the string pool, == and equals, StringBuilder, and tasks with text.">
+<meta property="og:title" content="Java String, string pool and StringBuilder · Java Field Guide">
+<meta property="og:description" content="Why strings never change, the string pool, == and equals, StringBuilder, and tasks with text.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/java-field-guide/strings">
+<meta property="og:image" content="https://yashgandhi.app/java-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Java Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/java-field-guide/strings">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Java String, string pool and StringBuilder · Java Field Guide","description":"Why strings never change, the string pool, == and equals, StringBuilder, and tasks with text.","url":"https://yashgandhi.app/java-field-guide/strings","image":"https://yashgandhi.app/java-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Java Field Guide","item":"https://yashgandhi.app/java-field-guide/"},{"@type":"ListItem","position":3,"name":"Strings","item":"https://yashgandhi.app/java-field-guide/strings"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%239a4a14%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJa%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="strings">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Java Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="run.html" data-ch="run"><span class="n">1</span><span>How Java runs</span></a><a href="basics.html" data-ch="basics"><span class="n">2</span><span>The basics</span></a><a href="values.html" data-ch="values"><span class="n">3</span><span>Values and references</span></a><a href="strings.html" aria-current="page" data-ch="strings"><span class="n">4</span><span>Strings</span></a><a href="arrays.html" data-ch="arrays"><span class="n">5</span><span>Arrays</span></a><p class="part">Objects</p><a href="oop.html" data-ch="oop"><span class="n">6</span><span>Classes and objects</span></a><a href="inherit.html" data-ch="inherit"><span class="n">7</span><span>Inheritance and interfaces</span></a><a href="equality.html" data-ch="equality"><span class="n">8</span><span>Equality and immutability</span></a><a href="data.html" data-ch="data"><span class="n">9</span><span>Records, enums and patterns</span></a><a href="exceptions.html" data-ch="exceptions"><span class="n">10</span><span>Exceptions</span></a><a href="generics.html" data-ch="generics"><span class="n">11</span><span>Generics</span></a><p class="part">The library</p><a href="collections.html" data-ch="collections"><span class="n">12</span><span>Collections</span></a><a href="hashmap.html" data-ch="hashmap"><span class="n">13</span><span>Inside HashMap</span></a><a href="lambdas.html" data-ch="lambdas"><span class="n">14</span><span>Lambdas and Optional</span></a><a href="streams.html" data-ch="streams"><span class="n">15</span><span>Streams</span></a><a href="library.html" data-ch="library"><span class="n">16</span><span>Files, dates and the web</span></a><p class="part">Many things at once</p><a href="threads.html" data-ch="threads"><span class="n">17</span><span>Threads and locks</span></a><a href="concurrency.html" data-ch="concurrency"><span class="n">18</span><span>Pools, futures, virtual threads</span></a><p class="part">Inside the JVM</p><a href="memory.html" data-ch="memory"><span class="n">19</span><span>Memory and garbage collection</span></a><a href="jvm.html" data-ch="jvm"><span class="n">20</span><span>Classes, reflection and tools</span></a><p class="part">Good code</p><a href="design.html" data-ch="design"><span class="n">21</span><span>Clean design</span></a><a href="testing.html" data-ch="testing"><span class="n">22</span><span>Testing</span></a><p class="part">Get ready</p><a href="puzzles.html" data-ch="puzzles"><span class="n">23</span><span>What does it print?</span></a><a href="coding.html" data-ch="coding"><span class="n">24</span><span>The Java coding round</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 4 of 24</p>
+<h1>Strings</h1>
+<p class="lede">Why they never change, and why == lies.</p>
+
+<p class="jump">On this page: <a href="#the-string-pool">The string pool</a> <a href="#why-did-they-make-it-immutable">Why did they make it immutable?</a> <a href="#stringbuilder">StringBuilder</a> <a href="#methods-worth-knowing">Methods worth knowing</a> <a href="#characters-are-not-always-one-char">Characters are not always one char</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A <code>String</code> is an object that holds text, and it is <strong>immutable</strong>: once made, it never changes. Methods such as <code>toUpperCase()</code> give you a new string and leave the old one alone.</p></div><div class="box" data-run><div class="lbl"><span>A very common beginner bug</span></div><pre class="java" tabindex="0">String name = <span class="s">&quot;rhea&quot;</span>;
+name.toUpperCase();                 <span class="c">// the result is thrown away</span>
+System.out.println(name);
+name = name.toUpperCase();          <span class="c">// keep the new string</span>
+System.out.println(name);</pre><div class="out"><div class="o">rhea
+RHEA</div></div></div><h2 id="the-string-pool">The string pool</h2><p>Programs use the same text again and again. So Java keeps one shared copy of every literal in the <strong>string pool</strong>, like one library book that many people read. <code>new String(&quot;java&quot;)</code> ignores the pool and makes a separate copy.</p><p><code>==</code> asks “is it the same object?”. <code>equals</code> asks “is it the same text?”. You almost always want <code>equals</code>.</p><section class="demo" data-demo="pool"></section><h2 id="why-did-they-make-it-immutable">Why did they make it immutable?</h2><ul><li><strong>Safe sharing.</strong> The pool works only because nobody can change the shared copy.</li><li><strong>Security.</strong> A file name or web address cannot change after it was checked.</li><li><strong>Threads.</strong> Many threads can read it with no locks.</li><li><strong>Fast map keys.</strong> The hash code never changes, so it is worked out once and remembered.</li></ul><h2 id="stringbuilder">StringBuilder</h2><p>Because strings never change, joining inside a loop makes a new string every round and copies all the old text. For 10,000 rounds that is about 50 million copied characters. <code>StringBuilder</code> keeps one growing buffer instead.</p><div class="box" data-run><div class="lbl"><span>Building text</span></div><pre class="java" tabindex="0">StringBuilder sb = <span class="k">new</span> StringBuilder();
+<span class="k">for</span> (<span class="k">int</span> i = 1; i &lt;= 5; i++) sb.append(i).append(<span class="s">' '</span>);
+System.out.println(sb.toString().trim());
+System.out.println(sb.reverse().toString().trim());
+
+String line = <span class="s">&quot;Tea&quot;</span> + <span class="s">&quot; costs &quot;</span> + 20;      <span class="c">// one line like this is fine: javac handles it well</span>
+System.out.println(line);
+System.out.println(1 + 2 + <span class="s">&quot;3&quot;</span> + 4 + 5);   <span class="c">// left to right: numbers add until the first text</span></pre><div class="out"><div class="o">1 2 3 4 5
+5 4 3 2 1
+Tea costs 20
+3345</div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Can change?</th><th scope="col">Safe for many threads?</th><th scope="col">Use it for</th></tr></thead><tbody><tr><th scope="row"><code>String</code></th><td data-l="Can change?">No</td><td data-l="Safe for many threads?">Yes</td><td data-l="Use it for">Almost everything</td></tr><tr><th scope="row"><code>StringBuilder</code></th><td data-l="Can change?">Yes</td><td data-l="Safe for many threads?">No</td><td data-l="Use it for">Building text in a loop</td></tr><tr><th scope="row"><code>StringBuffer</code></th><td data-l="Can change?">Yes</td><td data-l="Safe for many threads?">Yes, each method is locked</td><td data-l="Use it for">Old code; rarely needed</td></tr></tbody></table></div><h2 id="methods-worth-knowing">Methods worth knowing</h2><div class="box" data-run><div class="lbl"><span>Everyday string work</span></div><pre class="java" tabindex="0">String csv = <span class="s">&quot; Pune, Delhi ,Surat &quot;</span>;
+<span class="k">for</span> (String city : csv.split(<span class="s">&quot;,&quot;</span>)) System.out.print(<span class="s">&quot;[&quot;</span> + city.strip() + <span class="s">&quot;]&quot;</span>);
+System.out.println();
+System.out.println(String.join(<span class="s">&quot; &gt; &quot;</span>, <span class="s">&quot;a&quot;</span>, <span class="s">&quot;b&quot;</span>, <span class="s">&quot;c&quot;</span>));
+System.out.println(<span class="s">&quot;   &quot;</span>.isBlank() + <span class="s">&quot; &quot;</span> + <span class="s">&quot;   &quot;</span>.isEmpty());
+System.out.println(<span class="s">&quot;ha&quot;</span>.repeat(3));
+System.out.println(<span class="s">&quot;banana&quot;</span>.indexOf(<span class="s">&quot;an&quot;</span>) + <span class="s">&quot; &quot;</span> + <span class="s">&quot;banana&quot;</span>.lastIndexOf(<span class="s">&quot;an&quot;</span>));
+System.out.println(<span class="s">&quot;banana&quot;</span>.substring(1, 4));       <span class="c">// from 1, up to but not including 4</span>
+System.out.println(<span class="s">&quot;apple&quot;</span>.compareTo(<span class="s">&quot;banana&quot;</span>));    <span class="c">// negative: apple comes first</span>
+System.out.println(<span class="s">&quot;%s scored %.1f&quot;</span>.formatted(<span class="s">&quot;Rhea&quot;</span>, 91.256));
+String json = <span class="s">&quot;&quot;</span>&quot;
+    { <span class="s">&quot;name&quot;</span>: <span class="s">&quot;Rhea&quot;</span> }
+    <span class="s">&quot;&quot;</span>&quot;;                                             <span class="c">// text block, Java 15</span>
+System.out.print(json);</pre><div class="out"><div class="o">[Pune][Delhi][Surat]
+a &gt; b &gt; c
+true false
+hahaha
+1 3
+ana
+-1
+Rhea scored 91.3
+{ &quot;name&quot;: &quot;Rhea&quot; }</div></div></div><h2 id="characters-are-not-always-one-char">Characters are not always one char</h2><p>A <code>char</code> is 16 bits. An emoji needs two of them. So <code>length()</code> counts UTF-16 units, not what a person would call characters.</p><div class="box" data-run><div class="lbl"><span>length() and emoji</span></div><pre class="java" tabindex="0">String s = <span class="s">&quot;Hi👋&quot;</span>;
+System.out.println(s.length());
+System.out.println(s.codePointCount(0, s.length()));</pre><div class="out"><div class="o">4
+3</div></div></div><h2 id="practice">Practice</h2><div class="task" id="t-mask"><p class="tq"><b>Hide the card number <i class="lv easy">Easy</i></b></p><p>Show only the last four digits. The others become <code>*</code>. Texts with four or fewer characters stay as they are.</p><ul class="exs"><li><code>mask(&quot;4111222233334444&quot;)</code> gives <code>&quot;************4444&quot;</code></li><li><code>mask(&quot;12345&quot;)</code> gives <code>&quot;*2345&quot;</code></li></ul><noscript><pre>String mask(String card) {
+  <span class="k">if</span> (card.length() &lt;= 4) <span class="k">return</span> card;
+  <span class="k">int</span> hidden = card.length() - 4;
+  <span class="k">return</span> <span class="s">&quot;*&quot;</span>.repeat(hidden) + card.substring(hidden);
+}</pre></noscript><script type="application/json">{"id":"t-mask","title":"Hide the card number","level":"easy","hints":["How many characters are hidden? card.length() - 4.","\"*\".repeat(n) makes n stars. substring(n) gives the rest."],"tests":[[["4111222233334444"],"************4444"],[["12345"],"*2345"],[["1234"],"1234"],[[""],""]],"sol":"String mask(String card) {\n  if (card.length() \u003c= 4) return card;\n  int hidden = card.length() - 4;\n  return \"*\".repeat(hidden) + card.substring(hidden);\n}","fn":"String mask(String card)","after":"substring(n) begins at place n and goes to the end."}</script></div><div class="task" id="t-words"><p class="tq"><b>Turn the words around <i class="lv medium">Medium</i></b></p><p><code>I like tea</code> becomes <code>tea like I</code>. There may be several spaces between words, and at the ends. The result has only one between them.</p><ul class="exs"><li><code>turn(&quot;I like tea&quot;)</code> gives <code>&quot;tea like I&quot;</code></li><li><code>turn(&quot;  hello   world &quot;)</code> gives <code>&quot;world hello&quot;</code></li></ul><noscript><pre>String turn(String text) {
+  String[] words = text.strip().split(<span class="s">&quot;\\s+&quot;</span>);
+  StringBuilder sb = <span class="k">new</span> StringBuilder();
+  <span class="k">for</span> (<span class="k">int</span> i = words.length - 1; i &gt;= 0; i--) {
+    sb.append(words[i]);
+    <span class="k">if</span> (i &gt; 0) sb.append(<span class="s">' '</span>);
+  }
+  <span class="k">return</span> sb.toString();
+}</pre></noscript><script type="application/json">{"id":"t-words","title":"Turn the words around","level":"medium","hints":["First strip(), then split(\"\\\\s+\"). It splits at one or more spaces.","Go from the last word to the first, and collect in a StringBuilder."],"tests":[[["I like tea"],"tea like I"],[["  hello   world "],"world hello"],[["one"],"one"],[["   "],""]],"sol":"String turn(String text) {\n  String[] words = text.strip().split(\"\\\\s+\");\n  StringBuilder sb = new StringBuilder();\n  for (int i = words.length - 1; i >= 0; i--) {\n    sb.append(words[i]);\n    if (i > 0) sb.append(' ');\n  }\n  return sb.toString();\n}","fn":"String turn(String text)","after":"strip first, or the first piece of split would be empty."}</script></div><div class="task" id="t-squeeze"><p class="tq"><b>Make text shorter <i class="lv medium">Medium</i></b></p><p>Write how often a letter comes in a row: <code>aaabcc</code> becomes <code>a3b1c2</code>.</p><ul class="exs"><li><code>squeeze(&quot;aaabcc&quot;)</code> gives <code>&quot;a3b1c2&quot;</code></li><li><code>squeeze(&quot;z&quot;)</code> gives <code>&quot;z1&quot;</code></li></ul><noscript><pre>String squeeze(String s) {
+  StringBuilder sb = <span class="k">new</span> StringBuilder();
+  <span class="k">int</span> count = 0;
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; s.length(); i++) {
+    count++;
+    <span class="k">if</span> (i == s.length() - 1 || s.charAt(i) != s.charAt(i + 1)) {
+      sb.append(s.charAt(i)).append(count);
+      count = 0;
+    }
+  }
+  <span class="k">return</span> sb.toString();
+}</pre></noscript><script type="application/json">{"id":"t-squeeze","title":"Make text shorter","level":"medium","hints":["Count while the next letter is the same.","When it changes, or at the end, append the letter and the count."],"tests":[[["aaabcc"],"a3b1c2"],[["z"],"z1"],[[""],""],[["aabbaa"],"a2b2a2"]],"sol":"String squeeze(String s) {\n  StringBuilder sb = new StringBuilder();\n  int count = 0;\n  for (int i = 0; i \u003c s.length(); i++) {\n    count++;\n    if (i == s.length() - 1 || s.charAt(i) != s.charAt(i + 1)) {\n      sb.append(s.charAt(i)).append(count);\n      count = 0;\n    }\n  }\n  return sb.toString();\n}","fn":"String squeeze(String s)","after":"O(n) with a StringBuilder. With + in the loop it would be O(n²)."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">Why is String immutable in Java?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>It makes the shared pool safe, protects values such as paths after they were checked, lets threads share strings without locks, and lets the hash code be cached, which makes strings good map keys.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between == and equals for strings?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>==</code> checks whether both variables point to the same object. <code>equals</code> compares the characters. Literals are shared, so <code>==</code> may give true by luck; never depend on it.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the string pool?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A table of shared strings inside the heap. Literals and constant expressions go in automatically, and <code>intern()</code> returns the pooled copy of a string.</p></div></details>
+<details class="qa often"><summary><span class="qt">How many objects does new String(&quot;java&quot;) create?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>One or two. The literal <code>&quot;java&quot;</code> is put in the pool if it was not there yet, and <code>new</code> always makes one more object outside the pool.</p></div></details>
+<details class="qa often"><summary><span class="qt">String vs StringBuilder vs StringBuffer?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>String</code> never changes. <code>StringBuilder</code> can change and is fast, but is not safe to share between threads. <code>StringBuffer</code> locks every method, so it is slower and rarely needed.</p></div></details>
+<details class="qa "><summary><span class="qt">What does intern() do?</span></summary><div class="ans"><p>It returns the pool’s copy of the text, adding it first if needed. Two interned strings with the same text are the same object.</p></div></details>
+<details class="qa "><summary><span class="qt">Why is char[] sometimes preferred over String for passwords?</span></summary><div class="ans"><p>You can wipe an array after use. A string stays in memory until it is collected, and may show up in a heap dump. It lowers the risk; it does not remove it.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between isEmpty and isBlank?</span></summary><div class="ans"><p><code>isEmpty</code> is true only for length 0. <code>isBlank</code> (Java 11) is also true when there are only spaces.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you reverse a string?</span></summary><div class="ans"><p><code>new StringBuilder(s).reverse().toString()</code>. In an interview, also be ready to do it with two pointers on a <code>char[]</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">strip() vs trim()?</span></summary><div class="ans"><p>Both remove space at the ends. <code>strip</code> (Java 11) knows all Unicode spaces; <code>trim</code> removes only characters up to the normal space.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="strings">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="values.html"><small>Previous</small>Values and references</a><a rel="next" href="arrays.html"><small>Next</small>Arrays</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="java-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=2"></script>
+<script src="../guide-kit/java/lab.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

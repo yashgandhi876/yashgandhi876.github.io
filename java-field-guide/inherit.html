@@ -1,0 +1,160 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java inheritance, polymorphism, interface or abstract class · Java Field Guide</title>
+<meta name="description" content="Overriding and overloading, who answers the call, interface or abstract class, start order and composition.">
+<meta property="og:title" content="Java inheritance, polymorphism, interface or abstract class · Java Field Guide">
+<meta property="og:description" content="Overriding and overloading, who answers the call, interface or abstract class, start order and composition.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/java-field-guide/inherit">
+<meta property="og:image" content="https://yashgandhi.app/java-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Java Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/java-field-guide/inherit">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Java inheritance, polymorphism, interface or abstract class · Java Field Guide","description":"Overriding and overloading, who answers the call, interface or abstract class, start order and composition.","url":"https://yashgandhi.app/java-field-guide/inherit","image":"https://yashgandhi.app/java-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Java Field Guide","item":"https://yashgandhi.app/java-field-guide/"},{"@type":"ListItem","position":3,"name":"Inheritance and interfaces","item":"https://yashgandhi.app/java-field-guide/inherit"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%239a4a14%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJa%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="inherit">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Java Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="run.html" data-ch="run"><span class="n">1</span><span>How Java runs</span></a><a href="basics.html" data-ch="basics"><span class="n">2</span><span>The basics</span></a><a href="values.html" data-ch="values"><span class="n">3</span><span>Values and references</span></a><a href="strings.html" data-ch="strings"><span class="n">4</span><span>Strings</span></a><a href="arrays.html" data-ch="arrays"><span class="n">5</span><span>Arrays</span></a><p class="part">Objects</p><a href="oop.html" data-ch="oop"><span class="n">6</span><span>Classes and objects</span></a><a href="inherit.html" aria-current="page" data-ch="inherit"><span class="n">7</span><span>Inheritance and interfaces</span></a><a href="equality.html" data-ch="equality"><span class="n">8</span><span>Equality and immutability</span></a><a href="data.html" data-ch="data"><span class="n">9</span><span>Records, enums and patterns</span></a><a href="exceptions.html" data-ch="exceptions"><span class="n">10</span><span>Exceptions</span></a><a href="generics.html" data-ch="generics"><span class="n">11</span><span>Generics</span></a><p class="part">The library</p><a href="collections.html" data-ch="collections"><span class="n">12</span><span>Collections</span></a><a href="hashmap.html" data-ch="hashmap"><span class="n">13</span><span>Inside HashMap</span></a><a href="lambdas.html" data-ch="lambdas"><span class="n">14</span><span>Lambdas and Optional</span></a><a href="streams.html" data-ch="streams"><span class="n">15</span><span>Streams</span></a><a href="library.html" data-ch="library"><span class="n">16</span><span>Files, dates and the web</span></a><p class="part">Many things at once</p><a href="threads.html" data-ch="threads"><span class="n">17</span><span>Threads and locks</span></a><a href="concurrency.html" data-ch="concurrency"><span class="n">18</span><span>Pools, futures, virtual threads</span></a><p class="part">Inside the JVM</p><a href="memory.html" data-ch="memory"><span class="n">19</span><span>Memory and garbage collection</span></a><a href="jvm.html" data-ch="jvm"><span class="n">20</span><span>Classes, reflection and tools</span></a><p class="part">Good code</p><a href="design.html" data-ch="design"><span class="n">21</span><span>Clean design</span></a><a href="testing.html" data-ch="testing"><span class="n">22</span><span>Testing</span></a><p class="part">Get ready</p><a href="puzzles.html" data-ch="puzzles"><span class="n">23</span><span>What does it print?</span></a><a href="coding.html" data-ch="coding"><span class="n">24</span><span>The Java coding round</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 7 of 24</p>
+<h1>Inheritance and interfaces</h1>
+<p class="lede">One call, and the object decides.</p>
+
+<p class="jump">On this page: <a href="#who-answers-the-call">Who answers the call?</a> <a href="#in-what-order-does-a-new-object-start">In what order does a new object start?</a> <a href="#interface-or-abstract-class">Interface or abstract class?</a> <a href="#prefer-has-a-over-is-a">Prefer “has a” over “is a”</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A parent can say “every payment can be paid”, and each child decides how. The caller doesn’t need to know which child it has. That is <strong>polymorphism</strong>, and it is the reason why inheritance and interfaces exist.</p></div><div class="box" data-run><div class="lbl"><span>One call, three answers</span></div><pre class="java" tabindex="0"><span class="k">interface</span> Animal { String speak(); }
+<span class="k">class</span> Dog <span class="k">implements</span> Animal { <span class="k">public</span> String speak() { <span class="k">return</span> <span class="s">&quot;Woof&quot;</span>; } }
+<span class="k">class</span> Cat <span class="k">implements</span> Animal { <span class="k">public</span> String speak() { <span class="k">return</span> <span class="s">&quot;Meow&quot;</span>; } }
+<span class="k">class</span> Puppy <span class="k">extends</span> Dog {
+    @Override <span class="k">public</span> String speak() { <span class="k">return</span> <span class="k">super</span>.speak().toLowerCase(); }    <span class="c">// the parent’s answer, changed</span>
+}
+
+<span class="k">void</span> main() {
+    <span class="k">for</span> (Animal a : List.<span class="k">of</span>(<span class="k">new</span> Dog(), <span class="k">new</span> Cat(), <span class="k">new</span> Puppy())) System.out.print(a.speak() + <span class="s">&quot; &quot;</span>);
+}</pre><div class="out"><div class="o">Woof Meow woof </div></div></div><p><code>extends</code> takes over everything from one parent class. <code>implements</code> promises to have the methods of an interface. <code>super</code> reaches the parent.</p><h2 id="who-answers-the-call">Who answers the call?</h2><p>This is the question behind many trick questions. Two different things decide:</p><ul><li><strong>The object</strong> decides which <strong>overridden instance method</strong> runs. This happens while the program runs.</li><li><strong>The variable’s type</strong> decides everything else: overloads, static methods and fields. The compiler settles these.</li></ul><section class="demo" data-demo="dispatch"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Overriding</th><th scope="col">Overloading</th></tr></thead><tbody><tr><th scope="row">Where</th><td data-l="Overriding">Child class</td><td data-l="Overloading">Usually the same class</td></tr><tr><th scope="row">Parameters</th><td data-l="Overriding">The same</td><td data-l="Overloading">Different</td></tr><tr><th scope="row">Decided</th><td data-l="Overriding">While running, by the object</td><td data-l="Overloading">By the compiler, from declared types</td></tr><tr><th scope="row">Return type</th><td data-l="Overriding">The same or a subtype</td><td data-l="Overloading">Anything</td></tr></tbody></table></div><p>Always write <code>@Override</code>. If you mistype the name, the compiler tells you instead of quietly making a new method.</p><h2 id="in-what-order-does-a-new-object-start">In what order does a new object start?</h2><section class="demo" data-demo="initorder"></section><div class="box" data-run><div class="lbl"><span>Parent first, then child</span></div><pre class="java" tabindex="0"><span class="k">class</span> Parent {
+    <span class="k">static</span> { System.out.println(<span class="s">&quot;1 parent static&quot;</span>); }
+    { System.out.println(<span class="s">&quot;3 parent block&quot;</span>); }
+    Parent() { System.out.println(<span class="s">&quot;4 parent constructor&quot;</span>); }
+}
+<span class="k">class</span> Child <span class="k">extends</span> Parent {
+    <span class="k">static</span> { System.out.println(<span class="s">&quot;2 child static&quot;</span>); }
+    { System.out.println(<span class="s">&quot;5 child block&quot;</span>); }
+    Child() { System.out.println(<span class="s">&quot;6 child constructor&quot;</span>); }
+}
+
+<span class="k">void</span> main() {
+    <span class="k">new</span> Child();
+    System.out.println(<span class="s">&quot;second time:&quot;</span>);
+    <span class="k">new</span> Child();
+}</pre><div class="out"><div class="o">1 parent static
+2 child static
+3 parent block
+4 parent constructor
+5 child block
+6 child constructor
+second time:
+3 parent block
+4 parent constructor
+5 child block
+6 child constructor</div></div></div><p>Static parts run once, when the class is first used. The rest runs for every object.</p><div class="note tip"><strong>Remember</strong><p>Never call a method that a child can override from a constructor. The child’s fields are not set yet, so it sees 0 and null.</p></div><h2 id="interface-or-abstract-class">Interface or abstract class?</h2><p>An <strong>interface</strong> says what something can do. An <strong>abstract class</strong> is a half-built class that shares code and fields with its children.</p><div class="box" data-run><div class="lbl"><span>Both together</span></div><pre class="java" tabindex="0"><span class="k">interface</span> Payment {
+    <span class="k">void</span> pay(<span class="k">long</span> paise);
+    <span class="k">default</span> <span class="k">void</span> receipt() { System.out.println(<span class="s">&quot;Receipt sent&quot;</span>); }     <span class="c">// Java 8</span>
+}
+abstract <span class="k">class</span> Online <span class="k">implements</span> Payment {
+    <span class="k">private</span> <span class="k">final</span> String id;                    <span class="c">// state: an interface cannot have this</span>
+    Online(String id) { <span class="k">this</span>.id = id; }
+    String id() { <span class="k">return</span> id; }
+}
+<span class="k">class</span> Upi <span class="k">extends</span> Online {
+    Upi(String id) { <span class="k">super</span>(id); }
+    @Override <span class="k">public</span> <span class="k">void</span> pay(<span class="k">long</span> paise) { System.out.println(id() + <span class="s">&quot; paid &quot;</span> + paise / 100 + <span class="s">&quot; rupees&quot;</span>); }
+}
+
+<span class="k">void</span> main() {
+    Payment p = <span class="k">new</span> Upi(<span class="s">&quot;rhea@upi&quot;</span>);
+    p.pay(25_000);
+    p.receipt();
+}</pre><div class="out"><div class="o">rhea@upi paid 250 rupees
+Receipt sent</div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Interface</th><th scope="col">Abstract class</th></tr></thead><tbody><tr><th scope="row">How many</th><td data-l="Interface">A class can implement many</td><td data-l="Abstract class">A class can extend one</td></tr><tr><th scope="row">Fields</th><td data-l="Interface">Only constants</td><td data-l="Abstract class">Any fields</td></tr><tr><th scope="row">Constructor</th><td data-l="Interface">No</td><td data-l="Abstract class">Yes</td></tr><tr><th scope="row">Choose it when</th><td data-l="Interface">Different things share an ability</td><td data-l="Abstract class">Close relatives share code and data</td></tr></tbody></table></div><h2 id="prefer-has-a-over-is-a">Prefer “has a” over “is a”</h2><p>Inheritance ties a child to every detail of its parent. Often it is better to <strong>hold</strong> another object and use it. This is called <strong>composition</strong>. A <code>Car</code> has an <code>Engine</code>; it is not one.</p><div class="box" data-run><div class="lbl"><span>Swap a part without touching the class</span></div><pre class="java" tabindex="0"><span class="k">class</span> Checkout {
+    <span class="k">private</span> <span class="k">final</span> LongUnaryOperator discount;                       <span class="c">// has a discount rule</span>
+    Checkout(LongUnaryOperator discount) { <span class="k">this</span>.discount = discount; }
+    <span class="k">long</span> total(<span class="k">long</span> paise) { <span class="k">return</span> discount.applyAsLong(paise); }
+}
+
+<span class="k">void</span> main() {
+    System.out.println(<span class="k">new</span> Checkout(p -&gt; p).total(1000));
+    System.out.println(<span class="k">new</span> Checkout(p -&gt; p * 80 / 100).total(1000));    <span class="c">// festival rule, no subclass needed</span>
+}</pre><div class="out"><div class="o">1000
+800</div></div></div><h2 id="practice">Practice</h2><div class="task" id="t-notify"><p class="tq"><b>One call for all channels <i class="lv medium">Medium</i></b></p><p>Finish the classes. <code>sendAll</code> returns the answers of all channels, joined with a comma and a space. A <code>Mail</code> answers <code>mail: </code> and the text, an <code>Sms</code> answers <code>sms: </code> and at most the first 5 characters. A new channel must not change <code>sendAll</code>.</p><ul class="exs"><li><code>sendAll(&quot;hi&quot;)</code> gives <code>&quot;mail: hi, sms: hi&quot;</code></li><li><code>sendAll(&quot;tea time&quot;)</code> gives <code>&quot;mail: tea time, sms: tea t&quot;</code></li></ul><noscript><pre><span class="k">interface</span> Channel { String send(String text); }
+<span class="k">class</span> Mail <span class="k">implements</span> Channel {
+  <span class="k">public</span> String send(String text) { <span class="k">return</span> <span class="s">&quot;mail: &quot;</span> + text; }
+}
+<span class="k">class</span> Sms <span class="k">implements</span> Channel {
+  <span class="k">public</span> String send(String text) { <span class="k">return</span> <span class="s">&quot;sms: &quot;</span> + text.substring(0, Math.min(5, text.length())); }
+}
+
+String sendAll(String text) {
+  List&lt;String&gt; r = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">for</span> (Channel c : List.<span class="k">of</span>(<span class="k">new</span> Mail(), <span class="k">new</span> Sms())) r.add(c.send(text));
+  <span class="k">return</span> String.join(<span class="s">&quot;, &quot;</span>, r);
+}</pre></noscript><script type="application/json">{"id":"t-notify","title":"One call for all channels","level":"medium","hints":["Both classes implement Channel. The method in the class must be public.","text.substring(0, Math.min(5, text.length()))"],"tests":[[["hi"],"mail: hi, sms: hi"],[["tea time"],"mail: tea time, sms: tea t"],[[""],"mail: , sms: "]],"sol":"interface Channel { String send(String text); }\nclass Mail implements Channel {\n  public String send(String text) { return \"mail: \" + text; }\n}\nclass Sms implements Channel {\n  public String send(String text) { return \"sms: \" + text.substring(0, Math.min(5, text.length())); }\n}\n\nString sendAll(String text) {\n  List\u003cString> r = new ArrayList\u003c>();\n  for (Channel c : List.of(new Mail(), new Sms())) r.add(c.send(text));\n  return String.join(\", \", r);\n}","start":"interface Channel { String send(String text); }\nclass Mail implements Channel {\n  public String send(String text) { return \"?\"; }\n}\nclass Sms implements Channel {\n  public String send(String text) { return \"?\"; }\n}\n\nString sendAll(String text) {\n  List\u003cString> r = new ArrayList\u003c>();\n  for (Channel c : List.of(new Mail(), new Sms())) r.add(c.send(text));\n  return String.join(\", \", r);\n}","fn":"String sendAll(String text)","after":"sendAll knows only the interface. That is polymorphism at work."}</script></div><div class="task" id="t-shapes"><p class="tq"><b>An abstract parent <i class="lv medium">Medium</i></b></p><p>Every <code>Shape</code> can say its area. <code>Square</code> and <code>Rect</code> calculate it. <code>label()</code> stands only once, in the parent, and gives for example <code>Square 9</code>.</p><ul class="exs"><li><code>label(&quot;square&quot;, 3, 0)</code> gives <code>&quot;Square 9&quot;</code></li><li><code>label(&quot;rect&quot;, 2, 5)</code> gives <code>&quot;Rect 10&quot;</code></li></ul><noscript><pre>abstract <span class="k">class</span> Shape {
+  <span class="k">private</span> <span class="k">final</span> String name;
+  Shape(String name) { <span class="k">this</span>.name = name; }
+  abstract <span class="k">int</span> area();
+  String label() { <span class="k">return</span> name + <span class="s">&quot; &quot;</span> + area(); }
+}
+<span class="k">class</span> Square <span class="k">extends</span> Shape {
+  <span class="k">private</span> <span class="k">final</span> <span class="k">int</span> side;
+  Square(<span class="k">int</span> side) { <span class="k">super</span>(<span class="s">&quot;Square&quot;</span>); <span class="k">this</span>.side = side; }
+  @Override <span class="k">int</span> area() { <span class="k">return</span> side * side; }
+}
+<span class="k">class</span> Rect <span class="k">extends</span> Shape {
+  <span class="k">private</span> <span class="k">final</span> <span class="k">int</span> w, h;
+  Rect(<span class="k">int</span> w, <span class="k">int</span> h) { <span class="k">super</span>(<span class="s">&quot;Rect&quot;</span>); <span class="k">this</span>.w = w; <span class="k">this</span>.h = h; }
+  @Override <span class="k">int</span> area() { <span class="k">return</span> w * h; }
+}
+
+String label(String kind, <span class="k">int</span> a, <span class="k">int</span> b) {
+  Shape s = kind.equals(<span class="s">&quot;square&quot;</span>) ? <span class="k">new</span> Square(a) : <span class="k">new</span> Rect(a, b);
+  <span class="k">return</span> s.label();
+}</pre></noscript><script type="application/json">{"id":"t-shapes","title":"An abstract parent","level":"medium","hints":["abstract int area(); in the parent, and a constructor that takes the name.","In the child: super(\"Square\");"],"tests":[[["square",3,0],"Square 9"],[["rect",2,5],"Rect 10"],[["square",1,9],"Square 1"]],"sol":"abstract class Shape {\n  private final String name;\n  Shape(String name) { this.name = name; }\n  abstract int area();\n  String label() { return name + \" \" + area(); }\n}\nclass Square extends Shape {\n  private final int side;\n  Square(int side) { super(\"Square\"); this.side = side; }\n  @Override int area() { return side * side; }\n}\nclass Rect extends Shape {\n  private final int w, h;\n  Rect(int w, int h) { super(\"Rect\"); this.w = w; this.h = h; }\n  @Override int area() { return w * h; }\n}\n\nString label(String kind, int a, int b) {\n  Shape s = kind.equals(\"square\") ? new Square(a) : new Rect(a, b);\n  return s.label();\n}","start":"abstract class Shape {\n  private final String name;\n  Shape(String name) { this.name = name; }\n  abstract int area();\n  String label() { return name + \" \" + area(); }\n}\n// Square and Rect here\n\nString label(String kind, int a, int b) {\n  Shape s = kind.equals(\"square\") ? new Square(a) : new Rect(a, b);\n  return s.label();\n}","fn":"String label(String kind, int a, int b)","after":"The parent has the steps, the child fills the gap. This pattern is called template method."}</script></div><div class="quiz" data-quiz="class-stack-extends-arraylist-string-why-is-that-a-bad-idea"><p class="qz">class Stack extends ArrayList&lt;String&gt;. Why is that a bad idea?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. The child gets every method of the parent, also the wrong ones. Hold a list inside instead.">Callers can also use add(0, …) and break the order</button><button type="button" data-ok="0" data-why="It compiles. Java’s own old Stack class made this mistake with Vector.">It doesn’t compile</button><button type="button" data-ok="0" data-why="Speed isn’t the problem here.">It is slower</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between overloading and overriding?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Overloading: same name, different parameters, chosen by the compiler. Overriding: a child replaces a parent’s method with the same signature, chosen at run time by the object.</p></div></details>
+<details class="qa often"><summary><span class="qt">Abstract class or interface: when do you use which?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Use an interface for an ability that unrelated classes can share, and because a class can implement many. Use an abstract class when close relatives share fields, constructors and code. Since Java 8 interfaces can have default methods, but still no instance fields.</p></div></details>
+<details class="qa often"><summary><span class="qt">Can you override a static, private or final method?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>No. A static method in the child <strong>hides</strong> the parent’s; the variable’s type decides which runs. A private method is not visible to the child. A final method may not be overridden, and the compiler says so.</p></div></details>
+<details class="qa often"><summary><span class="qt">Why does Java not allow a class to extend two classes?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>If both parents had the same method or field, it would be unclear which one the child gets (the diamond problem). With interfaces, if two default methods clash, the compiler makes you override it. You can pick one with <code>A.super.hello()</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What is composition, and why prefer it over inheritance?</span></summary><div class="ans"><p>A class holds other objects and passes work to them. You can swap parts, test them alone, and the class does not break when a parent’s inner details change.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a covariant return type?</span></summary><div class="ans"><p>An overriding method may return a more specific type. If the parent returns <code>Animal</code>, the child may return <code>Dog</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is polymorphism? Give an example.</span><span class="tag star">Asked often</span></summary><div class="ans"><p>One call, many behaviours. <code>for (Channel c : channels) c.send(text)</code> works for mail, SMS and every channel you add later. The object decides at run time which method runs.</p></div></details>
+<details class="qa often"><summary><span class="qt">What can an interface contain today?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Abstract methods, default methods with a body, static methods, private methods (since Java 9) and constants. No instance fields and no constructor.</p></div></details>
+<details class="qa "><summary><span class="qt">What does @Override do?</span></summary><div class="ans"><p>It asks the compiler to check that you really override something. A typo in the name then becomes an error, not a second method.</p></div></details>
+<details class="qa next"><summary><span class="qt">Two interfaces have the same default method. What happens?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>A class that implements both must override it, or it doesn’t compile. Inside you can choose one with <code>A.super.hello()</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is the Liskov substitution principle?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Wherever the parent works, every child must work too. A <code>ReadOnlyList</code> that throws in <code>add</code> breaks it, because callers of a list expect that <code>add</code> works.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="inherit">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="oop.html"><small>Previous</small>Classes and objects</a><a rel="next" href="equality.html"><small>Next</small>Equality and immutability</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="java-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=2"></script>
+<script src="../guide-kit/java/lab.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

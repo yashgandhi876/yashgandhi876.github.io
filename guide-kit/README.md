@@ -32,3 +32,14 @@ After a change here, rebuild and test every guide that uses the kit.
 - `node guide-kit/test/browser.cjs <guide folder> [folder for screenshots]` tests a guide in a real browser.
 - `stage.js` runs the reader's code in an iframe of its own (`KIT.stage('stage.html')`), for guides whose code draws something. Then give `KIT.practice` a `mount(box, text)` in place of `run`. `../angular-field-guide` and `../react-field-guide` are the examples.
 - For longer code, a task can have a `start:` part (the code to begin with) and several `test:` lines.
+
+## `java/`: Java in the page
+
+Used by the Java guide and the Coding Problems guide.
+
+- `java.js`, `javalib.js`: a small Java. It knows int overflow, long, typed arrays, records, sealed types, generics, lazy streams, the usual collections and exceptions. It is not a compiler: it doesn't check types before it runs. No real threads and no files.
+- `judge.js`: runs a solution against its tests. `worker.js` does that away from the page, so an endless loop can be stopped. `lab.js`: editors, Run buttons, results.
+- `blocks.mjs`: the ```` ```code ```` and ```` ```problem ```` blocks for a guide's `build.mjs`.
+- `real.mjs`: runs all solutions and examples again in the Java at `JAVA_HOME` and compares.
+
+After a change here, build and test both guides.

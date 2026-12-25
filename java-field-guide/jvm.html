@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java class loading, reflection and annotations · Java Field Guide</title>
+<meta name="description" content="How classes are loaded, reflection, annotations and the tools of the JDK.">
+<meta property="og:title" content="Java class loading, reflection and annotations · Java Field Guide">
+<meta property="og:description" content="How classes are loaded, reflection, annotations and the tools of the JDK.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/java-field-guide/jvm">
+<meta property="og:image" content="https://yashgandhi.app/java-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Java Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/java-field-guide/jvm">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Java class loading, reflection and annotations · Java Field Guide","description":"How classes are loaded, reflection, annotations and the tools of the JDK.","url":"https://yashgandhi.app/java-field-guide/jvm","image":"https://yashgandhi.app/java-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Java Field Guide","item":"https://yashgandhi.app/java-field-guide/"},{"@type":"ListItem","position":3,"name":"Classes, reflection and tools","item":"https://yashgandhi.app/java-field-guide/jvm"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%239a4a14%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJa%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="jvm">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Java Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="run.html" data-ch="run"><span class="n">1</span><span>How Java runs</span></a><a href="basics.html" data-ch="basics"><span class="n">2</span><span>The basics</span></a><a href="values.html" data-ch="values"><span class="n">3</span><span>Values and references</span></a><a href="strings.html" data-ch="strings"><span class="n">4</span><span>Strings</span></a><a href="arrays.html" data-ch="arrays"><span class="n">5</span><span>Arrays</span></a><p class="part">Objects</p><a href="oop.html" data-ch="oop"><span class="n">6</span><span>Classes and objects</span></a><a href="inherit.html" data-ch="inherit"><span class="n">7</span><span>Inheritance and interfaces</span></a><a href="equality.html" data-ch="equality"><span class="n">8</span><span>Equality and immutability</span></a><a href="data.html" data-ch="data"><span class="n">9</span><span>Records, enums and patterns</span></a><a href="exceptions.html" data-ch="exceptions"><span class="n">10</span><span>Exceptions</span></a><a href="generics.html" data-ch="generics"><span class="n">11</span><span>Generics</span></a><p class="part">The library</p><a href="collections.html" data-ch="collections"><span class="n">12</span><span>Collections</span></a><a href="hashmap.html" data-ch="hashmap"><span class="n">13</span><span>Inside HashMap</span></a><a href="lambdas.html" data-ch="lambdas"><span class="n">14</span><span>Lambdas and Optional</span></a><a href="streams.html" data-ch="streams"><span class="n">15</span><span>Streams</span></a><a href="library.html" data-ch="library"><span class="n">16</span><span>Files, dates and the web</span></a><p class="part">Many things at once</p><a href="threads.html" data-ch="threads"><span class="n">17</span><span>Threads and locks</span></a><a href="concurrency.html" data-ch="concurrency"><span class="n">18</span><span>Pools, futures, virtual threads</span></a><p class="part">Inside the JVM</p><a href="memory.html" data-ch="memory"><span class="n">19</span><span>Memory and garbage collection</span></a><a href="jvm.html" aria-current="page" data-ch="jvm"><span class="n">20</span><span>Classes, reflection and tools</span></a><p class="part">Good code</p><a href="design.html" data-ch="design"><span class="n">21</span><span>Clean design</span></a><a href="testing.html" data-ch="testing"><span class="n">22</span><span>Testing</span></a><p class="part">Get ready</p><a href="puzzles.html" data-ch="puzzles"><span class="n">23</span><span>What does it print?</span></a><a href="coding.html" data-ch="coding"><span class="n">24</span><span>The Java coding round</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 20 of 24</p>
+<h1>Classes, reflection and tools</h1>
+<p class="lede">What frameworks do behind your back.</p>
+
+<p class="jump">On this page: <a href="#how-a-class-is-loaded">How a class is loaded</a> <a href="#reflection">Reflection</a> <a href="#what-an-annotation-really-does">What an annotation really does</a> <a href="#tools-that-come-with-the-jdk">Tools that come with the JDK</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<h2 id="how-a-class-is-loaded">How a class is loaded</h2><p>The JVM loads a class the first time it is needed, not at the start.</p><ol class="flow"><li><b>Load</b><span>read the bytecode</span></li><li><b>Verify</b><span>is it safe?</span></li><li><b>Prepare</b><span>static fields get 0 or null</span></li><li><b>Resolve</b><span>names become links</span></li><li><b>Initialize</b><span>static values and blocks run</span></li></ol><p>Class loaders form a family: <strong>Bootstrap</strong> loads the core of Java, <strong>Platform</strong> loads other JDK modules, and <strong>Application</strong> loads your code. Each one asks its parent first. This is <strong>parent delegation</strong>, and it stops anyone from slipping in a fake <code>java.lang.String</code>.</p><h2 id="reflection">Reflection</h2><p>Reflection lets code look at classes while running: which methods exist, which annotations they have. It can also call them. Spring, Hibernate, Jackson and JUnit are built on it.</p><div class="box real"><div class="lbl"><span>A tiny test framework</span><i class="tag">Run on a real Java 21</i></div><pre class="java" tabindex="0">import java.lang.annotation.*;
+import java.lang.reflect.*;
+@Retention(RetentionPolicy.RUNTIME)            <span class="c">// keep it, so we can read it while running</span>
+@Target(ElementType.METHOD)
+@<span class="k">interface</span> Check { String value(); }
+
+<span class="k">class</span> MathTests {
+    @Check(<span class="s">&quot;adds&quot;</span>) <span class="k">public</span> <span class="k">void</span> a() { <span class="k">if</span> (2 + 2 != 4) <span class="k">throw</span> <span class="k">new</span> AssertionError(); }
+    @Check(<span class="s">&quot;fails&quot;</span>) <span class="k">public</span> <span class="k">void</span> b() { <span class="k">throw</span> <span class="k">new</span> AssertionError(<span class="s">&quot;expected 5&quot;</span>); }
+    <span class="k">public</span> <span class="k">void</span> helper() { }
+}
+
+<span class="k">void</span> main() <span class="k">throws</span> Exception {
+    Object tests = <span class="k">new</span> MathTests();
+    java.util.List&lt;Method&gt; methods = <span class="k">new</span> java.util.ArrayList&lt;&gt;(java.util.List.<span class="k">of</span>(MathTests.<span class="k">class</span>.getDeclaredMethods()));
+    methods.sort(java.util.Comparator.comparing(Method::getName));    <span class="c">// reflection gives no fixed order</span>
+    <span class="k">for</span> (Method m : methods) {
+        Check c = m.getAnnotation(Check.<span class="k">class</span>);
+        <span class="k">if</span> (c == <span class="k">null</span>) <span class="k">continue</span>;
+        <span class="k">try</span> {
+            m.invoke(tests);
+            System.out.println(<span class="s">&quot;PASS &quot;</span> + c.value());
+        } <span class="k">catch</span> (InvocationTargetException e) {
+            System.out.println(<span class="s">&quot;FAIL &quot;</span> + c.value() + <span class="s">&quot;: &quot;</span> + e.getCause().getMessage());
+        }
+    }
+}</pre><div class="out"><div class="o">PASS adds
+FAIL fails: expected 5</div></div></div><p>That is the heart of JUnit in one screen. Reflection is slower, skips some compiler checks and can break encapsulation. Leave it to frameworks when you can.</p><h2 id="what-an-annotation-really-does">What an annotation really does</h2><p>Nothing, by itself. It is a label. Something must read it: the compiler (<code>@Override</code>), a tool while building (Lombok, MapStruct), or a framework while running (<code>@Transactional</code>).</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Retention</th><th scope="col">Lives until</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row"><code>SOURCE</code></th><td data-l="Lives until">compiling</td><td data-l="Example"><code>@Override</code></td></tr><tr><th scope="row"><code>CLASS</code></th><td data-l="Lives until">the class file, but not visible while running</td><td data-l="Example">tools that read bytecode</td></tr><tr><th scope="row"><code>RUNTIME</code></th><td data-l="Lives until">while running</td><td data-l="Example"><code>@Test</code>, <code>@Autowired</code></td></tr></tbody></table></div><h2 id="tools-that-come-with-the-jdk">Tools that come with the JDK</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Command</th><th scope="col">What it answers</th></tr></thead><tbody><tr><th scope="row"><code>jcmd</code></th><td data-l="What it answers">Which Java programs run here, and what can I ask them?</td></tr><tr><th scope="row"><code>jcmd &lt;pid&gt; Thread.print</code></th><td data-l="What it answers">What is every thread doing? Any deadlock?</td></tr><tr><th scope="row"><code>jcmd &lt;pid&gt; GC.heap_info</code></th><td data-l="What it answers">How full is the heap?</td></tr><tr><th scope="row"><code>jcmd &lt;pid&gt; JFR.start duration=60s filename=a.jfr</code></th><td data-l="What it answers">Where does the time go? Open the file in JDK Mission Control</td></tr><tr><th scope="row"><code>jshell</code></th><td data-l="What it answers">What does this line of Java do?</td></tr><tr><th scope="row"><code>javap -c Main</code></th><td data-l="What it answers">What bytecode did the compiler make?</td></tr><tr><th scope="row"><code>jdeps app.jar</code></th><td data-l="What it answers">Which modules does this app need?</td></tr></tbody></table></div><div class="note tip"><strong>Remember</strong><p>The app is slow in production. First measure: processor, memory, threads, database. Take three thread dumps ten seconds apart. A thread stuck at the same line in all three is your clue.</p></div><h2 id="practice">Practice</h2><div class="task" id="t-stackvm"><p class="tq"><b>Build a tiny JVM <i class="lv medium">Medium</i></b></p><p>The JVM calculates with a pile of numbers. <code>push 5</code> puts a number on it. <code>add</code>, <code>sub</code> and <code>mul</code> take two numbers and put back the result. Return what is on top at the end.</p><ul class="exs"><li><code>run([&quot;push 2&quot;, &quot;push 3&quot;, &quot;add&quot;])</code> gives <code>5</code></li><li><code>run([&quot;push 7&quot;, &quot;push 2&quot;, &quot;sub&quot;])</code> gives <code>5</code></li></ul><noscript><pre><span class="k">int</span> run(List&lt;String&gt; code) {
+  Deque&lt;Integer&gt; pile = <span class="k">new</span> ArrayDeque&lt;&gt;();
+  <span class="k">for</span> (String line : code) {
+    String[] p = line.split(<span class="s">&quot; &quot;</span>);
+    <span class="k">if</span> (p[0].equals(<span class="s">&quot;push&quot;</span>)) {
+      pile.push(Integer.parseInt(p[1]));
+      <span class="k">continue</span>;
+    }
+    <span class="k">int</span> b = pile.pop(), a = pile.pop();
+    pile.push(<span class="k">switch</span> (p[0]) {
+      <span class="k">case</span> <span class="s">&quot;add&quot;</span> -&gt; a + b;
+      <span class="k">case</span> <span class="s">&quot;sub&quot;</span> -&gt; a - b;
+      <span class="k">default</span> -&gt; a * b;
+    });
+  }
+  <span class="k">return</span> pile.pop();
+}</pre></noscript><script type="application/json">{"id":"t-stackvm","title":"Build a tiny JVM","level":"medium","hints":["A Deque\u003cInteger> is the pile. split(\" \") separates the word and the number.","Take b first, then a. For sub the answer is a - b."],"tests":[[[["push 2","push 3","add"]],5],[[["push 7","push 2","sub"]],5],[[["push 2","push 3","add","push 4","mul"]],20],[[["push 9"]],9]],"sol":"int run(List\u003cString> code) {\n  Deque\u003cInteger> pile = new ArrayDeque\u003c>();\n  for (String line : code) {\n    String[] p = line.split(\" \");\n    if (p[0].equals(\"push\")) {\n      pile.push(Integer.parseInt(p[1]));\n      continue;\n    }\n    int b = pile.pop(), a = pile.pop();\n    pile.push(switch (p[0]) {\n      case \"add\" -> a + b;\n      case \"sub\" -> a - b;\n      default -> a * b;\n    });\n  }\n  return pile.pop();\n}","fn":"int run(List\u003cString> code)","after":"The bytecode for (2 + 3) * 4 looks almost like this. Try javap -c on a class of yours."}</script></div><div class="quiz" data-quiz="you-write-fast-on-a-method-the-annotation-is-your-own-what-does-it-change"><p class="qz">You write @Fast on a method. The annotation is your own. What does it change?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. An annotation is only a label.">Nothing, until some code reads it</button><button type="button" data-ok="0" data-why="The JVM doesn’t know your label.">The JVM runs the method faster</button><button type="button" data-ok="0" data-why="Only a framework that reads the label could do that, such as Spring with @Async.">The method runs in its own thread</button></div><p class="why" role="status" hidden></p></div><div class="quiz" data-quiz="a-class-has-a-static-block-that-prints-loaded-when-does-it-print"><p class="qz">A class has a static block that prints “loaded”. When does it print?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. For example at the first new or the first static call.">Once, when the class is first used</button><button type="button" data-ok="0" data-why="The JVM loads classes only when they are needed.">When the program starts</button><button type="button" data-ok="0" data-why="That is what instance blocks and constructors do.">For every new object</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is reflection, and where is it used?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Looking at and using classes, methods and fields while the program runs. Frameworks use it to create beans, map JSON and find tests. It is slower and skips compile-time checks.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a class loader?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The part of the JVM that finds and loads classes. Bootstrap, Platform and Application loaders each ask their parent first.</p></div></details>
+<details class="qa "><summary><span class="qt">When is a class initialized?</span></summary><div class="ans"><p>When you first create an object, call a static method, or use a static field that is not a compile-time constant. It happens once, and the JVM makes it safe for threads.</p></div></details>
+<details class="qa "><summary><span class="qt">What are annotations? Do they run code?</span></summary><div class="ans"><p>They are labels with data. They do nothing alone; a compiler, build tool or framework reads them and acts.</p></div></details>
+<details class="qa "><summary><span class="qt">Your Java app is slow. What do you do?</span></summary><div class="ans"><p>Measure first. Check processor, memory, GC pauses and database time, take thread dumps, record a JFR profile, then fix the biggest cause and measure again.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a Java module?</span></summary><div class="ans"><p>A named group of packages with a <code>module-info.java</code> that says what it needs and what it shares. The JDK itself is made of modules. Many apps still use the classpath.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you benchmark a small method correctly?</span></summary><div class="ans"><p>Use JMH. A simple loop with <code>System.nanoTime()</code> misleads you, because the JIT warms up and may remove code whose result is never used.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="jvm">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="memory.html"><small>Previous</small>Memory and garbage collection</a><a rel="next" href="design.html"><small>Next</small>Clean design</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="java-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=2"></script>
+<script src="../guide-kit/java/lab.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

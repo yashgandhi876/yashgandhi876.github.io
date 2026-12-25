@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java basics: variables, if, loops and methods · Java Field Guide</title>
+<meta name="description" content="Variables, conditions, loops, methods and recursion in Java, with tasks you solve in the page.">
+<meta property="og:title" content="Java basics: variables, if, loops and methods · Java Field Guide">
+<meta property="og:description" content="Variables, conditions, loops, methods and recursion in Java, with tasks you solve in the page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/java-field-guide/basics">
+<meta property="og:image" content="https://yashgandhi.app/java-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Java Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/java-field-guide/basics">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Java basics: variables, if, loops and methods · Java Field Guide","description":"Variables, conditions, loops, methods and recursion in Java, with tasks you solve in the page.","url":"https://yashgandhi.app/java-field-guide/basics","image":"https://yashgandhi.app/java-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Java Field Guide","item":"https://yashgandhi.app/java-field-guide/"},{"@type":"ListItem","position":3,"name":"The basics","item":"https://yashgandhi.app/java-field-guide/basics"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%239a4a14%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJa%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="basics">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Java Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="run.html" data-ch="run"><span class="n">1</span><span>How Java runs</span></a><a href="basics.html" aria-current="page" data-ch="basics"><span class="n">2</span><span>The basics</span></a><a href="values.html" data-ch="values"><span class="n">3</span><span>Values and references</span></a><a href="strings.html" data-ch="strings"><span class="n">4</span><span>Strings</span></a><a href="arrays.html" data-ch="arrays"><span class="n">5</span><span>Arrays</span></a><p class="part">Objects</p><a href="oop.html" data-ch="oop"><span class="n">6</span><span>Classes and objects</span></a><a href="inherit.html" data-ch="inherit"><span class="n">7</span><span>Inheritance and interfaces</span></a><a href="equality.html" data-ch="equality"><span class="n">8</span><span>Equality and immutability</span></a><a href="data.html" data-ch="data"><span class="n">9</span><span>Records, enums and patterns</span></a><a href="exceptions.html" data-ch="exceptions"><span class="n">10</span><span>Exceptions</span></a><a href="generics.html" data-ch="generics"><span class="n">11</span><span>Generics</span></a><p class="part">The library</p><a href="collections.html" data-ch="collections"><span class="n">12</span><span>Collections</span></a><a href="hashmap.html" data-ch="hashmap"><span class="n">13</span><span>Inside HashMap</span></a><a href="lambdas.html" data-ch="lambdas"><span class="n">14</span><span>Lambdas and Optional</span></a><a href="streams.html" data-ch="streams"><span class="n">15</span><span>Streams</span></a><a href="library.html" data-ch="library"><span class="n">16</span><span>Files, dates and the web</span></a><p class="part">Many things at once</p><a href="threads.html" data-ch="threads"><span class="n">17</span><span>Threads and locks</span></a><a href="concurrency.html" data-ch="concurrency"><span class="n">18</span><span>Pools, futures, virtual threads</span></a><p class="part">Inside the JVM</p><a href="memory.html" data-ch="memory"><span class="n">19</span><span>Memory and garbage collection</span></a><a href="jvm.html" data-ch="jvm"><span class="n">20</span><span>Classes, reflection and tools</span></a><p class="part">Good code</p><a href="design.html" data-ch="design"><span class="n">21</span><span>Clean design</span></a><a href="testing.html" data-ch="testing"><span class="n">22</span><span>Testing</span></a><p class="part">Get ready</p><a href="puzzles.html" data-ch="puzzles"><span class="n">23</span><span>What does it print?</span></a><a href="coding.html" data-ch="coding"><span class="n">24</span><span>The Java coding round</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 2 of 24</p>
+<h1>The basics</h1>
+<p class="lede">Boxes, choices, loops and methods.</p>
+
+<p class="jump">On this page: <a href="#boxes-with-a-type">Boxes with a type</a> <a href="#choose">Choose</a> <a href="#repeat">Repeat</a> <a href="#methods-give-the-recipe-a-name">Methods: give the recipe a name</a> <a href="#calling-yourself">Calling yourself</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A program is a list of small orders, like a recipe: put this in a box, if it is too sweet do that, repeat until the pot is full. This chapter has the few words you need for every program.</p></div><p>If you know another language, read only the tables and do the tasks.</p><h2 id="boxes-with-a-type">Boxes with a type</h2><p>In Java every variable has a <strong>type</strong>, and it never changes. That is the big difference to JavaScript or Python.</p><div class="box" data-run><div class="lbl"><span>Four boxes</span></div><pre class="java" tabindex="0"><span class="k">int</span> cups = 3;
+<span class="k">double</span> price = 12.5;
+<span class="k">boolean</span> open = <span class="k">true</span>;
+String name = <span class="s">&quot;Rhea&quot;</span>;
+<span class="k">final</span> <span class="k">int</span> MAX = 10;              <span class="c">// final: this box can be filled only once</span>
+cups = cups + 1;
+System.out.println(name + <span class="s">&quot; pays &quot;</span> + cups * price + <span class="s">&quot;, open: &quot;</span> + open + <span class="s">&quot;, at most &quot;</span> + MAX);</pre><div class="out"><div class="o">Rhea pays 50.0, open: true, at most 10</div></div></div><div class="box bad"><div class="lbl"><span>The compiler protects you</span><i class="tag">Does not compile</i></div><pre class="java" tabindex="0"><span class="k">int</span> cups = 3;
+cups = <span class="s">&quot;three&quot;</span>;      <span class="c">// error: a text doesn’t fit into an int</span></pre></div><p>You find such a mistake while writing, not at night on the server. With <code>var cups = 3;</code> the compiler finds out the type by itself. It is still an <code>int</code> forever.</p><h2 id="choose">Choose</h2><div class="box" data-run><div class="lbl"><span>if, and a short form</span></div><pre class="java" tabindex="0"><span class="k">int</span> marks = 72;
+<span class="k">if</span> (marks &gt;= 90) {
+    System.out.println(<span class="s">&quot;great&quot;</span>);
+} <span class="k">else</span> <span class="k">if</span> (marks &gt;= 50) {
+    System.out.println(<span class="s">&quot;passed&quot;</span>);
+} <span class="k">else</span> {
+    System.out.println(<span class="s">&quot;try again&quot;</span>);
+}
+String word = marks &gt;= 50 ? <span class="s">&quot;yes&quot;</span> : <span class="s">&quot;no&quot;</span>;     <span class="c">// condition ? if true : if false</span>
+System.out.println(word);</pre><div class="out"><div class="o">passed
+yes</div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Sign</th><th scope="col">Means</th></tr></thead><tbody><tr><th scope="row"><code>==</code>, <code>!=</code></th><td data-l="Means">the same, not the same. For texts use <code>equals</code></td></tr><tr><th scope="row"><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></th><td data-l="Means">smaller, bigger</td></tr><tr><th scope="row"><code>&amp;&amp;</code></th><td data-l="Means">and. Stops at the first false</td></tr><tr><th scope="row"><code>||</code></th><td data-l="Means">or. Stops at the first true</td></tr><tr><th scope="row"><code>!</code></th><td data-l="Means">not</td></tr></tbody></table></div><p>That <code>&amp;&amp;</code> stops early is useful: in <code>s != null &amp;&amp; s.length() &gt; 3</code> the second part never runs for null.</p><h2 id="repeat">Repeat</h2><p>Watch what a loop does, line by line.</p><section class="demo" data-demo="loop"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">Loop</th><th scope="col">Use it when</th></tr></thead><tbody><tr><th scope="row"><code>for (int i = 0; i &lt; n; i++)</code></th><td data-l="Use it when">you count or need the place</td></tr><tr><th scope="row"><code>for (String s : names)</code></th><td data-l="Use it when">you want every item</td></tr><tr><th scope="row"><code>while (condition)</code></th><td data-l="Use it when">you don’t know how often</td></tr><tr><th scope="row"><code>do { … } while (condition);</code></th><td data-l="Use it when">it must run at least once</td></tr></tbody></table></div><p><code>break</code> leaves the loop. <code>continue</code> goes on with the next round.</p><div class="box" data-run><div class="lbl"><span>Four loops</span></div><pre class="java" tabindex="0"><span class="k">for</span> (<span class="k">int</span> i = 1; i &lt;= 3; i++) System.out.print(i + <span class="s">&quot; &quot;</span>);
+<span class="k">for</span> (String s : <span class="k">new</span> String[]{<span class="s">&quot;tea&quot;</span>, <span class="s">&quot;bun&quot;</span>}) System.out.print(s + <span class="s">&quot; &quot;</span>);
+<span class="k">int</span> n = 40;
+<span class="k">while</span> (n &gt; 5) n = n / 2;
+System.out.print(n + <span class="s">&quot; &quot;</span>);
+<span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 100; i++) {
+    <span class="k">if</span> (i % 2 == 0) <span class="k">continue</span>;      <span class="c">// skip even numbers</span>
+    <span class="k">if</span> (i &gt; 5) <span class="k">break</span>;              <span class="c">// enough</span>
+    System.out.print(i + <span class="s">&quot; &quot;</span>);
+}</pre><div class="out"><div class="o">1 2 3 tea bun 5 1 3 5 </div></div></div><div class="note warn"><strong>Watch out</strong><p>The most common loop bug is one round too many or too few. With <code>i &lt;= array.length</code> the last round reads behind the end and throws <code>ArrayIndexOutOfBoundsException</code>.</p></div><h2 id="methods-give-the-recipe-a-name">Methods: give the recipe a name</h2><p>A method has a <strong>return type</strong>, a name and <strong>parameters</strong>. <code>void</code> means that it gives nothing back.</p><div class="box" data-run><div class="lbl"><span>Small pieces with good names</span></div><pre class="java" tabindex="0"><span class="k">int</span> area(<span class="k">int</span> width, <span class="k">int</span> height) {
+    <span class="k">return</span> width * height;
+}
+
+<span class="k">boolean</span> isEven(<span class="k">int</span> n) {
+    <span class="k">return</span> n % 2 == 0;
+}
+
+<span class="k">void</span> greet(String name) {
+    System.out.println(<span class="s">&quot;Hi &quot;</span> + name);
+}
+
+<span class="k">void</span> main() {
+    greet(<span class="s">&quot;Amit&quot;</span>);
+    System.out.println(area(3, 4));
+    System.out.println(isEven(area(3, 5)));
+}</pre><div class="out"><div class="o">Hi Amit
+12
+false</div></div></div><p>Two methods may have the same name if their parameters differ. That is <strong>overloading</strong>: <code>print(int)</code> and <code>print(String)</code>.</p><h2 id="calling-yourself">Calling yourself</h2><p>A method may call itself with a smaller problem. That is <strong>recursion</strong>. It needs an end, or the pile of calls gets too high.</p><div class="box" data-run><div class="lbl"><span>Factorial: 5 × 4 × 3 × 2 × 1</span></div><pre class="java" tabindex="0"><span class="k">long</span> factorial(<span class="k">int</span> n) {
+    <span class="k">if</span> (n &lt;= 1) <span class="k">return</span> 1;                <span class="c">// the end</span>
+    <span class="k">return</span> n * factorial(n - 1);         <span class="c">// a smaller problem</span>
+}
+
+<span class="k">void</span> main() {
+    System.out.println(factorial(5) + <span class="s">&quot; &quot;</span> + factorial(20));
+}</pre><div class="out"><div class="o">120 2432902008176640000</div></div></div><p>With <code>int</code> instead of <code>long</code>, 13! would already be wrong, without any error.</p><h2 id="practice">Practice</h2><div class="task" id="t-fizz"><p class="tq"><b>FizzBuzz <i class="lv easy">Easy</i></b></p><p>Return a list from 1 to n. Multiples of 3 become <code>Fizz</code>, multiples of 5 <code>Buzz</code>, and multiples of both <code>FizzBuzz</code>.</p><ul class="exs"><li><code>fizz(5)</code> gives <code>[&quot;1&quot;, &quot;2&quot;, &quot;Fizz&quot;, &quot;4&quot;, &quot;Buzz&quot;]</code></li><li><code>fizz(15)</code> gives <code>[&quot;1&quot;, &quot;2&quot;, &quot;Fizz&quot;, &quot;4&quot;, &quot;Buzz&quot;, &quot;Fizz&quot;, &quot;7&quot;, &quot;8&quot;, &quot;Fizz&quot;, &quot;Buzz&quot;, &quot;11&quot;, &quot;Fizz&quot;, &quot;13&quot;, &quot;14&quot;, &quot;FizzBuzz&quot;]</code></li></ul><noscript><pre>List&lt;String&gt; fizz(<span class="k">int</span> n) {
+  List&lt;String&gt; r = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">for</span> (<span class="k">int</span> i = 1; i &lt;= n; i++) {
+    <span class="k">if</span> (i % 15 == 0) r.add(<span class="s">&quot;FizzBuzz&quot;</span>);
+    <span class="k">else</span> <span class="k">if</span> (i % 3 == 0) r.add(<span class="s">&quot;Fizz&quot;</span>);
+    <span class="k">else</span> <span class="k">if</span> (i % 5 == 0) r.add(<span class="s">&quot;Buzz&quot;</span>);
+    <span class="k">else</span> r.add(String.valueOf(i));
+  }
+  <span class="k">return</span> r;
+}</pre></noscript><script type="application/json">{"id":"t-fizz","title":"FizzBuzz","level":"easy","hints":["Look at “both” first. If you look at 3 first, 15 becomes only Fizz.","String.valueOf(i) turns a number into text."],"tests":[[[5],["1","2","Fizz","4","Buzz"]],[[15],["1","2","Fizz","4","Buzz","Fizz","7","8","Fizz","Buzz","11","Fizz","13","14","FizzBuzz"]],[[0],[]]],"sol":"List\u003cString> fizz(int n) {\n  List\u003cString> r = new ArrayList\u003c>();\n  for (int i = 1; i \u003c= n; i++) {\n    if (i % 15 == 0) r.add(\"FizzBuzz\");\n    else if (i % 3 == 0) r.add(\"Fizz\");\n    else if (i % 5 == 0) r.add(\"Buzz\");\n    else r.add(String.valueOf(i));\n  }\n  return r;\n}","fn":"List\u003cString> fizz(int n)","after":"The order of the questions matters. The most special case comes first."}</script></div><div class="task" id="t-digits"><p class="tq"><b>Add the digits <i class="lv easy">Easy</i></b></p><p><code>472</code> gives 4 + 7 + 2 = 13. Use only numbers, no text. The number is never negative.</p><ul class="exs"><li><code>digits(472)</code> gives <code>13</code></li><li><code>digits(0)</code> gives <code>0</code></li></ul><noscript><pre><span class="k">int</span> digits(<span class="k">int</span> n) {
+  <span class="k">int</span> sum = 0;
+  <span class="k">while</span> (n &gt; 0) {
+    sum += n % 10;
+    n /= 10;
+  }
+  <span class="k">return</span> sum;
+}</pre></noscript><script type="application/json">{"id":"t-digits","title":"Add the digits","level":"easy","hints":["n % 10 is the last digit.","n / 10 cuts it off. Repeat while n > 0."],"tests":[[[472],13],[[0],0],[[9],9],[[1000000],1]],"sol":"int digits(int n) {\n  int sum = 0;\n  while (n > 0) {\n    sum += n % 10;\n    n /= 10;\n  }\n  return sum;\n}","fn":"int digits(int n)","after":"% 10 and / 10 together take a number apart, from right to left."}</script></div><div class="task" id="t-prime"><p class="tq"><b>Is it a prime number? <i class="lv easy">Easy</i></b></p><p>A prime number is bigger than 1 and can only be divided by 1 and itself.</p><ul class="exs"><li><code>isPrime(7)</code> gives <code>true</code></li><li><code>isPrime(1)</code> gives <code>false</code></li></ul><noscript><pre><span class="k">boolean</span> isPrime(<span class="k">int</span> n) {
+  <span class="k">if</span> (n &lt; 2) <span class="k">return</span> <span class="k">false</span>;
+  <span class="k">for</span> (<span class="k">int</span> i = 2; i * i &lt;= n; i++) {
+    <span class="k">if</span> (n % i == 0) <span class="k">return</span> <span class="k">false</span>;
+  }
+  <span class="k">return</span> <span class="k">true</span>;
+}</pre></noscript><script type="application/json">{"id":"t-prime","title":"Is it a prime number?","level":"easy","hints":["Try all numbers from 2 on. If n % i is 0, it is not prime.","You can stop when i * i > n."],"tests":[[[7],true],[[1],false],[[9],false],[[2],true],[[999983],true]],"sol":"boolean isPrime(int n) {\n  if (n \u003c 2) return false;\n  for (int i = 2; i * i \u003c= n; i++) {\n    if (n % i == 0) return false;\n  }\n  return true;\n}","fn":"boolean isPrime(int n)","after":"Stopping at the root makes it fast: for a million, 1,000 rounds instead of a million."}</script></div><div class="task" id="t-triangle"><p class="tq"><b>Draw a triangle <i class="lv medium">Medium</i></b></p><p>Return the lines of a pyramid with n rows of stars. There are spaces on the left, but none on the right.</p><ul class="exs"><li><code>triangle(3)</code> gives <code>[&quot;  *&quot;, &quot; ***&quot;, &quot;*****&quot;]</code></li><li><code>triangle(1)</code> gives <code>[&quot;*&quot;]</code></li></ul><noscript><pre>List&lt;String&gt; triangle(<span class="k">int</span> n) {
+  List&lt;String&gt; rows = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">for</span> (<span class="k">int</span> i = 1; i &lt;= n; i++) rows.add(<span class="s">&quot; &quot;</span>.repeat(n - i) + <span class="s">&quot;*&quot;</span>.repeat(2 * i - 1));
+  <span class="k">return</span> rows;
+}</pre></noscript><script type="application/json">{"id":"t-triangle","title":"Draw a triangle","level":"medium","hints":["Row i, counted from 1, has 2 * i - 1 stars and n - i spaces.","\" \".repeat(n - i) + \"*\".repeat(2 * i - 1)"],"tests":[[[3],["  *"," ***","*****"]],[[1],["*"]],[[0],[]]],"sol":"List\u003cString> triangle(int n) {\n  List\u003cString> rows = new ArrayList\u003c>();\n  for (int i = 1; i \u003c= n; i++) rows.add(\" \".repeat(n - i) + \"*\".repeat(2 * i - 1));\n  return rows;\n}","fn":"List\u003cString> triangle(int n)","after":"For every pattern question: write down for row 1, 2 and 3 how many of each sign, and find the rule."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between while and do-while?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>while</code> checks before the first round, so it may run zero times. <code>do-while</code> checks after it, so it runs at least once.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between break, continue and return?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>break</code> leaves the loop. <code>continue</code> skips to the next round. <code>return</code> leaves the whole method.</p></div></details>
+<details class="qa "><summary><span class="qt">Is Java statically typed? What does that mean?</span></summary><div class="ans"><p>Yes. The type of every variable is known while compiling and never changes. Many mistakes are found before the program runs.</p></div></details>
+<details class="qa "><summary><span class="qt">What is recursion, and what can go wrong?</span></summary><div class="ans"><p>A method that calls itself with a smaller problem. Without an end, or with too many levels, the stack is full and you get a <code>StackOverflowError</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a ternary operator?</span></summary><div class="ans"><p><code>condition ? a : b</code>. It gives back a or b. It is good for a short choice of a value. For more than that, <code>if</code> is easier to read.</p></div></details>
+<details class="qa "><summary><span class="qt">What does short-circuit mean?</span></summary><div class="ans"><p><code>&amp;&amp;</code> and <code>||</code> stop as soon as the result is clear. So <code>s != null &amp;&amp; s.isEmpty()</code> is safe.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is the difference between a parameter and an argument?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The parameter is the variable in the method header. The argument is the value you pass when you call it.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you leave two nested loops at once?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Put the loops in their own method and use <code>return</code>. Java also has labels, <code>break outer;</code>, but a method is easier to read.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="basics">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="run.html"><small>Previous</small>How Java runs</a><a rel="next" href="values.html"><small>Next</small>Values and references</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="java-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=2"></script>
+<script src="../guide-kit/java/lab.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
