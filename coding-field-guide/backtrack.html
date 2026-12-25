@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursion and backtracking · Coding Problems Field Guide</title>
+<meta name="description" content="Recursion, the call stack, and backtracking: subsets, permutations, combinations and word search.">
+<meta property="og:title" content="Recursion and backtracking · Coding Problems Field Guide">
+<meta property="og:description" content="Recursion, the call stack, and backtracking: subsets, permutations, combinations and word search.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/coding-field-guide/backtrack">
+<meta property="og:image" content="https://yashgandhi.app/coding-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coding Problems Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/coding-field-guide/backtrack">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Recursion and backtracking · Coding Problems Field Guide","description":"Recursion, the call stack, and backtracking: subsets, permutations, combinations and word search.","url":"https://yashgandhi.app/coding-field-guide/backtrack","image":"https://yashgandhi.app/coding-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Coding Problems Field Guide","item":"https://yashgandhi.app/coding-field-guide/"},{"@type":"ListItem","position":3,"name":"Backtracking","item":"https://yashgandhi.app/coding-field-guide/backtrack"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%235b3fb0%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDSA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="backtrack">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Coding Problems Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Before you start</p><a href="method.html" data-ch="method"><span class="n">1</span><span>How to solve a problem</span></a><a href="bigo.html" data-ch="bigo"><span class="n">2</span><span>How fast is it?</span></a><p class="part">Rows and lookups</p><a href="arrays.html" data-ch="arrays"><span class="n">3</span><span>Arrays and strings</span></a><a href="hash.html" data-ch="hash"><span class="n">4</span><span>Hash maps</span></a><a href="pointers.html" data-ch="pointers"><span class="n">5</span><span>Two pointers</span></a><a href="window.html" data-ch="window"><span class="n">6</span><span>Sliding window</span></a><a href="binary.html" data-ch="binary"><span class="n">7</span><span>Binary search</span></a><a href="sorting.html" data-ch="sorting"><span class="n">8</span><span>Sorting and intervals</span></a><p class="part">Chains and trees</p><a href="stack.html" data-ch="stack"><span class="n">9</span><span>Stacks and queues</span></a><a href="lists.html" data-ch="lists"><span class="n">10</span><span>Linked lists</span></a><a href="trees.html" data-ch="trees"><span class="n">11</span><span>Trees</span></a><a href="bst.html" data-ch="bst"><span class="n">12</span><span>Search trees</span></a><a href="heap.html" data-ch="heap"><span class="n">13</span><span>Heaps</span></a><a href="trie.html" data-ch="trie"><span class="n">14</span><span>Tries</span></a><p class="part">Exploring</p><a href="backtrack.html" aria-current="page" data-ch="backtrack"><span class="n">15</span><span>Backtracking</span></a><a href="graphs.html" data-ch="graphs"><span class="n">16</span><span>Graphs</span></a><a href="paths.html" data-ch="paths"><span class="n">17</span><span>Orders, ways, groups</span></a><p class="part">Clever choices</p><a href="greedy.html" data-ch="greedy"><span class="n">18</span><span>Greedy</span></a><a href="dp.html" data-ch="dp"><span class="n">19</span><span>Dynamic programming</span></a><a href="grid.html" data-ch="grid"><span class="n">20</span><span>DP with tables</span></a><a href="bits.html" data-ch="bits"><span class="n">21</span><span>Bits and numbers</span></a><p class="part">Get ready</p><a href="which.html" data-ch="which"><span class="n">22</span><span>Which pattern fits?</span></a><a href="design.html" data-ch="design"><span class="n">23</span><span>Build your own structure</span></a><a href="mock.html" data-ch="mock"><span class="n">24</span><span>Mixed problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 15 of 24</p>
+<h1>Backtracking</h1>
+<p class="lede">Try a way, come back, try the next.</p>
+<div class="langbar"><span>Show the code in</span></div>
+<p class="jump">On this page: <a href="#recursion-first">Recursion first</a> <a href="#choose-go-on-take-back">Choose, go on, take back</a> <a href="#cut-early">Cut early</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You are in a maze. At each fork you choose a way. If it is a dead end, you go back to the last fork and take the next one. You never have to think about the whole maze at once. That is backtracking.</p></div><h2 id="recursion-first">Recursion first</h2><p>A function that calls itself needs two things: a <strong>stop</strong>, and a call with a <strong>smaller</strong> problem. The open calls wait on the call stack, like plates on a pile.</p><div class="box" data-run><div class="lbl"><span>Watch the calls</span></div><pre class="java" tabindex="0"><span class="k">int</span> fact(<span class="k">int</span> n) {
+  System.out.println(<span class="s">&quot;  &quot;</span>.repeat(4 - n) + <span class="s">&quot;fact(&quot;</span> + n + <span class="s">&quot;)&quot;</span>);
+  <span class="k">if</span> (n == 1) <span class="k">return</span> 1;                 <span class="c">// stop</span>
+  <span class="k">return</span> n * fact(n - 1);               <span class="c">// smaller</span>
+}
+<span class="k">void</span> main() {
+  System.out.println(fact(4));
+}</pre><pre class="js" tabindex="0"><span class="k">function</span> fact(n) {
+  console.log(<span class="s">'  '</span>.repeat(4 - n) + <span class="s">'fact('</span> + n + <span class="s">')'</span>);
+  <span class="k">if</span> (n === 1) <span class="k">return</span> 1;                <span class="c">// stop</span>
+  <span class="k">return</span> n * fact(n - 1);               <span class="c">// smaller</span>
+}
+console.log(fact(4));</pre><div class="out"><div class="o">fact(4)
+  fact(3)
+    fact(2)
+      fact(1)
+24</div></div></div><h2 id="choose-go-on-take-back">Choose, go on, take back</h2><div class="box"><div class="lbl"><span>The shape to remember</span></div><pre tabindex="0">go(state):
+    <span class="k">if</span> finished: save a COPY <span class="k">of</span> the state, <span class="k">return</span>
+    <span class="k">for</span> each choice:
+        <span class="k">if</span> the choice is not allowed: next one
+        choose
+        go(state)
+        take back</pre></div><section class="demo" data-demo="subsets"></section><div class="note tip"><strong>Remember</strong><p>The most common mistake: saving the list itself instead of a <strong>copy</strong>. At the end the result is full of empty lists, because everything was taken back.</p></div><h2 id="cut-early">Cut early</h2><p>Backtracking tries a lot: 2ⁿ subsets, n! orders. The art is to notice early that a way can’t work. That is called <strong>pruning</strong>. Sorting often helps: if this number is already too big, all later ones are as well.</p><section class="demo" data-demo="queens"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">Task</th><th scope="col">How many results</th><th scope="col">Cost</th></tr></thead><tbody><tr><th scope="row">subsets</th><td data-l="How many results">2ⁿ</td><td data-l="Cost">O(n · 2ⁿ)</td></tr><tr><th scope="row">orders (permutations)</th><td data-l="How many results">n!</td><td data-l="Cost">O(n · n!)</td></tr><tr><th scope="row">k of n</th><td data-l="How many results">n over k</td><td data-l="Cost">O(k · that)</td></tr></tbody></table></div><div class="task" id="t-subsets"><p class="tq"><b>All subsets <i class="lv medium">Medium</i></b></p><p>All numbers are different. Return all subsets, also the empty one and the full one, in any order.</p><ul class="exs"><li><code>subsets([1, 2, 3])</code> gives <code>[[], [1], [2], [3], [1, 2], [1, 3], [2, 3], [1, 2, 3]]</code></li><li><code>subsets([0])</code> gives <code>[[], [0]]</code></li></ul><noscript><pre>List&lt;List&lt;Integer&gt;&gt; out = <span class="k">new</span> ArrayList&lt;&gt;();
+List&lt;List&lt;Integer&gt;&gt; subsets(<span class="k">int</span>[] nums) {
+  go(nums, 0, <span class="k">new</span> ArrayList&lt;&gt;());
+  <span class="k">return</span> out;
+}
+<span class="k">void</span> go(<span class="k">int</span>[] nums, <span class="k">int</span> from, List&lt;Integer&gt; chosen) {
+  out.add(<span class="k">new</span> ArrayList&lt;&gt;(chosen));                <span class="c">// a copy</span>
+  <span class="k">for</span> (<span class="k">int</span> i = from; i &lt; nums.length; i++) {
+    chosen.add(nums[i]);
+    go(nums, i + 1, chosen);
+    chosen.remove(chosen.size() - 1);              <span class="c">// take back</span>
+  }
+}</pre></noscript><script type="application/json">{"id":"t-subsets","title":"All subsets","level":"medium","hints":["Every state on the way is already a result. Save it at the start of each call.","Only go on with numbers behind the last one. Then [1, 2] and [2, 1] don’t both appear."],"tests":[[[[1,2,3]],[[],[1],[2],[3],[1,2],[1,3],[2,3],[1,2,3]]],[[[0]],[[],[0]]],[[[]],[[]]],[[[5,9]],[[],[5],[9],[5,9]]]],"sol":"List\u003cList\u003cInteger>> out = new ArrayList\u003c>();\nList\u003cList\u003cInteger>> subsets(int[] nums) {\n  go(nums, 0, new ArrayList\u003c>());\n  return out;\n}\nvoid go(int[] nums, int from, List\u003cInteger> chosen) {\n  out.add(new ArrayList\u003c>(chosen));                // a copy\n  for (int i = from; i \u003c nums.length; i++) {\n    chosen.add(nums[i]);\n    go(nums, i + 1, chosen);\n    chosen.remove(chosen.size() - 1);              // take back\n  }\n}","js":"function subsets(nums) {\n  const out = [], chosen = [];\n  const go = from => {\n    out.push([...chosen]);                         // a copy\n    for (let i = from; i \u003c nums.length; i++) {\n      chosen.push(nums[i]);\n      go(i + 1);\n      chosen.pop();                                // take back\n    }\n  };\n  go(0);\n  return out;\n}","fn":"List\u003cList\u003cInteger>> subsets(int[] nums)","any":"deep","after":"O(n · 2ⁿ): there are 2ⁿ subsets, and copying one costs up to n."}</script></div><div class="task" id="t-perms"><p class="tq"><b>All orders <i class="lv medium">Medium</i></b></p><p>All numbers are different. Return every possible order of them.</p><ul class="exs"><li><code>orders([1, 2, 3])</code> gives <code>[[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]</code></li><li><code>orders([0, 1])</code> gives <code>[[0, 1], [1, 0]]</code></li></ul><noscript><pre>List&lt;List&lt;Integer&gt;&gt; out = <span class="k">new</span> ArrayList&lt;&gt;();
+List&lt;List&lt;Integer&gt;&gt; orders(<span class="k">int</span>[] nums) {
+  go(nums, <span class="k">new</span> <span class="k">boolean</span>[nums.length], <span class="k">new</span> ArrayList&lt;&gt;());
+  <span class="k">return</span> out;
+}
+<span class="k">void</span> go(<span class="k">int</span>[] nums, <span class="k">boolean</span>[] used, List&lt;Integer&gt; row) {
+  <span class="k">if</span> (row.size() == nums.length) { out.add(<span class="k">new</span> ArrayList&lt;&gt;(row)); <span class="k">return</span>; }
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; nums.length; i++) {
+    <span class="k">if</span> (used[i]) <span class="k">continue</span>;
+    used[i] = <span class="k">true</span>;
+    row.add(nums[i]);
+    go(nums, used, row);
+    row.remove(row.size() - 1);
+    used[i] = <span class="k">false</span>;
+  }
+}</pre></noscript><script type="application/json">{"id":"t-perms","title":"All orders","level":"medium","hints":["At each place, every number that isn’t used yet can come next.","Remember what is used, for example in an array of booleans."],"tests":[[[[1,2,3]],[[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]],[[[0,1]],[[0,1],[1,0]]],[[[1]],[[1]]]],"sol":"List\u003cList\u003cInteger>> out = new ArrayList\u003c>();\nList\u003cList\u003cInteger>> orders(int[] nums) {\n  go(nums, new boolean[nums.length], new ArrayList\u003c>());\n  return out;\n}\nvoid go(int[] nums, boolean[] used, List\u003cInteger> row) {\n  if (row.size() == nums.length) { out.add(new ArrayList\u003c>(row)); return; }\n  for (int i = 0; i \u003c nums.length; i++) {\n    if (used[i]) continue;\n    used[i] = true;\n    row.add(nums[i]);\n    go(nums, used, row);\n    row.remove(row.size() - 1);\n    used[i] = false;\n  }\n}","js":"function orders(nums) {\n  const out = [], row = [], used = new Set();\n  const go = () => {\n    if (row.length === nums.length) { out.push([...row]); return; }\n    for (const x of nums) {\n      if (used.has(x)) continue;\n      used.add(x);\n      row.push(x);\n      go();\n      row.pop();\n      used.delete(x);\n    }\n  };\n  go();\n  return out;\n}","fn":"List\u003cList\u003cInteger>> orders(int[] nums)","any":"order","after":"O(n · n!). For 10 numbers that is already 36 million steps."}</script></div><div class="task" id="t-combsum"><p class="tq"><b>Reach the sum <i class="lv medium">Medium</i></b></p><p>Which groups of numbers add up to target? You may use each number as often as you like. All numbers are positive and different. Return each group once.</p><ul class="exs"><li><code>groups([2, 3, 6, 7], 7)</code> gives <code>[[2, 2, 3], [7]]</code></li><li><code>groups([2, 3, 5], 8)</code> gives <code>[[2, 2, 2, 2], [2, 3, 3], [3, 5]]</code></li></ul><noscript><pre>List&lt;List&lt;Integer&gt;&gt; out = <span class="k">new</span> ArrayList&lt;&gt;();
+List&lt;List&lt;Integer&gt;&gt; groups(<span class="k">int</span>[] nums, <span class="k">int</span> target) {
+  Arrays.sort(nums);
+  go(nums, 0, target, <span class="k">new</span> ArrayList&lt;&gt;());
+  <span class="k">return</span> out;
+}
+<span class="k">void</span> go(<span class="k">int</span>[] nums, <span class="k">int</span> from, <span class="k">int</span> rest, List&lt;Integer&gt; chosen) {
+  <span class="k">if</span> (rest == 0) { out.add(<span class="k">new</span> ArrayList&lt;&gt;(chosen)); <span class="k">return</span>; }
+  <span class="k">for</span> (<span class="k">int</span> i = from; i &lt; nums.length &amp;&amp; nums[i] &lt;= rest; i++) {
+    chosen.add(nums[i]);
+    go(nums, i, rest - nums[i], chosen);
+    chosen.remove(chosen.size() - 1);
+  }
+}</pre></noscript><script type="application/json">{"id":"t-combsum","title":"Reach the sum","level":"medium","hints":["Like subsets, but you may take the same number again: go on with i, not with i + 1.","Carry along what is still missing. If it is 0, save. If the next number is too big, stop (after sorting)."],"tests":[[[[2,3,6,7],7],[[2,2,3],[7]]],[[[2,3,5],8],[[2,2,2,2],[2,3,3],[3,5]]],[[[2],1],[]],[[[5],10],[[5,5]]]],"sol":"List\u003cList\u003cInteger>> out = new ArrayList\u003c>();\nList\u003cList\u003cInteger>> groups(int[] nums, int target) {\n  Arrays.sort(nums);\n  go(nums, 0, target, new ArrayList\u003c>());\n  return out;\n}\nvoid go(int[] nums, int from, int rest, List\u003cInteger> chosen) {\n  if (rest == 0) { out.add(new ArrayList\u003c>(chosen)); return; }\n  for (int i = from; i \u003c nums.length && nums[i] \u003c= rest; i++) {\n    chosen.add(nums[i]);\n    go(nums, i, rest - nums[i], chosen);\n    chosen.remove(chosen.size() - 1);\n  }\n}","js":"function groups(nums, target) {\n  nums.sort((a, b) => a - b);\n  const out = [], chosen = [];\n  const go = (from, rest) => {\n    if (rest === 0) { out.push([...chosen]); return; }\n    for (let i = from; i \u003c nums.length && nums[i] \u003c= rest; i++) {\n      chosen.push(nums[i]);\n      go(i, rest - nums[i]);\n      chosen.pop();\n    }\n  };\n  go(0, target);\n  return out;\n}","fn":"List\u003cList\u003cInteger>> groups(int[] nums, int target)","any":"deep","after":"Exponential in the worst case. Sorting and stopping early cuts off most of it."}</script></div><div class="task" id="t-wordsearch"><p class="tq"><b>Find the word in the grid <i class="lv medium">Medium</i></b></p><p>Can you write the word by going from letter to letter, up, down, left or right? You may use each box only once.</p><ul class="exs"><li><code>exists([[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;E&quot;], [&quot;S&quot;, &quot;F&quot;, &quot;C&quot;, &quot;S&quot;], [&quot;A&quot;, &quot;D&quot;, &quot;E&quot;, &quot;E&quot;]], &quot;ABCCED&quot;)</code> gives <code>true</code></li><li><code>exists([[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;E&quot;], [&quot;S&quot;, &quot;F&quot;, &quot;C&quot;, &quot;S&quot;], [&quot;A&quot;, &quot;D&quot;, &quot;E&quot;, &quot;E&quot;]], &quot;SEE&quot;)</code> gives <code>true</code></li></ul><noscript><pre><span class="k">boolean</span> exists(<span class="k">char</span>[][] board, String word) {
+  <span class="k">for</span> (<span class="k">int</span> r = 0; r &lt; board.length; r++)
+    <span class="k">for</span> (<span class="k">int</span> c = 0; c &lt; board[0].length; c++)
+      <span class="k">if</span> (go(board, word, r, c, 0)) <span class="k">return</span> <span class="k">true</span>;
+  <span class="k">return</span> <span class="k">false</span>;
+}
+<span class="k">boolean</span> go(<span class="k">char</span>[][] b, String word, <span class="k">int</span> r, <span class="k">int</span> c, <span class="k">int</span> k) {
+  <span class="k">if</span> (k == word.length()) <span class="k">return</span> <span class="k">true</span>;
+  <span class="k">if</span> (r &lt; 0 || c &lt; 0 || r == b.length || c == b[0].length || b[r][c] != word.charAt(k)) <span class="k">return</span> <span class="k">false</span>;
+  b[r][c] = <span class="s">'#'</span>;                                          <span class="c">// choose</span>
+  <span class="k">boolean</span> ok = go(b, word, r + 1, c, k + 1) || go(b, word, r - 1, c, k + 1)
+            || go(b, word, r, c + 1, k + 1) || go(b, word, r, c - 1, k + 1);
+  b[r][c] = word.charAt(k);                               <span class="c">// take back</span>
+  <span class="k">return</span> ok;
+}</pre></noscript><script type="application/json">{"id":"t-wordsearch","title":"Find the word in the grid","level":"medium","hints":["Try each box as a start. From there go on with the next letter.","Mark the box while you stand on it, for example with #. Take the mark back when you leave."],"tests":[[[[["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]],"ABCCED"],true],[[[["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]],"SEE"],true],[[[["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]],"ABCB"],false],[[[["A"]],"A"],true],[[[["A","A"]],"AAA"],false]],"sol":"boolean exists(char[][] board, String word) {\n  for (int r = 0; r \u003c board.length; r++)\n    for (int c = 0; c \u003c board[0].length; c++)\n      if (go(board, word, r, c, 0)) return true;\n  return false;\n}\nboolean go(char[][] b, String word, int r, int c, int k) {\n  if (k == word.length()) return true;\n  if (r \u003c 0 || c \u003c 0 || r == b.length || c == b[0].length || b[r][c] != word.charAt(k)) return false;\n  b[r][c] = '#';                                          // choose\n  boolean ok = go(b, word, r + 1, c, k + 1) || go(b, word, r - 1, c, k + 1)\n            || go(b, word, r, c + 1, k + 1) || go(b, word, r, c - 1, k + 1);\n  b[r][c] = word.charAt(k);                               // take back\n  return ok;\n}","js":"function exists(board, word) {\n  const go = (r, c, k) => {\n    if (k === word.length) return true;\n    if (board[r]?.[c] !== word[k]) return false;\n    board[r][c] = '#';                                    // choose\n    const ok = go(r + 1, c, k + 1) || go(r - 1, c, k + 1) || go(r, c + 1, k + 1) || go(r, c - 1, k + 1);\n    board[r][c] = word[k];                                // take back\n    return ok;\n  };\n  return board.some((row, r) => row.some((_, c) => go(r, c, 0)));\n}","fn":"boolean exists(char[][] board, String word)","after":"O(boxes · 3 to the power of the word length): from each box you can go on in at most three directions."}</script></div><div class="task" id="t-parens"><p class="tq"><b>All correct brackets <i class="lv medium">Medium</i></b></p><p>Return all ways to write n pairs of round brackets correctly.</p><ul class="exs"><li><code>brackets(3)</code> gives <code>[&quot;((()))&quot;, &quot;(()())&quot;, &quot;(())()&quot;, &quot;()(())&quot;, &quot;()()()&quot;]</code></li><li><code>brackets(1)</code> gives <code>[&quot;()&quot;]</code></li></ul><noscript><pre>List&lt;String&gt; out = <span class="k">new</span> ArrayList&lt;&gt;();
+List&lt;String&gt; brackets(<span class="k">int</span> n) {
+  go(<span class="s">&quot;&quot;</span>, n, 0);
+  <span class="k">return</span> out;
+}
+<span class="k">void</span> go(String s, <span class="k">int</span> toOpen, <span class="k">int</span> toClose) {
+  <span class="k">if</span> (toOpen == 0 &amp;&amp; toClose == 0) { out.add(s); <span class="k">return</span>; }
+  <span class="k">if</span> (toOpen &gt; 0) go(s + <span class="s">&quot;(&quot;</span>, toOpen - 1, toClose + 1);
+  <span class="k">if</span> (toClose &gt; 0) go(s + <span class="s">&quot;)&quot;</span>, toOpen, toClose - 1);
+}</pre></noscript><script type="application/json">{"id":"t-parens","title":"All correct brackets","level":"medium","hints":["Don’t build everything and check later. Only build what can still become correct.","You may open as long as you have opened fewer than n. You may close as long as more are open than closed."],"tests":[[[3],["((()))","(()())","(())()","()(())","()()()"]],[[1],["()"]],[[2],["(())","()()"]]],"sol":"List\u003cString> out = new ArrayList\u003c>();\nList\u003cString> brackets(int n) {\n  go(\"\", n, 0);\n  return out;\n}\nvoid go(String s, int toOpen, int toClose) {\n  if (toOpen == 0 && toClose == 0) { out.add(s); return; }\n  if (toOpen > 0) go(s + \"(\", toOpen - 1, toClose + 1);\n  if (toClose > 0) go(s + \")\", toOpen, toClose - 1);\n}","js":"function brackets(n) {\n  const out = [];\n  const go = (s, toOpen, toClose) => {\n    if (!toOpen && !toClose) { out.push(s); return; }\n    if (toOpen) go(s + '(', toOpen - 1, toClose + 1);\n    if (toClose) go(s + ')', toOpen, toClose - 1);\n  };\n  go('', n, 0);\n  return out;\n}","fn":"List\u003cString> brackets(int n)","any":"order","after":"The number of results are the Catalan numbers: 1, 2, 5, 14, 42."}</script></div><div class="quiz" data-quiz="your-result-is-a-list-of-empty-lists-what-went-wrong"><p class="qz">Your result is a list of empty lists: [[], [], []]. What went wrong?</p><div class="opts"><button type="button" data-ok="0" data-why="Then the program would never end.">The stop is missing</button><button type="button" data-ok="1" data-why="Right. Everything was taken back from it later.">You saved the same list each time instead of a copy</button><button type="button" data-ok="0" data-why="Then the lists would be too long, not empty.">You forgot to take back</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is backtracking?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Trying all possibilities step by step: choose, go on, and take the choice back. As soon as a way can’t become right any more, I leave it. It is a depth-first search through a tree of choices.</p></div></details>
+<details class="qa often"><summary><span class="qt">How does recursion differ from a loop?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Anything can be written both ways. Recursion fits things that contain themselves, such as trees, and is often shorter. But each call needs space on the stack, so very deep recursion can overflow. A loop needs O(1).</p></div></details>
+<details class="qa often"><summary><span class="qt">Subsets, combinations, permutations: what is the difference?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Subsets: each element is in or out, 2ⁿ results. Combinations: k out of n, the order doesn’t matter. Permutations: all elements, the order matters, n! results.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you avoid duplicates if the input has equal numbers?</span></summary><div class="ans"><p>I sort first. Then at each level I skip a number that equals the one before it: <code>if (i &gt; from &amp;&amp; nums[i] == nums[i - 1]) continue</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What is pruning?</span></summary><div class="ans"><p>Leaving a way early if it can’t lead to a result, for example because the sum is already too big. The worst case stays exponential, but in practice it saves most of the work.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is tail recursion? Does it help in Java or JavaScript?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The recursive call is the very last step, so the frame could be reused. Java doesn’t do that. In JavaScript the standard mentions it, but of the big engines only Safari’s does it. I use a loop if it could get deep.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="backtrack">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="trie.html"><small>Previous</small>Tries</a><a rel="next" href="graphs.html"><small>Next</small>Graphs</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="coding-field-guide"></script>
+<script src="judge.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
