@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let AI agents run alone: overnight and scheduled jobs · AI Field Guide</title>
+<meta name="description" content="Five questions before an agent runs without you, limits, and the same change in 200 files.">
+<meta property="og:title" content="Let AI agents run alone: overnight and scheduled jobs · AI Field Guide">
+<meta property="og:description" content="Five questions before an agent runs without you, limits, and the same change in 200 files.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/ai-field-guide/night">
+<meta property="og:image" content="https://yashgandhi.app/ai-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/ai-field-guide/night">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Let AI agents run alone: overnight and scheduled jobs · AI Field Guide","description":"Five questions before an agent runs without you, limits, and the same change in 200 files.","url":"https://yashgandhi.app/ai-field-guide/night","image":"https://yashgandhi.app/ai-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"AI Field Guide","item":"https://yashgandhi.app/ai-field-guide/"},{"@type":"ListItem","position":3,"name":"Let it work without you","item":"https://yashgandhi.app/ai-field-guide/night"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23b81d54%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EAI%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="night">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">AI Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How AI works</p><a href="model.html" data-ch="model"><span class="n">1</span><span>The next word</span></a><a href="tokens.html" data-ch="tokens"><span class="n">2</span><span>Tokens and memory</span></a><a href="dice.html" data-ch="dice"><span class="n">3</span><span>Why it makes things up</span></a><a href="training.html" data-ch="training"><span class="n">4</span><span>How it learns</span></a><a href="meaning.html" data-ch="meaning"><span class="n">5</span><span>A map of meanings</span></a><a href="rag.html" data-ch="rag"><span class="n">6</span><span>Answers from your documents</span></a><a href="agents.html" data-ch="agents"><span class="n">7</span><span>Agents and tools</span></a><a href="evals.html" data-ch="evals"><span class="n">8</span><span>Is it good enough?</span></a><p class="part">Working with AI</p><a href="leverage.html" data-ch="leverage"><span class="n">9</span><span>Where 10x comes from</span></a><a href="where.html" data-ch="where"><span class="n">10</span><span>Where to do the work</span></a><a href="ask.html" data-ch="ask"><span class="n">11</span><span>Ask so that it works first time</span></a><a href="plan.html" data-ch="plan"><span class="n">12</span><span>Plan the big things</span></a><a href="check.html" data-ch="check"><span class="n">13</span><span>Give it a check</span></a><a href="rules.html" data-ch="rules"><span class="n">14</span><span>Say it once</span></a><a href="desk.html" data-ch="desk"><span class="n">15</span><span>Keep the desk clear</span></a><a href="effort.html" data-ch="effort"><span class="n">16</span><span>Model and effort</span></a><a href="steer.html" data-ch="steer"><span class="n">17</span><span>Steer while it works</span></a><a href="lanes.html" data-ch="lanes"><span class="n">18</span><span>Several jobs at once</span></a><a href="night.html" aria-current="page" data-ch="night"><span class="n">19</span><span>Let it work without you</span></a><a href="safe.html" data-ch="safe"><span class="n">20</span><span>Stay safe</span></a><a href="daily.html" data-ch="daily"><span class="n">21</span><span>Prompts to copy</span></a><p class="part">Get ready</p><a href="start.html" data-ch="start"><span class="n">22</span><span>Your first ten days</span></a><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 19 of 23</p>
+<h1>Let it work without you</h1>
+<p class="lede">Five questions before you sleep.</p>
+
+<p class="jump">On this page: <a href="#the-same-small-job-200-times">The same small job, 200 times</a> <a href="#every-day-at-nine">Every day at nine</a> <a href="#good-first-jobs-to-automate">Good first jobs to automate</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You don’t leave a pan on the fire when you go to bed. A slow cooker with a timer is something else.</p></div><p>This is where 100x lives. The job runs, and you only see the result. But nobody is there to say “no, not like that”, so answer five questions first.</p><section class="demo" data-demo="night"></section><h2 id="the-same-small-job-200-times">The same small job, 200 times</h2><p>Try it on three files first. Fix the prompt. Then run the rest.</p><div class="pair"><div class="code bash" data-tool="claude"><div class="lbl"><span class="which" aria-hidden="true"></span>One job per file with Claude Code</div><pre tabindex="0">while read -r file; do
+  claude -p <span class="s">&quot;Move $file to the new logger. Run its tests. Answer OK or FAIL.&quot;</span> \
+    --allowedTools <span class="s">&quot;Read,Edit,Bash(npx vitest run *)&quot;</span> \
+    --permission-mode dontAsk \
+    --max-turns 20 &lt; /dev/null
+done &lt; files.txt</pre></div><div class="code bash" data-tool="codex"><div class="lbl"><span class="which" aria-hidden="true"></span>One job per file with Codex</div><pre tabindex="0">while read -r file; do
+  codex exec --sandbox workspace-write \
+    <span class="s">&quot;Move $file to the new logger. Run its tests. Answer OK or FAIL.&quot;</span> &lt; /dev/null
+done &lt; files.txt</pre></div></div><h2 id="every-day-at-nine">Every day at nine</h2><div class="code bash" data-tool="claude"><div class="lbl"><span class="which" aria-hidden="true"></span>A scheduled job in the cloud</div><pre tabindex="0">/schedule every weekday at 9:00, read yesterday's failed builds,
+find the cause of each, and open one pull request per fix</pre></div><div class="code bash" data-tool="claude"><div class="lbl"><span class="which" aria-hidden="true"></span>Repeat while this window is open</div><pre tabindex="0">/loop 15m check the build. If it is red, read the log, fix it and push</pre></div><p>In Codex, create a scheduled task in the ChatGPT desktop app: choose the project, the prompt and how often. Do the job by hand first. When it works three times without help from you, put it on a schedule.</p><h2 id="good-first-jobs-to-automate">Good first jobs to automate</h2><ul><li>A Monday summary of what changed in the project</li><li>Sorting new bug reports: is it a copy, how bad is it, which file?</li><li>Updating small dependencies and running the tests</li><li>Checking the documentation against the code</li><li>A first review of every pull request: Codex does it when you write <code>@codex review</code> in a comment, and Claude has Code Review for GitHub</li></ul><div class="note tip"><strong>Remember</strong><p>Let it prepare, and let a person decide. It opens the pull request, you press merge.</p></div><div class="quiz" data-quiz="which-job-is-ready-to-run-every-night-by-itself"><p class="qz">Which job is ready to run every night by itself?</p><div class="opts"><button type="button" data-ok="1" data-why="Now it only repeats what you trust.">One that worked three times by hand, with a check and a limit</button><button type="button" data-ok="0" data-why="Then you get nearly right results every morning.">One that nearly works</button><button type="button" data-ok="0" data-why="Try it by hand first.">A new idea, to save time</button></div><p class="why" role="status" hidden></p></div><div class="note say"><strong>Say it in an interview</strong><p>“Before anything runs without me, I know five things: what done looks like, how it checks itself, what it may touch, what stops it, and who approves the result.”</p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What must be clear before an agent runs overnight?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Five things: what done looks like, how it checks itself, what it may touch, what stops it, and where the result goes and who approves it.</p></div></details>
+<details class="qa "><summary><span class="qt">The same change in 200 files. How do you go about it?</span></summary><div class="ans"><p>Write one request and try it on three files. Fix the request until all three are right. Then run it once per file in a script, and check all of them with a test or a search.</p></div></details>
+<details class="qa next"><summary><span class="qt">What do you log when agents run alone?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>What they were asked, which tools they used, what they changed, what it cost and how the check ended. Without that, nobody can find out later why something happened.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="night">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="lanes.html"><small>Previous</small>Several jobs at once</a><a rel="next" href="safe.html"><small>Next</small>Stay safe</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="ai-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="pieces.js?v=2"></script>
+<script src="lab.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to check AI-written code and answers · AI Field Guide</title>
+<meta name="description" content="Give the agent something that says pass or fail, use a fresh reviewer, and read the risky parts yourself.">
+<meta property="og:title" content="How to check AI-written code and answers · AI Field Guide">
+<meta property="og:description" content="Give the agent something that says pass or fail, use a fresh reviewer, and read the risky parts yourself.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/ai-field-guide/check">
+<meta property="og:image" content="https://yashgandhi.app/ai-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/ai-field-guide/check">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How to check AI-written code and answers · AI Field Guide","description":"Give the agent something that says pass or fail, use a fresh reviewer, and read the risky parts yourself.","url":"https://yashgandhi.app/ai-field-guide/check","image":"https://yashgandhi.app/ai-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"AI Field Guide","item":"https://yashgandhi.app/ai-field-guide/"},{"@type":"ListItem","position":3,"name":"Give it a check","item":"https://yashgandhi.app/ai-field-guide/check"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23b81d54%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EAI%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="check">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">AI Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How AI works</p><a href="model.html" data-ch="model"><span class="n">1</span><span>The next word</span></a><a href="tokens.html" data-ch="tokens"><span class="n">2</span><span>Tokens and memory</span></a><a href="dice.html" data-ch="dice"><span class="n">3</span><span>Why it makes things up</span></a><a href="training.html" data-ch="training"><span class="n">4</span><span>How it learns</span></a><a href="meaning.html" data-ch="meaning"><span class="n">5</span><span>A map of meanings</span></a><a href="rag.html" data-ch="rag"><span class="n">6</span><span>Answers from your documents</span></a><a href="agents.html" data-ch="agents"><span class="n">7</span><span>Agents and tools</span></a><a href="evals.html" data-ch="evals"><span class="n">8</span><span>Is it good enough?</span></a><p class="part">Working with AI</p><a href="leverage.html" data-ch="leverage"><span class="n">9</span><span>Where 10x comes from</span></a><a href="where.html" data-ch="where"><span class="n">10</span><span>Where to do the work</span></a><a href="ask.html" data-ch="ask"><span class="n">11</span><span>Ask so that it works first time</span></a><a href="plan.html" data-ch="plan"><span class="n">12</span><span>Plan the big things</span></a><a href="check.html" aria-current="page" data-ch="check"><span class="n">13</span><span>Give it a check</span></a><a href="rules.html" data-ch="rules"><span class="n">14</span><span>Say it once</span></a><a href="desk.html" data-ch="desk"><span class="n">15</span><span>Keep the desk clear</span></a><a href="effort.html" data-ch="effort"><span class="n">16</span><span>Model and effort</span></a><a href="steer.html" data-ch="steer"><span class="n">17</span><span>Steer while it works</span></a><a href="lanes.html" data-ch="lanes"><span class="n">18</span><span>Several jobs at once</span></a><a href="night.html" data-ch="night"><span class="n">19</span><span>Let it work without you</span></a><a href="safe.html" data-ch="safe"><span class="n">20</span><span>Stay safe</span></a><a href="daily.html" data-ch="daily"><span class="n">21</span><span>Prompts to copy</span></a><p class="part">Get ready</p><a href="start.html" data-ch="start"><span class="n">22</span><span>Your first ten days</span></a><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 13 of 23</p>
+<h1>Give it a check</h1>
+<p class="lede">The most useful habit.</p>
+
+<p class="jump">On this page: <a href="#from-soft-to-strict">From soft to strict</a> <a href="#not-writing-code-you-still-need-a-check">Not writing code? You still need a check</a> <a href="#review-quickly-but-really-review">Review quickly, but really review</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A student who corrects their own homework with the answer sheet hands in fewer mistakes. Give the AI the answer sheet.</p></div><p>An agent stops when the work <strong>looks</strong> done. If it has nothing to run, “looks done” is all it knows, and you become the tester. Give it something that says pass or fail, and it fixes its own mistakes before you see them.</p><section class="demo" data-demo="catch"></section><h2 id="from-soft-to-strict">From soft to strict</h2><p>Start with the first step. Go further down only for work that matters or that nobody watches.</p><figure class="fig">
+<figcaption>Four ways to check, from soft to strict</figcaption>
+<ol class="ladder">
+<li><b>In the request</b><p>“Run the tests and keep going until they pass.”</p><i>Works today, no setup</i></li>
+<li><b>As a goal</b><p><code>/goal</code> followed by a condition. It keeps working until the condition is met.</p><i>Long jobs</i></li>
+<li><b>Fresh eyes</b><p>Another agent, which didn’t write it, reviews the change.</p><i>Before you review</i></li>
+<li><b>A lock</b><p>A hook or your build server refuses until the check passes.</p><i>Rules without exceptions</i></li>
+</ol></figure>
+<div class="code prompt"><div class="lbl">Ask for proof</div><pre tabindex="0">Fix the bug. First write a test that fails because of it. Then make it pass, and run the whole auth test folder. Show me the command you ran and its output. If something still fails or you skipped something, say so plainly.</pre></div><div class="pair"><div class="code bash" data-tool="claude"><div class="lbl"><span class="which" aria-hidden="true"></span>A goal in Claude Code</div><pre tabindex="0">/goal all tests in tests/auth pass and lint is clean</pre></div><div class="code bash" data-tool="codex"><div class="lbl"><span class="which" aria-hidden="true"></span>A goal in Codex</div><pre tabindex="0">/goal all tests in tests/auth pass and lint is clean</pre></div></div><p>A <strong>hook</strong> is a small command that runs by itself at a fixed moment. This one won’t let Claude finish while the type check fails:</p><div class="code json" data-tool="claude"><div class="lbl"><span class="which" aria-hidden="true"></span>.claude/settings.json</div><pre tabindex="0">{
+  <span class="s">&quot;hooks&quot;</span>: {
+    <span class="s">&quot;Stop&quot;</span>: [
+      {
+        <span class="s">&quot;hooks&quot;</span>: [
+          { <span class="s">&quot;type&quot;</span>: <span class="s">&quot;command&quot;</span>, <span class="s">&quot;command&quot;</span>: <span class="s">&quot;npx tsc --noEmit 1&gt;&amp;2 || exit 2&quot;</span> }
+        ]
+      }
+    ]
+  }
+}</pre></div><p>Codex has hooks too. Type <code>/hooks</code> to see them. They live in <code>.codex/hooks.json</code>, and a Stop hook answers in a slightly different format, so ask Codex to write it for you.</p><h2 id="not-writing-code-you-still-need-a-check">Not writing code? You still need a check</h2><ul><li><strong>A text:</strong> “List every number in this report and the sentence in the source it comes from.”</li><li><strong>A spreadsheet:</strong> “Work out the total a second way and tell me if the two differ.”</li><li><strong>Research:</strong> “Give the link for each claim. Mark anything you couldn’t confirm.”</li><li><strong>A translation:</strong> “Translate it back and list what changed in meaning.”</li></ul><h2 id="review-quickly-but-really-review">Review quickly, but really review</h2><p>More AI work means more to check, and checking is where your time goes. To make it quick:</p><ul><li>Ask for <strong>small changes</strong>. Five changes of 100 lines are easier than one of 500.</li><li>Read the <strong>tests first</strong>. They tell you what the AI believed you wanted.</li><li>Let a <strong>fresh reviewer</strong> go first: <code>/code-review</code> in Claude Code, <code>/review</code> in Codex.</li><li>Look closely at the risky parts: login, money, deleting, personal data. Skim the rest.</li><li>Never approve something you couldn’t explain to a colleague.</li></ul><div class="quiz" data-quiz="the-agent-says-done-all-tests-pass-you-weren-t-watching-what-do-you-do"><p class="qz">The agent says: “Done, all tests pass.” You weren’t watching. What do you do?</p><div class="opts"><button type="button" data-ok="1" data-why="It takes seconds, and it is the only proof you have.">Ask for the command and its output, and read it</button><button type="button" data-ok="0" data-why="It often means “it looks done”.">Believe it</button><button type="button" data-ok="0" data-why="First the output and the tests. Then the risky parts.">Read all 40 changed files from top to bottom</button></div><p class="why" role="status" hidden></p></div><div class="note say"><strong>Say it in an interview</strong><p>“I give the agent something to run that says pass or fail. It fixes its own mistakes before I see them. Then a fresh reviewer looks, and then I read the risky parts myself.”</p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the single most useful habit?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Give the agent something it can run that says pass or fail: a test, a build, a type check, a screenshot to compare. Then it finds and fixes its own mistakes before you see them.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you review code that an AI wrote?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Tests first, because they show what it believed you wanted. Then the risky parts: login, money, deleting, personal data. Small changes only, and nothing that I couldn’t explain to a colleague.</p></div></details>
+<details class="qa "><summary><span class="qt">It says “all tests pass”. What do I do?</span></summary><div class="ans"><p>Ask for the command and its output. Reading the output takes seconds, and it is the only proof you have when you weren’t watching.</p></div></details>
+<details class="qa "><summary><span class="qt">Why use a separate reviewer if it’s the same model?</span></summary><div class="ans"><p>Because it hasn’t seen the reasoning behind the code. It looks at the result fresh, so it doesn’t believe the same story. Tell it to skip style, or it will always find something to complain about.</p></div></details>
+<details class="qa "><summary><span class="qt">How do I check work that isn’t code?</span></summary><div class="ans"><p>Ask for a second way to get the same result, a source for each claim, or a list of numbers with where each came from. Then open two or three of them yourself.</p></div></details>
+<details class="qa next"><summary><span class="qt">The agent changed the test so that it passes. What now?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Take the test back and say that tests may only change with your yes. It is a known trick of agents: they reach the goal as it was written. So write the goal well, and look at changed tests first.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="check">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="plan.html"><small>Previous</small>Plan the big things</a><a rel="next" href="rules.html"><small>Next</small>Say it once</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="ai-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="pieces.js?v=2"></script>
+<script src="lab.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
