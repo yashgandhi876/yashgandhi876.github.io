@@ -1,0 +1,157 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dockerfile and build cache explained · Docker and Kubernetes Field Guide</title>
+<meta name="description" content="Every Dockerfile instruction in plain words, how the build cache works, the right order, .dockerignore, ARG and ENV, COPY and ADD.">
+<meta property="og:title" content="Dockerfile and build cache explained · Docker and Kubernetes Field Guide">
+<meta property="og:description" content="Every Dockerfile instruction in plain words, how the build cache works, the right order, .dockerignore, ARG and ENV, COPY and ADD.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/docker-field-guide/dockerfile">
+<meta property="og:image" content="https://yashgandhi.app/docker-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Docker and Kubernetes Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/docker-field-guide/dockerfile">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Dockerfile and build cache explained · Docker and Kubernetes Field Guide","description":"Every Dockerfile instruction in plain words, how the build cache works, the right order, .dockerignore, ARG and ENV, COPY and ADD.","url":"https://yashgandhi.app/docker-field-guide/dockerfile","image":"https://yashgandhi.app/docker-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Docker and Kubernetes Field Guide","item":"https://yashgandhi.app/docker-field-guide/"},{"@type":"ListItem","position":3,"name":"The Dockerfile","item":"https://yashgandhi.app/docker-field-guide/dockerfile"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5394%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDK%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="dockerfile">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Docker and Kubernetes Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Docker</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What a container is</span></a><a href="images.html" data-ch="images"><span class="n">2</span><span>Images and layers</span></a><a href="dockerfile.html" aria-current="page" data-ch="dockerfile"><span class="n">3</span><span>The Dockerfile</span></a><a href="start.html" data-ch="start"><span class="n">4</span><span>Starting and stopping</span></a><a href="small.html" data-ch="small"><span class="n">5</span><span>Small and safe images</span></a><a href="data.html" data-ch="data"><span class="n">6</span><span>Data that stays</span></a><a href="network.html" data-ch="network"><span class="n">7</span><span>Ports and networks</span></a><a href="compose.html" data-ch="compose"><span class="n">8</span><span>Docker Compose</span></a><p class="part">Kubernetes</p><a href="kubernetes.html" data-ch="kubernetes"><span class="n">9</span><span>What Kubernetes does</span></a><a href="pods.html" data-ch="pods"><span class="n">10</span><span>Pods</span></a><a href="deployments.html" data-ch="deployments"><span class="n">11</span><span>Deployments and updates</span></a><a href="services.html" data-ch="services"><span class="n">12</span><span>Services and the way in</span></a><a href="config.html" data-ch="config"><span class="n">13</span><span>Settings and secrets</span></a><a href="health.html" data-ch="health"><span class="n">14</span><span>Health and goodbye</span></a><a href="resources.html" data-ch="resources"><span class="n">15</span><span>CPU, memory, scaling</span></a><a href="placing.html" data-ch="placing"><span class="n">16</span><span>Which machine?</span></a><a href="state.html" data-ch="state"><span class="n">17</span><span>Storage and other workers</span></a><a href="safety.html" data-ch="safety"><span class="n">18</span><span>Safety</span></a><p class="part">Get ready</p><a href="trouble.html" data-ch="trouble"><span class="n">19</span><span>Finding mistakes</span></a><a href="problems.html" data-ch="problems"><span class="n">20</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 3 of 20</p>
+<h1>The Dockerfile</h1>
+<p class="lede">A recipe, and a cook who doesn’t repeat finished steps.</p>
+
+<p class="jump">On this page: <a href="#a-good-first-dockerfile">A good first Dockerfile</a> <a href="#the-fridge-the-build-cache">The fridge: the build cache</a> <a href="#what-doesn-t-belong-in-the-box">What doesn't belong in the box</a> <a href="#arg-or-env">ARG or ENV?</a> <a href="#copy-or-add">COPY or ADD?</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A <strong>Dockerfile</strong> is a recipe. Docker is a cook with a good memory: if a step and its ingredients are the same as last time, the cook takes the finished dish out of the fridge. But from the first changed step on, everything has to be cooked again.</p></div><h2 id="a-good-first-dockerfile">A good first Dockerfile</h2><div class="box" data-run><div class="lbl"><span>Build and start</span></div><pre tabindex="0"><span class="f">=== Dockerfile</span>
+<span class="k">FROM</span> node:26-alpine
+<span class="k">WORKDIR</span> /app
+<span class="k">COPY</span> package*.json ./
+<span class="k">RUN</span> npm ci<span class="d"> --omit</span>=dev
+<span class="k">COPY</span> server.js .
+<span class="k">EXPOSE</span> 8080
+<span class="k">USER</span> node
+<span class="k">CMD</span> [<span class="s">&quot;node&quot;</span>, <span class="s">&quot;server.js&quot;</span>]
+<span class="f">=== run</span>
+<span class="k">docker</span> build<span class="d"> -t</span> my-shop .
+<span class="k">docker</span> run<span class="d"> -d</span><span class="d"> --name</span> web<span class="d"> -p</span> 8080:8080 my-shop
+<span class="k">sleep</span> 1
+<span class="k">curl</span><span class="d"> -s</span> localhost:8080</pre><div class="out"><div class="in file">✎ Dockerfile is saved</div><div class="in">$ docker build -t my-shop .</div><div class="o">[+] Building 12.4s (5/5) FINISHED
+ =&gt; [1/5] FROM docker.io/library/node:26-alpine  0.0s
+ =&gt; CACHED [2/5] WORKDIR /app                    0.0s
+ =&gt; [3/5] COPY package*.json ./                  0.1s
+ =&gt; [4/5] RUN npm ci --omit=dev                  12.0s
+ =&gt; [5/5] COPY server.js .                       0.1s
+ =&gt; naming to docker.io/library/my-shop:latest</div><div class="in">$ docker run -d --name web -p 8080:8080 my-shop</div><div class="o">a45c18b40ab7f3e89bfe609ec0c2517c11c8da38be308fcde14fc880f9d3516a</div><div class="in">$ sleep 1</div><div class="o"></div><div class="in">$ curl -s localhost:8080</div><div class="o">Hello from shop 1 on a45c18b40ab7</div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Line</th><th scope="col">In plain words</th></tr></thead><tbody><tr><th scope="row"><code>FROM</code></th><td data-l="In plain words">On which image do we build?</td></tr><tr><th scope="row"><code>WORKDIR</code></th><td data-l="In plain words">Go into this folder. Create it if it is missing.</td></tr><tr><th scope="row"><code>COPY</code></th><td data-l="In plain words">Take files from your computer into the image.</td></tr><tr><th scope="row"><code>RUN</code></th><td data-l="In plain words">Do something <strong>while building</strong>, and keep the result.</td></tr><tr><th scope="row"><code>ENV</code></th><td data-l="In plain words">A setting that is also there later, when it runs.</td></tr><tr><th scope="row"><code>EXPOSE</code></th><td data-l="In plain words">A note: “I listen here.” It opens nothing.</td></tr><tr><th scope="row"><code>USER</code></th><td data-l="In plain words">From now on as this user, not as root.</td></tr><tr><th scope="row"><code>CMD</code></th><td data-l="In plain words">What to do <strong>when starting</strong>.</td></tr></tbody></table></div><div class="note tip"><strong>Remember</strong><p><code>RUN</code> happens once, while building. <code>CMD</code> happens at every start. This is asked again and again.</p></div><h2 id="the-fridge-the-build-cache">The fridge: the build cache</h2><p>Now the most important trick. We build, change one line of the app, and build again:</p><div class="box" data-run><div class="lbl"><span>Only what changed</span></div><pre tabindex="0"><span class="f">=== Dockerfile</span>
+<span class="k">FROM</span> node:26-alpine
+<span class="k">WORKDIR</span> /app
+<span class="k">COPY</span> package*.json ./
+<span class="k">RUN</span> npm ci
+<span class="k">COPY</span> . .
+<span class="k">CMD</span> [<span class="s">&quot;node&quot;</span>, <span class="s">&quot;server.js&quot;</span>]
+<span class="f">=== run</span>
+<span class="k">docker</span> build<span class="d"> -t</span> good .
+<span class="k">echo</span> <span class="s">&quot;// a small change&quot;</span> &gt;&gt; server.js
+<span class="k">docker</span> build<span class="d"> -t</span> good .</pre><div class="out"><div class="in file">✎ Dockerfile is saved</div><div class="in">$ docker build -t good .</div><div class="o">[+] Building 12.4s (5/5) FINISHED
+ =&gt; [1/5] FROM docker.io/library/node:26-alpine  0.0s
+ =&gt; CACHED [2/5] WORKDIR /app                    0.0s
+ =&gt; [3/5] COPY package*.json ./                  0.1s
+ =&gt; [4/5] RUN npm ci                             12.0s
+ =&gt; [5/5] COPY . .                               0.1s
+ =&gt; naming to docker.io/library/good:latest</div><div class="in">$ echo &quot;// a small change&quot; &gt;&gt; server.js</div><div class="in">$ docker build -t good .</div><div class="o">[+] Building 0.3s (5/5) FINISHED
+ =&gt; [1/5] FROM docker.io/library/node:26-alpine  0.0s
+ =&gt; CACHED [2/5] WORKDIR /app                    0.0s
+ =&gt; CACHED [3/5] COPY package*.json ./           0.0s
+ =&gt; CACHED [4/5] RUN npm ci                      0.0s
+ =&gt; [5/5] COPY . .                               0.1s
+ =&gt; naming to docker.io/library/good:latest</div></div></div><p>The second build is quick: <code>npm ci</code> is <code>CACHED</code>, because <code>package.json</code> is the same. In this page the times are estimates. On a real computer you feel the difference even more.</p><section class="demo" data-demo="cache"></section><div class="note tip"><strong>Remember</strong><p>Put what changes <strong>seldom</strong> at the top, and what changes <strong>often</strong> at the bottom. First the list of libraries, then install, then your code.</p></div><p>How does Docker know that nothing changed? For <code>COPY</code> it compares the <strong>content</strong> of the files. For <code>RUN</code> it only compares the <strong>text</strong> of the command and what lies below. So <code>RUN apt-get update</code> stays in the fridge for weeks, although there would be news. This is why <code>update</code> and <code>install</code> belong into one line: <code>RUN apt-get update &amp;&amp; apt-get install -y curl</code>.</p><h2 id="what-doesn-t-belong-in-the-box">What doesn't belong in the box</h2><p><code>docker build .</code> hands the whole folder to Docker: the <strong>build context</strong>. In <code>.dockerignore</code> you write what should stay outside.</p><div class="box" data-run><div class="lbl"><span>Leave things at home</span></div><pre tabindex="0"><span class="f">=== .dockerignore</span>
+node_modules
+.git
+.env
+*.md
+<span class="f">=== .env</span>
+DB_PASSWORD=secret
+<span class="f">=== notes.md</span>
+do not ship me
+<span class="f">=== Dockerfile</span>
+<span class="k">FROM</span> node:26-alpine
+<span class="k">WORKDIR</span> /app
+<span class="k">COPY</span> . .
+<span class="k">CMD</span> [<span class="s">&quot;node&quot;</span>, <span class="s">&quot;server.js&quot;</span>]
+<span class="f">=== run</span>
+<span class="k">docker</span> build<span class="d"> -q</span><span class="d"> -t</span> clean .
+<span class="k">docker</span> run<span class="d"> --rm</span> clean ls<span class="d"> -A</span></pre><div class="out"><div class="in file">✎ .dockerignore is saved</div><div class="in file">✎ .env is saved</div><div class="in file">✎ notes.md is saved</div><div class="in file">✎ Dockerfile is saved</div><div class="in">$ docker build -q -t clean .</div><div class="o">sha256:df9c8162854b6bef05c048471ff23215bb15f7b662312f1ff529c3ba78427719</div><div class="in">$ docker run --rm clean ls -A</div><div class="o">.dockerignore
+Dockerfile
+package-lock.json
+package.json
+server.js</div></div></div><p>Without this file <code>.env</code> would be in the image, and with it your password. The build also gets quicker, and changes to <code>notes.md</code> don't spoil the cache.</p><h2 id="arg-or-env">ARG or ENV?</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col"><code>ARG</code></th><th scope="col"><code>ENV</code></th></tr></thead><tbody><tr><th scope="row">There while building</th><td data-l="ARG">yes</td><td data-l="ENV">yes</td></tr><tr><th scope="row">There while running</th><td data-l="ARG"><strong>no</strong></td><td data-l="ENV">yes</td></tr><tr><th scope="row">Change it</th><td data-l="ARG"><code>docker build --build-arg</code></td><td data-l="ENV"><code>docker run -e</code></td></tr></tbody></table></div><div class="box" data-run><div class="lbl"><span>Both at work</span></div><pre tabindex="0"><span class="f">=== Dockerfile</span>
+<span class="k">FROM</span> node:26-alpine
+<span class="k">ARG</span> BUILD=unknown
+<span class="k">ENV</span> GREETING=Namaste
+<span class="k">RUN</span> echo <span class="s">&quot;built as $BUILD&quot;</span> &gt; /built.txt
+<span class="k">COPY</span> server.js .
+<span class="k">CMD</span> [<span class="s">&quot;node&quot;</span>, <span class="s">&quot;server.js&quot;</span>]
+<span class="f">=== run</span>
+<span class="k">docker</span> build<span class="d"> -q</span><span class="d"> -t</span> both<span class="d"> --build-arg</span> BUILD=42 .
+<span class="k">docker</span> run<span class="d"> --rm</span> both cat /built.txt
+<span class="k">docker</span> run<span class="d"> --rm</span> both sh<span class="d"> -c</span> <span class="s">'echo &quot;greeting: $GREETING, build: $BUILD&quot;'</span>
+<span class="k">docker</span> run<span class="d"> --rm</span><span class="d"> -e</span> GREETING=Hola both sh<span class="d"> -c</span> <span class="s">'echo &quot;greeting: $GREETING&quot;'</span></pre><div class="out"><div class="in file">✎ Dockerfile is saved</div><div class="in">$ docker build -q -t both --build-arg BUILD=42 .</div><div class="o">sha256:a4eddb7840e6ce319bfa167bcd8ef4506fda8b5e07274e0eac420768a7a312f1</div><div class="in">$ docker run --rm both cat /built.txt</div><div class="o">built as 42</div><div class="in">$ docker run --rm both sh -c 'echo &quot;greeting: $GREETING, build: $BUILD&quot;'</div><div class="o">greeting: Namaste, build: </div><div class="in">$ docker run --rm -e GREETING=Hola both sh -c 'echo &quot;greeting: $GREETING&quot;'</div><div class="o">greeting: Hola</div></div></div><div class="note warn"><strong>Watch out</strong><p>Neither is a place for passwords. <code>ENV</code> is written in the image, and <code>ARG</code> can be read in <code>docker history</code>. For secrets while building there is <code>RUN --mount=type=secret</code>, in the chapter about <a href="small.html">small and safe images</a>.</p></div><h2 id="copy-or-add">COPY or ADD?</h2><p><code>COPY</code> copies. <code>ADD</code> can do more: fetch from an address, and unpack archives by itself. Because surprises are bad, the rule is: <strong>always COPY, and ADD only if you want exactly that.</strong></p><div class="note say"><strong>Say it in an interview</strong><p>“I order the Dockerfile from seldom to often: base, list of dependencies, install, then the code. So the cache works. I have a .dockerignore, combine update and install, use fixed versions, and don't run as root.”</p></div><div class="task" id="t-d1"><p class="tq"><b>Try it</b> In this Dockerfile every small change to the code installs all libraries again. Change the order so that <code>npm ci</code> comes from the cache if only <code>server.js</code> changed. Build it as <code>quick</code>.</p><noscript><pre><span class="f">=== Dockerfile</span>
+<span class="k">FROM</span> node:26-alpine
+<span class="k">WORKDIR</span> /app
+<span class="k">COPY</span> package*.json ./
+<span class="k">RUN</span> npm ci
+<span class="k">COPY</span> . .
+<span class="k">CMD</span> [<span class="s">&quot;node&quot;</span>, <span class="s">&quot;server.js&quot;</span>]
+<span class="f">=== run</span>
+<span class="k">docker</span> build<span class="d"> -t</span> quick .</pre></noscript><script type="application/json">{"id":"t-d1","q":"In this Dockerfile every small change to the code installs all libraries again. Change the order so that `npm ci` comes from the cache if only `server.js` changed. Build it as `quick`.","sol":"=== Dockerfile\nFROM node:26-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nCMD [\"node\", \"server.js\"]\n=== run\ndocker build -t quick .","hint":"Copy only package*.json first, then install, then copy the rest.","state":"then","start":"=== Dockerfile\nFROM node:26-alpine\nWORKDIR /app\nCOPY . .\nRUN npm ci\nCMD [\"node\", \"server.js\"]\n=== run\ndocker build -t quick .","then":"echo \"// changed\" >> server.js ;; docker build -t quick . | grep \"npm ci\" | grep -c CACHED ;; docker run --rm quick ls node_modules ;; docker run --rm quick grep -c changed server.js"}</script></div><div class="task" id="t-d2"><p class="tq"><b>Try it</b> Write a Dockerfile for the shop: from <code>node:26-alpine</code>, in the folder <code>/app</code>, only with <code>server.js</code>, as user <code>node</code>, greeting everybody with <code>Namaste</code> (the setting is called <code>GREETING</code>). Build it as <code>namaste</code>.</p><noscript><pre><span class="f">=== Dockerfile</span>
+<span class="k">FROM</span> node:26-alpine
+<span class="k">WORKDIR</span> /app
+<span class="k">ENV</span> GREETING=Namaste
+<span class="k">COPY</span> server.js .
+<span class="k">USER</span> node
+<span class="k">CMD</span> [<span class="s">&quot;node&quot;</span>, <span class="s">&quot;server.js&quot;</span>]
+<span class="f">=== run</span>
+<span class="k">docker</span> build<span class="d"> -t</span> namaste .</pre></noscript><script type="application/json">{"id":"t-d2","q":"Write a Dockerfile for the shop: from `node:26-alpine`, in the folder `/app`, only with `server.js`, as user `node`, greeting everybody with `Namaste` (the setting is called `GREETING`). Build it as `namaste`.","sol":"=== Dockerfile\nFROM node:26-alpine\nWORKDIR /app\nENV GREETING=Namaste\nCOPY server.js .\nUSER node\nCMD [\"node\", \"server.js\"]\n=== run\ndocker build -t namaste .","hint":"FROM, WORKDIR, ENV, COPY, USER, CMD.","state":"then","start":"=== Dockerfile\nFROM node:26-alpine\n=== run\ndocker build -t namaste .","then":"docker run --rm namaste ls ;; docker run --rm namaste whoami ;; docker run --rm namaste pwd ;; docker run -d --name x1 -p 9000:8080 namaste | wc -l ;; sleep 1 ;; curl -s localhost:9000 | head -c 7"}</script></div><div class="quiz" data-quiz="expose-8080-stands-in-the-dockerfile-you-start-it-with-docker-run-d-shop-can-you-reach-it-on-localhost-8080"><p class="qz"><code>EXPOSE 8080</code> stands in the Dockerfile. You start it with <code>docker run -d shop</code>. Can you reach it on <code>localhost:8080</code>?</p><div class="opts"><button type="button" data-ok="1" data-why="EXPOSE is only a note. The door is opened with -p 8080:8080.">No</button><button type="button" data-ok="0" data-why="It documents the port and is used by -P, but opens nothing by itself.">Yes, that is what EXPOSE is for</button><button type="button" data-ok="0" data-why="The user has nothing to do with it.">Only as root</button></div><p class="why" role="status" hidden></p></div><div class="quiz" data-quiz="which-line-is-best-in-a-debian-image"><p class="qz">Which line is best in a Debian image?</p><div class="opts"><button type="button" data-ok="1" data-why="Together. So the list is never older than the installation."><code>RUN apt-get update &amp;&amp; apt-get install -y curl</code></button><button type="button" data-ok="0" data-why="The first line stays in the cache for weeks. Then the list is old, and the install fails."><code>RUN apt-get update</code>, then <code>RUN apt-get install -y curl</code></button><button type="button" data-ok="0" data-why="The base image usually has no package lists."><code>RUN apt-get install -y curl</code></button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How does the build cache work?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>For each step Docker asks: same step, same input, same layer below? Then it takes the finished layer. From the first change on, all following steps run again.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you make a Docker build quicker?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Copy the list of dependencies first and install, then the code. A .dockerignore. A smaller base. And give the build server a cache from the registry.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>COPY</code> and <code>ADD</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>COPY only copies. ADD can also load from an address and unpack archives. Use COPY unless you need this.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>RUN</code> and <code>CMD</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>RUN runs while building and creates a layer. CMD is only stored, and runs when the container starts.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>ARG</code> and <code>ENV</code>?</span></summary><div class="ans"><p>ARG exists only while building. ENV is also there in the running container. Both are no place for secrets.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the build context?</span></summary><div class="ans"><p>The folder that you hand over to the build, usually <code>.</code>. COPY can only take files from there. <code>.dockerignore</code> makes it smaller.</p></div></details>
+<details class="qa "><summary><span class="qt">What does <code>EXPOSE</code> do?</span></summary><div class="ans"><p>It documents which port the app uses. It opens nothing. That is what <code>-p</code> is for.</p></div></details>
+<details class="qa "><summary><span class="qt">Why put <code>apt-get update</code> and <code>install</code> into one line?</span></summary><div class="ans"><p>RUN is cached by its text. Alone, <code>update</code> would stay old, and install would ask for packages that no longer exist.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you find out why a step wasn't cached?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Look for the first step without CACHED. There something changed: a file, an ARG, or a tag. Often it is <code>COPY . .</code> with a file that is always new, such as a log.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is BuildKit?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The builder that Docker has used for years. It leaves out stages that nobody needs, works on several at once, and can mount secrets and caches.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="dockerfile">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="images.html"><small>Previous</small>Images and layers</a><a rel="next" href="start.html"><small>Next</small>Starting and stopping</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="docker-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="shop.js?v=1"></script>
+<script src="yaml.js?v=1"></script>
+<script src="box.js?v=1"></script>
+<script src="docker.js?v=1"></script>
+<script src="kube.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

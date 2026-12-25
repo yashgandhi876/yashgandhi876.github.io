@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes security: RBAC, network policies, contexts · Docker and Kubernetes Field Guide</title>
+<meta name="description" content="Namespaces, service accounts and RBAC, network policies, security contexts and a checklist.">
+<meta property="og:title" content="Kubernetes security: RBAC, network policies, contexts · Docker and Kubernetes Field Guide">
+<meta property="og:description" content="Namespaces, service accounts and RBAC, network policies, security contexts and a checklist.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/docker-field-guide/safety">
+<meta property="og:image" content="https://yashgandhi.app/docker-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Docker and Kubernetes Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/docker-field-guide/safety">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Kubernetes security: RBAC, network policies, contexts · Docker and Kubernetes Field Guide","description":"Namespaces, service accounts and RBAC, network policies, security contexts and a checklist.","url":"https://yashgandhi.app/docker-field-guide/safety","image":"https://yashgandhi.app/docker-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Docker and Kubernetes Field Guide","item":"https://yashgandhi.app/docker-field-guide/"},{"@type":"ListItem","position":3,"name":"Safety","item":"https://yashgandhi.app/docker-field-guide/safety"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5394%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDK%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="safety">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Docker and Kubernetes Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Docker</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What a container is</span></a><a href="images.html" data-ch="images"><span class="n">2</span><span>Images and layers</span></a><a href="dockerfile.html" data-ch="dockerfile"><span class="n">3</span><span>The Dockerfile</span></a><a href="start.html" data-ch="start"><span class="n">4</span><span>Starting and stopping</span></a><a href="small.html" data-ch="small"><span class="n">5</span><span>Small and safe images</span></a><a href="data.html" data-ch="data"><span class="n">6</span><span>Data that stays</span></a><a href="network.html" data-ch="network"><span class="n">7</span><span>Ports and networks</span></a><a href="compose.html" data-ch="compose"><span class="n">8</span><span>Docker Compose</span></a><p class="part">Kubernetes</p><a href="kubernetes.html" data-ch="kubernetes"><span class="n">9</span><span>What Kubernetes does</span></a><a href="pods.html" data-ch="pods"><span class="n">10</span><span>Pods</span></a><a href="deployments.html" data-ch="deployments"><span class="n">11</span><span>Deployments and updates</span></a><a href="services.html" data-ch="services"><span class="n">12</span><span>Services and the way in</span></a><a href="config.html" data-ch="config"><span class="n">13</span><span>Settings and secrets</span></a><a href="health.html" data-ch="health"><span class="n">14</span><span>Health and goodbye</span></a><a href="resources.html" data-ch="resources"><span class="n">15</span><span>CPU, memory, scaling</span></a><a href="placing.html" data-ch="placing"><span class="n">16</span><span>Which machine?</span></a><a href="state.html" data-ch="state"><span class="n">17</span><span>Storage and other workers</span></a><a href="safety.html" aria-current="page" data-ch="safety"><span class="n">18</span><span>Safety</span></a><p class="part">Get ready</p><a href="trouble.html" data-ch="trouble"><span class="n">19</span><span>Finding mistakes</span></a><a href="problems.html" data-ch="problems"><span class="n">20</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 18 of 20</p>
+<h1>Safety</h1>
+<p class="lede">Who may do what, and who may talk to whom.</p>
+
+<p class="jump">On this page: <a href="#namespaces-floors">Namespaces: floors</a> <a href="#rbac-who-may-do-what">RBAC: who may do what?</a> <a href="#networkpolicy-who-may-talk-to-whom">NetworkPolicy: who may talk to whom?</a> <a href="#put-the-pod-on-a-short-leash">Put the pod on a short leash</a> <a href="#checklist">Checklist</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>In an office building there are floors for each firm, key cards that open only certain doors, and a rule about who may phone whom. Kubernetes has all three: <strong>namespaces</strong>, <strong>RBAC</strong> and <strong>network policies</strong>. But at the beginning, all doors are open.</p></div><h2 id="namespaces-floors">Namespaces: floors</h2><div class="box" data-run><div class="lbl"><span>A floor of its own</span></div><pre tabindex="0"><span class="k">kubectl</span> create namespace team-a
+<span class="k">kubectl</span> create deployment shop<span class="d"> --image</span>=shop:1<span class="d"> -n</span> team-a
+<span class="k">kubectl</span> rollout status deployment/shop<span class="d"> -n</span> team-a
+<span class="k">kubectl</span> get pods
+<span class="k">kubectl</span> get deployments<span class="d"> -n</span> team-a<span class="d"> --no-headers</span> | cut<span class="d"> -c1-10</span>
+<span class="k">kubectl</span> delete namespace team-a</pre><div class="out"><div class="in">$ kubectl create namespace team-a</div><div class="o">namespace/team-a created</div><div class="in">$ kubectl create deployment shop --image=shop:1 -n team-a</div><div class="o">deployment.apps/shop created</div><div class="in">$ kubectl rollout status deployment/shop -n team-a</div><div class="o">Waiting for deployment &quot;shop&quot; rollout to finish: 0 of 1 updated replicas are available...
+deployment &quot;shop&quot; successfully rolled out</div><div class="in">$ kubectl get pods</div><div class="o">No resources found in default namespace.</div><div class="in">$ kubectl get deployments -n team-a --no-headers | cut -c1-10</div><div class="o">shop   1/1</div><div class="in">$ kubectl delete namespace team-a</div><div class="o">namespace &quot;team-a&quot; deleted</div></div></div><p>Names only have to be unique within a namespace. You can give out rights and quotas for each. And by deleting it you clear up everything in it, so be careful.</p><div class="note warn"><strong>Watch out</strong><p>A namespace is <strong>not a wall in the network</strong>. A pod in <code>team-a</code> can reach every pod in <code>team-b</code>, until you forbid it.</p></div><h2 id="rbac-who-may-do-what">RBAC: who may do what?</h2><p><strong>RBAC</strong> means “rights by role”. Three pieces:</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Piece</th><th scope="col">Says</th></tr></thead><tbody><tr><th scope="row"><strong>Role</strong></th><td data-l="Says">*what* may be done: verbs on things, in one namespace</td></tr><tr><th scope="row"><strong>ServiceAccount</strong>, user or group</th><td data-l="Says">*who*</td></tr><tr><th scope="row"><strong>RoleBinding</strong></th><td data-l="Says">connects the two</td></tr></tbody></table></div><div class="box" data-run><div class="lbl"><span>May read, may not delete</span></div><pre tabindex="0"><span class="k">kubectl</span> create serviceaccount viewer
+<span class="k">kubectl</span> create role see-pods<span class="d"> --verb</span>=get,list<span class="d"> --resource</span>=pods
+<span class="k">kubectl</span> create rolebinding viewer-sees<span class="d"> --role</span>=see-pods<span class="d"> --serviceaccount</span>=default:viewer
+<span class="k">kubectl</span> auth can-i list pods<span class="d"> --as</span>=system:serviceaccount:default:viewer
+<span class="k">kubectl</span> auth can-i delete pods<span class="d"> --as</span>=system:serviceaccount:default:viewer
+<span class="k">kubectl</span> get secrets<span class="d"> --as</span>=system:serviceaccount:default:viewer</pre><div class="out"><div class="in">$ kubectl create serviceaccount viewer</div><div class="o">serviceaccount/viewer created</div><div class="in">$ kubectl create role see-pods --verb=get,list --resource=pods</div><div class="o">role.rbac.authorization.k8s.io/see-pods created</div><div class="in">$ kubectl create rolebinding viewer-sees --role=see-pods --serviceaccount=default:viewer</div><div class="o">rolebinding.rbac.authorization.k8s.io/viewer-sees created</div><div class="in">$ kubectl auth can-i list pods --as=system:serviceaccount:default:viewer</div><div class="o">yes</div><div class="in">$ kubectl auth can-i delete pods --as=system:serviceaccount:default:viewer</div><div class="o">no</div><div class="in">$ kubectl get secrets --as=system:serviceaccount:default:viewer</div><div class="o"><span class="bad">Error from server (Forbidden): secrets is forbidden: User &quot;system:serviceaccount:default:viewer&quot; cannot list resource &quot;secrets&quot; in API group &quot;&quot; in the namespace &quot;default&quot;</span></div></div></div><p>There are only permissions. No “forbidden”. What isn't allowed is not possible.</p><p><strong>ClusterRole</strong> and <strong>ClusterRoleBinding</strong> hold for the whole cluster, for example for nodes, which don't belong to any namespace.</p><div class="note tip"><strong>Remember</strong><p>Give your app its own ServiceAccount, with only what it needs. Most apps never talk to the API server. Then set <code>automountServiceAccountToken: false</code>, and there is no key in the pod at all.</p></div><section class="demo" data-demo="keys"></section><h2 id="networkpolicy-who-may-talk-to-whom">NetworkPolicy: who may talk to whom?</h2><p>Without a rule everybody may talk to everybody. As soon as <strong>one</strong> policy selects a pod, only what is listed is allowed for it.</p><div class="box" data-run><div class="lbl"><span>Only the shop may ask the cache</span></div><pre tabindex="0"><span class="f">=== wall.yaml</span>
+<span class="k">apiVersion:</span> networking.k8s.io/v1
+<span class="k">kind:</span> NetworkPolicy
+<span class="k">metadata:</span>
+<span class="k">  name:</span> cache-wall
+<span class="k">spec:</span>
+<span class="k">  podSelector:</span>
+<span class="k">    matchLabels:</span> { app: cache }
+<span class="k">  policyTypes:</span> [Ingress]
+<span class="k">  ingress:</span>
+<span class="k">    - from:</span>
+<span class="k">        - podSelector:</span>
+<span class="k">            matchLabels:</span> { app: shop }
+<span class="k">      ports:</span>
+<span class="k">        - port:</span> 6379
+<span class="f">=== run</span>
+<span class="k">kubectl</span> run cache<span class="d"> --image</span>=redis:8-alpine<span class="d"> --labels</span>=app=cache<span class="d"> --port</span>=6379
+<span class="k">kubectl</span> expose pod cache<span class="d"> --port</span>=6379
+<span class="k">kubectl</span> run shop<span class="d"> --image</span>=redis:8-alpine<span class="d"> --labels</span>=app=shop
+<span class="k">kubectl</span> run spy<span class="d"> --image</span>=redis:8-alpine<span class="d"> --labels</span>=app=spy
+<span class="k">kubectl</span> wait<span class="d"> --for</span>=condition=Ready pod/cache pod/shop pod/spy
+<span class="k">kubectl</span> exec spy -- redis-cli<span class="d"> -h</span> cache ping
+<span class="k">kubectl</span> apply<span class="d"> -f</span> wall.yaml
+<span class="k">sleep</span> 5
+<span class="k">kubectl</span> exec shop -- redis-cli<span class="d"> -h</span> cache ping
+<span class="k">kubectl</span> exec spy -- redis-cli<span class="d"> -h</span> cache ping</pre><div class="out"><div class="in file">✎ wall.yaml is saved</div><div class="in">$ kubectl run cache --image=redis:8-alpine --labels=app=cache --port=6379</div><div class="o">pod/cache created</div><div class="in">$ kubectl expose pod cache --port=6379</div><div class="o">service/cache exposed</div><div class="in">$ kubectl run shop --image=redis:8-alpine --labels=app=shop</div><div class="o">pod/shop created</div><div class="in">$ kubectl run spy --image=redis:8-alpine --labels=app=spy</div><div class="o">pod/spy created</div><div class="in">$ kubectl wait --for=condition=Ready pod/cache pod/shop pod/spy</div><div class="o">pod/cache condition met
+pod/shop condition met
+pod/spy condition met</div><div class="in">$ kubectl exec spy -- redis-cli -h cache ping</div><div class="o">PONG</div><div class="in">$ kubectl apply -f wall.yaml</div><div class="o">networkpolicy.networking.k8s.io/cache-wall created</div><div class="in">$ sleep 5</div><div class="o"></div><div class="in">$ kubectl exec shop -- redis-cli -h cache ping</div><div class="o">PONG</div><div class="in">$ kubectl exec spy -- redis-cli -h cache ping</div><div class="o"><span class="bad">Could not connect to Redis at cache:6379: Connection refused
+command terminated with exit code 1</span></div></div></div><p>This cluster refuses at once. With other network plugins the caller waits in vain until it gives up. A good beginning: a policy for the whole namespace that forbids everything (<code>podSelector: {}</code>), then allow single ways.</p><div class="note warn"><strong>Watch out</strong><p>NetworkPolicies are carried out by the <strong>network plugin</strong>. Calico and Cilium can do it. With a plugin that can't, the policy lies there and does nothing, without a warning. So test it.</p></div><h2 id="put-the-pod-on-a-short-leash">Put the pod on a short leash</h2><p>The <strong>securityContext</strong> says how little the process may do:</p><div class="box" data-run><div class="lbl"><span>Not root, no writing</span></div><pre tabindex="0"><span class="f">=== pod.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Pod
+<span class="k">metadata:</span>
+<span class="k">  name:</span> shop
+<span class="k">spec:</span>
+<span class="k">  securityContext:</span>
+<span class="k">    runAsNonRoot:</span> true
+<span class="k">    runAsUser:</span> 1000
+<span class="k">  containers:</span>
+<span class="k">    - name:</span> shop
+<span class="k">      image:</span> shop:1
+<span class="k">      securityContext:</span>
+<span class="k">        allowPrivilegeEscalation:</span> false
+<span class="k">        readOnlyRootFilesystem:</span> true
+<span class="k">        capabilities:</span> { drop: [ALL] }
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> pod.yaml
+<span class="k">kubectl</span> wait<span class="d"> --for</span>=condition=Ready pod/shop
+<span class="k">kubectl</span> exec shop -- whoami
+<span class="k">kubectl</span> exec shop -- sh<span class="d"> -c</span> <span class="s">'echo x &gt; /tmp/x'</span></pre><div class="out"><div class="in file">✎ pod.yaml is saved</div><div class="in">$ kubectl apply -f pod.yaml</div><div class="o">pod/shop created</div><div class="in">$ kubectl wait --for=condition=Ready pod/shop</div><div class="o">pod/shop condition met</div><div class="in">$ kubectl exec shop -- whoami</div><div class="o">node</div><div class="in">$ kubectl exec shop -- sh -c 'echo x &gt; /tmp/x'</div><div class="o"><span class="bad">sh: line 0: can't create /tmp/x: Read-only file system
+command terminated with exit code 1</span></div></div></div><p>So that everybody does it, there are the <strong>Pod Security Standards</strong>: <code>privileged</code>, <code>baseline</code>, <code>restricted</code>. A label on the namespace is enough, and the API server refuses pods that don't comply. For your own rules (“only images from our registry”) there are Kyverno and OPA Gatekeeper.</p><h2 id="checklist">Checklist</h2><ul><li>RBAC with as few rights as possible, nobody works daily as <code>cluster-admin</code></li><li>namespaces with quotas and the standard <code>restricted</code></li><li>network: first everything closed, then open single ways</li><li>Secrets encrypted and from a vault</li><li>small, scanned images, signed if possible</li><li>keep the cluster up to date: there are about three versions a year, and each is looked after for about 14 months</li></ul><div class="note say"><strong>Say it in an interview</strong><p>“RBAC: Role says what, ServiceAccount who, RoleBinding connects them, and there are only permissions. NetworkPolicies select pods and allow single ways. Namespaces separate names and rights, not the network. And pods run without root.”</p></div><div class="task" id="t-sa1"><p class="tq"><b>Try it</b> The ServiceAccount <code>robot</code> in the namespace <code>default</code> should be allowed to read and list Deployments (<code>get</code>, <code>list</code>), nothing else. Call the role <code>reader</code> and the binding <code>robot-reads</code>.</p><noscript><pre><span class="k">kubectl</span> create role reader<span class="d"> --verb</span>=get,list<span class="d"> --resource</span>=deployments
+<span class="k">kubectl</span> create rolebinding robot-reads<span class="d"> --role</span>=reader<span class="d"> --serviceaccount</span>=default:robot</pre></noscript><script type="application/json">{"id":"t-sa1","q":"The ServiceAccount `robot` in the namespace `default` should be allowed to read and list Deployments (`get`, `list`), nothing else. Call the role `reader` and the binding `robot-reads`.","sol":"kubectl create role reader --verb=get,list --resource=deployments\nkubectl create rolebinding robot-reads --role=reader --serviceaccount=default:robot","hint":"kubectl create role … --verb=… --resource=…, then rolebinding with --role and --serviceaccount=default:robot.","given":"kubectl create serviceaccount robot","then":"kubectl auth can-i list deployments --as=system:serviceaccount:default:robot ;; kubectl auth can-i delete deployments --as=system:serviceaccount:default:robot"}</script></div><div class="task" id="t-sa2"><p class="tq"><b>Try it</b> Close the namespace: write a NetworkPolicy <code>closed</code> that forbids all incoming traffic for <strong>all</strong> pods in <code>default</code>.</p><noscript><pre><span class="f">=== closed.yaml</span>
+<span class="k">apiVersion:</span> networking.k8s.io/v1
+<span class="k">kind:</span> NetworkPolicy
+<span class="k">metadata:</span>
+<span class="k">  name:</span> closed
+<span class="k">spec:</span>
+<span class="k">  podSelector:</span> {}
+<span class="k">  policyTypes:</span> [Ingress]
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> closed.yaml</pre></noscript><script type="application/json">{"id":"t-sa2","q":"Close the namespace: write a NetworkPolicy `closed` that forbids all incoming traffic for **all** pods in `default`.","sol":"=== closed.yaml\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: closed\nspec:\n  podSelector: {}\n  policyTypes: [Ingress]\n=== run\nkubectl apply -f closed.yaml","hint":"podSelector: {} means all. policyTypes: [Ingress] without any ingress rule allows nothing.","start":"=== closed.yaml\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: closed\nspec:\n=== run\nkubectl apply -f closed.yaml"}</script></div><div class="quiz" data-quiz="team-a-and-team-b-each-have-a-namespace-can-a-pod-of-a-reach-a-pod-of-b"><p class="qz">Team A and team B each have a namespace. Can a pod of A reach a pod of B?</p><div class="opts"><button type="button" data-ok="1" data-why="Namespaces separate names, rights and quotas, not the network.">Yes, unless a NetworkPolicy forbids it</button><button type="button" data-ok="0" data-why="A widespread mistake.">No, namespaces are separated</button><button type="button" data-ok="0" data-why="RBAC is about the API server, not about traffic between pods.">Only with a ClusterRole</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How does RBAC work?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A Role lists verbs on resources. A RoleBinding gives it to users, groups or ServiceAccounts. There are only permissions, no prohibitions. ClusterRole for the whole cluster.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a ServiceAccount?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The identity of a pod towards the API server. Every pod has one, <code>default</code> if you say nothing.</p></div></details>
+<details class="qa often"><summary><span class="qt">What does a NetworkPolicy do?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>It allows only certain traffic for selected pods. Without a policy everything is open. The network plugin has to support it.</p></div></details>
+<details class="qa often"><summary><span class="qt">What are namespaces for?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Order, own names, rights and quotas per team or environment. They don't separate the network by themselves.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you prevent containers from running as root?</span></summary><div class="ans"><p><code>runAsNonRoot</code> in the securityContext, <code>USER</code> in the image, and the standard <code>restricted</code> for the namespace.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between a Role and a ClusterRole?</span></summary><div class="ans"><p>A Role holds in one namespace. A ClusterRole everywhere, also for things without a namespace such as nodes. It can also be bound to a single namespace with a RoleBinding.</p></div></details>
+<details class="qa "><summary><span class="qt">What does <code>kubectl auth can-i</code> do?</span></summary><div class="ans"><p>It answers whether you, or with <code>--as</code> somebody else, may do something.</p></div></details>
+<details class="qa "><summary><span class="qt">What is an admission controller?</span></summary><div class="ans"><p>It checks or changes objects after login and rights, before they are stored. Pod Security, Kyverno and quotas work like this.</p></div></details>
+<details class="qa next"><summary><span class="qt">How does a pod get rights in AWS without a key?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Its ServiceAccount is connected with an IAM role (EKS Pod Identity or IRSA). It gets keys that expire after a short time.</p></div></details>
+<details class="qa next"><summary><span class="qt">How would you separate customers strictly?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Namespaces with RBAC, quotas and policies are soft. For strangers: own node pools with gVisor or Kata, or a cluster for each.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="safety">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="state.html"><small>Previous</small>Storage and other workers</a><a rel="next" href="trouble.html"><small>Next</small>Finding mistakes</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="docker-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="shop.js?v=1"></script>
+<script src="yaml.js?v=1"></script>
+<script src="box.js?v=1"></script>
+<script src="docker.js?v=1"></script>
+<script src="kube.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

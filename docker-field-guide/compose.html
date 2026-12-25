@@ -1,0 +1,192 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker Compose explained with examples · Docker and Kubernetes Field Guide</title>
+<meta name="description" content="Several containers in one file, depends_on and health checks, volumes and networks in Compose, and what down -v deletes.">
+<meta property="og:title" content="Docker Compose explained with examples · Docker and Kubernetes Field Guide">
+<meta property="og:description" content="Several containers in one file, depends_on and health checks, volumes and networks in Compose, and what down -v deletes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/docker-field-guide/compose">
+<meta property="og:image" content="https://yashgandhi.app/docker-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Docker and Kubernetes Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/docker-field-guide/compose">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Docker Compose explained with examples · Docker and Kubernetes Field Guide","description":"Several containers in one file, depends_on and health checks, volumes and networks in Compose, and what down -v deletes.","url":"https://yashgandhi.app/docker-field-guide/compose","image":"https://yashgandhi.app/docker-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Docker and Kubernetes Field Guide","item":"https://yashgandhi.app/docker-field-guide/"},{"@type":"ListItem","position":3,"name":"Docker Compose","item":"https://yashgandhi.app/docker-field-guide/compose"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5394%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDK%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="compose">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Docker and Kubernetes Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Docker</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What a container is</span></a><a href="images.html" data-ch="images"><span class="n">2</span><span>Images and layers</span></a><a href="dockerfile.html" data-ch="dockerfile"><span class="n">3</span><span>The Dockerfile</span></a><a href="start.html" data-ch="start"><span class="n">4</span><span>Starting and stopping</span></a><a href="small.html" data-ch="small"><span class="n">5</span><span>Small and safe images</span></a><a href="data.html" data-ch="data"><span class="n">6</span><span>Data that stays</span></a><a href="network.html" data-ch="network"><span class="n">7</span><span>Ports and networks</span></a><a href="compose.html" aria-current="page" data-ch="compose"><span class="n">8</span><span>Docker Compose</span></a><p class="part">Kubernetes</p><a href="kubernetes.html" data-ch="kubernetes"><span class="n">9</span><span>What Kubernetes does</span></a><a href="pods.html" data-ch="pods"><span class="n">10</span><span>Pods</span></a><a href="deployments.html" data-ch="deployments"><span class="n">11</span><span>Deployments and updates</span></a><a href="services.html" data-ch="services"><span class="n">12</span><span>Services and the way in</span></a><a href="config.html" data-ch="config"><span class="n">13</span><span>Settings and secrets</span></a><a href="health.html" data-ch="health"><span class="n">14</span><span>Health and goodbye</span></a><a href="resources.html" data-ch="resources"><span class="n">15</span><span>CPU, memory, scaling</span></a><a href="placing.html" data-ch="placing"><span class="n">16</span><span>Which machine?</span></a><a href="state.html" data-ch="state"><span class="n">17</span><span>Storage and other workers</span></a><a href="safety.html" data-ch="safety"><span class="n">18</span><span>Safety</span></a><p class="part">Get ready</p><a href="trouble.html" data-ch="trouble"><span class="n">19</span><span>Finding mistakes</span></a><a href="problems.html" data-ch="problems"><span class="n">20</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 8 of 20</p>
+<h1>Docker Compose</h1>
+<p class="lede">One sheet of music for the whole band.</p>
+
+<p class="jump">On this page: <a href="#one-file-one-command">One file, one command</a> <a href="#up-down-and-the-dangerous-v">Up, down, and the dangerous -v</a> <a href="#started-doesn-t-mean-ready">“Started” doesn't mean “ready”</a> <a href="#settings">Settings</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A band plays from one sheet of music. Nobody has to tell each musician separately when to begin. <strong>Compose</strong> is this sheet for containers: one file says which containers there are, how they are connected and what they need. One command starts all of it.</p></div><h2 id="one-file-one-command">One file, one command</h2><div class="box" data-run><div class="lbl"><span>A shop with a cache</span></div><pre tabindex="0"><span class="f">=== compose.yaml</span>
+<span class="k">services:</span>
+<span class="k">  web:</span>
+<span class="k">    image:</span> shop:1
+<span class="k">    ports:</span>
+      - <span class="s">&quot;8080:8080&quot;</span>
+<span class="k">    environment:</span>
+<span class="k">      GREETING:</span> Namaste
+<span class="k">    depends_on:</span>
+      - cache
+<span class="k">  cache:</span>
+<span class="k">    image:</span> redis:8-alpine
+<span class="k">    volumes:</span>
+      - cache-data:/data
+<span class="k">
+volumes:</span>
+<span class="k">  cache-data:</span>
+<span class="f">=== run</span>
+<span class="k">docker compose</span> up<span class="d"> -d</span>
+<span class="k">sleep</span> 1
+<span class="k">docker compose</span> ps<span class="d"> --format</span> <span class="s">'{{.Service}}: {{.Status}}'</span>
+<span class="k">curl</span><span class="d"> -s</span> localhost:8080 | head<span class="d"> -c</span> 20
+<span class="k">docker compose</span> exec cache redis-cli set tea 20
+<span class="k">docker compose</span> exec web wget<span class="d"> -qO-</span> http://web:8080/health</pre><div class="out"><div class="in file">✎ compose.yaml is saved</div><div class="in">$ docker compose up -d</div><div class="o"> Network shop_default Created
+ Volume shop_cache-data Created
+ Container shop-cache-1 Created
+ Container shop-web-1 Created
+ Container shop-cache-1 Started
+ Container shop-web-1 Started</div><div class="in">$ sleep 1</div><div class="o"></div><div class="in">$ docker compose ps --format '{{.Service}}: {{.Status}}'</div><div class="o">cache: Up 1 second
+web: Up 1 second</div><div class="in">$ curl -s localhost:8080 | head -c 20</div><div class="o">Namaste from shop 1 </div><div class="in">$ docker compose exec cache redis-cli set tea 20</div><div class="o">OK</div><div class="in">$ docker compose exec web wget -qO- http://web:8080/health</div><div class="o">ok</div></div></div><p>Without Compose you would have typed: create a network, create a volume, two long <code>docker run</code>. The file also lies in git, so everybody in the team starts the same thing.</p><ul><li>Compose creates <strong>its own network</strong>. The services find each other by their <strong>service name</strong>: <code>cache:6379</code>.</li><li>Everything gets the name of the folder in front: <code>shop-web-1</code>, <code>shop_cache-data</code>.</li><li><code>docker compose up</code> again changes only what is different. It compares, and that is an idea which you will meet again in Kubernetes.</li></ul><h2 id="up-down-and-the-dangerous-v">Up, down, and the dangerous -v</h2><div class="box" data-run><div class="lbl"><span>What does down delete?</span></div><pre tabindex="0"><span class="f">=== compose.yaml</span>
+<span class="k">services:</span>
+<span class="k">  cache:</span>
+<span class="k">    image:</span> redis:8-alpine
+<span class="k">    volumes:</span> [data:/data]
+<span class="k">volumes:</span>
+<span class="k">  data:</span>
+<span class="f">=== run</span>
+<span class="k">docker compose</span> up<span class="d"> -d</span>
+<span class="k">sleep</span> 1
+<span class="k">docker compose</span> exec cache redis-cli set tea 20
+<span class="k">docker compose</span> down
+<span class="k">docker compose</span> up<span class="d"> -d</span>
+<span class="k">sleep</span> 1
+<span class="k">docker compose</span> exec cache redis-cli get tea
+<span class="k">docker compose</span> down<span class="d"> -v</span>
+<span class="k">docker compose</span> up<span class="d"> -d</span>
+<span class="k">sleep</span> 1
+<span class="k">docker compose</span> exec cache redis-cli get tea</pre><div class="out"><div class="in file">✎ compose.yaml is saved</div><div class="in">$ docker compose up -d</div><div class="o"> Network shop_default Created
+ Volume shop_data Created
+ Container shop-cache-1 Created
+ Container shop-cache-1 Started</div><div class="in">$ sleep 1</div><div class="o"></div><div class="in">$ docker compose exec cache redis-cli set tea 20</div><div class="o">OK</div><div class="in">$ docker compose down</div><div class="o"> Container shop-cache-1 Stopped
+ Container shop-cache-1 Removed
+ Network shop_default Removed</div><div class="in">$ docker compose up -d</div><div class="o"> Network shop_default Created
+ Container shop-cache-1 Created
+ Container shop-cache-1 Started</div><div class="in">$ sleep 1</div><div class="o"></div><div class="in">$ docker compose exec cache redis-cli get tea</div><div class="o">20</div><div class="in">$ docker compose down -v</div><div class="o"> Container shop-cache-1 Stopped
+ Container shop-cache-1 Removed
+ Volume shop_data Removed
+ Network shop_default Removed</div><div class="in">$ docker compose up -d</div><div class="o"> Network shop_default Created
+ Volume shop_data Created
+ Container shop-cache-1 Created
+ Container shop-cache-1 Started</div><div class="in">$ sleep 1</div><div class="o"></div><div class="in">$ docker compose exec cache redis-cli get tea</div><div class="o"></div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Command</th><th scope="col">Containers and network</th><th scope="col">Volumes</th></tr></thead><tbody><tr><th scope="row"><code>docker compose stop</code></th><td data-l="Containers and network">stopped, still there</td><td data-l="Volumes">stay</td></tr><tr><th scope="row"><code>docker compose down</code></th><td data-l="Containers and network">removed</td><td data-l="Volumes"><strong>stay</strong></td></tr><tr><th scope="row"><code>docker compose down -v</code></th><td data-l="Containers and network">removed</td><td data-l="Volumes"><strong>removed, with all data</strong></td></tr></tbody></table></div><h2 id="started-doesn-t-mean-ready">“Started” doesn't mean “ready”</h2><p><code>depends_on</code> in its short form only waits until the other container has <strong>started</strong>. A database then still needs seconds until it answers. So your app starts too early and falls over. The cure is a <strong>health check</strong>:</p><div class="box" data-run><div class="lbl"><span>Wait until it is really ready</span></div><pre tabindex="0"><span class="f">=== compose.yaml</span>
+<span class="k">services:</span>
+<span class="k">  web:</span>
+<span class="k">    image:</span> shop:1
+<span class="k">    depends_on:</span>
+<span class="k">      db:</span>
+<span class="k">        condition:</span> service_healthy
+<span class="k">  db:</span>
+<span class="k">    image:</span> shop:2
+<span class="k">    environment:</span>
+<span class="k">      BOOT:</span> <span class="s">&quot;4&quot;</span>
+<span class="k">    healthcheck:</span>
+<span class="k">      test:</span> wget<span class="d"> -qO-</span> localhost:8080/ready
+<span class="k">      interval:</span> 1s
+<span class="k">      retries:</span> 20
+<span class="f">=== run</span>
+<span class="k">docker compose</span> up<span class="d"> -d</span>
+<span class="k">docker compose</span> ps<span class="d"> --format</span> <span class="s">'{{.Service}}: {{.Status}}'</span></pre><div class="out"><div class="in file">✎ compose.yaml is saved</div><div class="in">$ docker compose up -d</div><div class="o"> Network shop_default Created
+ Container shop-db-1 Created
+ Container shop-web-1 Created
+ Container shop-db-1 Started
+ Container shop-db-1 Healthy
+ Container shop-web-1 Started</div><div class="in">$ docker compose ps --format '{{.Service}}: {{.Status}}'</div><div class="o">db: Up 4 seconds (healthy)
+web: Up Less than a second</div></div></div><p>Here <code>db</code> is only a stand-in that needs four seconds to start. <code>web</code> really waited for it.</p><section class="demo" data-demo="ready"></section><div class="note tip"><strong>Remember</strong><p>Even so, your app must be able to live with the database being gone for a moment. Health checks help only at the start. Later, only trying again helps.</p></div><h2 id="settings">Settings</h2><div class="box" data-run><div class="lbl"><span>Values from outside</span></div><pre tabindex="0"><span class="f">=== .env</span>
+GREETING=Vanakkam
+<span class="f">=== compose.yaml</span>
+<span class="k">services:</span>
+<span class="k">  web:</span>
+<span class="k">    image:</span> shop:${VERSION:-1}
+<span class="k">    environment:</span>
+<span class="k">      GREETING:</span> ${GREETING}
+<span class="f">=== run</span>
+<span class="k">docker compose</span> up<span class="d"> -d</span>
+<span class="k">sleep</span> 1
+<span class="k">docker compose</span> exec web wget<span class="d"> -qO-</span> localhost:8080 | head<span class="d"> -c</span> 22</pre><div class="out"><div class="in file">✎ .env is saved</div><div class="in file">✎ compose.yaml is saved</div><div class="in">$ docker compose up -d</div><div class="o"> Network shop_default Created
+ Container shop-web-1 Created
+ Container shop-web-1 Started</div><div class="in">$ sleep 1</div><div class="o"></div><div class="in">$ docker compose exec web wget -qO- localhost:8080 | head -c 22</div><div class="o">Vanakkam from shop 1 o</div></div></div><p>Compose fills in <code>${…}</code> from the file <code>.env</code> beside it. <code>${VERSION:-1}</code> has a default. Don't put <code>.env</code> with real passwords into git.</p><p>For developing, there is <code>docker compose watch</code>: it copies changed files into the running container. And with a second file (<code>compose.override.yaml</code>) you change single things for your computer.</p><div class="note warn"><strong>Watch out</strong><p>Compose runs on <strong>one</strong> machine. If this machine fails, everything is gone. For many machines, updates without a break and self-healing you need more: Kubernetes, from the next chapter on.</p></div><div class="note say"><strong>Say it in an interview</strong><p>“Compose describes several containers in one file, for developing, tests and small servers. Services find each other by name. For the order I use health checks with service_healthy. down keeps the volumes, down -v deletes them.”</p></div><div class="task" id="t-c1"><p class="tq"><b>Try it</b> Write a <code>compose.yaml</code> with two services: <code>web</code> from <code>shop:1</code>, reachable on port 8080, and <code>cache</code> from <code>redis:8-alpine</code> with the volume <code>cache-data</code> on <code>/data</code>. Start it.</p><noscript><pre><span class="f">=== compose.yaml</span>
+<span class="k">services:</span>
+<span class="k">  web:</span>
+<span class="k">    image:</span> shop:1
+<span class="k">    ports:</span>
+      - <span class="s">&quot;8080:8080&quot;</span>
+<span class="k">  cache:</span>
+<span class="k">    image:</span> redis:8-alpine
+<span class="k">    volumes:</span>
+      - cache-data:/data
+<span class="k">volumes:</span>
+<span class="k">  cache-data:</span>
+<span class="f">=== run</span>
+<span class="k">docker compose</span> up<span class="d"> -d</span></pre></noscript><script type="application/json">{"id":"t-c1","q":"Write a `compose.yaml` with two services: `web` from `shop:1`, reachable on port 8080, and `cache` from `redis:8-alpine` with the volume `cache-data` on `/data`. Start it.","sol":"=== compose.yaml\nservices:\n  web:\n    image: shop:1\n    ports:\n      - \"8080:8080\"\n  cache:\n    image: redis:8-alpine\n    volumes:\n      - cache-data:/data\nvolumes:\n  cache-data:\n=== run\ndocker compose up -d","hint":"The volume has to be named twice: in the service, and at the bottom under volumes.","start":"=== compose.yaml\nservices:\n  web:\n    image: shop:1\n=== run\ndocker compose up -d"}</script></div><div class="task" id="t-c2"><p class="tq"><b>Try it</b> <code>web</code> needs the setting <code>DB_URL</code> (value <code>redis://cache</code>), otherwise it ends at once. It should also start only when <code>cache</code> is healthy. Complete the file and start it.</p><noscript><pre><span class="f">=== compose.yaml</span>
+<span class="k">services:</span>
+<span class="k">  web:</span>
+<span class="k">    image:</span> shop:1
+<span class="k">    environment:</span>
+<span class="k">      NEED_DB:</span> <span class="s">&quot;yes&quot;</span>
+<span class="k">      DB_URL:</span> redis://cache
+<span class="k">    depends_on:</span>
+<span class="k">      cache:</span>
+<span class="k">        condition:</span> service_healthy
+<span class="k">  cache:</span>
+<span class="k">    image:</span> redis:8-alpine
+<span class="k">    healthcheck:</span>
+<span class="k">      test:</span> redis-cli ping
+<span class="k">      interval:</span> 1s
+<span class="f">=== run</span>
+<span class="k">docker compose</span> up<span class="d"> -d</span></pre></noscript><script type="application/json">{"id":"t-c2","q":"`web` needs the setting `DB_URL` (value `redis://cache`), otherwise it ends at once. It should also start only when `cache` is healthy. Complete the file and start it.","sol":"=== compose.yaml\nservices:\n  web:\n    image: shop:1\n    environment:\n      NEED_DB: \"yes\"\n      DB_URL: redis://cache\n    depends_on:\n      cache:\n        condition: service_healthy\n  cache:\n    image: redis:8-alpine\n    healthcheck:\n      test: redis-cli ping\n      interval: 1s\n=== run\ndocker compose up -d","hint":"environment for web, healthcheck for cache with redis-cli ping, and depends_on with condition: service_healthy.","state":"then","start":"=== compose.yaml\nservices:\n  web:\n    image: shop:1\n    environment:\n      NEED_DB: \"yes\"\n  cache:\n    image: redis:8-alpine\n=== run\ndocker compose up -d","then":"sleep 2 ;; docker compose ps --format '{{.Service}} {{.State}}' ;; docker compose exec web printenv DB_URL ;; docker inspect shop-cache-1 -f '{{.State.Health.Status}}' ;; docker compose config | grep -c service_healthy"}</script></div><div class="quiz" data-quiz="you-run-docker-compose-down-v-in-the-evening-what-is-missing-in-the-morning"><p class="qz">You run <code>docker compose down -v</code> in the evening. What is missing in the morning?</p><div class="opts"><button type="button" data-ok="1" data-why="-v also deletes the named volumes of this project.">The data of your database</button><button type="button" data-ok="0" data-why="This is so without -v.">Only the containers</button><button type="button" data-ok="0" data-why="They stay. --rmi would delete them.">The images</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is Docker Compose for?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>For several containers that belong together, described in one file. Good for developing, tests and small servers with one machine.</p></div></details>
+<details class="qa often"><summary><span class="qt">What does <code>depends_on</code> do?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>It sets the order. In the short form it only waits for the start. With <code>condition: service_healthy</code> it waits for the health check.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do services find each other in Compose?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>By the service name, in the network that Compose creates.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>down</code> and <code>down -v</code>?</span></summary><div class="ans"><p><code>down</code> removes containers and networks. <code>-v</code> also removes the named volumes, and with them the data.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you start three copies of a service?</span></summary><div class="ans"><p><code>docker compose up -d --scale web=3</code>. The port must then not be fixed, or a load balancer goes in front.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you keep developing and production apart?</span></summary><div class="ans"><p>A shared base file and a second one per environment. Or profiles for services that aren't always needed.</p></div></details>
+<details class="qa "><summary><span class="qt">Compose or Kubernetes?</span></summary><div class="ans"><p>Compose for one machine. Kubernetes for many machines, self-healing, updates without a break and automatic scaling, but with much more effort.</p></div></details>
+<details class="qa next"><summary><span class="qt">What does a health check in the Dockerfile do?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Docker regularly runs a command and shows <code>healthy</code> or <code>unhealthy</code>. Plain Docker doesn't restart because of it. Kubernetes ignores it and has its own probes.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="compose">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="network.html"><small>Previous</small>Ports and networks</a><a rel="next" href="kubernetes.html"><small>Next</small>What Kubernetes does</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="docker-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="shop.js?v=1"></script>
+<script src="yaml.js?v=1"></script>
+<script src="box.js?v=1"></script>
+<script src="docker.js?v=1"></script>
+<script src="kube.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<figure class="fig" role="img" aria-label="kubectl talks to the API server in the control plane. There are also etcd, scheduler and controller manager. The kubelets on the nodes watch the API server and start pods.">
+<div class="clu"><div class="cp"><b>Control plane</b><div class="cpg"><i class="api">API server<small>the only counter</small></i><i>etcd<small>the memory</small></i><i>Scheduler<small>picks a node</small></i><i>Controllers<small>wish = reality?</small></i></div></div>
+<p class="talk">↑ everybody asks and reports at the API server ↓</p>
+<div class="two2"><div class="nd"><b>node-1</b><i>kubelet</i><i>kube-proxy</i><i>containerd</i><span class="pd">pod</span><span class="pd">pod</span></div><div class="nd"><b>node-2</b><i>kubelet</i><i>kube-proxy</i><i>containerd</i><span class="pd">pod</span></div></div></div>
+<figcaption>Above they think, below they work.</figcaption></figure>

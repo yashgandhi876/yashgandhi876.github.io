@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is Kubernetes? Architecture in plain words · Docker and Kubernetes Field Guide</title>
+<meta name="description" content="Why Kubernetes exists, desired state and controllers, control plane and nodes, and what happens after kubectl apply.">
+<meta property="og:title" content="What is Kubernetes? Architecture in plain words · Docker and Kubernetes Field Guide">
+<meta property="og:description" content="Why Kubernetes exists, desired state and controllers, control plane and nodes, and what happens after kubectl apply.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/docker-field-guide/kubernetes">
+<meta property="og:image" content="https://yashgandhi.app/docker-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Docker and Kubernetes Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/docker-field-guide/kubernetes">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"What is Kubernetes? Architecture in plain words · Docker and Kubernetes Field Guide","description":"Why Kubernetes exists, desired state and controllers, control plane and nodes, and what happens after kubectl apply.","url":"https://yashgandhi.app/docker-field-guide/kubernetes","image":"https://yashgandhi.app/docker-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Docker and Kubernetes Field Guide","item":"https://yashgandhi.app/docker-field-guide/"},{"@type":"ListItem","position":3,"name":"What Kubernetes does","item":"https://yashgandhi.app/docker-field-guide/kubernetes"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5394%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDK%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="kubernetes">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Docker and Kubernetes Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Docker</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What a container is</span></a><a href="images.html" data-ch="images"><span class="n">2</span><span>Images and layers</span></a><a href="dockerfile.html" data-ch="dockerfile"><span class="n">3</span><span>The Dockerfile</span></a><a href="start.html" data-ch="start"><span class="n">4</span><span>Starting and stopping</span></a><a href="small.html" data-ch="small"><span class="n">5</span><span>Small and safe images</span></a><a href="data.html" data-ch="data"><span class="n">6</span><span>Data that stays</span></a><a href="network.html" data-ch="network"><span class="n">7</span><span>Ports and networks</span></a><a href="compose.html" data-ch="compose"><span class="n">8</span><span>Docker Compose</span></a><p class="part">Kubernetes</p><a href="kubernetes.html" aria-current="page" data-ch="kubernetes"><span class="n">9</span><span>What Kubernetes does</span></a><a href="pods.html" data-ch="pods"><span class="n">10</span><span>Pods</span></a><a href="deployments.html" data-ch="deployments"><span class="n">11</span><span>Deployments and updates</span></a><a href="services.html" data-ch="services"><span class="n">12</span><span>Services and the way in</span></a><a href="config.html" data-ch="config"><span class="n">13</span><span>Settings and secrets</span></a><a href="health.html" data-ch="health"><span class="n">14</span><span>Health and goodbye</span></a><a href="resources.html" data-ch="resources"><span class="n">15</span><span>CPU, memory, scaling</span></a><a href="placing.html" data-ch="placing"><span class="n">16</span><span>Which machine?</span></a><a href="state.html" data-ch="state"><span class="n">17</span><span>Storage and other workers</span></a><a href="safety.html" data-ch="safety"><span class="n">18</span><span>Safety</span></a><p class="part">Get ready</p><a href="trouble.html" data-ch="trouble"><span class="n">19</span><span>Finding mistakes</span></a><a href="problems.html" data-ch="problems"><span class="n">20</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 9 of 20</p>
+<h1>What Kubernetes does</h1>
+<p class="lede">You say what you want. It keeps looking until it is so.</p>
+
+<p class="jump">On this page: <a href="#what-it-does-for-you">What it does for you</a> <a href="#desired-state">Desired state</a> <a href="#who-is-who">Who is who</a> <a href="#what-happens-after-kubectl-apply">What happens after kubectl apply?</a> <a href="#yaml-in-four-parts">YAML in four parts</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You run ten containers on one computer. Fine. Now it is two hundred on thirty computers. At night one computer dies. Who notices? Who starts its containers somewhere else? Who shares out the visitors? <strong>Kubernetes</strong> is the caretaker who never sleeps. You say what you want, and it keeps looking until it is so.</p></div><h2 id="what-it-does-for-you">What it does for you</h2><ul><li><strong>Puts</strong> containers onto machines that have room.</li><li><strong>Heals</strong>: starts again what falls over, moves what sat on a dead machine.</li><li><strong>Scales</strong> up and down.</li><li><strong>Updates</strong> without a break, and goes back if it was wrong.</li><li>Gives <strong>names and shares out</strong> the traffic.</li></ul><p>What it doesn't do: build images, or replace your database backups. And it costs effort. For one small app on one machine, Compose or a ready platform is wiser. Say this in the interview too. It sounds experienced.</p><h2 id="desired-state">Desired state</h2><p>This is the heart of Kubernetes. You don't give orders such as “start a container”. You describe the goal: “<strong>three</strong> copies of the shop should run.” Little programs, the <strong>controllers</strong>, go round and round: *What is wanted? What is there? What is the difference?* They do only the difference.</p><div class="box" data-run><div class="lbl"><span>Write down a wish</span></div><pre tabindex="0"><span class="f">=== shop.yaml</span>
+<span class="k">apiVersion:</span> apps/v1
+<span class="k">kind:</span> Deployment
+<span class="k">metadata:</span>
+<span class="k">  name:</span> shop
+<span class="k">spec:</span>
+<span class="k">  replicas:</span> 3
+<span class="k">  selector:</span>
+<span class="k">    matchLabels:</span> { app: shop }
+<span class="k">  template:</span>
+<span class="k">    metadata:</span>
+<span class="k">      labels:</span> { app: shop }
+<span class="k">    spec:</span>
+<span class="k">      containers:</span>
+<span class="k">        - name:</span> shop
+<span class="k">          image:</span> shop:1
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> shop.yaml
+<span class="k">kubectl</span> rollout status deployment/shop
+<span class="k">kubectl</span> get pods
+<span class="k">kubectl</span> apply<span class="d"> -f</span> shop.yaml</pre><div class="out"><div class="in file">✎ shop.yaml is saved</div><div class="in">$ kubectl apply -f shop.yaml</div><div class="o">deployment.apps/shop created</div><div class="in">$ kubectl rollout status deployment/shop</div><div class="o">Waiting for deployment &quot;shop&quot; rollout to finish: 0 of 3 updated replicas are available...
+deployment &quot;shop&quot; successfully rolled out</div><div class="in">$ kubectl get pods</div><div class="o">NAME                    READY   STATUS    RESTARTS   AGE
+shop-px2ghcsrt2-j9g48   1/1     Running   0          1s
+shop-px2ghcsrt2-qs9p8   1/1     Running   0          1s
+shop-px2ghcsrt2-z76r5   1/1     Running   0          1s</div><div class="in">$ kubectl apply -f shop.yaml</div><div class="o">deployment.apps/shop unchanged</div></div></div><p>A <strong>pod</strong> is the wrapper around a container, more in the next chapter. The second <code>apply</code> says <code>unchanged</code>: the wish is already fulfilled. So you can apply the same file a hundred times.</p><p>Now we break something on purpose:</p><div class="box" data-run><div class="lbl"><span>Delete one and look again</span></div><pre tabindex="0"><span class="k">kubectl</span> create deployment shop<span class="d"> --image</span>=shop:1<span class="d"> --replicas</span>=3
+<span class="k">kubectl</span> rollout status deployment/shop
+<span class="k">kubectl</span> get pods<span class="d"> -o</span> name | head -1 | xargs kubectl delete
+<span class="k">kubectl</span> rollout status deployment/shop
+<span class="k">kubectl</span> get deployment shop</pre><div class="out"><div class="in">$ kubectl create deployment shop --image=shop:1 --replicas=3</div><div class="o">deployment.apps/shop created</div><div class="in">$ kubectl rollout status deployment/shop</div><div class="o">Waiting for deployment &quot;shop&quot; rollout to finish: 0 of 3 updated replicas are available...
+deployment &quot;shop&quot; successfully rolled out</div><div class="in">$ kubectl get pods -o name | head -1 | xargs kubectl delete</div><div class="o">pod &quot;shop-px2ghcsrt2-j9g48&quot; deleted from default namespace</div><div class="in">$ kubectl rollout status deployment/shop</div><div class="o">Waiting for deployment &quot;shop&quot; rollout to finish: 2 of 3 updated replicas are available...
+deployment &quot;shop&quot; successfully rolled out</div><div class="in">$ kubectl get deployment shop</div><div class="o">NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+shop   3/3     3            3           2s</div></div></div><p>Nobody gave the order “start a new one”. The controller only counted: wanted 3, there 2.</p><section class="demo" data-demo="loop"></section><h2 id="who-is-who">Who is who</h2><figure class="fig" role="img" aria-label="kubectl talks to the API server in the control plane. There are also etcd, scheduler and controller manager. The kubelets on the nodes watch the API server and start pods.">
+<div class="clu"><div class="cp"><b>Control plane</b><div class="cpg"><i class="api">API server<small>the only counter</small></i><i>etcd<small>the memory</small></i><i>Scheduler<small>picks a node</small></i><i>Controllers<small>wish = reality?</small></i></div></div>
+<p class="talk">↑ everybody asks and reports at the API server ↓</p>
+<div class="two2"><div class="nd"><b>node-1</b><i>kubelet</i><i>kube-proxy</i><i>containerd</i><span class="pd">pod</span><span class="pd">pod</span></div><div class="nd"><b>node-2</b><i>kubelet</i><i>kube-proxy</i><i>containerd</i><span class="pd">pod</span></div></div></div>
+<figcaption>Above they think, below they work.</figcaption></figure>
+<p>A <strong>cluster</strong> is a group of machines (<strong>nodes</strong>). Some of them think, the others work.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Part</th><th scope="col">Where</th><th scope="col">Job in one sentence</th></tr></thead><tbody><tr><th scope="row"><strong>API server</strong></th><td data-l="Where">control plane</td><td data-l="Job in one sentence">The only counter. Everybody asks and reports here.</td></tr><tr><th scope="row"><strong>etcd</strong></th><td data-l="Where">control plane</td><td data-l="Job in one sentence">The memory: a database with all wishes and states.</td></tr><tr><th scope="row"><strong>Scheduler</strong></th><td data-l="Where">control plane</td><td data-l="Job in one sentence">Picks a node for every new pod.</td></tr><tr><th scope="row"><strong>Controller manager</strong></th><td data-l="Where">control plane</td><td data-l="Job in one sentence">The controllers that compare wish and reality.</td></tr><tr><th scope="row"><strong>kubelet</strong></th><td data-l="Where">every node</td><td data-l="Job in one sentence">Starts the containers of this node, looks after them, reports.</td></tr><tr><th scope="row"><strong>kube-proxy</strong></th><td data-l="Where">every node</td><td data-l="Job in one sentence">Rules in the network, so that Services lead to pods.</td></tr><tr><th scope="row"><strong>Container runtime</strong></th><td data-l="Where">every node</td><td data-l="Job in one sentence">Really runs the containers, mostly containerd.</td></tr></tbody></table></div><div class="box" data-run><div class="lbl"><span>Your practice cluster</span></div><pre tabindex="0"><span class="k">kubectl</span> get nodes
+<span class="k">kubectl</span> describe node control | grep Taints</pre><div class="out"><div class="in">$ kubectl get nodes</div><div class="o">NAME      STATUS   ROLES           AGE   VERSION
+control   Ready    control-plane   3d    v1.37.4
+node-1    Ready    &lt;none&gt;          3d    v1.37.4
+node-2    Ready    &lt;none&gt;          3d    v1.37.4</div><div class="in">$ kubectl describe node control | grep Taints</div><div class="o">Taints:             node-role.kubernetes.io/control-plane:NoSchedule</div></div></div><p>The page has one control plane and two workers. The control plane has a sign “no normal pods here”: a taint.</p><h2 id="what-happens-after-kubectl-apply">What happens after kubectl apply?</h2><p>This is a favourite question, because the answer shows whether you know the parts:</p><ol><li><code>kubectl</code> sends the file to the <strong>API server</strong>. It checks who you are, whether you may, and whether the file is correct. Then it writes the Deployment into <strong>etcd</strong>.</li><li>The <strong>Deployment controller</strong> sees a new Deployment and creates a <strong>ReplicaSet</strong>. The ReplicaSet controller creates three <strong>pods</strong>. So far they are only entries in the database.</li><li>The <strong>scheduler</strong> sees pods without a node, and enters a node for each.</li><li>The <strong>kubelet</strong> on this node sees “a pod for me”, fetches the image and starts the containers.</li><li>The kubelet reports back: <code>Running</code>.</li></ol><p>Nobody gives orders to anybody. Each one watches the API server and does its part.</p><div class="box" data-run><div class="lbl"><span>The diary of the cluster</span></div><pre tabindex="0"><span class="k">kubectl</span> create deployment shop<span class="d"> --image</span>=shop:1
+<span class="k">kubectl</span> rollout status deployment/shop
+<span class="k">kubectl</span> get deployment,replicaset,pod
+<span class="k">kubectl</span> events | cut<span class="d"> -c1-58</span></pre><div class="out"><div class="in">$ kubectl create deployment shop --image=shop:1</div><div class="o">deployment.apps/shop created</div><div class="in">$ kubectl rollout status deployment/shop</div><div class="o">Waiting for deployment &quot;shop&quot; rollout to finish: 0 of 1 updated replicas are available...
+deployment &quot;shop&quot; successfully rolled out</div><div class="in">$ kubectl get deployment,replicaset,pod</div><div class="o">NAME                   READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/shop   1/1     1            1           1s
+
+NAME                              DESIRED   CURRENT   READY   AGE
+replicaset.apps/shop-px2ghcsrt2   1         1         1       1s
+
+NAME                        READY   STATUS    RESTARTS   AGE
+pod/shop-px2ghcsrt2-qs9p8   1/1     Running   0          1s</div><div class="in">$ kubectl events | cut -c1-58</div><div class="o">LAST SEEN   TYPE     REASON              OBJECT           
+1s          Normal   ScalingReplicaSet   Deployment/shop  
+1s          Normal   SuccessfulCreate    ReplicaSet/shop-p
+1s          Normal   Scheduled           Pod/shop-px2ghcsr
+0s          Normal   Pulled              Pod/shop-px2ghcsr
+0s          Normal   Created             Pod/shop-px2ghcsr
+0s          Normal   Started             Pod/shop-px2ghcsr</div></div></div><div class="note tip"><strong>Remember</strong><p>If the control plane fails, running containers <strong>keep running</strong>. Only nothing new happens: no healing, no scaling, no changes.</p></div><h2 id="yaml-in-four-parts">YAML in four parts</h2><p>Nearly every object has the same shape: <code>apiVersion</code> and <code>kind</code> (what is it?), <code>metadata</code> (name, labels), <code>spec</code> (<strong>your wish</strong>) and <code>status</code> (<strong>the reality</strong>, written by Kubernetes).</p><div class="note say"><strong>Say it in an interview</strong><p>“Kubernetes is declarative. I describe the desired state, it lands in etcd through the API server, and controllers compare it all the time with reality. The scheduler picks the node, the kubelet starts the containers.”</p></div><div class="task" id="t-k1"><p class="tq"><b>Try it</b> Create a Deployment <code>front</code> with the image <code>nginx:1.29-alpine</code> and 2 replicas.</p><noscript><pre><span class="k">kubectl</span> create deployment front<span class="d"> --image</span>=nginx:1.29-alpine<span class="d"> --replicas</span>=2</pre></noscript><script type="application/json">{"id":"t-k1","q":"Create a Deployment `front` with the image `nginx:1.29-alpine` and 2 replicas.","sol":"kubectl create deployment front --image=nginx:1.29-alpine --replicas=2","hint":"kubectl create deployment NAME --image=… --replicas=2, or a YAML file."}</script></div><div class="task" id="t-k2"><p class="tq"><b>Try it</b> The Deployment <code>shop</code> runs with one replica. Four are wanted. Change it, without deleting anything.</p><noscript><pre><span class="k">kubectl</span> scale deployment shop<span class="d"> --replicas</span>=4</pre></noscript><script type="application/json">{"id":"t-k2","q":"The Deployment `shop` runs with one replica. Four are wanted. Change it, without deleting anything.","sol":"kubectl scale deployment shop --replicas=4","hint":"kubectl scale deployment NAME --replicas=…","given":"kubectl create deployment shop --image=shop:1 ;; kubectl rollout status deployment/shop"}</script></div><div class="quiz" data-quiz="a-deployment-wants-3-pods-you-delete-all-3-by-hand-what-happens"><p class="qz">A Deployment wants 3 pods. You delete all 3 by hand. What happens?</p><div class="opts"><button type="button" data-ok="1" data-why="The controller sees: wanted 3, there 0.">Three new ones are created</button><button type="button" data-ok="0" data-why="To get rid of them, you delete the Deployment.">They are gone</button><button type="button" data-ok="0" data-why="Your wish in spec stays the same.">The Deployment becomes 0</button></div><p class="why" role="status" hidden></p></div><div class="quiz" data-quiz="which-part-decides-on-which-node-a-pod-runs"><p class="qz">Which part decides on which node a pod runs?</p><div class="opts"><button type="button" data-ok="1" data-why="It writes the name of the node into the pod. The kubelet of this node starts it.">The scheduler</button><button type="button" data-ok="0" data-why="It only starts what was assigned to its node.">The kubelet</button><button type="button" data-ok="0" data-why="It only stores.">etcd</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is Kubernetes, and why do we need it?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A system that runs containers on many machines: placing, healing, scaling, updating, connecting. You describe the desired state, and it makes sure of it.</p></div></details>
+<details class="qa often"><summary><span class="qt">What are the parts of the control plane?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>API server, etcd, scheduler, controller manager. In the cloud also the cloud controller manager.</p></div></details>
+<details class="qa often"><summary><span class="qt">What runs on every node?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>kubelet, kube-proxy (or a replacement by the network plugin) and a container runtime such as containerd.</p></div></details>
+<details class="qa often"><summary><span class="qt">What happens when you run <code>kubectl apply</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>API server checks and stores in etcd. Controllers create ReplicaSet and pods. The scheduler picks nodes. The kubelet starts the containers and reports the state.</p></div></details>
+<details class="qa often"><summary><span class="qt">What does “declarative” mean?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>You describe the goal and not the steps. The same file can be applied again and again, and it lies in git.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>kubectl create</code> and <code>apply</code>?</span></summary><div class="ans"><p><code>create</code> makes something new and fails if it exists. <code>apply</code> creates or changes until it fits the file.</p></div></details>
+<details class="qa "><summary><span class="qt">What happens if etcd is lost?</span></summary><div class="ans"><p>The cluster forgets everything. So it runs with 3 or 5 members, and is backed up.</p></div></details>
+<details class="qa "><summary><span class="qt">What happens if the control plane fails?</span></summary><div class="ans"><p>Running pods go on. But nothing is started, healed or changed until it is back.</p></div></details>
+<details class="qa "><summary><span class="qt">Does Kubernetes still use Docker?</span></summary><div class="ans"><p>Since version 1.24 not directly any more. It uses containerd or CRI-O. Images from Docker still run, because the format is the same.</p></div></details>
+<details class="qa next"><summary><span class="qt">Why does etcd have an odd number of members?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Changes need a majority. With 3 one may fail, with 4 also only one. So the fourth brings nothing.</p></div></details>
+<details class="qa next"><summary><span class="qt">When would you not use Kubernetes?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Few services, small team, one machine is enough. Then Compose, a virtual machine, or a managed platform is cheaper and simpler.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="kubernetes">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="compose.html"><small>Previous</small>Docker Compose</a><a rel="next" href="pods.html"><small>Next</small>Pods</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="docker-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="shop.js?v=1"></script>
+<script src="yaml.js?v=1"></script>
+<script src="box.js?v=1"></script>
+<script src="docker.js?v=1"></script>
+<script src="kube.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

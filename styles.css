@@ -145,6 +145,8 @@ h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; line-height: 1.3; }
 [data-theme="dark"] .tile.rd { background: rgba(255, 169, 156, .15); color: #ffa99c; }
 .tile.s3 { background: rgba(138, 75, 8, .12); color: #8a4b08; }
 [data-theme="dark"] .tile.s3 { background: rgba(255, 192, 120, .15); color: #ffc078; }
+.tile.dk { background: rgba(11, 83, 148, .12); color: #0b5394; }
+[data-theme="dark"] .tile.dk { background: rgba(140, 196, 255, .15); color: #8cc4ff; }
 .tile.ng { background: rgba(168, 18, 62, .12); color: #a8123e; }
 [data-theme="dark"] .tile.ng { background: rgba(255, 157, 184, .15); color: #ff9db8; }
 .tile.mongo { background: rgba(11, 107, 82, .12); color: #0b6b52; }
@@ -365,6 +367,7 @@ h2 { font-size: clamp(28px, 3.6vw, 40px); }
 .tone-nd { --tone: rgba(47, 107, 42, .13); }
 .tone-rd { --tone: rgba(163, 39, 28, .13); }
 .tone-s3 { --tone: rgba(138, 75, 8, .13); }
+.tone-dk { --tone: rgba(11, 83, 148, .13); }
 .tone-ng { --tone: rgba(168, 18, 62, .12); }
 .tone-mongo { --tone: rgba(11, 107, 82, .13); }
 .tone-talk { --tone: rgba(122, 31, 75, .13); }

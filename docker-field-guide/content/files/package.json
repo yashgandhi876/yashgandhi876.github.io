@@ -1,0 +1,7 @@
+{
+  "name": "shop",
+  "version": "1.0.0",
+  "scripts": { "start": "node server.js", "build": "build-shop" },
+  "dependencies": { "express": "5" },
+  "devDependencies": { "typescript": "7" }
+}

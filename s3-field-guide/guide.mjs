@@ -1,5 +1,5 @@
 export const guide = {
-  slug: 's3-field-guide', title: 'AWS S3 Field Guide', short: 'AWS S3', summarySeo: 'AWS S3 cheat sheet for interviews', summaryDesc: 'AWS S3 on one page: numbers, storage classes, words to explain, one-line answers and the policies to know by heart.', tagline: 'learn AWS S3 with real commands in your browser, without an account', v: '1', color: '#8a4b08', icon: 'S3', updated: 'December 2026',
+  slug: 's3-field-guide', title: 'AWS S3 Field Guide', short: 'AWS S3', summarySeo: 'AWS S3 cheat sheet for interviews', summaryDesc: 'AWS S3 on one page: numbers, storage classes, words to explain, one-line answers and the policies to know by heart.', tagline: 'learn AWS S3 with real commands in your browser, without an account', v: '2', color: '#8a4b08', icon: 'S3', updated: 'December 2026',
   description: 'AWS S3 in plain words: {{chapters}} chapters, {{demos}} visual demos, {{tasks}} tasks with a small S3 inside the page and {{q}} interview questions with answers.',
   scripts: ['@practice.js', 's3.js', 'practice.js', 'demos.js'],
   chapters: [

@@ -1,0 +1,189 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes ConfigMap and Secret explained · Docker and Kubernetes Field Guide</title>
+<meta name="description" content="Settings outside of the image, as environment or as files, what a Secret protects and what it doesn’t.">
+<meta property="og:title" content="Kubernetes ConfigMap and Secret explained · Docker and Kubernetes Field Guide">
+<meta property="og:description" content="Settings outside of the image, as environment or as files, what a Secret protects and what it doesn’t.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/docker-field-guide/config">
+<meta property="og:image" content="https://yashgandhi.app/docker-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Docker and Kubernetes Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/docker-field-guide/config">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Kubernetes ConfigMap and Secret explained · Docker and Kubernetes Field Guide","description":"Settings outside of the image, as environment or as files, what a Secret protects and what it doesn’t.","url":"https://yashgandhi.app/docker-field-guide/config","image":"https://yashgandhi.app/docker-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Docker and Kubernetes Field Guide","item":"https://yashgandhi.app/docker-field-guide/"},{"@type":"ListItem","position":3,"name":"Settings and secrets","item":"https://yashgandhi.app/docker-field-guide/config"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5394%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDK%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="config">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Docker and Kubernetes Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Docker</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What a container is</span></a><a href="images.html" data-ch="images"><span class="n">2</span><span>Images and layers</span></a><a href="dockerfile.html" data-ch="dockerfile"><span class="n">3</span><span>The Dockerfile</span></a><a href="start.html" data-ch="start"><span class="n">4</span><span>Starting and stopping</span></a><a href="small.html" data-ch="small"><span class="n">5</span><span>Small and safe images</span></a><a href="data.html" data-ch="data"><span class="n">6</span><span>Data that stays</span></a><a href="network.html" data-ch="network"><span class="n">7</span><span>Ports and networks</span></a><a href="compose.html" data-ch="compose"><span class="n">8</span><span>Docker Compose</span></a><p class="part">Kubernetes</p><a href="kubernetes.html" data-ch="kubernetes"><span class="n">9</span><span>What Kubernetes does</span></a><a href="pods.html" data-ch="pods"><span class="n">10</span><span>Pods</span></a><a href="deployments.html" data-ch="deployments"><span class="n">11</span><span>Deployments and updates</span></a><a href="services.html" data-ch="services"><span class="n">12</span><span>Services and the way in</span></a><a href="config.html" aria-current="page" data-ch="config"><span class="n">13</span><span>Settings and secrets</span></a><a href="health.html" data-ch="health"><span class="n">14</span><span>Health and goodbye</span></a><a href="resources.html" data-ch="resources"><span class="n">15</span><span>CPU, memory, scaling</span></a><a href="placing.html" data-ch="placing"><span class="n">16</span><span>Which machine?</span></a><a href="state.html" data-ch="state"><span class="n">17</span><span>Storage and other workers</span></a><a href="safety.html" data-ch="safety"><span class="n">18</span><span>Safety</span></a><p class="part">Get ready</p><a href="trouble.html" data-ch="trouble"><span class="n">19</span><span>Finding mistakes</span></a><a href="problems.html" data-ch="problems"><span class="n">20</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 13 of 20</p>
+<h1>Settings and secrets</h1>
+<p class="lede">The same machine, another plug.</p>
+
+<p class="jump">On this page: <a href="#configmap-settings">ConfigMap: settings</a> <a href="#what-happens-on-a-change">What happens on a change?</a> <a href="#secret-the-same-for-sensitive-things">Secret: the same, for sensitive things</a> <a href="#if-something-is-missing">If something is missing</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A hair dryer is the same in every country. Only the plug is different. Your image should be the same in test and in production. Only the settings are different, and they come from outside.</p></div><h2 id="configmap-settings">ConfigMap: settings</h2><div class="box" data-run><div class="lbl"><span>As environment</span></div><pre tabindex="0"><span class="f">=== app.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> ConfigMap
+<span class="k">metadata:</span>
+<span class="k">  name:</span> shop-config
+<span class="k">data:</span>
+<span class="k">  GREETING:</span> Namaste
+<span class="k">  PORT:</span> <span class="s">&quot;9000&quot;</span>
+---
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Pod
+<span class="k">metadata:</span>
+<span class="k">  name:</span> shop
+<span class="k">spec:</span>
+<span class="k">  containers:</span>
+<span class="k">    - name:</span> shop
+<span class="k">      image:</span> shop:1
+<span class="k">      envFrom:</span>
+<span class="k">        - configMapRef:</span>
+<span class="k">            name:</span> shop-config
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> app.yaml
+<span class="k">kubectl</span> wait<span class="d"> --for</span>=condition=Ready pod/shop
+<span class="k">kubectl</span> exec shop -- wget<span class="d"> -qO-</span> localhost:9000</pre><div class="out"><div class="in file">✎ app.yaml is saved</div><div class="in">$ kubectl apply -f app.yaml</div><div class="o">configmap/shop-config created
+pod/shop created</div><div class="in">$ kubectl wait --for=condition=Ready pod/shop</div><div class="o">pod/shop condition met</div><div class="in">$ kubectl exec shop -- wget -qO- localhost:9000</div><div class="o">Namaste from shop 1 on shop</div></div></div><p>All values are texts. So <code>&quot;9000&quot;</code> needs quotation marks, otherwise the API server refuses it.</p><p>Single values you take with <code>valueFrom</code>, and whole files with a <strong>volume</strong>:</p><div class="box" data-run><div class="lbl"><span>As a file</span></div><pre tabindex="0"><span class="f">=== app.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> ConfigMap
+<span class="k">metadata:</span>
+<span class="k">  name:</span> page
+<span class="k">data:</span>
+<span class="k">  index.html:</span> |
+    &lt;h1&gt;Open until 8&lt;/h1&gt;
+---
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Pod
+<span class="k">metadata:</span>
+<span class="k">  name:</span> front
+<span class="k">spec:</span>
+<span class="k">  volumes:</span>
+<span class="k">    - name:</span> page
+<span class="k">      configMap:</span> { name: page }
+<span class="k">  containers:</span>
+<span class="k">    - name:</span> nginx
+<span class="k">      image:</span> nginx:1.29-alpine
+<span class="k">      volumeMounts:</span>
+        - { name: page, mountPath: /usr/share/nginx/html }
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> app.yaml
+<span class="k">kubectl</span> wait<span class="d"> --for</span>=condition=Ready pod/front
+<span class="k">kubectl</span> exec front -- wget<span class="d"> -qO-</span> localhost</pre><div class="out"><div class="in file">✎ app.yaml is saved</div><div class="in">$ kubectl apply -f app.yaml</div><div class="o">configmap/page created
+pod/front created</div><div class="in">$ kubectl wait --for=condition=Ready pod/front</div><div class="o">pod/front condition met</div><div class="in">$ kubectl exec front -- wget -qO- localhost</div><div class="o">&lt;h1&gt;Open until 8&lt;/h1&gt;</div></div></div><h2 id="what-happens-on-a-change">What happens on a change?</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Used as</th><th scope="col">After a change of the ConfigMap</th></tr></thead><tbody><tr><th scope="row">environment</th><td data-l="After a change of the ConfigMap"><strong>nothing</strong>, until the pod is new</td></tr><tr><th scope="row">file in a volume</th><td data-l="After a change of the ConfigMap">the file changes by itself after up to about a minute. The app must read it again.</td></tr><tr><th scope="row">file with <code>subPath</code></th><td data-l="After a change of the ConfigMap">nothing</td></tr></tbody></table></div><section class="demo" data-demo="plug"></section><div class="note tip"><strong>Remember</strong><p>A simple, safe way: <code>kubectl rollout restart</code> after a change. Or put a hash of the content into the name (Kustomize does this by itself). Then a new setting is a new rollout, and you can go back.</p></div><h2 id="secret-the-same-for-sensitive-things">Secret: the same, for sensitive things</h2><div class="box" data-run><div class="lbl"><span>A Secret is not locked</span></div><pre tabindex="0"><span class="k">kubectl</span> create secret generic db<span class="d"> --from-literal</span>=password=mango42
+<span class="k">kubectl</span> get secret db<span class="d"> -o</span> jsonpath=<span class="s">'{.data.password}'</span>
+<span class="k">kubectl</span> get secret db<span class="d"> -o</span> jsonpath=<span class="s">'{.data.password}'</span> | base64<span class="d"> -d</span>
+<span class="k">kubectl</span> describe secret db | tail -1</pre><div class="out"><div class="in">$ kubectl create secret generic db --from-literal=password=mango42</div><div class="o">secret/db created</div><div class="in">$ kubectl get secret db -o jsonpath='{.data.password}'</div><div class="o">bWFuZ280Mg==</div><div class="in">$ kubectl get secret db -o jsonpath='{.data.password}' | base64 -d</div><div class="o">mango42</div><div class="in">$ kubectl describe secret db | tail -1</div><div class="o">password:  7 bytes</div></div></div><p><strong>Base64 is not encryption.</strong> It is only another way of writing. So what is a Secret good for?</p><ul><li>Who may read it can be controlled <strong>separately</strong> (RBAC).</li><li>It isn't shown in <code>describe</code>, and is only sent to nodes that need it, there in memory.</li><li>The cluster can encrypt it in etcd, but you have to <strong>switch this on</strong> (cloud providers often do).</li></ul><div class="note warn"><strong>Watch out</strong><p>Never put a Secret as YAML into git. Two common ways: store it in a vault (AWS Secrets Manager, HashiCorp Vault) and let the <strong>External Secrets Operator</strong> fetch it. Or encrypt it for git with <strong>Sealed Secrets</strong> or SOPS.</p></div><div class="box" data-run><div class="lbl"><span>Use it, and hide it well</span></div><pre tabindex="0"><span class="f">=== pod.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Pod
+<span class="k">metadata:</span>
+<span class="k">  name:</span> shop
+<span class="k">spec:</span>
+<span class="k">  volumes:</span>
+<span class="k">    - name:</span> db
+<span class="k">      secret:</span> { secretName: db }
+<span class="k">  containers:</span>
+<span class="k">    - name:</span> shop
+<span class="k">      image:</span> shop:1
+<span class="k">      env:</span>
+<span class="k">        - name:</span> DB_PASSWORD
+<span class="k">          valueFrom:</span>
+<span class="k">            secretKeyRef:</span> { name: db, key: password }
+<span class="k">      volumeMounts:</span>
+        - { name: db, mountPath: /secrets, readOnly: true }
+<span class="f">=== run</span>
+<span class="k">kubectl</span> create secret generic db<span class="d"> --from-literal</span>=password=mango42
+<span class="k">kubectl</span> apply<span class="d"> -f</span> pod.yaml
+<span class="k">kubectl</span> wait<span class="d"> --for</span>=condition=Ready pod/shop
+<span class="k">kubectl</span> exec shop -- printenv DB_PASSWORD
+<span class="k">kubectl</span> exec shop -- cat /secrets/password</pre><div class="out"><div class="in file">✎ pod.yaml is saved</div><div class="in">$ kubectl create secret generic db --from-literal=password=mango42</div><div class="o">secret/db created</div><div class="in">$ kubectl apply -f pod.yaml</div><div class="o">pod/shop created</div><div class="in">$ kubectl wait --for=condition=Ready pod/shop</div><div class="o">pod/shop condition met</div><div class="in">$ kubectl exec shop -- printenv DB_PASSWORD</div><div class="o">mango42</div><div class="in">$ kubectl exec shop -- cat /secrets/password</div><div class="o">mango42</div></div></div><p>File or environment? Files are a little safer: the environment is inherited by child processes and likes to end up in error reports. Files can also be renewed without a restart.</p><h2 id="if-something-is-missing">If something is missing</h2><div class="box" data-run><div class="lbl"><span>A pod waits for its settings</span></div><pre tabindex="0"><span class="f">=== pod.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Pod
+<span class="k">metadata:</span>
+<span class="k">  name:</span> waits
+<span class="k">spec:</span>
+<span class="k">  containers:</span>
+<span class="k">    - name:</span> shop
+<span class="k">      image:</span> shop:1
+<span class="k">      envFrom:</span>
+<span class="k">        - configMapRef:</span> { name: not-there }
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> pod.yaml
+<span class="k">sleep</span> 4
+<span class="k">kubectl</span> get pod waits
+<span class="k">kubectl</span> create configmap not-there<span class="d"> --from-literal</span>=GREETING=Hola
+<span class="k">kubectl</span> wait<span class="d"> --for</span>=condition=Ready pod/waits</pre><div class="out"><div class="in file">✎ pod.yaml is saved</div><div class="in">$ kubectl apply -f pod.yaml</div><div class="o">pod/waits created</div><div class="in">$ sleep 4</div><div class="o"></div><div class="in">$ kubectl get pod waits</div><div class="o">NAME    READY   STATUS                       RESTARTS   AGE
+waits   0/1     CreateContainerConfigError   0          4s</div><div class="in">$ kubectl create configmap not-there --from-literal=GREETING=Hola</div><div class="o">configmap/not-there created</div><div class="in">$ kubectl wait --for=condition=Ready pod/waits</div><div class="o">pod/waits condition met</div></div></div><p><code>CreateContainerConfigError</code> always means: a ConfigMap, a Secret or a key in it is missing. As soon as it is there, the pod starts by itself.</p><div class="note say"><strong>Say it in an interview</strong><p>“The image stays the same everywhere, settings come from ConfigMaps, sensitive things from Secrets. Secrets are only base64, so I need RBAC, encryption in etcd and preferably an external vault. Environment variables change only with a new pod.”</p></div><div class="task" id="t-co1"><p class="tq"><b>Try it</b> Create a ConfigMap <code>shop-config</code> with <code>GREETING=Vanakkam</code>, and a pod <code>shop</code> from <code>shop:1</code> that takes all values from it as environment.</p><noscript><pre><span class="f">=== pod.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Pod
+<span class="k">metadata:</span>
+<span class="k">  name:</span> shop
+<span class="k">spec:</span>
+<span class="k">  containers:</span>
+<span class="k">    - name:</span> shop
+<span class="k">      image:</span> shop:1
+<span class="k">      envFrom:</span>
+<span class="k">        - configMapRef:</span>
+<span class="k">            name:</span> shop-config
+<span class="f">=== run</span>
+<span class="k">kubectl</span> create configmap shop-config<span class="d"> --from-literal</span>=GREETING=Vanakkam
+<span class="k">kubectl</span> apply<span class="d"> -f</span> pod.yaml</pre></noscript><script type="application/json">{"id":"t-co1","q":"Create a ConfigMap `shop-config` with `GREETING=Vanakkam`, and a pod `shop` from `shop:1` that takes all values from it as environment.","sol":"=== pod.yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: shop\nspec:\n  containers:\n    - name: shop\n      image: shop:1\n      envFrom:\n        - configMapRef:\n            name: shop-config\n=== run\nkubectl create configmap shop-config --from-literal=GREETING=Vanakkam\nkubectl apply -f pod.yaml","hint":"envFrom with configMapRef.","state":"then","start":"=== pod.yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: shop\nspec:\n  containers:\n    - name: shop\n      image: shop:1\n=== run\nkubectl apply -f pod.yaml","then":"kubectl wait --for=condition=Ready pod/shop ;; kubectl exec shop -- printenv GREETING ;; kubectl get configmap shop-config -o jsonpath='{.data}'"}</script></div><div class="task" id="t-co2"><p class="tq"><b>Try it</b> The pod <code>api</code> doesn't start. Look for the reason and fix it, without changing <code>pod.yaml</code>. The password is <code>mango42</code>.</p><noscript><pre><span class="f">=== pod.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Pod
+<span class="k">metadata:</span>
+<span class="k">  name:</span> api
+<span class="k">spec:</span>
+<span class="k">  containers:</span>
+<span class="k">    - name:</span> api
+<span class="k">      image:</span> shop:1
+<span class="k">      env:</span>
+<span class="k">        - name:</span> DB_PASSWORD
+<span class="k">          valueFrom:</span>
+<span class="k">            secretKeyRef:</span> { name: db, key: password }
+<span class="f">=== run</span>
+<span class="k">kubectl</span> create secret generic db<span class="d"> --from-literal</span>=password=mango42
+<span class="k">kubectl</span> apply<span class="d"> -f</span> pod.yaml</pre></noscript><script type="application/json">{"id":"t-co2","q":"The pod `api` doesn't start. Look for the reason and fix it, without changing `pod.yaml`. The password is `mango42`.","sol":"=== pod.yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: api\nspec:\n  containers:\n    - name: api\n      image: shop:1\n      env:\n        - name: DB_PASSWORD\n          valueFrom:\n            secretKeyRef: { name: db, key: password }\n=== run\nkubectl create secret generic db --from-literal=password=mango42\nkubectl apply -f pod.yaml","hint":"kubectl describe pod api, at the very bottom.","state":"then","start":"=== pod.yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: api\nspec:\n  containers:\n    - name: api\n      image: shop:1\n      env:\n        - name: DB_PASSWORD\n          valueFrom:\n            secretKeyRef: { name: db, key: password }\n=== run\nkubectl apply -f pod.yaml\nsleep 3\nkubectl describe pod api | tail -5","then":"kubectl wait --for=condition=Ready pod/api --timeout=60s ;; kubectl exec api -- printenv DB_PASSWORD"}</script></div><div class="quiz" data-quiz="you-change-a-configmap-that-is-used-with-envfrom-the-app-still-shows-the-old-value-why"><p class="qz">You change a ConfigMap that is used with <code>envFrom</code>. The app still shows the old value. Why?</p><div class="opts"><button type="button" data-ok="1" data-why="You need new pods: kubectl rollout restart.">Environment variables are set only at the start</button><button type="button" data-ok="0" data-why="This is only so with files in a volume.">You have to wait a minute</button><button type="button" data-ok="0" data-why="They can, unless they are marked immutable.">ConfigMaps can't be changed</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between a ConfigMap and a Secret?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Both store keys and values. Secrets are for sensitive things: separate rights, not shown in describe, can be encrypted in etcd. But they are only base64, not encrypted by themselves.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you get settings into a pod?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>As environment (<code>env</code>, <code>envFrom</code>) or as files through a volume.</p></div></details>
+<details class="qa often"><summary><span class="qt">Are Secrets safe?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Not without further work. RBAC, encryption at rest, no YAML in git, better an external vault.</p></div></details>
+<details class="qa "><summary><span class="qt">What happens when a ConfigMap changes?</span></summary><div class="ans"><p>Files are renewed after a while, environment variables not. Usually you do a rollout restart.</p></div></details>
+<details class="qa "><summary><span class="qt">What does <code>CreateContainerConfigError</code> mean?</span></summary><div class="ans"><p>A ConfigMap or Secret that the pod needs, or a key in it, is missing.</p></div></details>
+<details class="qa "><summary><span class="qt">What do Helm and Kustomize do?</span></summary><div class="ans"><p>Both create YAML for several environments. Helm with templates and values, as installable packages. Kustomize lays changes over a base, without templates.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is an immutable ConfigMap?</span><span class="tag">Follow-up</span></summary><div class="ans"><p><code>immutable: true</code>: it can't be changed any more, only created again under another name. It protects from mistakes and takes load off the API server.</p></div></details>
+<details class="qa next"><summary><span class="qt">How big may a ConfigMap be?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>1 MB. For bigger things use a volume or object storage.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="config">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="services.html"><small>Previous</small>Services and the way in</a><a rel="next" href="health.html"><small>Next</small>Health and goodbye</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="docker-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="shop.js?v=1"></script>
+<script src="yaml.js?v=1"></script>
+<script src="box.js?v=1"></script>
+<script src="docker.js?v=1"></script>
+<script src="kube.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

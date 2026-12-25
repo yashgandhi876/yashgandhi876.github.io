@@ -1,0 +1,141 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes pods, labels and init containers · Docker and Kubernetes Field Guide</title>
+<meta name="description" content="What a pod is, its life and restarts, labels and selectors, init containers and sidecars.">
+<meta property="og:title" content="Kubernetes pods, labels and init containers · Docker and Kubernetes Field Guide">
+<meta property="og:description" content="What a pod is, its life and restarts, labels and selectors, init containers and sidecars.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/docker-field-guide/pods">
+<meta property="og:image" content="https://yashgandhi.app/docker-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Docker and Kubernetes Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/docker-field-guide/pods">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Kubernetes pods, labels and init containers · Docker and Kubernetes Field Guide","description":"What a pod is, its life and restarts, labels and selectors, init containers and sidecars.","url":"https://yashgandhi.app/docker-field-guide/pods","image":"https://yashgandhi.app/docker-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Docker and Kubernetes Field Guide","item":"https://yashgandhi.app/docker-field-guide/"},{"@type":"ListItem","position":3,"name":"Pods","item":"https://yashgandhi.app/docker-field-guide/pods"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5394%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDK%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="pods">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Docker and Kubernetes Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Docker</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What a container is</span></a><a href="images.html" data-ch="images"><span class="n">2</span><span>Images and layers</span></a><a href="dockerfile.html" data-ch="dockerfile"><span class="n">3</span><span>The Dockerfile</span></a><a href="start.html" data-ch="start"><span class="n">4</span><span>Starting and stopping</span></a><a href="small.html" data-ch="small"><span class="n">5</span><span>Small and safe images</span></a><a href="data.html" data-ch="data"><span class="n">6</span><span>Data that stays</span></a><a href="network.html" data-ch="network"><span class="n">7</span><span>Ports and networks</span></a><a href="compose.html" data-ch="compose"><span class="n">8</span><span>Docker Compose</span></a><p class="part">Kubernetes</p><a href="kubernetes.html" data-ch="kubernetes"><span class="n">9</span><span>What Kubernetes does</span></a><a href="pods.html" aria-current="page" data-ch="pods"><span class="n">10</span><span>Pods</span></a><a href="deployments.html" data-ch="deployments"><span class="n">11</span><span>Deployments and updates</span></a><a href="services.html" data-ch="services"><span class="n">12</span><span>Services and the way in</span></a><a href="config.html" data-ch="config"><span class="n">13</span><span>Settings and secrets</span></a><a href="health.html" data-ch="health"><span class="n">14</span><span>Health and goodbye</span></a><a href="resources.html" data-ch="resources"><span class="n">15</span><span>CPU, memory, scaling</span></a><a href="placing.html" data-ch="placing"><span class="n">16</span><span>Which machine?</span></a><a href="state.html" data-ch="state"><span class="n">17</span><span>Storage and other workers</span></a><a href="safety.html" data-ch="safety"><span class="n">18</span><span>Safety</span></a><p class="part">Get ready</p><a href="trouble.html" data-ch="trouble"><span class="n">19</span><span>Finding mistakes</span></a><a href="problems.html" data-ch="problems"><span class="n">20</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 10 of 20</p>
+<h1>Pods</h1>
+<p class="lede">Flatmates who share a kitchen.</p>
+
+<p class="jump">On this page: <a href="#the-smallest-unit">The smallest unit</a> <a href="#nobody-saves-a-bare-pod">Nobody saves a bare pod</a> <a href="#but-a-container-in-it-gets-up-again">But a container in it gets up again</a> <a href="#phases">Phases</a> <a href="#labels-sticky-notes">Labels: sticky notes</a> <a href="#init-containers-and-sidecars">Init containers and sidecars</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Flatmates share one address, one kitchen and one fridge, but everybody has their own room. A <strong>pod</strong> is such a flat for containers. Mostly only one lives in it. Kubernetes never moves a single container, always the whole flat.</p></div><h2 id="the-smallest-unit">The smallest unit</h2><div class="box" data-run><div class="lbl"><span>A pod by hand</span></div><pre tabindex="0"><span class="f">=== pod.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Pod
+<span class="k">metadata:</span>
+<span class="k">  name:</span> shop
+<span class="k">  labels:</span>
+<span class="k">    app:</span> shop
+<span class="k">spec:</span>
+<span class="k">  containers:</span>
+<span class="k">    - name:</span> shop
+<span class="k">      image:</span> shop:1
+<span class="k">      ports:</span>
+<span class="k">        - containerPort:</span> 8080
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> pod.yaml
+<span class="k">kubectl</span> wait<span class="d"> --for</span>=condition=Ready pod/shop
+<span class="k">kubectl</span> get pod shop
+<span class="k">kubectl</span> exec shop -- wget<span class="d"> -qO-</span> localhost:8080
+<span class="k">kubectl</span> logs shop</pre><div class="out"><div class="in file">✎ pod.yaml is saved</div><div class="in">$ kubectl apply -f pod.yaml</div><div class="o">pod/shop created</div><div class="in">$ kubectl wait --for=condition=Ready pod/shop</div><div class="o">pod/shop condition met</div><div class="in">$ kubectl get pod shop</div><div class="o">NAME   READY   STATUS    RESTARTS   AGE
+shop   1/1     Running   0          0s</div><div class="in">$ kubectl exec shop -- wget -qO- localhost:8080</div><div class="o">Hello from shop 1 on shop</div><div class="in">$ kubectl logs shop</div><div class="o">shop 1 listens on 8080</div></div></div><p>All containers in a pod share the <strong>network</strong>: one IP address, and they reach each other on <code>localhost</code>. They can share <strong>folders</strong> too. They always run on the same node, and come and go together.</p><section class="demo" data-demo="flat"></section><div class="note tip"><strong>Remember</strong><p>One pod, one copy of your app. Web server and database do <strong>not</strong> belong in one pod: you want to scale and update them separately.</p></div><h2 id="nobody-saves-a-bare-pod">Nobody saves a bare pod</h2><p>A pod is mortal. If its node dies or somebody deletes it, it is gone. Nobody makes a new one, because nobody has the wish written down. So in practice you hardly ever create pods yourself, but a Deployment that makes them.</p><div class="box" data-run><div class="lbl"><span>Gone is gone</span></div><pre tabindex="0"><span class="k">kubectl</span> run lonely<span class="d"> --image</span>=shop:1
+<span class="k">kubectl</span> wait<span class="d"> --for</span>=condition=Ready pod/lonely
+<span class="k">kubectl</span> delete pod lonely
+<span class="k">kubectl</span> get pods</pre><div class="out"><div class="in">$ kubectl run lonely --image=shop:1</div><div class="o">pod/lonely created</div><div class="in">$ kubectl wait --for=condition=Ready pod/lonely</div><div class="o">pod/lonely condition met</div><div class="in">$ kubectl delete pod lonely</div><div class="o">pod &quot;lonely&quot; deleted from default namespace</div><div class="in">$ kubectl get pods</div><div class="o">No resources found in default namespace.</div></div></div><h2 id="but-a-container-in-it-gets-up-again">But a container in it gets up again</h2><p>If the <strong>program</strong> ends, the kubelet starts the container again, in the same pod. How? <code>restartPolicy</code>: <code>Always</code> (normal), <code>OnFailure</code> or <code>Never</code>.</p><div class="box" data-run><div class="lbl"><span>Crash and restart</span></div><pre tabindex="0"><span class="k">kubectl</span> run shop<span class="d"> --image</span>=shop:1
+<span class="k">kubectl</span> wait<span class="d"> --for</span>=condition=Ready pod/shop
+<span class="k">kubectl</span> exec shop -- wget<span class="d"> -qO-</span> localhost:8080/crash
+<span class="k">sleep</span> 5
+<span class="k">kubectl</span> get pod shop
+<span class="k">kubectl</span> logs shop<span class="d"> --previous</span></pre><div class="out"><div class="in">$ kubectl run shop --image=shop:1</div><div class="o">pod/shop created</div><div class="in">$ kubectl wait --for=condition=Ready pod/shop</div><div class="o">pod/shop condition met</div><div class="in">$ kubectl exec shop -- wget -qO- localhost:8080/crash</div><div class="o"><span class="bad">command terminated with exit code 137</span></div><div class="in">$ sleep 5</div><div class="o"></div><div class="in">$ kubectl get pod shop</div><div class="o">NAME   READY   STATUS    RESTARTS     AGE
+shop   1/1     Running   1 (5s ago)   5s</div><div class="in">$ kubectl logs shop --previous</div><div class="o">shop 1 listens on 8080
+Error: something broke</div></div></div><p><code>RESTARTS</code> counts up. With <code>--previous</code> you read the last words of the container that died. If it crashes again and again, the kubelet waits longer every time: 10 seconds, 20, 40, up to 5 minutes. This waiting is called <strong>CrashLoopBackOff</strong>.</p><h2 id="phases">Phases</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Phase</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row"><code>Pending</code></th><td data-l="Meaning">accepted, but not running yet: no node, or the image is still being fetched</td></tr><tr><th scope="row"><code>Running</code></th><td data-l="Meaning">on a node, at least one container is running</td></tr><tr><th scope="row"><code>Succeeded</code></th><td data-l="Meaning">all ended with 0 and won't be started again</td></tr><tr><th scope="row"><code>Failed</code></th><td data-l="Meaning">all ended, at least one with an error</td></tr><tr><th scope="row"><code>Unknown</code></th><td data-l="Meaning">the node no longer answers</td></tr></tbody></table></div><div class="note warn"><strong>Watch out</strong><p><code>Running</code> doesn't mean that the app works. For this there is <strong>Ready</strong>, in the chapter about <a href="health.html">health</a>.</p></div><h2 id="labels-sticky-notes">Labels: sticky notes</h2><p><strong>Labels</strong> are small notes: <code>app=shop</code>, <code>stage=test</code>. <strong>Selectors</strong> look for them. This is how everything in Kubernetes finds its pods: no lists, only notes.</p><div class="box" data-run><div class="lbl"><span>Stick on and search</span></div><pre tabindex="0"><span class="k">kubectl</span> run a1<span class="d"> --image</span>=shop:1<span class="d"> --labels</span>=app=shop,stage=test
+<span class="k">kubectl</span> run a2<span class="d"> --image</span>=shop:1<span class="d"> --labels</span>=app=shop,stage=prod
+<span class="k">kubectl</span> run a3<span class="d"> --image</span>=nginx:1.29-alpine<span class="d"> --labels</span>=app=front,stage=prod
+<span class="k">kubectl</span> get pods<span class="d"> -l</span> app=shop<span class="d"> -o</span> name
+<span class="k">kubectl</span> get pods<span class="d"> -l</span> <span class="s">'stage=prod,app!=shop'</span><span class="d"> -o</span> name
+<span class="k">kubectl</span> label pod a1 owner=asha
+<span class="k">kubectl</span> get pods<span class="d"> -l</span> owner<span class="d"> -o</span> name</pre><div class="out"><div class="in">$ kubectl run a1 --image=shop:1 --labels=app=shop,stage=test</div><div class="o">pod/a1 created</div><div class="in">$ kubectl run a2 --image=shop:1 --labels=app=shop,stage=prod</div><div class="o">pod/a2 created</div><div class="in">$ kubectl run a3 --image=nginx:1.29-alpine --labels=app=front,stage=prod</div><div class="o">pod/a3 created</div><div class="in">$ kubectl get pods -l app=shop -o name</div><div class="o">pod/a1
+pod/a2</div><div class="in">$ kubectl get pods -l 'stage=prod,app!=shop' -o name</div><div class="o">pod/a3</div><div class="in">$ kubectl label pod a1 owner=asha</div><div class="o">pod/a1 labeled</div><div class="in">$ kubectl get pods -l owner -o name</div><div class="o">pod/a1</div></div></div><p><strong>Annotations</strong> look similar but are only remarks for tools and people. You can't select by them.</p><h2 id="init-containers-and-sidecars">Init containers and sidecars</h2><p><strong>Init containers</strong> run before the app, one after the other, and must finish: wait for a database, prepare a folder.</p><p>A <strong>sidecar</strong> runs beside the app the whole time: collects logs, fetches certificates. Since version 1.33 there is a proper way for it: an init container with <code>restartPolicy: Always</code>. It starts before the app and ends after it.</p><div class="box" data-run><div class="lbl"><span>A helper prepares the table</span></div><pre tabindex="0"><span class="f">=== pod.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Pod
+<span class="k">metadata:</span>
+<span class="k">  name:</span> site
+<span class="k">spec:</span>
+<span class="k">  volumes:</span>
+<span class="k">    - name:</span> page
+<span class="k">      emptyDir:</span> {}
+<span class="k">  initContainers:</span>
+<span class="k">    - name:</span> write
+<span class="k">      image:</span> busybox:1.37
+<span class="k">      command:</span> [sh,<span class="d"> -c</span>, <span class="s">&quot;echo 'Written by the init container' &gt; /work/index.html&quot;</span>]
+<span class="k">      volumeMounts:</span>
+        - { name: page, mountPath: /work }
+<span class="k">  containers:</span>
+<span class="k">    - name:</span> nginx
+<span class="k">      image:</span> nginx:1.29-alpine
+<span class="k">      volumeMounts:</span>
+        - { name: page, mountPath: /usr/share/nginx/html }
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> pod.yaml
+<span class="k">kubectl</span> wait<span class="d"> --for</span>=condition=Ready pod/site
+<span class="k">kubectl</span> exec site -- wget<span class="d"> -qO-</span> localhost</pre><div class="out"><div class="in file">✎ pod.yaml is saved</div><div class="in">$ kubectl apply -f pod.yaml</div><div class="o">pod/site created</div><div class="in">$ kubectl wait --for=condition=Ready pod/site</div><div class="o">pod/site condition met</div><div class="in">$ kubectl exec site -- wget -qO- localhost</div><div class="o">Defaulted container &quot;nginx&quot; out of: nginx, write (init)
+Written by the init container</div></div></div><p><code>emptyDir</code> is a folder that lives as long as the pod. Both containers see it.</p><div class="note say"><strong>Say it in an interview</strong><p>“A pod is the smallest unit that Kubernetes places. Its containers share network and volumes and always run together on one node. Pods are disposable, so I let a Deployment create them. Labels connect everything.”</p></div><div class="task" id="t-p1"><p class="tq"><b>Try it</b> Write a pod <code>cache</code> with the image <code>redis:8-alpine</code> and the label <code>app: cache</code>.</p><noscript><pre><span class="f">=== pod.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Pod
+<span class="k">metadata:</span>
+<span class="k">  name:</span> cache
+<span class="k">  labels:</span>
+<span class="k">    app:</span> cache
+<span class="k">spec:</span>
+<span class="k">  containers:</span>
+<span class="k">    - name:</span> cache
+<span class="k">      image:</span> redis:8-alpine
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> pod.yaml</pre></noscript><script type="application/json">{"id":"t-p1","q":"Write a pod `cache` with the image `redis:8-alpine` and the label `app: cache`.","sol":"=== pod.yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: cache\n  labels:\n    app: cache\nspec:\n  containers:\n    - name: cache\n      image: redis:8-alpine\n=== run\nkubectl apply -f pod.yaml","hint":"apiVersion: v1, kind: Pod, metadata with name and labels, spec with containers.","start":"=== pod.yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name:\nspec:\n  containers:\n=== run\nkubectl apply -f pod.yaml"}</script></div><div class="task" id="t-p2"><p class="tq"><b>Try it</b> Several pods are running. Delete, with one command, all that have the label <code>stage=test</code>.</p><noscript><pre><span class="k">kubectl</span> delete pod<span class="d"> -l</span> stage=test</pre></noscript><script type="application/json">{"id":"t-p2","q":"Several pods are running. Delete, with one command, all that have the label `stage=test`.","sol":"kubectl delete pod -l stage=test","hint":"delete also knows -l.","given":"kubectl run a1 --image=shop:1 --labels=stage=test ;; kubectl run a2 --image=shop:1 --labels=stage=prod ;; kubectl run a3 --image=redis:8-alpine --labels=stage=test"}</script></div><div class="quiz" data-quiz="two-containers-run-in-one-pod-both-want-to-listen-on-port-8080-what-happens"><p class="qz">Two containers run in one pod. Both want to listen on port 8080. What happens?</p><div class="opts"><button type="button" data-ok="1" data-why="They share one network, so every port exists only once.">The second one can't start its server</button><button type="button" data-ok="0" data-why="Every pod has one address, not every container.">Each has its own address</button><button type="button" data-ok="0" data-why="That is what a Service does, between pods.">Kubernetes shares out the requests</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is a pod? Why not simply a container?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>One or more containers that belong closely together: same network, same volumes, same node. So a helper can work beside the app without being built into its image.</p></div></details>
+<details class="qa often"><summary><span class="qt">When do you put two containers into one pod?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Only if one can't be without the other, for example a proxy or a log collector. Not for web server and database.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between labels and annotations?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Labels are for searching and connecting (selectors). Annotations are remarks for tools and people.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is an init container?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>It runs to its end before the app starts. Several run one after the other. If one fails, it is repeated and the app waits.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a sidecar?</span></summary><div class="ans"><p>A helper container that runs beside the app. Since 1.33 stable as an init container with <code>restartPolicy: Always</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">A pod is <code>Pending</code>. What can it be?</span></summary><div class="ans"><p>No node has room or fits (taint, selector), or the volume isn't there. <code>kubectl describe pod</code> says it at the bottom.</p></div></details>
+<details class="qa "><summary><span class="qt">What happens to a pod when its node dies?</span></summary><div class="ans"><p>After about five minutes it is marked for deletion, and the Deployment creates a new one elsewhere. A bare pod isn't replaced.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you look into an image without a shell?</span></summary><div class="ans"><p><code>kubectl debug</code> attaches a helper container with tools to the running pod.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is the pause container?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>A tiny container in every pod that holds the network. So the address stays when your container restarts.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is a static pod?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The kubelet starts it from a file on the node, without the API server. This is how the control plane itself often runs.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="pods">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="kubernetes.html"><small>Previous</small>What Kubernetes does</a><a rel="next" href="deployments.html"><small>Next</small>Deployments and updates</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="docker-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="shop.js?v=1"></script>
+<script src="yaml.js?v=1"></script>
+<script src="box.js?v=1"></script>
+<script src="docker.js?v=1"></script>
+<script src="kube.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
