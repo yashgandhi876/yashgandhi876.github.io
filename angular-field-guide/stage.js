@@ -94,16 +94,18 @@
     ok: (c, t) => { if (!c) say(t); }, uses: (re, t) => { if (!re.test(src.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, ''))) say(t); }, not: (re, t) => { if (re.test(src.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, ''))) say(t); },
     failNext: n => { failNext = n; },
   };
+  /* asked for at the end of a run too: a frame that is not in view doesn't watch its size */
+  const size = () => send({ h: Math.ceil(document.body.getBoundingClientRect().height) + 2 });
   const Async = (async () => {}).constructor;
   const go = async ({ src: code, test, wait = 60 }) => {
     try { await start(code); } catch (e) { fail(e, true); return; }
-    if (!test) { await sleep(wait); if (!host().childNodes.length && errors.length) return send({ done: { ok: false, text: errors[0] } }); return send({ done: { ok: !errors.length, text: errors[0] || '', html: host().innerHTML } }); }
-    try { if (errors.length) say('Angular reports an error. Read the message below.'); for (const l of test) { await new Async(...Object.keys(H), l)(...Object.values(H)); if (errors.length) say('Angular reports an error. Read the message below.'); } send({ done: { ok: true } }); }
-    catch (e) { send({ done: { ok: false, text: e.check ? e.message : 'The check stopped: ' + clean(e) } }); }
+    if (!test) { await sleep(wait); size(); if (!host().childNodes.length && errors.length) return send({ done: { ok: false, text: errors[0] } }); return send({ done: { ok: !errors.length, text: errors[0] || '', html: host().innerHTML } }); }
+    try { if (errors.length) say('Angular reports an error. Read the message below.'); for (const l of test) { await new Async(...Object.keys(H), l)(...Object.values(H)); if (errors.length) say('Angular reports an error. Read the message below.'); } size(); send({ done: { ok: true } }); }
+    catch (e) { size(); send({ done: { ok: false, text: e.check ? e.message : 'The check stopped: ' + clean(e) } }); }
   };
   addEventListener('error', e => { e.preventDefault(); fail(e.error || e.message); }); addEventListener('unhandledrejection', e => { e.preventDefault(); fail(e.reason); });
   addEventListener('submit', e => e.preventDefault());
   let once = false; addEventListener('message', e => { if (e.source !== parent || once || !e.data?.src) return; once = true; go(e.data); });
-  new ResizeObserver(() => send({ h: Math.ceil(document.body.getBoundingClientRect().height) + 2 })).observe(document.body);
+  new ResizeObserver(size).observe(document.body);
   send({ ready: 1 });
 })();

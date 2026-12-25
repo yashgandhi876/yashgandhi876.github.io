@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React lists, keys, events and conditional rendering · React Field Guide</title>
+<meta name="description" content="Show lists in React, choose good keys, handle events and show things conditionally, with the bugs that interviewers ask about.">
+<meta property="og:title" content="React lists, keys, events and conditional rendering · React Field Guide">
+<meta property="og:description" content="Show lists in React, choose good keys, handle events and show things conditionally, with the bugs that interviewers ask about.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/react-field-guide/jsx">
+<meta property="og:image" content="https://yashgandhi.app/react-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="React Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/react-field-guide/jsx">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"React lists, keys, events and conditional rendering · React Field Guide","description":"Show lists in React, choose good keys, handle events and show things conditionally, with the bugs that interviewers ask about.","url":"https://yashgandhi.app/react-field-guide/jsx","image":"https://yashgandhi.app/react-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"React Field Guide","item":"https://yashgandhi.app/react-field-guide/"},{"@type":"ListItem","position":3,"name":"JSX, lists and events","item":"https://yashgandhi.app/react-field-guide/jsx"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5d7a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Erc%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="jsx">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">React Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What React is</span></a><a href="jsx.html" aria-current="page" data-ch="jsx"><span class="n">2</span><span>JSX, lists and events</span></a><a href="state.html" data-ch="state"><span class="n">3</span><span>State</span></a><a href="forms.html" data-ch="forms"><span class="n">4</span><span>Forms</span></a><a href="sharing.html" data-ch="sharing"><span class="n">5</span><span>Components that share</span></a><p class="part">Hooks and data</p><a href="effects.html" data-ch="effects"><span class="n">6</span><span>Effects</span></a><a href="hooks.html" data-ch="hooks"><span class="n">7</span><span>Refs, reducers and your own hooks</span></a><a href="data.html" data-ch="data"><span class="n">8</span><span>Loading data</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><p class="part">Under the hood</p><a href="render.html" data-ch="render"><span class="n">10</span><span>How React renders</span></a><a href="speed.html" data-ch="speed"><span class="n">11</span><span>Speed</span></a><a href="server.html" data-ch="server"><span class="n">12</span><span>React on the server</span></a><p class="part">Redux</p><a href="redux.html" data-ch="redux"><span class="n">13</span><span>Redux: the ideas</span></a><a href="async.html" data-ch="async"><span class="n">14</span><span>Redux and the server</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="older.html" data-ch="older"><span class="n">16</span><span>Reading older React</span></a><a href="problems.html" data-ch="problems"><span class="n">17</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 2 of 17</p>
+<h1>JSX, lists and events</h1>
+<p class="lede">Show, choose, repeat and answer a click.</p>
+
+<p class="jump">On this page: <a href="#the-rules-of-jsx">The rules of JSX</a> <a href="#show-something-only-sometimes">Show something only sometimes</a> <a href="#lists">Lists</a> <a href="#why-a-list-needs-keys">Why a list needs keys</a> <a href="#events">Events</a> <a href="#html-from-outside">HTML from outside</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>JSX is like a form letter. Most of it is fixed text. In the gaps you put a name, a whole paragraph, or nothing, depending on the reader.</p></div><h2 id="the-rules-of-jsx">The rules of JSX</h2><ul><li>Every tag is closed: <code>&lt;img /&gt;</code>, <code>&lt;br /&gt;</code>.</li><li><code>class</code> becomes <code>className</code>, <code>for</code> becomes <code>htmlFor</code>, and event names use a capital inside: <code>onClick</code>.</li><li><code>{ }</code> takes an <strong>expression</strong>: something with a value. <code>if</code> and <code>for</code> have no value, so they can't go there.</li><li><code>style</code> takes an object: <code>style={{ color: 'red' }}</code>. The outer brackets say “JavaScript”, the inner ones are the object.</li></ul><h2 id="show-something-only-sometimes">Show something only sometimes</h2><div class="box" data-run><div class="lbl"><span>Three ways to choose</span></div><pre tabindex="0"><span class="k">function</span> Status({ stock }) {
+  <span class="k">if</span> (stock === <span class="n">0</span>) <span class="k">return</span> <span class="t">&lt;p</span> className=<span class="s">"bad"</span>&gt;Sold out<span class="t">&lt;/p</span>&gt;;
+  <span class="k">return</span> (
+    <span class="t">&lt;p</span>&gt;
+      {stock &lt; <span class="n">5</span> ? <span class="s">'Only a few left'</span> : <span class="s">'In stock'</span>}
+      {stock &lt; <span class="n">5</span> &amp;&amp; <span class="t">&lt;b</span>&gt; ({stock})<span class="t">&lt;/b</span>&gt;}
+    <span class="t">&lt;/p</span>&gt;
+  );
+}
+
+<span class="k">function</span> App() {
+  <span class="k">return</span> <span class="t">&lt;&gt;</span><span class="t">&lt;Status</span> stock={<span class="n">0</span>} <span class="t">/&gt;</span><span class="t">&lt;Status</span> stock={<span class="n">3</span>} <span class="t">/&gt;</span><span class="t">&lt;Status</span> stock={<span class="n">40</span>} <span class="t">/&gt;</span><span class="t">&lt;/&gt;</span>;
+}</pre><div class="out"><div class="shot" inert><p class="bad">Sold out</p><p>Only a few left<b> (3)</b></p><p>In stock</p></div></div></div><ul><li><code>if</code> with an early <code>return</code>: for a completely different result.</li><li><code>a ? b : c</code>: one or the other.</li><li><code>a &amp;&amp; b</code>: this or nothing.</li></ul><p><code>null</code>, <code>undefined</code>, <code>true</code> and <code>false</code> show nothing. <strong>The number 0 is shown.</strong></p><div class="box" data-run><div class="lbl"><span>A famous bug: the lonely zero</span></div><pre tabindex="0"><span class="k">function</span> App() {
+  <span class="k">const</span> messages = [];
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;p</span>&gt;Wrong: {messages.length &amp;&amp; <span class="t">&lt;b</span>&gt;You have mail<span class="t">&lt;/b</span>&gt;}<span class="t">&lt;/p</span>&gt;
+      <span class="t">&lt;p</span>&gt;Right: {messages.length &gt; <span class="n">0</span> &amp;&amp; <span class="t">&lt;b</span>&gt;You have mail<span class="t">&lt;/b</span>&gt;}<span class="t">&lt;/p</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre><div class="out"><div class="shot" inert><p>Wrong: 0</p><p>Right: </p></div></div></div><div class="note warn"><strong>Watch out</strong><p><code>0 &amp;&amp; …</code> gives <code>0</code>, and React shows it. Compare first: <code>messages.length &gt; 0 &amp;&amp; …</code>.</p></div><h2 id="lists">Lists</h2><p>There is no special loop tag. You use <code>map</code> to turn data into elements.</p><div class="box" data-run><div class="lbl"><span>From data to a list</span></div><pre tabindex="0"><span class="k">const</span> products = [
+  { id: <span class="n">1</span>, name: <span class="s">'Masala Tea'</span>, price: <span class="n">120</span> },
+  { id: <span class="n">2</span>, name: <span class="s">'Filter Coffee'</span>, price: <span class="n">250</span> },
+  { id: <span class="n">3</span>, name: <span class="s">'Clay Cup'</span>, price: <span class="n">90</span> },
+];
+
+<span class="k">function</span> App() {
+  <span class="k">return</span> (
+    <span class="t">&lt;ul</span>&gt;
+      {products.filter(p =&gt; p.price &gt; <span class="n">100</span>).map(p =&gt; (
+        <span class="t">&lt;li</span> key={p.id}&gt;{p.name}, ₹{p.price}<span class="t">&lt;/li</span>&gt;
+      ))}
+    <span class="t">&lt;/ul</span>&gt;
+  );
+}</pre><div class="out"><div class="shot" inert><ul><li>Masala Tea, ₹120</li><li>Filter Coffee, ₹250</li></ul></div></div></div><p>Leave the key away, and React complains:</p><div class="box" data-run><div class="lbl"><span>A list without keys</span></div><pre tabindex="0"><span class="k">function</span> App() {
+  <span class="k">return</span> <span class="t">&lt;ul</span>&gt;{[<span class="s">'Tea'</span>, <span class="s">'Coffee'</span>].map(name =&gt; <span class="t">&lt;li</span>&gt;{name}<span class="t">&lt;/li</span>&gt;)}<span class="t">&lt;/ul</span>&gt;;
+}</pre><div class="out"><div class="shot" inert><ul><li>Tea</li><li>Coffee</li></ul></div><div class="slog"><p class="warn">React warns: Each child in a list should have a unique &quot;key&quot; prop.
+Check the render method of `App`. See for more information.</p></div></div></div><h2 id="why-a-list-needs-keys">Why a list needs keys</h2><p>The <code>key</code> is the name tag of a row. With it, React knows which row is which after you sort, add or delete. Without a good key, React goes by position, and rows get mixed up.</p><section class="demo" data-demo="keys"></section><p>Try the bug yourself. Type something beside Asha, then press the button:</p><div class="box" data-run><div class="lbl"><span>The index as key: your note jumps to another person</span></div><pre tabindex="0"><span class="k">function</span> App() {
+  <span class="k">const</span> [names, setNames] = <span class="d">useState</span>([<span class="s">'Asha'</span>, <span class="s">'Bilal'</span>]);
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;button</span> onClick={() =&gt; setNames([<span class="s">'Dev'</span>, ...names])}&gt;Add Dev at the top<span class="t">&lt;/button</span>&gt;
+      {names.map((name, i) =&gt; (
+        <span class="t">&lt;p</span> key={i}&gt;{name} <span class="t">&lt;input</span> placeholder=<span class="s">"a note"</span> <span class="t">/&gt;</span><span class="t">&lt;/p</span>&gt;
+      ))}
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre><div class="out"><div class="shot" inert><button>Add Dev at the top</button><p>Asha <input placeholder="a note"></p><p>Bilal <input placeholder="a note"></p></div></div></div><div class="note tip"><strong>Remember</strong><p>A key comes from the data: an id. It must be <strong>stable</strong> (the same at the next render) and <strong>unique among its neighbours</strong>. The index is only all right for a list that never changes order. Never use <code>Math.random()</code>: then every row is new at each render and loses what was typed.</p></div><h2 id="events">Events</h2><p>You hand React a function. React calls it later, with an <strong>event</strong> object.</p><div class="box" data-run><div class="lbl"><span>Hand over the function, don't call it</span></div><pre tabindex="0"><span class="k">function</span> App() {
+  <span class="k">const</span> [log, setLog] = <span class="d">useState</span>(<span class="s">'nothing yet'</span>);
+  <span class="k">const</span> greet = name =&gt; setLog(<span class="s">`Hello, ${name}`</span>);
+
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;button</span> onClick={() =&gt; greet(<span class="s">'Asha'</span>)}&gt;Greet Asha<span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;a</span> href=<span class="s">"/away"</span> onClick={e =&gt; { e.preventDefault(); setLog(<span class="s">'The link was stopped'</span>); }}&gt;A link<span class="t">&lt;/a</span>&gt;
+      <span class="t">&lt;p</span>&gt;{log}<span class="t">&lt;/p</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre><div class="out"><div class="shot" inert><button>Greet Asha</button><a>A link</a><p>nothing yet</p></div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">You write</th><th scope="col">What happens</th></tr></thead><tbody><tr><th scope="row"><code>onClick={save}</code></th><td data-l="What happens">right: React calls it at a click</td></tr><tr><th scope="row"><code>onClick={() =&gt; save(id)}</code></th><td data-l="What happens">right: use this form to pass a value</td></tr><tr><th scope="row"><code>onClick={save()}</code></th><td data-l="What happens">wrong: it runs at every render</td></tr></tbody></table></div><p><code>e.preventDefault()</code> stops what the browser would do, such as following a link. <code>e.stopPropagation()</code> stops the event from going up to the parents.</p><p>React puts one listener at the root of the page and calls your functions from there. The object you get is a <strong>synthetic event</strong>: a thin cover around the browser's own event (<code>e.nativeEvent</code>), which works the same in every browser.</p><h2 id="html-from-outside">HTML from outside</h2><p>React shows a text as a text. If someone types <code>&lt;script&gt;</code> into a comment, people see those characters and nothing runs. The one way around it is called <code>dangerouslySetInnerHTML</code>, and the name is a warning.</p><div class="note warn"><strong>Watch out</strong><p>Use it only with HTML that you have cleaned first, for example with DOMPurify. Otherwise a stranger's script can run on your page. This attack is called <strong>XSS</strong>.</p></div><div class="task" id="t-j1"><p class="tq"><b>Try it</b> Show the products in a list. Those that cost less than ₹100 get the word <code>cheap</code> in a <code>&lt;b&gt;</code> after the name. Use a good key.</p><noscript><pre><span class="k">const</span> products = [
+  { id: <span class="n">7</span>, name: <span class="s">'Masala Tea'</span>, price: <span class="n">120</span> },
+  { id: <span class="n">8</span>, name: <span class="s">'Clay Cup'</span>, price: <span class="n">90</span> },
+  { id: <span class="n">9</span>, name: <span class="s">'Sugar'</span>, price: <span class="n">40</span> },
+];
+
+<span class="k">function</span> App() {
+  <span class="k">return</span> (
+    <span class="t">&lt;ul</span>&gt;
+      {products.map(p =&gt; (
+        <span class="t">&lt;li</span> key={p.id}&gt;{p.name} {p.price &lt; <span class="n">100</span> &amp;&amp; <span class="t">&lt;b</span>&gt;cheap<span class="t">&lt;/b</span>&gt;}<span class="t">&lt;/li</span>&gt;
+      ))}
+    <span class="t">&lt;/ul</span>&gt;
+  );
+}</pre></noscript><script type="application/json">{"id":"t-j1","q":"Show the products in a list. Those that cost less than ₹100 get the word `cheap` in a `\u003cb>` after the name. Use a good key.","sol":"const products = [\n  { id: 7, name: 'Masala Tea', price: 120 },\n  { id: 8, name: 'Clay Cup', price: 90 },\n  { id: 9, name: 'Sugar', price: 40 },\n];\n\nfunction App() {\n  return (\n    \u003cul>\n      {products.map(p => (\n        \u003cli key={p.id}>{p.name} {p.price \u003c 100 && \u003cb>cheap\u003c/b>}\u003c/li>\n      ))}\n    \u003c/ul>\n  );\n}","hint":"products.map(p => \u003cli key={p.id}>…\u003c/li>), and inside: p.price \u003c 100 && \u003cb>cheap\u003c/b>","test":["eq(texts('li').map(t => t.replace(/ ?cheap/, '')), ['Masala Tea', 'Clay Cup', 'Sugar'], 'The names'); eq(texts('b'), ['cheap', 'cheap'], 'The word cheap'); eq(text('li:first-child'), 'Masala Tea', 'The first product')","quiet(); not(/key=\\{(i|index|idx)\\}/, 'Use the id as key, not the index.')"],"start":"const products = [\n  { id: 7, name: 'Masala Tea', price: 120 },\n  { id: 8, name: 'Clay Cup', price: 90 },\n  { id: 9, name: 'Sugar', price: 40 },\n];\n\nfunction App() {\n  return \u003cul>\u003c/ul>;\n}"}</script></div><div class="task" id="t-j2"><p class="tq"><b>Try it</b> An empty cart shows a lonely <code>0</code>. Repair it: for an empty cart show <code>Your cart is empty</code>, otherwise <code>2 items</code>.</p><noscript><pre><span class="k">function</span> App() {
+  <span class="k">const</span> [count, setCount] = <span class="d">useState</span>(<span class="n">0</span>);
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;p</span>&gt;{count &gt; <span class="n">0</span> ? <span class="s">`${count} items`</span> : <span class="s">'Your cart is empty'</span>}<span class="t">&lt;/p</span>&gt;
+      <span class="t">&lt;button</span> onClick={() =&gt; setCount(count + <span class="n">1</span>)}&gt;Add<span class="t">&lt;/button</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre></noscript><script type="application/json">{"id":"t-j2","q":"An empty cart shows a lonely `0`. Repair it: for an empty cart show `Your cart is empty`, otherwise `2 items`.","sol":"function App() {\n  const [count, setCount] = useState(0);\n  return (\n    \u003c>\n      \u003cp>{count > 0 ? `${count} items` : 'Your cart is empty'}\u003c/p>\n      \u003cbutton onClick={() => setCount(count + 1)}>Add\u003c/button>\n    \u003c/>\n  );\n}","hint":"count > 0 ? … : …","test":["eq(text('p'), 'Your cart is empty', 'An empty cart'); await click('Add', 2); eq(text('p'), '2 items', 'After adding two')"],"start":"function App() {\n  const [count, setCount] = useState(0);\n  return (\n    \u003c>\n      \u003cp>{count && `${count} items`}\u003c/p>\n      \u003cbutton onClick={() => setCount(count + 1)}>Add\u003c/button>\n    \u003c/>\n  );\n}"}</script></div><div class="quiz" data-quiz="a-button-has-onclick-remove-id-what-happens"><p class="qz">A button has onClick={remove(id)}. What happens?</p><div class="opts"><button type="button" data-ok="1" data-why="The brackets call it at once. Write onClick={() =&amp;gt; remove(id)}.">remove runs while the page is drawn, before anybody clicks</button><button type="button" data-ok="0" data-why="React gets the result of remove(id), not the function.">It works at a click</button><button type="button" data-ok="0" data-why="It is allowed, and that is why the bug is common.">JSX doesn't allow it</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">Why do lists need keys?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>So that React can recognise a row again after the list has changed. With the right key it moves the row and keeps its state. Without it, React compares by position, and state such as a typed text can end up in the wrong row.</p></div></details>
+<details class="qa often"><summary><span class="qt">Why is the index a bad key?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The index belongs to the place, not to the thing. Add a row at the top, and every row gets a new key. React then changes all the rows, and their state stays at the old place. It is fine for a fixed list without state.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you show something conditionally?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>An early <code>return</code>, <code>a ? b : c</code>, or <code>a &amp;&amp; b</code>. With <code>&amp;&amp;</code> the left side should be a real true or false, because a <code>0</code> would be shown.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a synthetic event?</span></summary><div class="ans"><p>React's cover around the browser's event. It behaves the same in all browsers. React listens once at the root and calls your handlers, instead of putting a listener on every element.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you pass an argument to an event handler?</span></summary><div class="ans"><p>With a small function: <code>onClick={() =&gt; remove(id)}</code>. Writing <code>onClick={remove(id)}</code> would call it while rendering.</p></div></details>
+<details class="qa "><summary><span class="qt">Why can't you write <code>if</code> inside the curly brackets?</span></summary><div class="ans"><p>They take an expression, which has a value. <code>if</code> is a statement. Use <code>? :</code>, <code>&amp;&amp;</code>, or put the <code>if</code> before the <code>return</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">Does React protect you against XSS?</span></summary><div class="ans"><p>Mostly. It shows every value as text. The holes are <code>dangerouslySetInnerHTML</code>, and links whose address comes from users. Clean such values first.</p></div></details>
+<details class="qa next"><summary><span class="qt">Do keys have to be unique in the whole app?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>No, only among brothers and sisters in the same list. And a component can't read its own key. If it needs the id, pass it as a prop too.</p></div></details>
+<details class="qa next"><summary><span class="qt">What else can a key do?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Give a component a new key, and React throws the old one away and starts a fresh one. That is a clean way to reset a form: <code>&lt;Editor key={user.id} /&gt;</code>.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="jsx">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="basics.html"><small>Previous</small>What React is</a><a rel="next" href="state.html"><small>Next</small>State</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="react-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

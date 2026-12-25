@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React rendering, reconciliation and Fiber · React Field Guide</title>
+<meta name="description" content="The render and commit phase, why components render again, reconciliation, keys and Fiber in plain words.">
+<meta property="og:title" content="React rendering, reconciliation and Fiber · React Field Guide">
+<meta property="og:description" content="The render and commit phase, why components render again, reconciliation, keys and Fiber in plain words.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/react-field-guide/render">
+<meta property="og:image" content="https://yashgandhi.app/react-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="React Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/react-field-guide/render">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"React rendering, reconciliation and Fiber · React Field Guide","description":"The render and commit phase, why components render again, reconciliation, keys and Fiber in plain words.","url":"https://yashgandhi.app/react-field-guide/render","image":"https://yashgandhi.app/react-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"React Field Guide","item":"https://yashgandhi.app/react-field-guide/"},{"@type":"ListItem","position":3,"name":"How React renders","item":"https://yashgandhi.app/react-field-guide/render"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5d7a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Erc%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="render">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">React Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What React is</span></a><a href="jsx.html" data-ch="jsx"><span class="n">2</span><span>JSX, lists and events</span></a><a href="state.html" data-ch="state"><span class="n">3</span><span>State</span></a><a href="forms.html" data-ch="forms"><span class="n">4</span><span>Forms</span></a><a href="sharing.html" data-ch="sharing"><span class="n">5</span><span>Components that share</span></a><p class="part">Hooks and data</p><a href="effects.html" data-ch="effects"><span class="n">6</span><span>Effects</span></a><a href="hooks.html" data-ch="hooks"><span class="n">7</span><span>Refs, reducers and your own hooks</span></a><a href="data.html" data-ch="data"><span class="n">8</span><span>Loading data</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><p class="part">Under the hood</p><a href="render.html" aria-current="page" data-ch="render"><span class="n">10</span><span>How React renders</span></a><a href="speed.html" data-ch="speed"><span class="n">11</span><span>Speed</span></a><a href="server.html" data-ch="server"><span class="n">12</span><span>React on the server</span></a><p class="part">Redux</p><a href="redux.html" data-ch="redux"><span class="n">13</span><span>Redux: the ideas</span></a><a href="async.html" data-ch="async"><span class="n">14</span><span>Redux and the server</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="older.html" data-ch="older"><span class="n">16</span><span>Reading older React</span></a><a href="problems.html" data-ch="problems"><span class="n">17</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 10 of 17</p>
+<h1>How React renders</h1>
+<p class="lede">From a change of state to a new pixel on the screen.</p>
+
+<p class="jump">On this page: <a href="#two-phases">Two phases</a> <a href="#why-did-my-component-render">Why did my component render?</a> <a href="#reconciliation-comparing-two-trees">Reconciliation: comparing two trees</a> <a href="#fiber">Fiber</a> <a href="#urgent-and-not-urgent">Urgent and not urgent</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A cook gets a new order slip. First the cook reads it and compares it with the plate that is already there (<strong>render</strong>). Only then does the hand move and change what is different (<strong>commit</strong>). Reading is cheap and can be stopped. The hand moves once, quickly, and in one go.</p></div><h2 id="two-phases">Two phases</h2><section class="demo" data-demo="phases"></section><ol><li><strong>Trigger.</strong> A state changed, or the app starts.</li><li><strong>Render phase.</strong> React calls your components and compares the new tree with the old one. Nothing on the page changes. React may stop, go on later, or throw the work away.</li><li><strong>Commit phase.</strong> React changes the DOM, all at once. Then come <code>useLayoutEffect</code>, the paint, and <code>useEffect</code>.</li></ol><p>“To render” does not mean “to change the page”. A component can render a hundred times without one change in the DOM.</p><h2 id="why-did-my-component-render">Why did my component render?</h2><p>There are three reasons:</p><ul><li>its own <strong>state</strong> changed,</li><li>its <strong>parent</strong> rendered,</li><li>a <strong>context</strong> it reads changed.</li></ul><p>“Its props changed” is not in the list. A child renders with its parent <strong>even if its props are the same</strong>.</p><div class="box" data-run><div class="lbl"><span>Watch who renders</span></div><pre tabindex="0"><span class="k">function</span> Child() {
+  console.log(<span class="s">'  child'</span>);
+  <span class="k">return</span> <span class="t">&lt;p</span>&gt;I have no props at all.<span class="t">&lt;/p</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [n, setN] = <span class="d">useState</span>(<span class="n">0</span>);
+  console.log(<span class="s">'app'</span>, n);
+  <span class="k">return</span> <span class="t">&lt;&gt;</span><span class="t">&lt;button</span> onClick={() =&gt; setN(n + <span class="n">1</span>)}&gt;Press: {n}<span class="t">&lt;/button</span>&gt;<span class="t">&lt;Child</span> <span class="t">/&gt;</span><span class="t">&lt;/&gt;</span>;
+}</pre><div class="out"><div class="shot" inert><button>Press: 0</button><p>I have no props at all.</p></div><div class="slog"><p>app 0</p><p>  child</p></div></div></div><p>That is usually fine, because most renders are quick. Chapter 11 shows what to do when they aren't.</p><h2 id="reconciliation-comparing-two-trees">Reconciliation: comparing two trees</h2><p>To compare two trees perfectly would take far too long. React uses two simple rules:</p><ol><li><strong>Another type at the same place</strong> means: throw the old part away, with all its state, and build a new one.</li><li><strong>The same type at the same place</strong> means: keep it, and only change its attributes or props. In lists, the <strong>key</strong> says what belongs together.</li></ol><section class="demo" data-demo="same"></section><div class="box" data-run><div class="lbl"><span>Same place, same component: the text stays</span></div><pre tabindex="0"><span class="k">function</span> Note({ to }) {
+  <span class="k">return</span> <span class="t">&lt;p</span>&gt;To {to}: <span class="t">&lt;input</span> placeholder=<span class="s">"type something"</span> <span class="t">/&gt;</span><span class="t">&lt;/p</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [asha, setAsha] = <span class="d">useState</span>(<span class="k">true</span>);
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      {asha ? <span class="t">&lt;Note</span> to=<span class="s">"Asha"</span> <span class="t">/&gt;</span> : <span class="t">&lt;Note</span> to=<span class="s">"Bilal"</span> <span class="t">/&gt;</span>}
+      <span class="t">&lt;button</span> onClick={() =&gt; setAsha(!asha)}&gt;Change the person<span class="t">&lt;/button</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre><div class="out"><div class="shot" inert><p>To Asha: <input placeholder="type something"></p><button>Change the person</button></div></div></div><p>Type something, then change the person. The text stays, because for React it is the same <code>Note</code> at the same place. Give the two different keys, <code>&lt;Note key=&quot;a&quot; …&gt;</code> and <code>&lt;Note key=&quot;b&quot; …&gt;</code>, and each person starts with an empty field.</p><div class="note warn"><strong>Watch out</strong><p>Never define a component inside another one. At each render it is a new function, so for React another type. The part is thrown away and built again each time, and an input loses its focus.</p></div><div class="box" data-run><div class="lbl"><span>The field that loses its text</span></div><pre tabindex="0"><span class="k">function</span> App() {
+  <span class="k">const</span> [n, setN] = <span class="d">useState</span>(<span class="n">0</span>);
+  <span class="k">function</span> Field() { <span class="k">return</span> <span class="t">&lt;input</span> placeholder=<span class="s">"type here"</span> <span class="t">/&gt;</span>; }
+  <span class="k">return</span> <span class="t">&lt;&gt;</span><span class="t">&lt;Field</span> <span class="t">/&gt;</span><span class="t">&lt;button</span> onClick={() =&gt; setN(n + <span class="n">1</span>)}&gt;Draw again ({n})<span class="t">&lt;/button</span>&gt;<span class="t">&lt;/&gt;</span>;
+}</pre><div class="out"><div class="shot" inert><input placeholder="type here"><button>Draw again (0)</button></div></div></div><h2 id="fiber">Fiber</h2><p><strong>Fiber</strong> is the name of React's engine since version 16. For each component there is a small object, a fiber. It holds the state, the list of hooks, and links to the parent, the first child and the next brother or sister.</p><p>The old engine went through the tree in one go, by calling itself again and again, and could not stop. With fibers, React works in small steps. After each one it can look: is there something more urgent, such as a key press?</p><p>React keeps <strong>two trees</strong>: the one that is on the page, and the one it is working on. When the new one is ready, they change places. This is called <strong>double buffering</strong>. So people never see a page that is half done.</p><h2 id="urgent-and-not-urgent">Urgent and not urgent</h2><p>A key press must show at once. A long list of results may wait a moment. This is <strong>concurrent rendering</strong>. You mark the update that may wait:</p><ul><li><code>startTransition(() =&gt; setTab('all'))</code>: this change is not urgent. A new key press may interrupt it.</li><li><code>useDeferredValue(text)</code>: a copy of the value that may lag behind.</li></ul><p>Chapter 11 has an example you can feel.</p><div class="note say"><strong>Say it in an interview</strong><p>“React renders in two phases. In the render phase it calls components and compares trees, and it can be interrupted. In the commit phase it changes the DOM in one go. Keys and types decide what is kept and what is built again.”</p></div><div class="task" id="t-x1"><p class="tq"><b>Try it</b> The form must start empty when another person is chosen. Add one thing, and no effect.</p><noscript><pre><span class="k">function</span> Form({ name }) {
+  <span class="k">const</span> [text, setText] = <span class="d">useState</span>(<span class="s">''</span>);
+  <span class="k">return</span> <span class="t">&lt;p</span>&gt;<span class="t">&lt;b</span>&gt;{name}<span class="t">&lt;/b</span>&gt; <span class="t">&lt;input</span> value={text} onChange={e =&gt; setText(e.target.value)} <span class="t">/&gt;</span><span class="t">&lt;/p</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [name, setName] = <span class="d">useState</span>(<span class="s">'Asha'</span>);
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      {[<span class="s">'Asha'</span>, <span class="s">'Bilal'</span>].map(n =&gt; <span class="t">&lt;button</span> key={n} onClick={() =&gt; setName(n)}&gt;{n}<span class="t">&lt;/button</span>&gt;)}
+      <span class="t">&lt;Form</span> key={name} name={name} <span class="t">/&gt;</span>
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre></noscript><script type="application/json">{"id":"t-x1","q":"The form must start empty when another person is chosen. Add one thing, and no effect.","sol":"function Form({ name }) {\n  const [text, setText] = useState('');\n  return \u003cp>\u003cb>{name}\u003c/b> \u003cinput value={text} onChange={e => setText(e.target.value)} />\u003c/p>;\n}\n\nfunction App() {\n  const [name, setName] = useState('Asha');\n  return (\n    \u003c>\n      {['Asha', 'Bilal'].map(n => \u003cbutton key={n} onClick={() => setName(n)}>{n}\u003c/button>)}\n      \u003cForm key={name} name={name} />\n    \u003c/>\n  );\n}","hint":"A different key makes a new component.","test":["await type('input', 'secret'); await click('Bilal'); eq($('input').value, '', 'The field after choosing Bilal'); eq(text('b'), 'Bilal', 'The name'); not(/useEffect/, 'You need no effect.')"],"start":"function Form({ name }) {\n  const [text, setText] = useState('');\n  return \u003cp>\u003cb>{name}\u003c/b> \u003cinput value={text} onChange={e => setText(e.target.value)} />\u003c/p>;\n}\n\nfunction App() {\n  const [name, setName] = useState('Asha');\n  return (\n    \u003c>\n      {['Asha', 'Bilal'].map(n => \u003cbutton key={n} onClick={() => setName(n)}>{n}\u003c/button>)}\n      \u003cForm name={name} />\n    \u003c/>\n  );\n}"}</script></div><div class="task" id="t-x2"><p class="tq"><b>Try it</b> The counter in the box jumps back to 0 when you press <code>Theme</code>. Find the reason and repair it.</p><noscript><pre><span class="k">function</span> Counter() {
+  <span class="k">const</span> [n, setN] = <span class="d">useState</span>(<span class="n">0</span>);
+  <span class="k">return</span> <span class="t">&lt;button</span> onClick={() =&gt; setN(n + <span class="n">1</span>)}&gt;Count {n}<span class="t">&lt;/button</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [dark, setDark] = <span class="d">useState</span>(<span class="k">false</span>);
+
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;div</span> className={dark ? <span class="s">'box on'</span> : <span class="s">'box'</span>}&gt;<span class="t">&lt;Counter</span> <span class="t">/&gt;</span><span class="t">&lt;/div</span>&gt;
+      <span class="t">&lt;button</span> onClick={() =&gt; setDark(!dark)}&gt;Theme<span class="t">&lt;/button</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre></noscript><script type="application/json">{"id":"t-x2","q":"The counter in the box jumps back to 0 when you press `Theme`. Find the reason and repair it.","sol":"function Counter() {\n  const [n, setN] = useState(0);\n  return \u003cbutton onClick={() => setN(n + 1)}>Count {n}\u003c/button>;\n}\n\nfunction App() {\n  const [dark, setDark] = useState(false);\n\n  return (\n    \u003c>\n      \u003cdiv className={dark ? 'box on' : 'box'}>\u003cCounter />\u003c/div>\n      \u003cbutton onClick={() => setDark(!dark)}>Theme\u003c/button>\n    \u003c/>\n  );\n}","hint":"Where is Counter defined? Move it out of App.","test":["await click('Count 0'); await click('Count 1'); await click('Theme'); eq(text('.box button'), 'Count 2', 'The counter after changing the theme'); await click('Theme'); eq(text('.box button'), 'Count 2', 'And after changing it back')"],"start":"function App() {\n  const [dark, setDark] = useState(false);\n\n  function Counter() {\n    const [n, setN] = useState(0);\n    return \u003cbutton onClick={() => setN(n + 1)}>Count {n}\u003c/button>;\n  }\n\n  return (\n    \u003c>\n      \u003cdiv className={dark ? 'box on' : 'box'}>\u003cCounter />\u003c/div>\n      \u003cbutton onClick={() => setDark(!dark)}>Theme\u003c/button>\n    \u003c/>\n  );\n}"}</script></div><div class="quiz" data-quiz="a-parent-renders-its-child-gets-exactly-the-same-props-as-before-what-does-the-child-do-without-memo-and-without-the-compiler"><p class="qz">A parent renders. Its child gets exactly the same props as before. What does the child do, without memo and without the compiler?</p><div class="opts"><button type="button" data-ok="1" data-why="By default React goes down through the whole part below.">It renders too</button><button type="button" data-ok="0" data-why="Only with memo or the React Compiler.">It is skipped</button><button type="button" data-ok="0" data-why="It renders, but the result is the same, so the DOM is not touched.">It changes the DOM again</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is reconciliation?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Comparing the new tree of elements with the old one to find the changes. Rules: another type means building that part again, the same type means updating it, and keys match the rows in a list.</p></div></details>
+<details class="qa often"><summary><span class="qt">What makes a component render again?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A change of its own state, a render of its parent, or a new value in a context it reads. New props are a result of the parent's render, not a reason of their own.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is Fiber?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>React's engine since version 16. The work is cut into small units, one per component, so React can pause, go on, drop work, and put urgent updates first.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between the render phase and the commit phase?</span></summary><div class="ans"><p>In the render phase React calls components and compares. It can be stopped and repeated, so it must be pure. In the commit phase it changes the DOM and runs the layout effects. That can't be interrupted.</p></div></details>
+<details class="qa "><summary><span class="qt">Why does the state disappear when the type changes?</span></summary><div class="ans"><p>State belongs to a place in the tree and to the type there. If a <code>&lt;p&gt;</code> becomes a <code>&lt;div&gt;</code>, or <code>Login</code> becomes <code>Home</code>, React removes the old part with everything in it.</p></div></details>
+<details class="qa "><summary><span class="qt">Why shouldn't you define a component inside another?</span></summary><div class="ans"><p>It is a new function at each render, so React sees another type each time. It removes the old one and builds a new one: state and focus are lost, and it is slow.</p></div></details>
+<details class="qa "><summary><span class="qt">Does a render always change the DOM?</span></summary><div class="ans"><p>No. If the new description is the same, React changes nothing on the page.</p></div></details>
+<details class="qa "><summary><span class="qt">What is concurrent rendering?</span></summary><div class="ans"><p>React can work on an update without blocking, and let a more urgent one go first. You use it with <code>startTransition</code>, <code>useDeferredValue</code> and <code>Suspense</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">What does batching have to do with this?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>React collects all changes of one event, and starts one render for all of them.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you find out why something rendered?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>With the Profiler in the React DevTools. It can record the reason for each render. Chapter 11 shows the way.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="render">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="routing.html"><small>Previous</small>Routing</a><a rel="next" href="speed.html"><small>Next</small>Speed</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="react-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

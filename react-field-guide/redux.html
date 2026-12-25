@@ -1,0 +1,204 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redux and Redux Toolkit explained · React Field Guide</title>
+<meta name="description" content="Store, actions, reducers, createSlice, Immer, selectors and when to use Redux or context, with a store you can run.">
+<meta property="og:title" content="Redux and Redux Toolkit explained · React Field Guide">
+<meta property="og:description" content="Store, actions, reducers, createSlice, Immer, selectors and when to use Redux or context, with a store you can run.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/react-field-guide/redux">
+<meta property="og:image" content="https://yashgandhi.app/react-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="React Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/react-field-guide/redux">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Redux and Redux Toolkit explained · React Field Guide","description":"Store, actions, reducers, createSlice, Immer, selectors and when to use Redux or context, with a store you can run.","url":"https://yashgandhi.app/react-field-guide/redux","image":"https://yashgandhi.app/react-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"React Field Guide","item":"https://yashgandhi.app/react-field-guide/"},{"@type":"ListItem","position":3,"name":"Redux: the ideas","item":"https://yashgandhi.app/react-field-guide/redux"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5d7a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Erc%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="redux">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">React Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What React is</span></a><a href="jsx.html" data-ch="jsx"><span class="n">2</span><span>JSX, lists and events</span></a><a href="state.html" data-ch="state"><span class="n">3</span><span>State</span></a><a href="forms.html" data-ch="forms"><span class="n">4</span><span>Forms</span></a><a href="sharing.html" data-ch="sharing"><span class="n">5</span><span>Components that share</span></a><p class="part">Hooks and data</p><a href="effects.html" data-ch="effects"><span class="n">6</span><span>Effects</span></a><a href="hooks.html" data-ch="hooks"><span class="n">7</span><span>Refs, reducers and your own hooks</span></a><a href="data.html" data-ch="data"><span class="n">8</span><span>Loading data</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><p class="part">Under the hood</p><a href="render.html" data-ch="render"><span class="n">10</span><span>How React renders</span></a><a href="speed.html" data-ch="speed"><span class="n">11</span><span>Speed</span></a><a href="server.html" data-ch="server"><span class="n">12</span><span>React on the server</span></a><p class="part">Redux</p><a href="redux.html" aria-current="page" data-ch="redux"><span class="n">13</span><span>Redux: the ideas</span></a><a href="async.html" data-ch="async"><span class="n">14</span><span>Redux and the server</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="older.html" data-ch="older"><span class="n">16</span><span>Reading older React</span></a><a href="problems.html" data-ch="problems"><span class="n">17</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 13 of 17</p>
+<h1>Redux: the ideas</h1>
+<p class="lede">One store, clear rules, and a history of everything.</p>
+
+<p class="jump">On this page: <a href="#the-three-ideas">The three ideas</a> <a href="#redux-toolkit-how-it-is-written-today">Redux Toolkit: how it is written today</a> <a href="#you-must-not-change-state-but-line-qty">“You must not change state”, but <code>line.qty++</code>?</a> <a href="#selectors">Selectors</a> <a href="#what-goes-into-the-store">What goes into the store?</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A bank. Nobody walks into the vault and changes a balance. You fill in a slip: “pay in 500”. The clerk follows fixed rules and writes the new balance. Every slip is kept, so you can always see how a number came about. In Redux the vault is the <strong>store</strong>, the slip is an <strong>action</strong>, and the clerk is the <strong>reducer</strong>.</p></div><h2 id="the-three-ideas">The three ideas</h2><ol><li><strong>One store.</strong> The shared state is in one object.</li><li><strong>State is read-only.</strong> The only way to change it is to send an <strong>action</strong>: an object that says what happened.</li><li><strong>Changes are made by pure functions.</strong> A <strong>reducer</strong> gets the old state and the action and returns the new state.</li></ol><section class="demo" data-demo="loop"></section><div class="box" data-run><div class="lbl"><span>Redux in twelve lines, to see that it is no magic</span></div><pre tabindex="0"><span class="k">function</span> makeStore(reducer) {
+  <span class="k">let</span> state = reducer(<span class="k">undefined</span>, { type: <span class="s">'start'</span> });
+  <span class="k">const</span> listeners = [];
+  <span class="k">return</span> {
+    getState: () =&gt; state,
+    subscribe: fn =&gt; listeners.push(fn),
+    dispatch: action =&gt; { state = reducer(state, action); listeners.forEach(fn =&gt; fn()); },
+  };
+}
+
+<span class="k">const</span> store = makeStore((state = <span class="n">0</span>, action) =&gt; action.type === <span class="s">'paid in'</span> ? state + action.payload : state);
+store.subscribe(() =&gt; console.log(<span class="s">'balance:'</span>, store.getState()));
+store.dispatch({ type: <span class="s">'paid in'</span>, payload: <span class="n">500</span> });
+store.dispatch({ type: <span class="s">'paid in'</span>, payload: <span class="n">200</span> });
+
+<span class="k">function</span> App() { <span class="k">return</span> <span class="t">&lt;p</span>&gt;Look at the messages below.<span class="t">&lt;/p</span>&gt;; }</pre><div class="out"><div class="shot" inert><p>Look at the messages below.</p></div><div class="slog"><p>balance: 500</p><p>balance: 700</p></div></div></div><h2 id="redux-toolkit-how-it-is-written-today">Redux Toolkit: how it is written today</h2><p><strong>Redux Toolkit</strong> (RTK) is the official way. <code>createSlice</code> makes the reducer and the actions together. <code>configureStore</code> puts the slices into one store.</p><div class="box" data-run><div class="lbl"><span>A cart</span></div><pre tabindex="0"><span class="k">const</span> cart = createSlice({
+  name: <span class="s">'cart'</span>,
+  initialState: { lines: [] },
+  reducers: {
+    added(state, action) {
+      <span class="k">const</span> line = state.lines.find(l =&gt; l.name === action.payload.name);
+      <span class="k">if</span> (line) line.qty++;
+      <span class="k">else</span> state.lines.push({ ...action.payload, qty: <span class="n">1</span> });
+    },
+    emptied(state) { state.lines = []; },
+  },
+});
+<span class="k">const</span> { added, emptied } = cart.actions;
+<span class="k">const</span> store = configureStore({ reducer: { cart: cart.reducer } });
+
+<span class="k">function</span> Shop() {
+  <span class="k">const</span> dispatch = <span class="d">useDispatch</span>();
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;button</span> onClick={() =&gt; dispatch(added({ name: <span class="s">'Tea'</span>, price: <span class="n">120</span> }))}&gt;Tea<span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;button</span> onClick={() =&gt; dispatch(added({ name: <span class="s">'Cup'</span>, price: <span class="n">90</span> }))}&gt;Cup<span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;button</span> onClick={() =&gt; dispatch(emptied())}&gt;Empty<span class="t">&lt;/button</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}
+
+<span class="k">function</span> Total() {
+  <span class="k">const</span> total = <span class="d">useSelector</span>(s =&gt; s.cart.lines.reduce((sum, l) =&gt; sum + l.price * l.qty, <span class="n">0</span>));
+  <span class="k">return</span> <span class="t">&lt;b</span>&gt;₹{total}<span class="t">&lt;/b</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">return</span> <span class="t">&lt;Provider</span> store={store}&gt;<span class="t">&lt;Shop</span> <span class="t">/&gt;</span><span class="t">&lt;p</span>&gt;<span class="t">&lt;Total</span> <span class="t">/&gt;</span><span class="t">&lt;/p</span>&gt;<span class="t">&lt;/Provider</span>&gt;;
+}</pre><div class="out"><div class="shot" inert><button>Tea</button><button>Cup</button><button>Empty</button><p><b>₹0</b></p></div></div></div><p><code>Shop</code> and <code>Total</code> don't know each other. No props go from one to the other.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Word</th><th scope="col">Is</th></tr></thead><tbody><tr><th scope="row"><code>Provider</code></th><td data-l="Is">gives the store to all components below</td></tr><tr><th scope="row"><code>useSelector(fn)</code></th><td data-l="Is">reads a piece, and renders again only if <strong>that piece</strong> changes</td></tr><tr><th scope="row"><code>useDispatch()</code></th><td data-l="Is">gives you <code>dispatch</code>, to send actions</td></tr><tr><th scope="row">slice</th><td data-l="Is">one topic of the state, with its rules</td></tr><tr><th scope="row">action creator</th><td data-l="Is"><code>added(x)</code> returns <code>{ type: 'cart/added', payload: x }</code></td></tr></tbody></table></div><h2 id="you-must-not-change-state-but-line-qty">“You must not change state”, but <code>line.qty++</code>?</h2><p>Inside <code>createSlice</code> works <strong>Immer</strong>. You get a draft, a kind of tracing paper over the state. You write on it, and Immer makes a clean copy with your changes. Parts you don't touch stay the same objects.</p><div class="box" data-run><div class="lbl"><span>The old state is not touched</span></div><pre tabindex="0"><span class="k">const</span> slice = createSlice({
+  name: <span class="s">'user'</span>,
+  initialState: { name: <span class="s">'Asha'</span>, address: { city: <span class="s">'Pune'</span> }, tags: [<span class="s">'tea'</span>] },
+  reducers: { moved(state, { payload }) { state.address.city = payload; } },
+});
+<span class="k">const</span> before = slice.getInitialState();
+<span class="k">const</span> after = slice.reducer(before, slice.actions.moved(<span class="s">'Goa'</span>));
+console.log(before.address.city, <span class="s">'→'</span>, after.address.city);
+console.log(<span class="s">'same object?'</span>, before === after, <span class="s">'| tags the same?'</span>, before.tags === after.tags);
+
+<span class="k">function</span> App() { <span class="k">return</span> <span class="t">&lt;p</span>&gt;Look at the messages below.<span class="t">&lt;/p</span>&gt;; }</pre><div class="out"><div class="shot" inert><p>Look at the messages below.</p></div><div class="slog"><p>Pune → Goa</p><p>same object? false | tags the same? true</p></div></div></div><div class="note warn"><strong>Watch out</strong><p>Either change the draft or return a new value, never both in one reducer. And this works only inside <code>createSlice</code> and <code>createReducer</code>, not in components.</p></div><h2 id="selectors">Selectors</h2><p>A <strong>selector</strong> is a function that reads from the state. After each action, <code>useSelector</code> calls it and compares the result with <code>===</code>.</p><div class="box" data-run><div class="lbl"><span>A selector that always returns something new</span></div><pre tabindex="0"><span class="k">const</span> store = configureStore({ reducer: { nums: (s = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>], a) =&gt; s, clicks: (s = <span class="n">0</span>, a) =&gt; a.type === <span class="s">'click'</span> ? s + <span class="n">1</span> : s } });
+
+<span class="k">function</span> Even() {
+  <span class="k">const</span> even = <span class="d">useSelector</span>(s =&gt; s.nums.filter(n =&gt; n % <span class="n">2</span> === <span class="n">0</span>));
+  console.log(<span class="s">'Even renders'</span>);
+  <span class="k">return</span> <span class="t">&lt;p</span>&gt;{even.join(<span class="s">', '</span>)}<span class="t">&lt;/p</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">return</span> <span class="t">&lt;Provider</span> store={store}&gt;<span class="t">&lt;Even</span> <span class="t">/&gt;</span><span class="t">&lt;button</span> onClick={() =&gt; store.dispatch({ type: <span class="s">'click'</span> })}&gt;Something <span class="k">else</span><span class="t">&lt;/button</span>&gt;<span class="t">&lt;/Provider</span>&gt;;
+}</pre><div class="out"><div class="shot" inert><p>2, 4</p><button>Something else</button></div><div class="slog"><p>Even renders</p><p class="warn">React warns: Selector unknown returned a different result when called with the same parameters. This can lead to unnecessary rerenders.
+Selectors that return a new reference (such as an object or an array) should be memoized</p></div></div></div><p><code>filter</code> makes a new array each time, so <code>Even</code> renders at <strong>every</strong> action in the app. React Redux even warns you. The cure is <code>createSelector</code>: it remembers the result as long as its inputs are the same.</p><div class="box" data-run><div class="lbl"><span>createSelector remembers</span></div><pre tabindex="0"><span class="k">const</span> store = configureStore({ reducer: { nums: (s = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>], a) =&gt; s, clicks: (s = <span class="n">0</span>, a) =&gt; a.type === <span class="s">'click'</span> ? s + <span class="n">1</span> : s } });
+<span class="k">const</span> selectEven = createSelector([s =&gt; s.nums], nums =&gt; nums.filter(n =&gt; n % <span class="n">2</span> === <span class="n">0</span>));
+
+<span class="k">function</span> Even() {
+  <span class="k">const</span> even = <span class="d">useSelector</span>(selectEven);
+  console.log(<span class="s">'Even renders'</span>);
+  <span class="k">return</span> <span class="t">&lt;p</span>&gt;{even.join(<span class="s">', '</span>)}<span class="t">&lt;/p</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">return</span> <span class="t">&lt;Provider</span> store={store}&gt;<span class="t">&lt;Even</span> <span class="t">/&gt;</span><span class="t">&lt;button</span> onClick={() =&gt; store.dispatch({ type: <span class="s">'click'</span> })}&gt;Something <span class="k">else</span><span class="t">&lt;/button</span>&gt;<span class="t">&lt;/Provider</span>&gt;;
+}</pre><div class="out"><div class="shot" inert><p>2, 4</p><button>Something else</button></div><div class="slog"><p>Even renders</p></div></div></div><h2 id="what-goes-into-the-store">What goes into the store?</h2><ul><li><strong>Yes:</strong> what many far-apart parts need and change: the cart, the user, permissions.</li><li><strong>No:</strong> what one component needs (an open menu, a typed text). Data from the server is better in a query cache.</li><li>Only plain data: no functions, promises, class objects or DOM elements. Otherwise the history and saving don't work.</li><li>Lists with ids are easier as a table, <code>{ ids: […], entities: { 7: {…} } }</code>. This is <strong>normalizing</strong>. <code>createEntityAdapter</code> writes it for you.</li></ul><div class="note say"><strong>Say it in an interview</strong><p>“I use Redux when many parts share state that changes often, and when I want to see how it changed. For server data I use RTK Query or TanStack Query, and for a theme, context is enough.”</p></div><div class="task" id="t-q1"><p class="tq"><b>Try it</b> Write the slice: <code>up</code> adds one, <code>added</code> adds the payload, <code>reset</code> goes back to 0.</p><noscript><pre><span class="k">const</span> counter = createSlice({
+  name: <span class="s">'counter'</span>,
+  initialState: { value: <span class="n">0</span> },
+  reducers: {
+    up(state) { state.value++; },
+    added(state, action) { state.value += action.payload; },
+    reset(state) { state.value = <span class="n">0</span>; },
+  },
+});
+<span class="k">const</span> { up, added, reset } = counter.actions;
+<span class="k">const</span> store = configureStore({ reducer: { counter: counter.reducer } });
+
+<span class="k">function</span> Counter() {
+  <span class="k">const</span> value = <span class="d">useSelector</span>(s =&gt; s.counter.value);
+  <span class="k">const</span> dispatch = <span class="d">useDispatch</span>();
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;p</span>&gt;{value}<span class="t">&lt;/p</span>&gt;
+      <span class="t">&lt;button</span> onClick={() =&gt; dispatch(up())}&gt;+<span class="n">1</span><span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;button</span> onClick={() =&gt; dispatch(added(<span class="n">10</span>))}&gt;+<span class="n">10</span><span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;button</span> onClick={() =&gt; dispatch(reset())}&gt;Reset<span class="t">&lt;/button</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}
+
+<span class="k">function</span> App() { <span class="k">return</span> <span class="t">&lt;Provider</span> store={store}&gt;<span class="t">&lt;Counter</span> <span class="t">/&gt;</span><span class="t">&lt;/Provider</span>&gt;; }</pre></noscript><script type="application/json">{"id":"t-q1","q":"Write the slice: `up` adds one, `added` adds the payload, `reset` goes back to 0.","sol":"const counter = createSlice({\n  name: 'counter',\n  initialState: { value: 0 },\n  reducers: {\n    up(state) { state.value++; },\n    added(state, action) { state.value += action.payload; },\n    reset(state) { state.value = 0; },\n  },\n});\nconst { up, added, reset } = counter.actions;\nconst store = configureStore({ reducer: { counter: counter.reducer } });\n\nfunction Counter() {\n  const value = useSelector(s => s.counter.value);\n  const dispatch = useDispatch();\n  return (\n    \u003c>\n      \u003cp>{value}\u003c/p>\n      \u003cbutton onClick={() => dispatch(up())}>+1\u003c/button>\n      \u003cbutton onClick={() => dispatch(added(10))}>+10\u003c/button>\n      \u003cbutton onClick={() => dispatch(reset())}>Reset\u003c/button>\n    \u003c/>\n  );\n}\n\nfunction App() { return \u003cProvider store={store}>\u003cCounter />\u003c/Provider>; }","hint":"In a reducer you may write state.value += action.payload.","test":["await click('+1', 2); eq(text('p'), '2', 'After +1 twice'); await click('+10'); eq(text('p'), '12', 'After +10'); await click('Reset'); eq(text('p'), '0', 'After Reset')"],"start":"const counter = createSlice({\n  name: 'counter',\n  initialState: { value: 0 },\n  reducers: {\n    up(state) {},\n    added(state, action) {},\n    reset(state) {},\n  },\n});\nconst { up, added, reset } = counter.actions;\nconst store = configureStore({ reducer: { counter: counter.reducer } });\n\nfunction Counter() {\n  const value = useSelector(s => s.counter.value);\n  const dispatch = useDispatch();\n  return (\n    \u003c>\n      \u003cp>{value}\u003c/p>\n      \u003cbutton onClick={() => dispatch(up())}>+1\u003c/button>\n      \u003cbutton onClick={() => dispatch(added(10))}>+10\u003c/button>\n      \u003cbutton onClick={() => dispatch(reset())}>Reset\u003c/button>\n    \u003c/>\n  );\n}\n\nfunction App() { return \u003cProvider store={store}>\u003cCounter />\u003c/Provider>; }"}</script></div><div class="task" id="t-q2"><p class="tq"><b>Try it</b> Connect the two components to the store. The button adds a wish, and the badge shows how many there are.</p><noscript><pre><span class="k">const</span> wishes = createSlice({
+  name: <span class="s">'wishes'</span>,
+  initialState: [],
+  reducers: { wished(state, action) { state.push(action.payload); } },
+});
+<span class="k">const</span> store = configureStore({ reducer: { wishes: wishes.reducer } });
+
+<span class="k">function</span> AddButton() {
+  <span class="k">const</span> dispatch = <span class="d">useDispatch</span>();
+  <span class="k">return</span> <span class="t">&lt;button</span> onClick={() =&gt; dispatch(wishes.actions.wished(<span class="s">'tea'</span>))}&gt;Wish <span class="k">for</span> tea<span class="t">&lt;/button</span>&gt;;
+}
+
+<span class="k">function</span> Badge() {
+  <span class="k">const</span> count = <span class="d">useSelector</span>(s =&gt; s.wishes.length);
+  <span class="k">return</span> <span class="t">&lt;b</span>&gt;{count}<span class="t">&lt;/b</span>&gt;;
+}
+
+<span class="k">function</span> App() { <span class="k">return</span> <span class="t">&lt;Provider</span> store={store}&gt;<span class="t">&lt;AddButton</span> <span class="t">/&gt;</span><span class="t">&lt;Badge</span> <span class="t">/&gt;</span><span class="t">&lt;/Provider</span>&gt;; }</pre></noscript><script type="application/json">{"id":"t-q2","q":"Connect the two components to the store. The button adds a wish, and the badge shows how many there are.","sol":"const wishes = createSlice({\n  name: 'wishes',\n  initialState: [],\n  reducers: { wished(state, action) { state.push(action.payload); } },\n});\nconst store = configureStore({ reducer: { wishes: wishes.reducer } });\n\nfunction AddButton() {\n  const dispatch = useDispatch();\n  return \u003cbutton onClick={() => dispatch(wishes.actions.wished('tea'))}>Wish for tea\u003c/button>;\n}\n\nfunction Badge() {\n  const count = useSelector(s => s.wishes.length);\n  return \u003cb>{count}\u003c/b>;\n}\n\nfunction App() { return \u003cProvider store={store}>\u003cAddButton />\u003cBadge />\u003c/Provider>; }","hint":"useDispatch in AddButton, useSelector(s => s.wishes.length) in Badge.","test":["eq(text('b'), '0', 'At the start'); await click('Wish for tea', 2); eq(text('b'), '2', 'After two wishes'); uses(/useSelector\\(/, 'Read with useSelector.'); uses(/useDispatch\\(/, 'Send with useDispatch.')"],"start":"const wishes = createSlice({\n  name: 'wishes',\n  initialState: [],\n  reducers: { wished(state, action) { state.push(action.payload); } },\n});\nconst store = configureStore({ reducer: { wishes: wishes.reducer } });\n\nfunction AddButton() {\n  return \u003cbutton>Wish for tea\u003c/button>;\n}\n\nfunction Badge() {\n  return \u003cb>0\u003c/b>;\n}\n\nfunction App() { return \u003cProvider store={store}>\u003cAddButton />\u003cBadge />\u003c/Provider>; }"}</script></div><div class="task" id="t-q3"><p class="tq"><b>Try it</b> <code>Cheap</code> renders at each tick, although its list never changes. Make a selector that remembers.</p><noscript><pre><span class="k">const</span> products = [{ name: <span class="s">'Tea'</span>, price: <span class="n">120</span> }, { name: <span class="s">'Cup'</span>, price: <span class="n">90</span> }, { name: <span class="s">'Sugar'</span>, price: <span class="n">40</span> }];
+<span class="k">const</span> store = configureStore({
+  reducer: { products: (s = products) =&gt; s, ticks: (s = <span class="n">0</span>, a) =&gt; a.type === <span class="s">'tick'</span> ? s + <span class="n">1</span> : s },
+});
+
+<span class="k">const</span> selectCheap = createSelector([s =&gt; s.products], list =&gt; list.filter(p =&gt; p.price &lt; <span class="n">100</span>));
+
+<span class="k">function</span> Cheap() {
+  <span class="k">const</span> cheap = <span class="d">useSelector</span>(selectCheap);
+  console.log(<span class="s">'Cheap renders'</span>);
+  <span class="k">return</span> <span class="t">&lt;p</span>&gt;{cheap.map(p =&gt; p.name).join(<span class="s">', '</span>)}<span class="t">&lt;/p</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">return</span> <span class="t">&lt;Provider</span> store={store}&gt;<span class="t">&lt;Cheap</span> <span class="t">/&gt;</span><span class="t">&lt;button</span> onClick={() =&gt; store.dispatch({ type: <span class="s">'tick'</span> })}&gt;Tick<span class="t">&lt;/button</span>&gt;<span class="t">&lt;/Provider</span>&gt;;
+}</pre></noscript><script type="application/json">{"id":"t-q3","q":"`Cheap` renders at each tick, although its list never changes. Make a selector that remembers.","sol":"const products = [{ name: 'Tea', price: 120 }, { name: 'Cup', price: 90 }, { name: 'Sugar', price: 40 }];\nconst store = configureStore({\n  reducer: { products: (s = products) => s, ticks: (s = 0, a) => a.type === 'tick' ? s + 1 : s },\n});\n\nconst selectCheap = createSelector([s => s.products], list => list.filter(p => p.price \u003c 100));\n\nfunction Cheap() {\n  const cheap = useSelector(selectCheap);\n  console.log('Cheap renders');\n  return \u003cp>{cheap.map(p => p.name).join(', ')}\u003c/p>;\n}\n\nfunction App() {\n  return \u003cProvider store={store}>\u003cCheap />\u003cbutton onClick={() => store.dispatch({ type: 'tick' })}>Tick\u003c/button>\u003c/Provider>;\n}","hint":"createSelector([s => s.products], list => list.filter(p => p.price \u003c 100))","test":["logs.length = 0; await click('Tick', 3); eq(String(count(/Cheap renders/)), '0', 'Renders of Cheap after three ticks'); eq(text('p'), 'Cup, Sugar', 'The list'); quiet()"],"start":"const products = [{ name: 'Tea', price: 120 }, { name: 'Cup', price: 90 }, { name: 'Sugar', price: 40 }];\nconst store = configureStore({\n  reducer: { products: (s = products) => s, ticks: (s = 0, a) => a.type === 'tick' ? s + 1 : s },\n});\n\nconst selectCheap = s => s.products.filter(p => p.price \u003c 100);\n\nfunction Cheap() {\n  const cheap = useSelector(selectCheap);\n  console.log('Cheap renders');\n  return \u003cp>{cheap.map(p => p.name).join(', ')}\u003c/p>;\n}\n\nfunction App() {\n  return \u003cProvider store={store}>\u003cCheap />\u003cbutton onClick={() => store.dispatch({ type: 'tick' })}>Tick\u003c/button>\u003c/Provider>;\n}"}</script></div><div class="quiz" data-quiz="an-action-was-sent-which-components-render-again"><p class="qz">An action was sent. Which components render again?</p><div class="opts"><button type="button" data-ok="1" data-why="React Redux compares the result of each selector with ===.">Those whose useSelector returns another value than before</button><button type="button" data-ok="0" data-why="The Provider's own value, the store, never changes.">All below the Provider</button><button type="button" data-ok="0" data-why="Sending an action doesn't render the sender.">Those that called dispatch</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What are the three principles of Redux?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>One source of truth (one store), state is read-only (changes only through actions), and changes are made with pure functions (reducers).</p></div></details>
+<details class="qa often"><summary><span class="qt">Explain the data flow in Redux.</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A component dispatches an action. The store calls the reducer with the old state and the action. The reducer returns the new state. The store tells its listeners, each <code>useSelector</code> compares its piece, and components with a new piece render.</p></div></details>
+<details class="qa often"><summary><span class="qt">What does Redux Toolkit do better than old Redux?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Less code: <code>createSlice</code> makes actions and reducers together, <code>configureStore</code> adds thunk, the DevTools and checks for mistakes, and Immer lets you write simple changes. It also brings RTK Query.</p></div></details>
+<details class="qa often"><summary><span class="qt">Why must reducers be pure?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Same state and action must always give the same result. Only then can you replay the history, test simply, and trust the comparison with <code>===</code>. Requests, dates and random numbers belong before the dispatch or into middleware.</p></div></details>
+<details class="qa often"><summary><span class="qt">When do you use Redux, and when context?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Context hands a value down, and all readers render at each change: good for theme, language, user. Redux has selectors, middleware and a history: good for shared state that changes often and has many rules.</p></div></details>
+<details class="qa "><summary><span class="qt">How does <code>useSelector</code> decide whether to render?</span></summary><div class="ans"><p>It runs your function after each action and compares with <code>===</code>. So return small pieces, or use <code>createSelector</code> when you build a new array or object. For small objects there is also <code>shallowEqual</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">How can <code>state.value++</code> be allowed in a slice?</span></summary><div class="ans"><p>The state there is an Immer draft. Immer watches your changes and makes a new state. The old one is not touched.</p></div></details>
+<details class="qa "><summary><span class="qt">What does it mean to normalize state?</span></summary><div class="ans"><p>To keep each thing once, in a table by id, and to refer to it by id. Then a change happens in one place, and finding something is quick.</p></div></details>
+<details class="qa "><summary><span class="qt">What are the alternatives to Redux?</span></summary><div class="ans"><p><strong>Zustand</strong> (a small store with hooks), <strong>Jotai</strong> (many small atoms), and context with <code>useReducer</code>. For server data: TanStack Query. Redux is strong in big teams, because everyone writes it the same way and the DevTools show each step.</p></div></details>
+<details class="qa next"><summary><span class="qt">Can two slices react to the same action?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Yes. With <code>extraReducers</code> a slice listens to actions of others. Example: <code>loggedOut</code> empties the cart and the user.</p></div></details>
+<details class="qa next"><summary><span class="qt">What did Redux look like before the Toolkit?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Constants for the names, action creators by hand, a big <code>switch</code> with spreads, <code>combineReducers</code>, and <code>connect</code> around the component. Chapter 16 shows how to read it.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="redux">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="server.html"><small>Previous</small>React on the server</a><a rel="next" href="async.html"><small>Next</small>Redux and the server</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="react-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
