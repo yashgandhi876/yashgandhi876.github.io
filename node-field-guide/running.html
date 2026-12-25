@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node.js in production: logs, memory leaks, profiling · Node.js Field Guide</title>
+<meta name="description" content="Settings, structured logs, memory leaks, heap snapshots, CPU profiles, percentiles and health checks.">
+<meta property="og:title" content="Node.js in production: logs, memory leaks, profiling · Node.js Field Guide">
+<meta property="og:description" content="Settings, structured logs, memory leaks, heap snapshots, CPU profiles, percentiles and health checks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/node-field-guide/running">
+<meta property="og:image" content="https://yashgandhi.app/node-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Node.js Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/node-field-guide/running">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Node.js in production: logs, memory leaks, profiling · Node.js Field Guide","description":"Settings, structured logs, memory leaks, heap snapshots, CPU profiles, percentiles and health checks.","url":"https://yashgandhi.app/node-field-guide/running","image":"https://yashgandhi.app/node-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Node.js Field Guide","item":"https://yashgandhi.app/node-field-guide/"},{"@type":"ListItem","position":3,"name":"Running it every day","item":"https://yashgandhi.app/node-field-guide/running"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%232f6b2a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3End%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="running">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Node.js Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How Node works</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Node.js is</span></a><a href="modules.html" data-ch="modules"><span class="n">2</span><span>Modules and npm</span></a><a href="loop.html" data-ch="loop"><span class="n">3</span><span>The event loop</span></a><a href="async.html" data-ch="async"><span class="n">4</span><span>Callbacks, promises, await</span></a><p class="part">Data and power</p><a href="events.html" data-ch="events"><span class="n">5</span><span>Events</span></a><a href="streams.html" data-ch="streams"><span class="n">6</span><span>Streams and buffers</span></a><a href="cpu.html" data-ch="cpu"><span class="n">7</span><span>When one thread is not enough</span></a><p class="part">Express</p><a href="http.html" data-ch="http"><span class="n">8</span><span>HTTP and Express</span></a><a href="middleware.html" data-ch="middleware"><span class="n">9</span><span>Middleware</span></a><a href="errors.html" data-ch="errors"><span class="n">10</span><span>Errors and shutting down</span></a><a href="api.html" data-ch="api"><span class="n">11</span><span>Designing an API</span></a><p class="part">In real life</p><a href="security.html" data-ch="security"><span class="n">12</span><span>Security</span></a><a href="data.html" data-ch="data"><span class="n">13</span><span>Databases and caching</span></a><a href="running.html" aria-current="page" data-ch="running"><span class="n">14</span><span>Running it every day</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 14 of 16</p>
+<h1>Running it every day</h1>
+<p class="lede">Settings, logs, leaks and slow requests.</p>
+
+<p class="jump">On this page: <a href="#settings-come-from-outside">Settings come from outside</a> <a href="#logs-for-machines">Logs for machines</a> <a href="#memory-that-only-grows">Memory that only grows</a> <a href="#slow-where-is-the-time">Slow: where is the time?</a> <a href="#are-you-alive-are-you-ready">Are you alive? Are you ready?</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Cooking at home is one thing, running a kitchen every day another. You want to know what is going on, notice when something runs over, and be able to change the salt without rebuilding the kitchen.</p></div><h2 id="settings-come-from-outside">Settings come from outside</h2><p>The same code runs on your laptop, in the test and in production. What differs comes from the <strong>environment</strong>. Read everything at the start, in one place, and stop at once if something is missing.</p><div class="box" data-run><div class="lbl"><span>Fail early, not at midnight</span></div><pre tabindex="0"><span class="d">process</span>.env.PORT = <span class="s">'8080'</span>;
+
+<span class="k">function</span> readConfig(env) {
+  <span class="k">const</span> missing = [<span class="s">'PORT'</span>, <span class="s">'DATABASE_URL'</span>].filter(k =&gt; !env[k]);
+  <span class="k">if</span> (missing.length) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">'missing settings: '</span> + missing.join(<span class="s">', '</span>));
+  <span class="k">return</span> { port: Number(env.PORT), db: env.DATABASE_URL };
+}
+
+<span class="k">try</span> { readConfig(<span class="d">process</span>.env); } <span class="k">catch</span> (e) { <span class="d">console</span>.log(e.message); }
+<span class="d">console</span>.log(readConfig({ PORT: <span class="s">'8080'</span>, DATABASE_URL: <span class="s">'postgres://…'</span> }).port + <span class="n">1</span>);</pre><div class="out"><div class="term"><p>missing settings: DATABASE_URL</p><p>8081</p></div></div></div><p>All values in <code>process.env</code> are texts. <code>if (process.env.DEBUG)</code> is also true for <code>DEBUG=false</code>.</p><p><code>NODE_ENV=production</code> is read by many packages. Express then keeps templates in memory and doesn't show stack traces.</p><h2 id="logs-for-machines">Logs for machines</h2><p>In production nobody reads logs line by line. Programs search them. So write one JSON object per line, with a level, a time and the request number.</p><div class="box" data-run><div class="lbl"><span>Structured logs</span></div><pre tabindex="0"><span class="k">const</span> log = (level, msg, extra) =&gt; <span class="d">console</span>.log(JSON.stringify({ level, msg, ...extra }));
+
+log(<span class="s">'info'</span>, <span class="s">'order made'</span>, { requestId: <span class="s">'r-81'</span>, orderId: <span class="n">12</span>, ms: <span class="n">34</span> });
+log(<span class="s">'error'</span>, <span class="s">'payment failed'</span>, { requestId: <span class="s">'r-81'</span>, code: <span class="s">'CARD_DECLINED'</span> });</pre><div class="out"><div class="term"><p>{"level":"info","msg":"order made","requestId":"r-81","orderId":12,"ms":34}</p><p>{"level":"error","msg":"payment failed","requestId":"r-81","code":"CARD_DECLINED"}</p></div></div></div><p>Take <code>pino</code> for real work. Never log passwords, tokens or card numbers. Write to standard output, and let the platform collect it.</p><p>Three things together make a system visible: <strong>logs</strong> (what happened), <strong>metrics</strong> (how much, how fast), and <strong>traces</strong> (the way of one request through all services). OpenTelemetry is the common standard.</p><h2 id="memory-that-only-grows">Memory that only grows</h2><p>V8 cleans up what nobody can reach any more. A <strong>leak</strong> is something you don't need, but that is still reachable. The four usual ones:</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Leak</th><th scope="col">Cure</th></tr></thead><tbody><tr><th scope="row">a <code>Map</code> as cache without an end</th><td data-l="Cure">a limit (LRU) and a TTL</td></tr><tr><th scope="row">listeners added again and again</th><td data-l="Cure"><code>off</code>, <code>once</code>, <code>signal</code></td></tr><tr><th scope="row"><code>setInterval</code> never stopped</th><td data-l="Cure"><code>clearInterval</code></td></tr><tr><th scope="row">a closure that holds a big object</th><td data-l="Cure">keep only what you need</td></tr></tbody></table></div><section class="demo" data-demo="leak"></section><div class="box" data-run><div class="lbl"><span>A cache that never forgets</span></div><pre tabindex="0"><span class="k">const</span> cache = <span class="k">new</span> Map();
+<span class="k">function</span> handle(id) {
+  cache.set(id, <span class="s">'x'</span>.repeat(<span class="n">1000</span>));      <span class="c">// every visitor stays forever</span>
+}
+<span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; <span class="n">5000</span>; i++) handle(i);
+<span class="d">console</span>.log(<span class="s">'still held:'</span>, cache.size);</pre><div class="out"><div class="term"><p>still held: 5000</p></div></div></div><p><strong>How to find it:</strong> does the memory after cleaning (<code>process.memoryUsage().heapUsed</code>) rise over hours? Take a <strong>heap snapshot</strong> at two moments (<code>node --inspect</code>, then the Memory tab in Chrome) and compare: which kind of object got more, and who holds it?</p><div class="box"><div class="lbl"><span>Live objects, in numbers</span></div><pre tabindex="0"><span class="k">const</span> mb = n =&gt; (n / <span class="n">1024</span> / <span class="n">1024</span>).toFixed(<span class="n">0</span>);
+<span class="d">globalThis</span>.gc ??= (<span class="d">require</span>(<span class="s">'node:v8'</span>).setFlagsFromString(<span class="s">'--expose-gc'</span>), <span class="d">require</span>(<span class="s">'node:vm'</span>).runInNewContext(<span class="s">'gc'</span>));
+
+gc(); <span class="k">const</span> start = <span class="d">process</span>.memoryUsage().heapUsed;
+<span class="k">let</span> big = Array.<span class="k">from</span>({ length: <span class="n">300_000</span> }, (_, i) =&gt; ({ id: i }));
+gc(); <span class="d">console</span>.log(<span class="s">'more than 5 MB with the list?'</span>, mb(<span class="d">process</span>.memoryUsage().heapUsed - start) &gt; <span class="n">5</span>);
+big = <span class="k">null</span>;
+gc(); <span class="d">console</span>.log(<span class="s">'less than 2 MB without it?'</span>, mb(<span class="d">process</span>.memoryUsage().heapUsed - start) &lt; <span class="n">2</span>);</pre><div class="out"><div class="term"><p>more than 5 MB with the list? true</p><p>less than 2 MB without it? true</p></div></div></div><p>A process that uses more than its limit ends with “JavaScript heap out of memory”. <code>--max-old-space-size=2048</code> raises the limit. That helps if the work needs it, and only delays the end if there is a leak.</p><h2 id="slow-where-is-the-time">Slow: where is the time?</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">You see</th><th scope="col">Likely</th><th scope="col">Look at</th></tr></thead><tbody><tr><th scope="row">CPU at 100%, everything slow</th><td data-l="Likely">code blocks the loop</td><td data-l="Look at">CPU profile: <code>node --cpu-prof</code>, flame graph</td></tr><tr><th scope="row">CPU low, still slow</th><td data-l="Likely">waiting for something</td><td data-l="Look at">traces, slow queries, the pool</td></tr><tr><th scope="row">Some requests very slow</th><td data-l="Likely">garbage collection, or one big job</td><td data-l="Look at">event loop delay, p99</td></tr></tbody></table></div><p>Look at <strong>p95 and p99</strong>, not at the average. “p99 is 900 ms” means: one of a hundred requests takes longer than that.</p><div class="box" data-run><div class="lbl"><span>An average hides the pain</span></div><pre tabindex="0"><span class="k">const</span> ms = [...Array(<span class="n">97</span>).fill(<span class="n">20</span>), <span class="n">900</span>, <span class="n">950</span>, <span class="n">990</span>];
+<span class="k">const</span> p = q =&gt; ms.toSorted((a, b) =&gt; a - b)[Math.ceil(q / <span class="n">100</span> * ms.length) - <span class="n">1</span>];
+<span class="d">console</span>.log(<span class="s">'average'</span>, ms.reduce((a, b) =&gt; a + b) / ms.length);
+<span class="d">console</span>.log(<span class="s">'p50'</span>, p(<span class="n">50</span>), <span class="s">' p95'</span>, p(<span class="n">95</span>), <span class="s">' p99'</span>, p(<span class="n">99</span>));</pre><div class="out"><div class="term"><p>average 47.8</p><p>p50 20  p95 20  p99 950</p></div></div></div><h2 id="are-you-alive-are-you-ready">Are you alive? Are you ready?</h2><div class="box" data-run><div class="lbl"><span>Two different questions</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+<span class="k">let</span> database = <span class="k">false</span>;
+
+app.get(<span class="s">'/live'</span>, (req, res) =&gt; res.send(<span class="s">'yes'</span>));            <span class="c">// no? then restart me</span>
+app.get(<span class="s">'/ready'</span>, (req, res) =&gt;                             <span class="c">// no? then send nobody to me</span>
+  database ? res.send(<span class="s">'yes'</span>) : res.status(<span class="n">503</span>).send(<span class="s">'not yet'</span>));
+app.listen(<span class="n">3000</span>);
+app.post(<span class="s">'/connect'</span>, (req, res) =&gt; { database = <span class="k">true</span>; res.send(<span class="s">'the database is there'</span>); });
+<span class="rq">//&gt; GET /live</span>
+<span class="rq">//&gt; GET /ready</span>
+<span class="rq">//&gt; POST /connect</span>
+<span class="rq">//&gt; GET /ready</span></pre><div class="out"><div class="term"><p class="ask">→ GET /live</p><p class="got"><b class="s2">200</b> <i>text/html</i><span>yes</span></p><p class="ask">→ GET /ready</p><p class="got"><b class="s5">503</b> <i>text/html</i><span>not yet</span></p><p class="ask">→ POST /connect</p><p class="got"><b class="s2">200</b> <i>text/html</i><span>the database is there</span></p><p class="ask">→ GET /ready</p><p class="got"><b class="s2">200</b> <i>text/html</i><span>yes</span></p></div></div></div><p>Don't ask the database in <code>/live</code>. If the database is away for a moment, all your servers would be restarted, and that makes it worse.</p><div class="note say"><strong>Say it in an interview</strong><p>“For a slow service I first ask: is the CPU busy or not? Busy means a profile. Not busy means waiting, so I look at traces, queries and the pool. For memory I compare two heap snapshots.”</p></div><div class="task" id="t-u1"><p class="tq"><b>Try it</b> Write an <code>LRU</code> cache with a limit. <code>get</code> gives the value or <code>undefined</code>. <code>set</code> adds one. When there are more than <code>max</code>, the one that was not used for the longest time goes.</p><noscript><pre><span class="k">class</span> LRU {
+  #map = <span class="k">new</span> Map();
+  constructor(max) { <span class="k">this</span>.max = max; }
+  get size() { <span class="k">return</span> <span class="k">this</span>.#map.size; }
+
+  get(key) {
+    <span class="k">if</span> (!<span class="k">this</span>.#map.has(key)) <span class="k">return</span> <span class="k">undefined</span>;
+    <span class="k">const</span> value = <span class="k">this</span>.#map.get(key);
+    <span class="k">this</span>.#map.delete(key);
+    <span class="k">this</span>.#map.set(key, value);        <span class="c">// now it is the newest</span>
+    <span class="k">return</span> value;
+  }
+
+  set(key, value) {
+    <span class="k">this</span>.#map.delete(key);
+    <span class="k">this</span>.#map.set(key, value);
+    <span class="k">if</span> (<span class="k">this</span>.#map.size &gt; <span class="k">this</span>.max) <span class="k">this</span>.#map.delete(<span class="k">this</span>.#map.keys().next().value);
+  }
+}</pre></noscript><script type="application/json">{"id":"t-u1","q":"Write an `LRU` cache with a limit. `get` gives the value or `undefined`. `set` adds one. When there are more than `max`, the one that was not used for the longest time goes.","sol":"class LRU {\n  #map = new Map();\n  constructor(max) { this.max = max; }\n  get size() { return this.#map.size; }\n\n  get(key) {\n    if (!this.#map.has(key)) return undefined;\n    const value = this.#map.get(key);\n    this.#map.delete(key);\n    this.#map.set(key, value);        // now it is the newest\n    return value;\n  }\n\n  set(key, value) {\n    this.#map.delete(key);\n    this.#map.set(key, value);\n    if (this.#map.size > this.max) this.#map.delete(this.#map.keys().next().value);\n  }\n}","hint":"A Map keeps the order of adding. On get: delete and set again. The oldest is map.keys().next().value.","test":["const L = value('LRU'), c = new L(2); c.set('a', 1); c.set('b', 2); eq(c.get('a'), 1, 'get a'); c.set('c', 3); eq([c.get('a'), c.get('b'), c.get('c')], [1, undefined, 3], 'a, b, c after a was used and c was added')","const L = value('LRU'), c = new L(2); c.set('a', 1); c.set('b', 2); c.set('a', 9); c.set('c', 3); eq([c.get('a'), c.get('b')], [9, undefined], 'set on a key that is there counts as used'); const d = new L(3); for (let i = 0; i \u003c 100; i++) d.set(i, i); eq(d.size, 3, 'size after 100 values with a limit of 3')"],"start":"class LRU {\n  #map = new Map();\n  constructor(max) { this.max = max; }\n  get size() { return this.#map.size; }\n  get(key) { return this.#map.get(key); }\n  set(key, value) { this.#map.set(key, value); }\n}"}</script></div><div class="quiz" data-quiz="the-cpu-is-at-5-but-requests-take-3-seconds-what-do-you-do-first"><p class="qz">The CPU is at 5%, but requests take 3 seconds. What do you do first?</p><div class="opts"><button type="button" data-ok="1" data-why="The thread has nothing to do. So the time is lost elsewhere.">Look at what the requests wait for: queries, other services, the pool</button><button type="button" data-ok="0" data-why="They help when the CPU is busy.">Start worker threads</button><button type="button" data-ok="0" data-why="Nothing points to memory.">Raise the memory limit</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do you find a memory leak?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Watch the memory over time. If it rises after each cleaning, compare two heap snapshots, look for the kind of object that grows, and see who holds it. Usual reasons: caches without a limit, listeners, timers.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you find out why an app is slow?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>First CPU or waiting. Busy CPU: a CPU profile with a flame graph. Waiting: traces and slow queries. And measure p95 and p99.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you handle settings and secrets?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Through environment variables, checked once at the start. Secrets come from a store such as AWS Secrets Manager, never from Git.</p></div></details>
+<details class="qa "><summary><span class="qt">What does <code>NODE_ENV=production</code> change?</span></summary><div class="ans"><p>Express caches templates and hides stack traces. Many packages leave out checks. It is only a text that packages read. Node itself does nothing with it.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between liveness and readiness?</span></summary><div class="ans"><p>Liveness: does the process still work? If not, restart it. Readiness: can it take requests now? If not, send it nothing for the moment.</p></div></details>
+<details class="qa "><summary><span class="qt">What does PM2 do?</span></summary><div class="ans"><p>It starts your app again after a crash, runs several copies, and collects logs. In Kubernetes the platform does this.</p></div></details>
+<details class="qa "><summary><span class="qt">How does garbage collection work in V8?</span></summary><div class="ans"><p>New objects go into a small area that is cleaned often and quickly. What survives twice moves to the old area, which is cleaned more seldom. V8 keeps what can be reached from the roots.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is event loop utilization?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The share of time in which the loop works and doesn't wait. Near 1 means that this process is full. It is a better sign for scaling than CPU alone.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="running">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="data.html"><small>Previous</small>Databases and caching</a><a rel="next" href="testing.html"><small>Next</small>Testing</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="node-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

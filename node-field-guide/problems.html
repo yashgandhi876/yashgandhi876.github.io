@@ -1,0 +1,162 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node.js coding interview tasks with solutions · Node.js Field Guide</title>
+<meta name="description" content="Build a middleware runner, a route matcher, a timeout, a job queue and a circuit breaker, and repair a broken Express service.">
+<meta property="og:title" content="Node.js coding interview tasks with solutions · Node.js Field Guide">
+<meta property="og:description" content="Build a middleware runner, a route matcher, a timeout, a job queue and a circuit breaker, and repair a broken Express service.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/node-field-guide/problems">
+<meta property="og:image" content="https://yashgandhi.app/node-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Node.js Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/node-field-guide/problems">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Node.js coding interview tasks with solutions · Node.js Field Guide","description":"Build a middleware runner, a route matcher, a timeout, a job queue and a circuit breaker, and repair a broken Express service.","url":"https://yashgandhi.app/node-field-guide/problems","image":"https://yashgandhi.app/node-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Node.js Field Guide","item":"https://yashgandhi.app/node-field-guide/"},{"@type":"ListItem","position":3,"name":"Coding round problems","item":"https://yashgandhi.app/node-field-guide/problems"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%232f6b2a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3End%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="problems">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Node.js Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How Node works</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Node.js is</span></a><a href="modules.html" data-ch="modules"><span class="n">2</span><span>Modules and npm</span></a><a href="loop.html" data-ch="loop"><span class="n">3</span><span>The event loop</span></a><a href="async.html" data-ch="async"><span class="n">4</span><span>Callbacks, promises, await</span></a><p class="part">Data and power</p><a href="events.html" data-ch="events"><span class="n">5</span><span>Events</span></a><a href="streams.html" data-ch="streams"><span class="n">6</span><span>Streams and buffers</span></a><a href="cpu.html" data-ch="cpu"><span class="n">7</span><span>When one thread is not enough</span></a><p class="part">Express</p><a href="http.html" data-ch="http"><span class="n">8</span><span>HTTP and Express</span></a><a href="middleware.html" data-ch="middleware"><span class="n">9</span><span>Middleware</span></a><a href="errors.html" data-ch="errors"><span class="n">10</span><span>Errors and shutting down</span></a><a href="api.html" data-ch="api"><span class="n">11</span><span>Designing an API</span></a><p class="part">In real life</p><a href="security.html" data-ch="security"><span class="n">12</span><span>Security</span></a><a href="data.html" data-ch="data"><span class="n">13</span><span>Databases and caching</span></a><a href="running.html" data-ch="running"><span class="n">14</span><span>Running it every day</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="problems.html" aria-current="page" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 16 of 16</p>
+<h1>Coding round problems</h1>
+<p class="lede">Small parts that interviewers ask you to build.</p>
+
+<p class="jump">On this page: <a href="#how-to-go-about-it">How to go about it</a> <a href="#questions-without-code">Questions without code</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>These are the small things interviewers ask you to build at a whiteboard. Each one shows whether you understood a chapter. Try without looking. Then open the solution and explain it aloud.</p></div><h2 id="how-to-go-about-it">How to go about it</h2><ol><li>Repeat the task in your own words, and ask about the edges: empty list? errors? order?</li><li>Say the simple solution first, then write it.</li><li>Try it with a small example, step by step.</li><li>Name what you would add in real life: limits, time limits, logs.</li></ol><p>You already built these in earlier chapters: <a href="async.html">promisify</a>, <a href="async.html">mapLimit</a>, <a href="async.html">retry</a>, <a href="events.html">an event emitter</a>, <a href="running.html">an LRU cache</a>, <a href="security.html">a rate limiter</a>, <a href="data.html">a lock</a>. Here come more.</p><div class="task" id="t-x1"><p class="tq"><b>Try it</b> Write <code>runAll(middlewares, req, res)</code>, the heart of Express. Each middleware is <code>(req, res, next)</code>. Call them in order. <code>runAll</code> gives a promise that is ready when the last one called <code>next()</code>, and that fails when one throws or calls <code>next(err)</code>.</p><noscript><pre><span class="k">function</span> runAll(middlewares, req, res) {
+  <span class="k">return</span> <span class="k">new</span> Promise((resolve, reject) =&gt; {
+    <span class="k">async</span> <span class="k">function</span> go(i) {
+      <span class="k">if</span> (i === middlewares.length) <span class="k">return</span> resolve();
+      <span class="k">try</span> {
+        <span class="k">await</span> middlewares[i](req, res, err =&gt; err ? reject(err) : go(i + <span class="n">1</span>));
+      } <span class="k">catch</span> (err) {
+        reject(err);
+      }
+    }
+    go(<span class="n">0</span>);
+  });
+}</pre></noscript><script type="application/json">{"id":"t-x1","q":"Write `runAll(middlewares, req, res)`, the heart of Express. Each middleware is `(req, res, next)`. Call them in order. `runAll` gives a promise that is ready when the last one called `next()`, and that fails when one throws or calls `next(err)`.","sol":"function runAll(middlewares, req, res) {\n  return new Promise((resolve, reject) => {\n    async function go(i) {\n      if (i === middlewares.length) return resolve();\n      try {\n        await middlewares[i](req, res, err => err ? reject(err) : go(i + 1));\n      } catch (err) {\n        reject(err);\n      }\n    }\n    go(0);\n  });\n}","hint":"A function go(i): if i is the end, resolve. Otherwise call middlewares[i] with next = err => err ? reject(err) : go(i + 1).","test":["const f = value('runAll'), log = []; const req = {}; await wait(() => f([(q, s, n) => { log.push(1); q.user = 'asha'; n(); }, async (q, s, n) => { await sleep(5); log.push(q.user); n(); }], req, {})); eq(log, [1, 'asha'], 'The order')","const f = value('runAll'); let later = false; const third = (q, s, n) => { later = true; n(); }; eq((await fails(() => f([(q, s, n) => n(new Error('no')), third], {}, {})))?.message, 'no', 'next(err)'); eq((await fails(() => f([() => { throw new Error('sync'); }, third], {}, {})))?.message, 'sync', 'throw'); eq((await fails(() => f([async () => { throw new Error('async'); }, third], {}, {})))?.message, 'async', 'throw in an async function'); ok(!later, 'After an error the others must not run.')"],"start":"function runAll(middlewares, req, res) {\n\n}"}</script></div><div class="task" id="t-x2"><p class="tq"><b>Try it</b> Write <code>match(pattern, path)</code>: <code>match('/teas/:id', '/teas/7')</code> gives <code>{ id: '7' }</code>, without a match <code>null</code>. A pattern without <code>:</code> that fits gives <code>{}</code>.</p><noscript><pre><span class="k">function</span> match(pattern, path) {
+  <span class="k">const</span> want = pattern.split(<span class="s">'/'</span>), have = path.split(<span class="s">'/'</span>);
+  <span class="k">if</span> (want.length !== have.length) <span class="k">return</span> <span class="k">null</span>;
+
+  <span class="k">const</span> params = {};
+  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; want.length; i++) {
+    <span class="k">if</span> (want[i].startsWith(<span class="s">':'</span>)) {
+      <span class="k">if</span> (!have[i]) <span class="k">return</span> <span class="k">null</span>;
+      params[want[i].slice(<span class="n">1</span>)] = decodeURIComponent(have[i]);
+    } <span class="k">else</span> <span class="k">if</span> (want[i] !== have[i]) <span class="k">return</span> <span class="k">null</span>;
+  }
+  <span class="k">return</span> params;
+}</pre></noscript><script type="application/json">{"id":"t-x2","q":"Write `match(pattern, path)`: `match('/teas/:id', '/teas/7')` gives `{ id: '7' }`, without a match `null`. A pattern without `:` that fits gives `{}`.","sol":"function match(pattern, path) {\n  const want = pattern.split('/'), have = path.split('/');\n  if (want.length !== have.length) return null;\n\n  const params = {};\n  for (let i = 0; i \u003c want.length; i++) {\n    if (want[i].startsWith(':')) {\n      if (!have[i]) return null;\n      params[want[i].slice(1)] = decodeURIComponent(have[i]);\n    } else if (want[i] !== have[i]) return null;\n  }\n  return params;\n}","hint":"Split both at '/'. Different lengths: null. Then compare part by part.","test":["const m = value('match'); eq(m('/teas/:id', '/teas/7'), { id: '7' }, \"match('/teas/:id', '/teas/7')\"); eq(m('/teas', '/teas'), {}, \"match('/teas', '/teas')\"); eq(m('/teas/:id', '/teas'), null, \"match('/teas/:id', '/teas')\"); eq(m('/teas/:id', '/cups/7'), null, \"match('/teas/:id', '/cups/7')\")","const m = value('match'); eq(m('/u/:user/orders/:order', '/u/asha/orders/12'), { user: 'asha', order: '12' }, 'Two names'); eq(m('/teas/:name', '/teas/green%20tea'), { name: 'green tea' }, 'A name with %20 must be decoded'); eq(m('/teas/:id', '/teas/'), null, 'An empty part')"],"start":"function match(pattern, path) {\n\n}"}</script></div><div class="task" id="t-x3"><p class="tq"><b>Try it</b> Write <code>withTimeout(fn, ms)</code>. It calls <code>fn(signal)</code>. If it takes longer than <code>ms</code>, the signal is aborted and the promise fails with the message <code>timeout</code>. No timer may stay behind.</p><noscript><pre><span class="k">async</span> <span class="k">function</span> withTimeout(fn, ms) {
+  <span class="k">const</span> controller = <span class="k">new</span> AbortController();
+  <span class="k">let</span> timer;
+  <span class="k">const</span> late = <span class="k">new</span> Promise((_, reject) =&gt; {
+    timer = setTimeout(() =&gt; {
+      controller.abort();
+      reject(<span class="k">new</span> Error(<span class="s">'timeout'</span>));
+    }, ms);
+  });
+  <span class="k">try</span> {
+    <span class="k">return</span> <span class="k">await</span> Promise.race([fn(controller.signal), late]);
+  } <span class="k">finally</span> {
+    clearTimeout(timer);
+  }
+}</pre></noscript><script type="application/json">{"id":"t-x3","q":"Write `withTimeout(fn, ms)`. It calls `fn(signal)`. If it takes longer than `ms`, the signal is aborted and the promise fails with the message `timeout`. No timer may stay behind.","sol":"async function withTimeout(fn, ms) {\n  const controller = new AbortController();\n  let timer;\n  const late = new Promise((_, reject) => {\n    timer = setTimeout(() => {\n      controller.abort();\n      reject(new Error('timeout'));\n    }, ms);\n  });\n  try {\n    return await Promise.race([fn(controller.signal), late]);\n  } finally {\n    clearTimeout(timer);\n  }\n}","hint":"new AbortController(). Promise.race between fn(signal) and a promise that rejects in a timer. clearTimeout in finally.","test":["const w = value('withTimeout'); eq(await wait(() => w(async () => 'ok', 50)), 'ok', 'A quick job'); let seen; const e = await fails(() => w(signal => { seen = signal; return new Promise(() => {}); }, 20)); eq(e?.message, 'timeout', 'The message of the error'); ok(seen?.aborted, 'The signal must be aborted.')","const w = value('withTimeout'); let signal; await wait(() => w(async s => { signal = s; }, 30)); await sleep(50); ok(signal && !signal.aborted, 'The timer still ran after the job was done. Clear it.'); eq((await fails(() => w(async () => { throw new Error('own'); }, 30)))?.message, 'own', 'An error of fn itself')"],"start":"async function withTimeout(fn, ms) {\n  return fn();\n}"}</script></div><div class="task" id="t-x4"><p class="tq"><b>Try it</b> Write a class <code>Queue</code> for jobs. <code>add(job)</code> takes an async function and gives a promise with its result. At most <code>limit</code> jobs run at the same time. The event <code>idle</code> is sent when nothing is left.</p><noscript><pre><span class="k">const</span> { EventEmitter } = <span class="d">require</span>(<span class="s">'node:events'</span>);
+
+<span class="k">class</span> Queue <span class="k">extends</span> EventEmitter {
+  #waiting = [];
+  #running = <span class="n">0</span>;
+  constructor(limit) { <span class="k">super</span>(); <span class="k">this</span>.limit = limit; }
+
+  add(job) {
+    <span class="k">return</span> <span class="k">new</span> Promise((resolve, reject) =&gt; {
+      <span class="k">this</span>.#waiting.push({ job, resolve, reject });
+      <span class="k">this</span>.#next();
+    });
+  }
+
+  <span class="k">async</span> #next() {
+    <span class="k">if</span> (<span class="k">this</span>.#running === <span class="k">this</span>.limit || !<span class="k">this</span>.#waiting.length) <span class="k">return</span>;
+    <span class="k">const</span> { job, resolve, reject } = <span class="k">this</span>.#waiting.shift();
+    <span class="k">this</span>.#running++;
+    <span class="k">try</span> { resolve(<span class="k">await</span> job()); } <span class="k">catch</span> (err) { reject(err); }
+    <span class="k">this</span>.#running--;
+    <span class="k">if</span> (<span class="k">this</span>.#waiting.length) <span class="k">this</span>.#next();
+    <span class="k">else</span> <span class="k">if</span> (!<span class="k">this</span>.#running) <span class="k">this</span>.emit(<span class="s">'idle'</span>);
+  }
+}</pre></noscript><script type="application/json">{"id":"t-x4","q":"Write a class `Queue` for jobs. `add(job)` takes an async function and gives a promise with its result. At most `limit` jobs run at the same time. The event `idle` is sent when nothing is left.","sol":"const { EventEmitter } = require('node:events');\n\nclass Queue extends EventEmitter {\n  #waiting = [];\n  #running = 0;\n  constructor(limit) { super(); this.limit = limit; }\n\n  add(job) {\n    return new Promise((resolve, reject) => {\n      this.#waiting.push({ job, resolve, reject });\n      this.#next();\n    });\n  }\n\n  async #next() {\n    if (this.#running === this.limit || !this.#waiting.length) return;\n    const { job, resolve, reject } = this.#waiting.shift();\n    this.#running++;\n    try { resolve(await job()); } catch (err) { reject(err); }\n    this.#running--;\n    if (this.#waiting.length) this.#next();\n    else if (!this.#running) this.emit('idle');\n  }\n}","hint":"extends EventEmitter. A list of waiting jobs and a number running. After each job: running--, start the next, or emit('idle').","test":["const Q = value('Queue'), q = new Q(2); let now = 0, most = 0, idle = 0; q.on('idle', () => idle++); const job = (n, bad) => async () => { now++; most = Math.max(most, now); await sleep(5); now--; if (bad) throw new Error('bad ' + n); return n; }; const r = await wait(() => Promise.allSettled([q.add(job(1)), q.add(job(2, true)), q.add(job(3)), q.add(job(4))])); eq(r.map(x => x.value ?? x.reason?.message), [1, 'bad 2', 3, 4], 'The results'); eq(most, 2, 'Jobs at the same time'); await sleep(5); eq(idle, 1, 'How often idle was sent')"],"start":"const { EventEmitter } = require('node:events');\n\nclass Queue extends EventEmitter {\n  constructor(limit) { super(); this.limit = limit; }\n  add(job) { return job(); }\n}"}</script></div><div class="task" id="t-x5"><p class="tq"><b>Try it</b> Write a circuit breaker <code>breaker(fn, { max, wait })</code>. After <code>max</code> errors in a row it is open: calls fail at once with <code>open</code>, without calling <code>fn</code>. After <code>wait</code> ms it lets one call through. If that works, everything is normal again.</p><noscript><pre><span class="k">function</span> breaker(fn, { max, wait }) {
+  <span class="k">let</span> errors = <span class="n">0</span>, until = <span class="n">0</span>;
+  <span class="k">return</span> <span class="k">async</span> (...args) =&gt; {
+    <span class="k">if</span> (errors &gt;= max) {
+      <span class="k">if</span> (Date.now() &lt; until) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">'open'</span>);
+      until = Date.now() + wait;          <span class="c">// only this one call may try</span>
+    }
+    <span class="k">try</span> {
+      <span class="k">const</span> value = <span class="k">await</span> fn(...args);
+      errors = <span class="n">0</span>;
+      <span class="k">return</span> value;
+    } <span class="k">catch</span> (err) {
+      <span class="k">if</span> (++errors &gt;= max) until = Date.now() + wait;
+      <span class="k">throw</span> err;
+    }
+  };
+}</pre></noscript><script type="application/json">{"id":"t-x5","q":"Write a circuit breaker `breaker(fn, { max, wait })`. After `max` errors in a row it is open: calls fail at once with `open`, without calling `fn`. After `wait` ms it lets one call through. If that works, everything is normal again.","sol":"function breaker(fn, { max, wait }) {\n  let errors = 0, until = 0;\n  return async (...args) => {\n    if (errors >= max) {\n      if (Date.now() \u003c until) throw new Error('open');\n      until = Date.now() + wait;          // only this one call may try\n    }\n    try {\n      const value = await fn(...args);\n      errors = 0;\n      return value;\n    } catch (err) {\n      if (++errors >= max) until = Date.now() + wait;\n      throw err;\n    }\n  };\n}","hint":"Keep `errors` and `until`. A success sets errors to 0. After an error with errors >= max set until = Date.now() + wait.","test":["const b = value('breaker'); let calls = 0, good = false; const f = b(async x => { calls++; if (!good) throw new Error('down'); return x; }, { max: 2, wait: 40 }); const m = async () => (await fails(() => f(1)))?.message; eq([await m(), await m(), await m()], ['down', 'down', 'open'], 'Three calls while the service is down'); eq(calls, 2, 'How often fn was called'); await sleep(50); good = true; eq(await wait(() => f(7)), 7, 'A call after the pause'); eq(await wait(() => f(8)), 8, 'The next call')","const b = value('breaker'); let n = 0; const f = b(async () => { if (++n % 2) throw new Error('down'); return 'ok'; }, { max: 2, wait: 1000 }); const out = []; for (let i = 0; i \u003c 4; i++) out.push(await f().catch(e => e.message)); eq(out, ['down', 'ok', 'down', 'ok'], 'Error, success, error, success: never two errors in a row'); let c = 0; const g = b(async () => { c++; throw new Error('down'); }, { max: 1, wait: 20 }); await g().catch(() => {}); await sleep(30); await g().catch(() => {}); eq((await fails(() => g()))?.message, 'open', 'The trial call failed: open again')"],"start":"function breaker(fn, { max, wait }) {\n  return fn;\n}"}</script></div><div class="task" id="t-x6"><p class="tq"><b>Try it</b> Repair this service. It has four bugs from the chapters: an answer comes twice, a file is read in a blocking way, the name can lead out of the folder, and the text of an error reaches the user.</p><noscript><pre><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">import</span> fs <span class="k">from</span> <span class="s">'node:fs'</span>;
+<span class="k">import</span> path <span class="k">from</span> <span class="s">'node:path'</span>;
+fs.mkdirSync(<span class="s">'files'</span>, { recursive: <span class="k">true</span> });
+fs.writeFileSync(<span class="s">'files/menu.txt'</span>, <span class="s">'Masala 120'</span>);
+fs.writeFileSync(<span class="s">'secret.txt'</span>, <span class="s">'gold'</span>);
+
+<span class="k">const</span> app = express();
+app.get(<span class="s">'/file'</span>, <span class="k">async</span> (req, res) =&gt; {
+  <span class="k">const</span> { name } = req.query;
+  <span class="k">if</span> (<span class="k">typeof</span> name !== <span class="s">'string'</span> || path.basename(name) !== name) {
+    <span class="k">return</span> res.status(<span class="n">400</span>).send(<span class="s">'a file name, please'</span>);
+  }
+  <span class="k">const</span> text = <span class="k">await</span> fs.promises.readFile(path.join(<span class="s">'files'</span>, name), <span class="s">'utf8'</span>);
+  res.send(text);
+});
+app.use((err, req, res, next) =&gt; {
+  <span class="k">if</span> (err.code === <span class="s">'ENOENT'</span>) <span class="k">return</span> res.status(<span class="n">404</span>).send(<span class="s">'no such file'</span>);
+  res.status(<span class="n">500</span>).send(<span class="s">'something went wrong'</span>);
+});
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /file?name=menu.txt</span>
+<span class="rq">//&gt; GET /file?name=../secret.txt</span>
+<span class="rq">//&gt; GET /file?name=none.txt</span></pre></noscript><script type="application/json">{"id":"t-x6","q":"Repair this service. It has four bugs from the chapters: an answer comes twice, a file is read in a blocking way, the name can lead out of the folder, and the text of an error reaches the user.","sol":"import express from 'express';\nimport fs from 'node:fs';\nimport path from 'node:path';\nfs.mkdirSync('files', { recursive: true });\nfs.writeFileSync('files/menu.txt', 'Masala 120');\nfs.writeFileSync('secret.txt', 'gold');\n\nconst app = express();\napp.get('/file', async (req, res) => {\n  const { name } = req.query;\n  if (typeof name !== 'string' || path.basename(name) !== name) {\n    return res.status(400).send('a file name, please');\n  }\n  const text = await fs.promises.readFile(path.join('files', name), 'utf8');\n  res.send(text);\n});\napp.use((err, req, res, next) => {\n  if (err.code === 'ENOENT') return res.status(404).send('no such file');\n  res.status(500).send('something went wrong');\n});\napp.listen(3000);\n//> GET /file?name=menu.txt\n//> GET /file?name=../secret.txt\n//> GET /file?name=none.txt","hint":"return before the 400. await fs.promises.readFile. path.basename(name) === name. In the error handler: 404 for ENOENT, otherwise 500 with a fixed text.","test":["const a = await http('GET', '/file?name=menu.txt'); eq([a.status, a.text], [200, 'Masala 120'], 'GET /file?name=menu.txt'); eq((await http('GET', '/file')).status, 400, 'GET /file without a name'); ok(!rows.some(r => r.err || /headers/.test(r.log ?? '')), 'There is still an error in the log.'); not(/readFileSync/, 'Read the file without Sync.')","const r = await http('GET', '/file?name=../secret.txt'); ok([400, 403, 404].includes(r.status) && !/gold/.test(r.text), `GET /file?name=../secret.txt gave ${r.status} ${r.text}`); const n = await http('GET', '/file?name=none.txt'); eq(n.status, 404, 'A file that isn’t there'); ok(!/ENOENT|\\/app/.test(n.text), 'The answer shows inner details: ' + n.text)"],"start":"import express from 'express';\nimport fs from 'node:fs';\nimport path from 'node:path';\nfs.mkdirSync('files', { recursive: true });\nfs.writeFileSync('files/menu.txt', 'Masala 120');\nfs.writeFileSync('secret.txt', 'gold');\n\nconst app = express();\napp.get('/file', (req, res) => {\n  const { name } = req.query;\n  if (!name) res.status(400).send('name is missing');\n  const text = fs.readFileSync(path.join('files', String(name)), 'utf8');\n  res.send(text);\n});\napp.use((err, req, res, next) => res.status(500).send(err.message));\napp.listen(3000);\n//> GET /file?name=menu.txt\n//> GET /file?name=../secret.txt\n//> GET /file?name=none.txt"}</script></div><h2 id="questions-without-code">Questions without code</h2>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">Design a service that shortens links. How would you do it in Node?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>POST /links</code> makes a short code and stores code and address. <code>GET /:code</code> answers with a redirect. Reads are far more common, so put a cache such as Redis in front. Make the code from a counter or from random characters with a unique index. Count clicks through a queue, not in the request. Several copies behind a load balancer, no state inside.</p></div></details>
+<details class="qa often"><summary><span class="qt">How would you build a chat with Node?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>WebSockets, for example Socket.IO. Each server only knows its own connections. So messages go through Redis Pub/Sub or a broker to the other servers. Store the messages in a database, with a number per room, so that a client can ask for what it missed.</p></div></details>
+<details class="qa often"><summary><span class="qt">An import of a file with two million lines crashes. What do you change?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Read it as a stream, work in groups of about 1000 rows, respect backpressure, and do it in a background job, not in the request. Remember how far you came, so that a restart can go on.</p></div></details>
+<details class="qa "><summary><span class="qt">Your API gets ten times more traffic tomorrow. What do you do?</span></summary><div class="ans"><p>Measure first. Then: more copies, a cache for the most common reads, indexes, a pool of the right size, rate limits, and slow work into a queue.</p></div></details>
+<details class="qa "><summary><span class="qt">A new version makes everything slow. What are your first steps?</span></summary><div class="ans"><p>Go back to the old version, so that users are fine again. Then look for the reason with profiles and traces in peace. Afterwards add a test or an alarm for it.</p></div></details>
+<details class="qa "><summary><span class="qt">How do two services talk to each other?</span></summary><div class="ans"><p>Directly with HTTP or gRPC, when an answer is needed now. Through a queue or Kafka, when it can come later. Always with a time limit, some tries and an idempotent receiver.</p></div></details>
+<details class="qa next"><summary><span class="qt">What do you look at first when you read someone else's Node code?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Missing <code>await</code>, <code>Sync</code> functions, errors that are swallowed, inputs without a check, listeners and timers without an end, and text put together for a query.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="problems">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="testing.html"><small>Previous</small>Testing</a><a rel="next" href="questions.html"><small>Next</small>All interview questions</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="node-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

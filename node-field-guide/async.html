@@ -1,0 +1,148 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node.js callbacks, promises and async await · Node.js Field Guide</title>
+<meta name="description" content="Error-first callbacks, promisify, Promise.all, limits, retries, timeouts and AsyncLocalStorage in Node.js.">
+<meta property="og:title" content="Node.js callbacks, promises and async await · Node.js Field Guide">
+<meta property="og:description" content="Error-first callbacks, promisify, Promise.all, limits, retries, timeouts and AsyncLocalStorage in Node.js.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/node-field-guide/async">
+<meta property="og:image" content="https://yashgandhi.app/node-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Node.js Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/node-field-guide/async">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Node.js callbacks, promises and async await · Node.js Field Guide","description":"Error-first callbacks, promisify, Promise.all, limits, retries, timeouts and AsyncLocalStorage in Node.js.","url":"https://yashgandhi.app/node-field-guide/async","image":"https://yashgandhi.app/node-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Node.js Field Guide","item":"https://yashgandhi.app/node-field-guide/"},{"@type":"ListItem","position":3,"name":"Callbacks, promises, await","item":"https://yashgandhi.app/node-field-guide/async"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%232f6b2a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3End%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="async">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Node.js Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How Node works</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Node.js is</span></a><a href="modules.html" data-ch="modules"><span class="n">2</span><span>Modules and npm</span></a><a href="loop.html" data-ch="loop"><span class="n">3</span><span>The event loop</span></a><a href="async.html" aria-current="page" data-ch="async"><span class="n">4</span><span>Callbacks, promises, await</span></a><p class="part">Data and power</p><a href="events.html" data-ch="events"><span class="n">5</span><span>Events</span></a><a href="streams.html" data-ch="streams"><span class="n">6</span><span>Streams and buffers</span></a><a href="cpu.html" data-ch="cpu"><span class="n">7</span><span>When one thread is not enough</span></a><p class="part">Express</p><a href="http.html" data-ch="http"><span class="n">8</span><span>HTTP and Express</span></a><a href="middleware.html" data-ch="middleware"><span class="n">9</span><span>Middleware</span></a><a href="errors.html" data-ch="errors"><span class="n">10</span><span>Errors and shutting down</span></a><a href="api.html" data-ch="api"><span class="n">11</span><span>Designing an API</span></a><p class="part">In real life</p><a href="security.html" data-ch="security"><span class="n">12</span><span>Security</span></a><a href="data.html" data-ch="data"><span class="n">13</span><span>Databases and caching</span></a><a href="running.html" data-ch="running"><span class="n">14</span><span>Running it every day</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 4 of 16</p>
+<h1>Callbacks, promises, await</h1>
+<p class="lede">One after the other, all together, or five at a time.</p>
+
+<p class="jump">On this page: <a href="#three-styles-one-job">Three styles, one job</a> <a href="#one-after-the-other-or-together">One after the other, or together?</a> <a href="#not-too-many-at-once">Not too many at once</a> <a href="#give-up-after-a-while">Give up after a while</a> <a href="#which-request-am-i">Which request am I?</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You order by telephone. Old way: “Call me back when it's ready” (<strong>callback</strong>). New way: you get a ticket with a number that will turn green or red (<strong>promise</strong>). And with <code>await</code> you simply stand at the counter with your ticket, while others are served.</p></div><h2 id="three-styles-one-job">Three styles, one job</h2><div class="box" data-run><div class="lbl"><span>1. Callback: the error always comes first</span></div><pre tabindex="0"><span class="k">const</span> fs = <span class="d">require</span>(<span class="s">'node:fs'</span>);
+fs.writeFileSync(<span class="s">'tea.txt'</span>, <span class="s">'Masala'</span>);
+
+fs.readFile(<span class="s">'tea.txt'</span>, <span class="s">'utf8'</span>, (err, text) =&gt; {
+  <span class="k">if</span> (err) <span class="k">return</span> <span class="d">console</span>.log(<span class="s">'error'</span>, err.code);
+  <span class="d">console</span>.log(<span class="s">'callback:'</span>, text);
+});</pre><div class="out"><div class="term"><p>callback: Masala</p></div></div></div><div class="box" data-run><div class="lbl"><span>2. A promise, and 3. await</span></div><pre tabindex="0"><span class="k">import</span> fs <span class="k">from</span> <span class="s">'node:fs/promises'</span>;
+<span class="k">await</span> fs.writeFile(<span class="s">'tea.txt'</span>, <span class="s">'Masala'</span>);
+
+<span class="k">await</span> fs.readFile(<span class="s">'tea.txt'</span>, <span class="s">'utf8'</span>)
+  .then(text =&gt; <span class="d">console</span>.log(<span class="s">'promise:'</span>, text))
+  .<span class="k">catch</span>(err =&gt; <span class="d">console</span>.log(<span class="s">'error'</span>, err.code));
+
+<span class="k">try</span> {
+  <span class="d">console</span>.log(<span class="s">'await:'</span>, <span class="k">await</span> fs.readFile(<span class="s">'nothing.txt'</span>, <span class="s">'utf8'</span>));
+} <span class="k">catch</span> (err) {
+  <span class="d">console</span>.log(<span class="s">'await: error'</span>, err.code);
+}</pre><div class="out"><div class="term"><p>promise: Masala</p><p>await: error ENOENT</p></div></div></div><p><strong>Error first</strong> is an old agreement in Node: <code>callback(err, result)</code>. If all went well, <code>err</code> is <code>null</code>.</p><p>Callbacks inside callbacks inside callbacks lead to code that moves to the right and handles errors five times. People call it <strong>callback hell</strong>. <code>await</code> cures it.</p><p><code>util.promisify</code> turns a function with an error-first callback into one that gives a promise.</p><div class="box" data-run><div class="lbl"><span>From callback to promise</span></div><pre tabindex="0"><span class="k">const</span> { promisify } = <span class="d">require</span>(<span class="s">'node:util'</span>);
+
+<span class="k">function</span> brew(kind, cb) {
+  setTimeout(() =&gt; kind === <span class="s">'coffee'</span> ? cb(<span class="k">new</span> Error(<span class="s">'no coffee here'</span>)) : cb(<span class="k">null</span>, kind + <span class="s">' tea'</span>), <span class="n">5</span>);
+}
+
+<span class="k">const</span> brewTea = promisify(brew);
+brewTea(<span class="s">'green'</span>).then(<span class="d">console</span>.log);
+brewTea(<span class="s">'coffee'</span>).<span class="k">catch</span>(e =&gt; <span class="d">console</span>.log(e.message));</pre><div class="out"><div class="term"><p>green tea</p><p>no coffee here</p></div></div></div><h2 id="one-after-the-other-or-together">One after the other, or together?</h2><section class="demo" data-demo="together"></section><div class="box" data-run><div class="lbl"><span>The same three jobs in two ways</span></div><pre tabindex="0"><span class="k">import</span> { setTimeout as sleep } <span class="k">from</span> <span class="s">'node:timers/promises'</span>;
+<span class="k">const</span> job = <span class="k">async</span> (name, ms) =&gt; { <span class="k">await</span> sleep(ms); <span class="d">console</span>.log(<span class="s">'done'</span>, name); <span class="k">return</span> name; };
+
+<span class="k">const</span> t1 = performance.now();
+<span class="k">for</span> (<span class="k">const</span> n <span class="k">of</span> [<span class="s">'a'</span>, <span class="s">'b'</span>, <span class="s">'c'</span>]) <span class="k">await</span> job(n, <span class="n">40</span>);
+<span class="d">console</span>.log(<span class="s">'one by one: more than 100 ms?'</span>, performance.now() - t1 &gt; <span class="n">100</span>);
+
+<span class="k">const</span> t2 = performance.now();
+<span class="k">await</span> Promise.all([job(<span class="s">'a'</span>, <span class="n">40</span>), job(<span class="s">'b'</span>, <span class="n">20</span>), job(<span class="s">'c'</span>, <span class="n">30</span>)]);
+<span class="d">console</span>.log(<span class="s">'together: more than 100 ms?'</span>, performance.now() - t2 &gt; <span class="n">100</span>);</pre><div class="out"><div class="term"><p>done a</p><p>done b</p><p>done c</p><p>one by one: more than 100 ms? true</p><p>done b</p><p>done c</p><p>done a</p><p>together: more than 100 ms? false</p></div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">You want</th><th scope="col">Use</th></tr></thead><tbody><tr><th scope="row">all results, and stop at the first error</th><td data-l="Use"><code>Promise.all</code></td></tr><tr><th scope="row">all results, good or bad</th><td data-l="Use"><code>Promise.allSettled</code></td></tr><tr><th scope="row">the first that is finished, good or bad</th><td data-l="Use"><code>Promise.race</code></td></tr><tr><th scope="row">the first good one</th><td data-l="Use"><code>Promise.any</code></td></tr></tbody></table></div><div class="box" data-run><div class="lbl"><span>all gives up, allSettled tells everything</span></div><pre tabindex="0"><span class="k">const</span> jobs = () =&gt; [Promise.resolve(<span class="s">'tea'</span>), Promise.reject(<span class="k">new</span> Error(<span class="s">'no milk'</span>)), Promise.resolve(<span class="s">'cup'</span>)];
+
+<span class="k">try</span> { <span class="k">await</span> Promise.all(jobs()); } <span class="k">catch</span> (e) { <span class="d">console</span>.log(<span class="s">'all:'</span>, e.message); }
+
+<span class="k">for</span> (<span class="k">const</span> r <span class="k">of</span> <span class="k">await</span> Promise.allSettled(jobs()))
+  <span class="d">console</span>.log(r.status, r.value ?? r.reason.message);</pre><div class="out"><div class="term"><p>all: no milk</p><p>fulfilled tea</p><p>rejected no milk</p><p>fulfilled cup</p></div></div></div><div class="note warn"><strong>Watch out</strong><p><code>Promise.all</code> doesn't stop the other jobs. It only stops waiting for them.</p></div><div class="note warn"><strong>Watch out</strong><p><code>list.forEach(async x =&gt; { await … })</code> doesn't wait for anything. Use <code>for … of</code> for one after the other, or <code>Promise.all(list.map(…))</code> for all together.</p></div><h2 id="not-too-many-at-once">Not too many at once</h2><p>A thousand requests at the same time can bring down the server you ask. Set a limit: for example five at a time. This is a favourite task in interviews. You will build it below.</p><h2 id="give-up-after-a-while">Give up after a while</h2><p>Never wait forever. An <code>AbortSignal</code> cancels a job, and <code>AbortSignal.timeout(ms)</code> makes one that rings by itself.</p><div class="box" data-run><div class="lbl"><span>A server that is too slow</span></div><pre tabindex="0"><span class="k">import</span> http <span class="k">from</span> <span class="s">'node:http'</span>;
+http.createServer((req, res) =&gt; setTimeout(() =&gt; res.end(<span class="s">'late'</span>), <span class="n">500</span>)).listen(<span class="n">3000</span>);
+
+<span class="k">try</span> {
+  <span class="k">await</span> fetch(<span class="s">'http://localhost:3000/'</span>, { signal: AbortSignal.timeout(<span class="n">50</span>) });
+} <span class="k">catch</span> (e) {
+  <span class="d">console</span>.log(e.name);
+}
+<span class="d">process</span>.exit();</pre><div class="out"><div class="term"><p>TimeoutError</p></div></div></div><h2 id="which-request-am-i">Which request am I?</h2><p>You want each line of the log to show the number of its request, without handing the number to every function. <code>AsyncLocalStorage</code> keeps a value for everything that follows from one call, also after an <code>await</code>.</p><div class="box"><div class="lbl"><span>A pocket that travels with the request</span></div><pre tabindex="0"><span class="k">import</span> { AsyncLocalStorage } <span class="k">from</span> <span class="s">'node:async_hooks'</span>;
+<span class="k">import</span> { setTimeout as sleep } <span class="k">from</span> <span class="s">'node:timers/promises'</span>;
+<span class="k">const</span> request = <span class="k">new</span> AsyncLocalStorage();
+<span class="k">const</span> log = text =&gt; <span class="d">console</span>.log(<span class="s">`[request ${request.getStore()}]`</span>, text);
+
+<span class="k">async</span> <span class="k">function</span> handle() {
+  log(<span class="s">'starts'</span>);
+  <span class="k">await</span> sleep(<span class="n">10</span>);
+  log(<span class="s">'ends'</span>);           <span class="c">// still knows its number</span>
+}
+
+request.run(<span class="n">1</span>, handle);
+request.run(<span class="n">2</span>, handle);</pre><div class="out"><div class="term"><p>[request 1] starts</p><p>[request 2] starts</p><p>[request 1] ends</p><p>[request 2] ends</p></div></div></div><div class="task" id="t-a1"><p class="tq"><b>Try it</b> Write <code>promisify(fn)</code> yourself. <code>fn</code> takes a callback <code>(err, value)</code> as its last argument.</p><noscript><pre><span class="k">function</span> promisify(fn) {
+  <span class="k">return</span> (...args) =&gt; <span class="k">new</span> Promise((resolve, reject) =&gt; {
+    fn(...args, (err, value) =&gt; err ? reject(err) : resolve(value));
+  });
+}</pre></noscript><script type="application/json">{"id":"t-a1","q":"Write `promisify(fn)` yourself. `fn` takes a callback `(err, value)` as its last argument.","sol":"function promisify(fn) {\n  return (...args) => new Promise((resolve, reject) => {\n    fn(...args, (err, value) => err ? reject(err) : resolve(value));\n  });\n}","hint":"return (...args) => new Promise((resolve, reject) => fn(...args, (err, value) => …));","test":["const p = value('promisify'); eq(await wait(() => p((a, b, cb) => setTimeout(() => cb(null, a + b), 5))(2, 3)), 5, 'A function that adds 2 and 3'); const e = await fails(() => p(cb => cb(new Error('no milk')))()); ok(e?.message === 'no milk', 'An error must reject the promise.')"],"start":"function promisify(fn) {\n\n}"}</script></div><div class="task" id="t-a2"><p class="tq"><b>Try it</b> Write <code>mapLimit(list, limit, fn)</code>: it calls the async <code>fn</code> for each item, but never more than <code>limit</code> at the same time. It returns the results in the order of the list.</p><noscript><pre><span class="k">async</span> <span class="k">function</span> mapLimit(list, limit, fn) {
+  <span class="k">const</span> results = [];
+  <span class="k">let</span> next = <span class="n">0</span>;
+
+  <span class="k">async</span> <span class="k">function</span> worker() {
+    <span class="k">while</span> (next &lt; list.length) {
+      <span class="k">const</span> i = next++;
+      results[i] = <span class="k">await</span> fn(list[i]);
+    }
+  }
+
+  <span class="k">await</span> Promise.all(Array.<span class="k">from</span>({ length: Math.min(limit, list.length) }, worker));
+  <span class="k">return</span> results;
+}</pre></noscript><script type="application/json">{"id":"t-a2","q":"Write `mapLimit(list, limit, fn)`: it calls the async `fn` for each item, but never more than `limit` at the same time. It returns the results in the order of the list.","sol":"async function mapLimit(list, limit, fn) {\n  const results = [];\n  let next = 0;\n\n  async function worker() {\n    while (next \u003c list.length) {\n      const i = next++;\n      results[i] = await fn(list[i]);\n    }\n  }\n\n  await Promise.all(Array.from({ length: Math.min(limit, list.length) }, worker));\n  return results;\n}","hint":"Start `limit` workers. Each one takes the next index in a loop until the list is empty. Then await Promise.all(workers).","test":["const m = value('mapLimit'); let now = 0, most = 0; const r = await wait(() => m([1, 2, 3, 4, 5, 6, 7], 3, async x => { now++; most = Math.max(most, now); await new Promise(ok => setTimeout(ok, x % 2 ? 15 : 5)); now--; return x * 10; })); eq(r, [10, 20, 30, 40, 50, 60, 70], 'The results'); eq(most, 3, 'Jobs at the same time')","eq(await wait(() => value('mapLimit')([], 2, async x => x)), [], 'An empty list'); const e = await fails(() => value('mapLimit')([1, 2], 2, async () => { throw new Error('x'); })); ok(e, 'An error in fn must reject.')"],"start":"async function mapLimit(list, limit, fn) {\n  return Promise.all(list.map(fn));\n}"}</script></div><div class="task" id="t-a3"><p class="tq"><b>Try it</b> Write <code>retry(fn, times)</code>: call the async <code>fn</code>. After an error wait 10 ms, then 20, then 40 and so on, and try again. After <code>times</code> tries give up with the last error.</p><noscript><pre><span class="k">async</span> <span class="k">function</span> retry(fn, times) {
+  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; ; i++) {
+    <span class="k">try</span> {
+      <span class="k">return</span> <span class="k">await</span> fn();
+    } <span class="k">catch</span> (err) {
+      <span class="k">if</span> (i === times - <span class="n">1</span>) <span class="k">throw</span> err;
+      <span class="k">await</span> <span class="k">new</span> Promise(r =&gt; setTimeout(r, <span class="n">10</span> * <span class="n">2</span> ** i));
+    }
+  }
+}</pre></noscript><script type="application/json">{"id":"t-a3","q":"Write `retry(fn, times)`: call the async `fn`. After an error wait 10 ms, then 20, then 40 and so on, and try again. After `times` tries give up with the last error.","sol":"async function retry(fn, times) {\n  for (let i = 0; ; i++) {\n    try {\n      return await fn();\n    } catch (err) {\n      if (i === times - 1) throw err;\n      await new Promise(r => setTimeout(r, 10 * 2 ** i));\n    }\n  }\n}","hint":"A for loop with try and catch. In catch: if it was the last try, throw. Otherwise wait 10 * 2 ** i.","test":["const r = value('retry'); let n = 0; const t = performance.now(); eq(await wait(() => r(async () => { if (++n \u003c 3) throw new Error('not yet'); return 'ok'; }, 5)), 'ok', 'A job that works at the third try'); eq(n, 3, 'Number of tries'); ok(performance.now() - t >= 28, 'Wait 10 ms and then 20 ms between the tries.')","let n = 0; const e = await fails(() => value('retry')(async () => { n++; throw new Error('down ' + n); }, 3)); eq(e?.message, 'down 3', 'The last error'); eq(n, 3, 'Number of tries when nothing works')"],"start":"async function retry(fn, times) {\n  return fn();\n}"}</script></div><div class="quiz" data-quiz="ids-foreach-async-id-await-save-id-console-log-all-saved-what-is-wrong"><p class="qz">ids.forEach(async id =&gt; { await save(id); }); console.log('all saved'); What is wrong?</p><div class="opts"><button type="button" data-ok="1" data-why="forEach doesn't wait for the promises of its function.">The log comes before anything is saved</button><button type="button" data-ok="0" data-why="All are started. Nobody waits for them.">Only the first id is saved</button><button type="button" data-ok="0" data-why="An error in save would also be lost.">Nothing</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is an error-first callback?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A function that Node calls with <code>(err, result)</code>. You must look at <code>err</code> first. If it is not <code>null</code>, the result can't be used.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>Promise.all</code> and <code>Promise.allSettled</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>all</code> gives all results, or stops at the first error. <code>allSettled</code> always waits for everything and tells you for each one whether it worked.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you avoid callback hell?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>With promises and <code>await</code>. Old functions you turn into promises with <code>util.promisify</code>, or you use the ready ones such as <code>fs.promises</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What happens to a rejected promise that nobody catches?</span></summary><div class="ans"><p>Node ends the program with an error (since version 15). So catch errors, or let the framework do it. As a last net there is <code>process.on('unhandledRejection')</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">Why is <code>return await</code> useful inside <code>try</code>?</span></summary><div class="ans"><p>Without <code>await</code>, the function leaves the <code>try</code> before the promise is finished, and <code>catch</code> doesn't see the error.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you add a time limit to a job?</span></summary><div class="ans"><p>Best with a signal that really stops it: <code>AbortSignal.timeout(1000)</code>. <code>Promise.race</code> with a timer only stops the waiting, and the job runs on.</p></div></details>
+<details class="qa "><summary><span class="qt">What is exponential backoff with jitter?</span></summary><div class="ans"><p>Wait longer after each failed try: 1, 2, 4 seconds. Jitter adds a little chance, so that not all clients come back in the same moment.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is <code>AsyncLocalStorage</code> good for?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>For values that belong to one request, such as its number or the user, in logs and tracing. You don't have to hand them through all functions.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="async">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="loop.html"><small>Previous</small>The event loop</a><a rel="next" href="events.html"><small>Next</small>Events</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="node-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

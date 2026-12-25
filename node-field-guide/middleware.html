@@ -1,0 +1,158 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Express middleware and next() explained · Node.js Field Guide</title>
+<meta name="description" content="What Express middleware is, what next() does, the right order, guards and middleware with settings.">
+<meta property="og:title" content="Express middleware and next() explained · Node.js Field Guide">
+<meta property="og:description" content="What Express middleware is, what next() does, the right order, guards and middleware with settings.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/node-field-guide/middleware">
+<meta property="og:image" content="https://yashgandhi.app/node-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Node.js Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/node-field-guide/middleware">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Express middleware and next() explained · Node.js Field Guide","description":"What Express middleware is, what next() does, the right order, guards and middleware with settings.","url":"https://yashgandhi.app/node-field-guide/middleware","image":"https://yashgandhi.app/node-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Node.js Field Guide","item":"https://yashgandhi.app/node-field-guide/"},{"@type":"ListItem","position":3,"name":"Middleware","item":"https://yashgandhi.app/node-field-guide/middleware"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%232f6b2a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3End%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="middleware">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Node.js Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How Node works</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Node.js is</span></a><a href="modules.html" data-ch="modules"><span class="n">2</span><span>Modules and npm</span></a><a href="loop.html" data-ch="loop"><span class="n">3</span><span>The event loop</span></a><a href="async.html" data-ch="async"><span class="n">4</span><span>Callbacks, promises, await</span></a><p class="part">Data and power</p><a href="events.html" data-ch="events"><span class="n">5</span><span>Events</span></a><a href="streams.html" data-ch="streams"><span class="n">6</span><span>Streams and buffers</span></a><a href="cpu.html" data-ch="cpu"><span class="n">7</span><span>When one thread is not enough</span></a><p class="part">Express</p><a href="http.html" data-ch="http"><span class="n">8</span><span>HTTP and Express</span></a><a href="middleware.html" aria-current="page" data-ch="middleware"><span class="n">9</span><span>Middleware</span></a><a href="errors.html" data-ch="errors"><span class="n">10</span><span>Errors and shutting down</span></a><a href="api.html" data-ch="api"><span class="n">11</span><span>Designing an API</span></a><p class="part">In real life</p><a href="security.html" data-ch="security"><span class="n">12</span><span>Security</span></a><a href="data.html" data-ch="data"><span class="n">13</span><span>Databases and caching</span></a><a href="running.html" data-ch="running"><span class="n">14</span><span>Running it every day</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 9 of 16</p>
+<h1>Middleware</h1>
+<p class="lede">The stations between a request and its answer.</p>
+
+<p class="jump">On this page: <a href="#a-function-with-next">A function with next</a> <a href="#before-and-after">Before and after</a> <a href="#who-gets-it">Who gets it?</a> <a href="#middleware-with-settings">Middleware with settings</a> <a href="#a-good-order">A good order</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>The way into an office: the guard writes down your name, the next one checks your pass, the third takes your coat, and then you meet the person you came for. Each of them can let you through or send you home. In Express these people are <strong>middleware</strong>.</p></div><h2 id="a-function-with-next">A function with next</h2><div class="box" data-run><div class="lbl"><span>Three stations</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+
+app.use((req, res, next) =&gt; {
+  <span class="d">console</span>.log(<span class="s">'1. somebody comes:'</span>, req.method, req.path);
+  next();                                       <span class="c">// go on</span>
+});
+app.use((req, res, next) =&gt; {
+  req.guest = <span class="s">'Asha'</span>;                           <span class="c">// leave something for those who follow</span>
+  next();
+});
+app.get(<span class="s">'/'</span>, (req, res) =&gt; {
+  <span class="d">console</span>.log(<span class="s">'2. the goal'</span>);
+  res.send(<span class="s">'hello '</span> + req.guest);
+});
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /</span></pre><div class="out"><div class="term"><p class="ask">→ GET /</p><p>1. somebody comes: GET /</p><p>2. the goal</p><p class="got"><b class="s2">200</b> <i>text/html</i><span>hello Asha</span></p></div></div></div><p>A middleware can do three things: change <code>req</code> or <code>res</code>, answer and so end the way, or call <code>next()</code>.</p><section class="demo" data-demo="chain"></section><div class="note warn"><strong>Watch out</strong><p>No answer and no <code>next()</code>: the request hangs. Every way through your function must end with one of the two.</p></div><h2 id="before-and-after">Before and after</h2><p>What stands behind <code>next()</code> runs on the way back. But careful: the way back begins as soon as someone waits. If you want to know when the answer has really gone out, listen to the event <code>finish</code>.</p><div class="box" data-run><div class="lbl"><span>How do you measure a request?</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+
+app.use((req, res, next) =&gt; {
+  res.on(<span class="s">'finish'</span>, () =&gt; <span class="d">console</span>.log(<span class="s">'finish:'</span>, req.path, res.statusCode));
+  next();
+  <span class="d">console</span>.log(<span class="s">'after next(): the answer isn’t there yet'</span>);
+});
+app.get(<span class="s">'/tea'</span>, <span class="k">async</span> (req, res) =&gt; {
+  <span class="k">await</span> <span class="k">new</span> Promise(r =&gt; setTimeout(r, <span class="n">10</span>));
+  res.send(<span class="s">'tea'</span>);
+});
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /tea</span></pre><div class="out"><div class="term"><p class="ask">→ GET /tea</p><p>after next(): the answer isn’t there yet</p><p>finish: /tea 200</p><p class="got"><b class="s2">200</b> <i>text/html</i><span>tea</span></p></div></div></div><h2 id="who-gets-it">Who gets it?</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Written as</th><th scope="col">Runs for</th></tr></thead><tbody><tr><th scope="row"><code>app.use(fn)</code></th><td data-l="Runs for">everything</td></tr><tr><th scope="row"><code>app.use('/admin', fn)</code></th><td data-l="Runs for">all paths under <code>/admin</code></td></tr><tr><th scope="row"><code>app.get('/tea', fn, handler)</code></th><td data-l="Runs for">only this route</td></tr><tr><th scope="row"><code>router.use(fn)</code></th><td data-l="Runs for">all routes of this router</td></tr></tbody></table></div><div class="box" data-run><div class="lbl"><span>A guard for a single door</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+
+<span class="k">const</span> onlyStaff = (req, res, next) =&gt;
+  req.get(<span class="s">'x-pass'</span>) === <span class="s">'staff'</span> ? next() : res.status(<span class="n">403</span>).json({ error: <span class="s">'staff only'</span> });
+
+app.get(<span class="s">'/menu'</span>, (req, res) =&gt; res.send(<span class="s">'for everybody'</span>));
+app.get(<span class="s">'/safe'</span>, onlyStaff, (req, res) =&gt; res.send(<span class="s">'gold'</span>));
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /menu</span>
+<span class="rq">//&gt; GET /safe</span>
+<span class="rq">//&gt; GET /safe [x-pass: staff]</span></pre><div class="out"><div class="term"><p class="ask">→ GET /menu</p><p class="got"><b class="s2">200</b> <i>text/html</i><span>for everybody</span></p><p class="ask">→ GET /safe</p><p class="got"><b class="s4">403</b> <i>application/json</i><span>{"error":"staff only"}</span></p><p class="ask">→ GET /safe [x-pass: staff]</p><p class="got"><b class="s2">200</b> <i>text/html</i><span>gold</span></p></div></div></div><h2 id="middleware-with-settings">Middleware with settings</h2><p>Often you want to say *which* role is needed. Then write a function that <strong>returns</strong> the middleware.</p><div class="box" data-run><div class="lbl"><span>A guard you can order in different sizes</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+
+<span class="k">const</span> need = role =&gt; (req, res, next) =&gt;
+  req.get(<span class="s">'x-role'</span>) === role ? next() : res.sendStatus(<span class="n">403</span>);
+
+app.get(<span class="s">'/stock'</span>, need(<span class="s">'cook'</span>), (req, res) =&gt; res.send(<span class="s">'12 cups'</span>));
+app.get(<span class="s">'/money'</span>, need(<span class="s">'boss'</span>), (req, res) =&gt; res.send(<span class="s">'500 rupees'</span>));
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /stock [x-role: cook]</span>
+<span class="rq">//&gt; GET /money [x-role: cook]</span></pre><div class="out"><div class="term"><p class="ask">→ GET /stock [x-role: cook]</p><p class="got"><b class="s2">200</b> <i>text/html</i><span>12 cups</span></p><p class="ask">→ GET /money [x-role: cook]</p><p class="got"><b class="s4">403</b> <i>text/plain</i><span>Forbidden</span></p></div></div></div><p>Nearly all packages work this way: <code>cors({ origin: … })</code>, <code>helmet()</code>, <code>express.json({ limit: '100kb' })</code>.</p><h2 id="a-good-order">A good order</h2><div class="box"><div class="lbl"><span>From outside to inside</span></div><pre tabindex="0">app.use(requestLog);        <span class="c">// 1. see everything, also what fails</span>
+app.use(helmet());          <span class="c">// 2. safe headers</span>
+app.use(cors(options));     <span class="c">// 3. who may call from a browser</span>
+app.use(rateLimit);         <span class="c">// 4. turn away the crowd early</span>
+app.use(express.json());    <span class="c">// 5. read the body</span>
+app.use(<span class="s">'/teas'</span>, teas);     <span class="c">// 6. the routes</span>
+app.use(notFound);          <span class="c">// 7. nobody felt responsible: 404</span>
+app.use(errorHandler);      <span class="c">// 8. always last, with four parameters</span></pre><div class="out"></div></div><div class="box" data-run><div class="lbl"><span>404 is only the last middleware</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+app.get(<span class="s">'/tea'</span>, (req, res) =&gt; res.send(<span class="s">'tea'</span>));
+app.use((req, res) =&gt; res.status(<span class="n">404</span>).json({ error: <span class="s">`no ${req.path} here`</span> }));
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /tee</span></pre><div class="out"><div class="term"><p class="ask">→ GET /tee</p><p class="got"><b class="s4">404</b> <i>application/json</i><span>{"error":"no /tee here"}</span></p></div></div></div><div class="note say"><strong>Say it in an interview</strong><p>“Middleware are functions in a row. Each gets <code>req</code>, <code>res</code> and <code>next</code>. It can change something, answer, or call <code>next</code>. The order in the code is the order of the way.”</p></div><div class="task" id="t-m1"><p class="tq"><b>Try it</b> Write the middleware <code>requestId</code>. It takes the header <code>x-request-id</code>, or makes <code>'req-1'</code>, <code>'req-2'</code>, and so on. It puts the number on <code>req.id</code> and sends it back in the header <code>x-request-id</code>.</p><noscript><pre><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+
+<span class="k">let</span> n = <span class="n">0</span>;
+<span class="k">function</span> requestId(req, res, next) {
+  req.id = req.get(<span class="s">'x-request-id'</span>) ?? <span class="s">`req-${++n}`</span>;
+  res.setHeader(<span class="s">'x-request-id'</span>, req.id);
+  next();
+}
+
+app.use(requestId);
+app.get(<span class="s">'/'</span>, (req, res) =&gt; res.send(<span class="s">'you are '</span> + req.id));
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /</span></pre></noscript><script type="application/json">{"id":"t-m1","q":"Write the middleware `requestId`. It takes the header `x-request-id`, or makes `'req-1'`, `'req-2'`, and so on. It puts the number on `req.id` and sends it back in the header `x-request-id`.","sol":"import express from 'express';\nconst app = express();\n\nlet n = 0;\nfunction requestId(req, res, next) {\n  req.id = req.get('x-request-id') ?? `req-${++n}`;\n  res.setHeader('x-request-id', req.id);\n  next();\n}\n\napp.use(requestId);\napp.get('/', (req, res) => res.send('you are ' + req.id));\napp.listen(3000);\n//> GET /","hint":"let n = 0 outside. req.id = req.get('x-request-id') ?? `req-${++n}`; then res.setHeader and next().","test":["const before = await http('GET', '/'); ok(before.headers['x-request-id'], 'The answer has no header x-request-id.'); const a = Number(before.headers['x-request-id']?.slice(4)); const b = await http('GET', '/'); eq(b.headers['x-request-id'], 'req-' + (a + 1), 'The header of the next request'); eq(b.text, 'you are req-' + (a + 1), 'The answer')","const r = await http('GET', '/', { headers: { 'x-request-id': 'abc' } }); eq([r.headers['x-request-id'], r.text], ['abc', 'you are abc'], 'A request that brings its number')"],"start":"import express from 'express';\nconst app = express();\n\nfunction requestId(req, res, next) {\n  next();\n}\n\napp.use(requestId);\napp.get('/', (req, res) => res.send('you are ' + req.id));\napp.listen(3000);\n//> GET /"}</script></div><div class="task" id="t-m2"><p class="tq"><b>Try it</b> Write <code>maintenance(isClosed)</code>. It gives back a middleware. While <code>isClosed()</code> is true, it answers everything with 503 and <code>{ &quot;error&quot;: &quot;closed&quot; }</code>, only <code>/health</code> still works.</p><noscript><pre><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+<span class="k">let</span> closed = <span class="k">false</span>;
+
+<span class="k">function</span> maintenance(isClosed) {
+  <span class="k">return</span> (req, res, next) =&gt; {
+    <span class="k">if</span> (isClosed() &amp;&amp; req.path !== <span class="s">'/health'</span>) {
+      <span class="k">return</span> res.status(<span class="n">503</span>).json({ error: <span class="s">'closed'</span> });
+    }
+    next();
+  };
+}
+
+app.use(maintenance(() =&gt; closed));
+app.get(<span class="s">'/health'</span>, (req, res) =&gt; res.send(<span class="s">'alive'</span>));
+app.get(<span class="s">'/tea'</span>, (req, res) =&gt; res.send(<span class="s">'tea'</span>));
+app.post(<span class="s">'/close'</span>, (req, res) =&gt; { closed = <span class="k">true</span>; res.send(<span class="s">'closing'</span>); });
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /tea</span>
+<span class="rq">//&gt; POST /close</span>
+<span class="rq">//&gt; GET /tea</span></pre></noscript><script type="application/json">{"id":"t-m2","q":"Write `maintenance(isClosed)`. It gives back a middleware. While `isClosed()` is true, it answers everything with 503 and `{ \"error\": \"closed\" }`, only `/health` still works.","sol":"import express from 'express';\nconst app = express();\nlet closed = false;\n\nfunction maintenance(isClosed) {\n  return (req, res, next) => {\n    if (isClosed() && req.path !== '/health') {\n      return res.status(503).json({ error: 'closed' });\n    }\n    next();\n  };\n}\n\napp.use(maintenance(() => closed));\napp.get('/health', (req, res) => res.send('alive'));\napp.get('/tea', (req, res) => res.send('tea'));\napp.post('/close', (req, res) => { closed = true; res.send('closing'); });\napp.listen(3000);\n//> GET /tea\n//> POST /close\n//> GET /tea","hint":"return (req, res, next) => { if (isClosed() && req.path !== '/health') return res.status(503)…; next(); }","test":["eq((await http('GET', '/tea')).status, 200, 'GET /tea while open'); await http('POST', '/close'); const r = await http('GET', '/tea'); eq([r.status, r.json], [503, { error: 'closed' }], 'GET /tea while closed'); eq((await http('GET', '/health')).status, 200, 'GET /health while closed')"],"start":"import express from 'express';\nconst app = express();\nlet closed = false;\n\nfunction maintenance(isClosed) {\n\n}\n\napp.use(maintenance(() => closed));\napp.get('/health', (req, res) => res.send('alive'));\napp.get('/tea', (req, res) => res.send('tea'));\napp.post('/close', (req, res) => { closed = true; res.send('closing'); });\napp.listen(3000);\n//> GET /tea\n//> POST /close\n//> GET /tea"}</script></div><div class="quiz" data-quiz="app-use-express-json-stands-below-your-post-route-what-is-req-body-in-that-route"><p class="qz">app.use(express.json()) stands below your POST route. What is req.body in that route?</p><div class="opts"><button type="button" data-ok="1" data-why="The route comes first and answers. The parser is never reached.">undefined</button><button type="button" data-ok="0" data-why="Only if the parser stands above the route.">The parsed object</button><button type="button" data-ok="0" data-why="Without a parser nobody reads the body at all.">The raw text</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is middleware in Express?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A function with <code>(req, res, next)</code> that runs between the request and the answer. It is used for logs, login checks, reading the body and much more.</p></div></details>
+<details class="qa often"><summary><span class="qt">What does <code>next()</code> do?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>It hands the request to the next fitting function. <code>next(err)</code> jumps over all normal ones to the error handler. Without <code>next</code> and without an answer the request hangs.</p></div></details>
+<details class="qa often"><summary><span class="qt">Why does the order of middleware matter?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Express goes from top to bottom. What must be ready for a route, such as the body or the user, has to stand above it. The error handler comes last.</p></div></details>
+<details class="qa "><summary><span class="qt">What kinds of middleware are there?</span></summary><div class="ans"><p>For the whole app (<code>app.use</code>), for a router, for one route, built-in ones (<code>express.json</code>, <code>express.static</code>), those from packages, and the error handler with four parameters.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you hand data from one middleware to the next?</span></summary><div class="ans"><p>Put it on <code>req</code>, for example <code>req.user</code>, or on <code>res.locals</code>, which lives as long as this request.</p></div></details>
+<details class="qa "><summary><span class="qt">What does <code>next('route')</code> do?</span></summary><div class="ans"><p>It leaves the rest of the functions of this route and goes on with the next fitting route.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you measure how long a request takes?</span></summary><div class="ans"><p>Remember the time in the first middleware, and look at the clock in <code>res.on('finish', …)</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">What does <code>express.static</code> do?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>It serves files from a folder, with caching headers. In production a CDN or nginx often does this in front of Node.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="middleware">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="http.html"><small>Previous</small>HTTP and Express</a><a rel="next" href="errors.html"><small>Next</small>Errors and shutting down</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="node-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

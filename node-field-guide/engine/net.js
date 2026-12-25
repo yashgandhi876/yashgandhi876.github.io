@@ -1,0 +1,1 @@
+export const isIP = s => /^\d{1,3}(\.\d{1,3}){3}$/.test(s) ? 4 : /^[0-9a-f:]+$/i.test(s) && s.includes(':') ? 6 : 0, isIPv4 = s => isIP(s) === 4, isIPv6 = s => isIP(s) === 6, isatty = () => false; export default { isIP, isIPv4, isIPv6, isatty };

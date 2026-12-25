@@ -1,0 +1,144 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Node.js and Express with node:test · Node.js Field Guide</title>
+<meta name="description" content="The built-in test runner, assert, mocks and tests of an Express app through HTTP, running in the page.">
+<meta property="og:title" content="Test Node.js and Express with node:test · Node.js Field Guide">
+<meta property="og:description" content="The built-in test runner, assert, mocks and tests of an Express app through HTTP, running in the page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/node-field-guide/testing">
+<meta property="og:image" content="https://yashgandhi.app/node-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Node.js Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/node-field-guide/testing">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Test Node.js and Express with node:test · Node.js Field Guide","description":"The built-in test runner, assert, mocks and tests of an Express app through HTTP, running in the page.","url":"https://yashgandhi.app/node-field-guide/testing","image":"https://yashgandhi.app/node-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Node.js Field Guide","item":"https://yashgandhi.app/node-field-guide/"},{"@type":"ListItem","position":3,"name":"Testing","item":"https://yashgandhi.app/node-field-guide/testing"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%232f6b2a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3End%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="testing">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Node.js Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How Node works</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Node.js is</span></a><a href="modules.html" data-ch="modules"><span class="n">2</span><span>Modules and npm</span></a><a href="loop.html" data-ch="loop"><span class="n">3</span><span>The event loop</span></a><a href="async.html" data-ch="async"><span class="n">4</span><span>Callbacks, promises, await</span></a><p class="part">Data and power</p><a href="events.html" data-ch="events"><span class="n">5</span><span>Events</span></a><a href="streams.html" data-ch="streams"><span class="n">6</span><span>Streams and buffers</span></a><a href="cpu.html" data-ch="cpu"><span class="n">7</span><span>When one thread is not enough</span></a><p class="part">Express</p><a href="http.html" data-ch="http"><span class="n">8</span><span>HTTP and Express</span></a><a href="middleware.html" data-ch="middleware"><span class="n">9</span><span>Middleware</span></a><a href="errors.html" data-ch="errors"><span class="n">10</span><span>Errors and shutting down</span></a><a href="api.html" data-ch="api"><span class="n">11</span><span>Designing an API</span></a><p class="part">In real life</p><a href="security.html" data-ch="security"><span class="n">12</span><span>Security</span></a><a href="data.html" data-ch="data"><span class="n">13</span><span>Databases and caching</span></a><a href="running.html" data-ch="running"><span class="n">14</span><span>Running it every day</span></a><p class="part">Get ready</p><a href="testing.html" aria-current="page" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 15 of 16</p>
+<h1>Testing</h1>
+<p class="lede">Write tests that run right here in the page.</p>
+
+<p class="jump">On this page: <a href="#built-in">Built in</a> <a href="#stand-ins">Stand-ins</a> <a href="#test-the-whole-door">Test the whole door</a> <a href="#what-makes-a-good-test">What makes a good test</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Before the café opens, someone tastes the soup, tries each key, and once a week plays a guest from the door to the bill. Many quick checks of small things, some of the parts together, few of the whole.</p></div><h2 id="built-in">Built in</h2><p>Since Node 20 you don't need a package. <code>node --test</code> finds files such as <code>price.test.js</code> and runs them.</p><div class="box" data-run><div class="lbl"><span>test and assert</span></div><pre tabindex="0"><span class="k">import</span> { test } <span class="k">from</span> <span class="s">'node:test'</span>;
+<span class="k">import</span> assert <span class="k">from</span> <span class="s">'node:assert/strict'</span>;
+
+<span class="k">const</span> total = (list) =&gt; list.reduce((s, x) =&gt; s + x.price * x.cups, <span class="n">0</span>);
+
+test(<span class="s">'adds price times cups'</span>, () =&gt; {
+  assert.equal(total([{ price: <span class="n">120</span>, cups: <span class="n">2</span> }, { price: <span class="n">80</span>, cups: <span class="n">1</span> }]), <span class="n">320</span>);
+});
+test(<span class="s">'an empty order costs nothing'</span>, () =&gt; {
+  assert.equal(total([]), <span class="n">0</span>);
+});
+test(<span class="s">'this one is wrong on purpose'</span>, () =&gt; {
+  assert.equal(total([{ price: <span class="n">10</span>, cups: <span class="n">1</span> }]), <span class="n">11</span>);
+});</pre><div class="out"><div class="term"><p class="pass">✔ adds price times cups</p><p class="pass">✔ an empty order costs nothing</p><p class="bad">✖ this one is wrong on purpose: Expected values to be strictly equal: 10 !== 11</p></div></div></div><p>Take <code>node:assert/strict</code>. In the older form <code>assert.equal(1, '1')</code> is fine. Jest and Vitest do the same work with other words (<code>expect(x).toBe(y)</code>).</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">You check</th><th scope="col">With</th></tr></thead><tbody><tr><th scope="row">a simple value</th><td data-l="With"><code>assert.equal(a, b)</code></td></tr><tr><th scope="row">objects and lists</th><td data-l="With"><code>assert.deepEqual(a, b)</code></td></tr><tr><th scope="row">that a function throws</th><td data-l="With"><code>assert.throws(() =&gt; f(), /sold out/)</code></td></tr><tr><th scope="row">that a promise fails</th><td data-l="With"><code>await assert.rejects(f(), /sold out/)</code></td></tr></tbody></table></div><figure class="fig pyr" role="img" aria-label="Few end-to-end tests at the top, some integration tests in the middle, many unit tests at the bottom.">
+<div style="width:46%"><b>End to end</b><span>few: slow, but like a real user</span></div><div class="hot" style="width:73%"><b>Integration</b><span>some: through HTTP, with a real database</span></div><div class="ok" style="width:100%"><b>Unit</b><span>many: one rule, a few milliseconds</span></div>
+<figcaption>For an API, the middle layer often finds the most mistakes per minute of work.</figcaption></figure>
+<h2 id="stand-ins">Stand-ins</h2><p>A test of your order rule should not send a real mail. Give the function a <strong>mock</strong>: it does nothing, but remembers its calls.</p><div class="box" data-run><div class="lbl"><span>The mail is not sent, but counted</span></div><pre tabindex="0"><span class="k">import</span> { test, mock } <span class="k">from</span> <span class="s">'node:test'</span>;
+<span class="k">import</span> assert <span class="k">from</span> <span class="s">'node:assert/strict'</span>;
+
+<span class="k">async</span> <span class="k">function</span> order(tea, sendMail) {
+  <span class="k">if</span> (!tea) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">'which tea?'</span>);
+  <span class="k">await</span> sendMail(<span class="s">'shop@example.com'</span>, <span class="s">`1 × ${tea}`</span>);
+  <span class="k">return</span> <span class="s">'ordered'</span>;
+}
+
+test(<span class="s">'sends one mail'</span>, <span class="k">async</span> () =&gt; {
+  <span class="k">const</span> sendMail = mock.fn(<span class="k">async</span> () =&gt; {});
+  assert.equal(<span class="k">await</span> order(<span class="s">'Masala'</span>, sendMail), <span class="s">'ordered'</span>);
+  assert.equal(sendMail.mock.callCount(), <span class="n">1</span>);
+  assert.equal(sendMail.mock.calls[<span class="n">0</span>].arguments[<span class="n">1</span>], <span class="s">'1 × Masala'</span>);
+});
+test(<span class="s">'sends nothing without a tea'</span>, <span class="k">async</span> () =&gt; {
+  <span class="k">const</span> sendMail = mock.fn();
+  <span class="k">await</span> assert.rejects(order(<span class="s">''</span>, sendMail), /which tea/);
+  assert.equal(sendMail.mock.callCount(), <span class="n">0</span>);
+});</pre><div class="out"><div class="term"><p class="pass">✔ sends one mail</p><p class="pass">✔ sends nothing without a tea</p></div></div></div><p>This is only this easy because <code>sendMail</code> comes from outside. Code that is hard to test often does too much in one place.</p><div class="note warn"><strong>Watch out</strong><p>Don't replace everything. A test in which all parts are stand-ins only proves that the stand-ins work.</p></div><h2 id="test-the-whole-door">Test the whole door</h2><p>The most useful tests of an API go through HTTP: start the app, ask, and look at the answer. For this keep <strong>app</strong> and <strong>listen</strong> apart: <code>app.js</code> exports the app, <code>server.js</code> starts it.</p><div class="box" data-run><div class="lbl"><span>A test through the front door</span></div><pre tabindex="0"><span class="k">import</span> { test, before, after } <span class="k">from</span> <span class="s">'node:test'</span>;
+<span class="k">import</span> assert <span class="k">from</span> <span class="s">'node:assert/strict'</span>;
+<span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+
+<span class="k">function</span> makeApp(teas) {
+  <span class="k">const</span> app = express();
+  app.get(<span class="s">'/teas/:id'</span>, (req, res) =&gt; {
+    <span class="k">const</span> tea = teas[req.params.id];
+    tea ? res.json(tea) : res.status(<span class="n">404</span>).json({ error: <span class="s">'no such tea'</span> });
+  });
+  <span class="k">return</span> app;
+}
+
+<span class="k">let</span> server, url;
+before(() =&gt; <span class="k">new</span> Promise(ok =&gt; {
+  server = makeApp({ <span class="n">1</span>: { name: <span class="s">'Masala'</span> } }).listen(<span class="n">0</span>, ok);     <span class="c">// 0: any free port</span>
+}));
+before(() =&gt; { url = <span class="s">`http://localhost:${server.address().port}`</span>; });
+after(() =&gt; server.close());
+
+test(<span class="s">'gives a tea'</span>, <span class="k">async</span> () =&gt; {
+  <span class="k">const</span> res = <span class="k">await</span> fetch(url + <span class="s">'/teas/1'</span>);
+  assert.equal(res.status, <span class="n">200</span>);
+  assert.deepEqual(<span class="k">await</span> res.json(), { name: <span class="s">'Masala'</span> });
+});
+test(<span class="s">'says 404'</span>, <span class="k">async</span> () =&gt; {
+  assert.equal((<span class="k">await</span> fetch(url + <span class="s">'/teas/2'</span>)).status, <span class="n">404</span>);
+});</pre><div class="out"><div class="term"><p class="pass">✔ gives a tea</p><p class="pass">✔ says 404</p></div></div></div><p>The package <code>supertest</code> saves the start and stop: <code>await request(app).get('/teas/1').expect(200)</code>.</p><p><strong>And the database?</strong> Best use a real one, in a container, that starts empty for the tests. A stand-in doesn't know your SQL mistakes. Clean up between the tests, so that each one can run alone.</p><h2 id="what-makes-a-good-test">What makes a good test</h2><ul><li>It checks <strong>what</strong> comes out, not <strong>how</strong> it was done.</li><li>Its name says what is promised: “says 404 for an unknown tea”.</li><li>It fails if you break the code. Try it once.</li><li>It doesn't depend on others, on the time of day, or on the network.</li></ul><div class="task" id="t-t1"><p class="tq"><b>Try it</b> Write tests for <code>discount(price, code)</code>. Good tests pass here, and at least one fails when the function has a bug. We try three bugs.</p><noscript><pre><span class="k">import</span> { test } <span class="k">from</span> <span class="s">'node:test'</span>;
+<span class="k">import</span> assert <span class="k">from</span> <span class="s">'node:assert/strict'</span>;
+
+<span class="k">function</span> discount(price, code) {
+  <span class="k">if</span> (price &lt; <span class="n">0</span>) <span class="k">throw</span> <span class="k">new</span> RangeError(<span class="s">'price below 0'</span>);
+  <span class="k">if</span> (code === <span class="s">'TEA10'</span>) <span class="k">return</span> price * <span class="n">0.9</span>;
+  <span class="k">return</span> price;
+}
+
+test(<span class="s">'TEA10 takes 10 percent off'</span>, () =&gt; {
+  assert.equal(discount(<span class="n">100</span>, <span class="s">'TEA10'</span>), <span class="n">90</span>);
+});
+test(<span class="s">'an unknown code changes nothing'</span>, () =&gt; {
+  assert.equal(discount(<span class="n">100</span>, <span class="s">'COFFEE'</span>), <span class="n">100</span>);
+});
+test(<span class="s">'a price below 0 throws'</span>, () =&gt; {
+  assert.throws(() =&gt; discount(-<span class="n">5</span>, <span class="s">'TEA10'</span>), RangeError);
+});</pre></noscript><script type="application/json">{"id":"t-t1","q":"Write tests for `discount(price, code)`. Good tests pass here, and at least one fails when the function has a bug. We try three bugs.","sol":"import { test } from 'node:test';\nimport assert from 'node:assert/strict';\n\nfunction discount(price, code) {\n  if (price \u003c 0) throw new RangeError('price below 0');\n  if (code === 'TEA10') return price * 0.9;\n  return price;\n}\n\ntest('TEA10 takes 10 percent off', () => {\n  assert.equal(discount(100, 'TEA10'), 90);\n});\ntest('an unknown code changes nothing', () => {\n  assert.equal(discount(100, 'COFFEE'), 100);\n});\ntest('a price below 0 throws', () => {\n  assert.throws(() => discount(-5, 'TEA10'), RangeError);\n});","hint":"The rules: TEA10 takes 10% off, an unknown code changes nothing, a price below 0 throws.","test":["const r = await results(); ok(r.length >= 3, `You have ${r.length} so far. Write at least three tests.`); ok(r.every(t => t.ok), 'A test fails although the function is right.')","ok(await withBug('price * 0.9', 'price * 0.8'), 'The discount was 20%, and no test noticed.'); ok(await withBug('return price;', 'return 0;'), 'With an unknown code the price was 0, and no test noticed.'); ok(await withBug('price \u003c 0', 'price \u003c -1000'), 'A price of -5 was accepted, and no test noticed.')"],"start":"import { test } from 'node:test';\nimport assert from 'node:assert/strict';\n\nfunction discount(price, code) {\n  if (price \u003c 0) throw new RangeError('price below 0');\n  if (code === 'TEA10') return price * 0.9;\n  return price;\n}\n\ntest('works', () => {\n  discount(100, 'TEA10');\n});"}</script></div><div class="task" id="t-t2"><p class="tq"><b>Try it</b> <code>isOpen</code> can only be tested between 9 and 17 o'clock. Change it so that a test can give the time: <code>isOpen(new Date(2026, 0, 5, 10))</code>. Without a value it still uses now.</p><noscript><pre><span class="k">function</span> isOpen(now = <span class="k">new</span> Date()) {
+  <span class="k">const</span> hour = now.getHours();
+  <span class="k">return</span> hour &gt;= <span class="n">9</span> &amp;&amp; hour &lt; <span class="n">17</span>;
+}</pre></noscript><script type="application/json">{"id":"t-t2","q":"`isOpen` can only be tested between 9 and 17 o'clock. Change it so that a test can give the time: `isOpen(new Date(2026, 0, 5, 10))`. Without a value it still uses now.","sol":"function isOpen(now = new Date()) {\n  const hour = now.getHours();\n  return hour >= 9 && hour \u003c 17;\n}","hint":"A parameter with a default value: (now = new Date()).","test":["const f = value('isOpen'); eq([f(new Date(2026, 0, 5, 10)), f(new Date(2026, 0, 5, 9)), f(new Date(2026, 0, 5, 8, 59)), f(new Date(2026, 0, 5, 17))], [true, true, false, false], 'At 10:00, 9:00, 8:59 and 17:00'); const h = new Date().getHours(); eq(f(), h >= 9 && h \u003c 17, 'Without a value')"],"start":"function isOpen() {\n  const hour = new Date().getHours();\n  return hour >= 9 && hour \u003c 17;\n}"}</script></div><div class="quiz" data-quiz="test-fails-assert-rejects-order-what-is-wrong-here"><p class="qz">test('fails', () =&gt; { assert.rejects(order('')); }); What is wrong here?</p><div class="opts"><button type="button" data-ok="1" data-why="The test is over before the promise is. It is green, whatever happens.">The await (or return) is missing</button><button type="button" data-ok="0" data-why="It takes a promise or a function.">rejects only works with functions</button><button type="button" data-ok="0" data-why="The runner can't know that there is something to wait for.">Nothing</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">Which kinds of tests do you write for an API?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Unit tests for the rules, integration tests through HTTP with a real database, and few end-to-end tests of the whole system.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you test an Express app?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Export the app without <code>listen</code>. Start it on port 0, or give it to supertest. Then check status and body with real requests.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between a stub, a mock and a spy?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A stub gives fixed answers. A mock also checks how it was called. A spy watches the real function. In daily talk many just say “mock”.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you test code that uses the time?</span></summary><div class="ans"><p>Hand in the time from outside, or use false timers: <code>mock.timers.enable()</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">Should you mock the database?</span></summary><div class="ans"><p>For the rules, yes, with a stand-in for the repository. For the queries, no: only a real database shows that they work.</p></div></details>
+<details class="qa "><summary><span class="qt">What is test coverage, and is 100% the goal?</span></summary><div class="ans"><p>It shows which lines ran in the tests. It doesn't show whether anything was checked. Use it to find forgotten corners, not as a goal.</p></div></details>
+<details class="qa next"><summary><span class="qt">What do you do with a test that fails only sometimes?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Find the reason, usually shared data, a missing <code>await</code>, or the time. If people get used to red tests, they stop looking.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="testing">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="running.html"><small>Previous</small>Running it every day</a><a rel="next" href="problems.html"><small>Next</small>Coding round problems</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="node-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

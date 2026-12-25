@@ -1,0 +1,167 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REST API design with Node.js and Express · Node.js Field Guide</title>
+<meta name="description" content="REST methods, status codes, validation, offset and cursor pagination, layers and idempotency keys.">
+<meta property="og:title" content="REST API design with Node.js and Express · Node.js Field Guide">
+<meta property="og:description" content="REST methods, status codes, validation, offset and cursor pagination, layers and idempotency keys.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/node-field-guide/api">
+<meta property="og:image" content="https://yashgandhi.app/node-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Node.js Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/node-field-guide/api">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"REST API design with Node.js and Express · Node.js Field Guide","description":"REST methods, status codes, validation, offset and cursor pagination, layers and idempotency keys.","url":"https://yashgandhi.app/node-field-guide/api","image":"https://yashgandhi.app/node-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Node.js Field Guide","item":"https://yashgandhi.app/node-field-guide/"},{"@type":"ListItem","position":3,"name":"Designing an API","item":"https://yashgandhi.app/node-field-guide/api"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%232f6b2a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3End%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="api">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Node.js Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How Node works</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Node.js is</span></a><a href="modules.html" data-ch="modules"><span class="n">2</span><span>Modules and npm</span></a><a href="loop.html" data-ch="loop"><span class="n">3</span><span>The event loop</span></a><a href="async.html" data-ch="async"><span class="n">4</span><span>Callbacks, promises, await</span></a><p class="part">Data and power</p><a href="events.html" data-ch="events"><span class="n">5</span><span>Events</span></a><a href="streams.html" data-ch="streams"><span class="n">6</span><span>Streams and buffers</span></a><a href="cpu.html" data-ch="cpu"><span class="n">7</span><span>When one thread is not enough</span></a><p class="part">Express</p><a href="http.html" data-ch="http"><span class="n">8</span><span>HTTP and Express</span></a><a href="middleware.html" data-ch="middleware"><span class="n">9</span><span>Middleware</span></a><a href="errors.html" data-ch="errors"><span class="n">10</span><span>Errors and shutting down</span></a><a href="api.html" aria-current="page" data-ch="api"><span class="n">11</span><span>Designing an API</span></a><p class="part">In real life</p><a href="security.html" data-ch="security"><span class="n">12</span><span>Security</span></a><a href="data.html" data-ch="data"><span class="n">13</span><span>Databases and caching</span></a><a href="running.html" data-ch="running"><span class="n">14</span><span>Running it every day</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 11 of 16</p>
+<h1>Designing an API</h1>
+<p class="lede">Names, numbers, checks, pages and layers.</p>
+
+<p class="jump">On this page: <a href="#rest-in-one-table">REST in one table</a> <a href="#the-numbers">The numbers</a> <a href="#never-trust-what-comes-in">Never trust what comes in</a> <a href="#long-lists-pages">Long lists: pages</a> <a href="#layers">Layers</a> <a href="#safe-to-repeat">Safe to repeat</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A good menu is easy to read, even if you have never been there. Things have names, prices are in the same place on every page, and “sold out” means the same everywhere. An <strong>API</strong> is a menu for programs.</p></div><h2 id="rest-in-one-table">REST in one table</h2><p>Addresses are <strong>things</strong> (nouns, plural). The method says what you do with them.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Request</th><th scope="col">Means</th><th scope="col">Good answer</th></tr></thead><tbody><tr><th scope="row"><code>GET /teas</code></th><td data-l="Means">the list</td><td data-l="Good answer">200</td></tr><tr><th scope="row"><code>GET /teas/7</code></th><td data-l="Means">one</td><td data-l="Good answer">200, or 404</td></tr><tr><th scope="row"><code>POST /teas</code></th><td data-l="Means">make a new one</td><td data-l="Good answer"><strong>201</strong> and <code>Location: /teas/8</code></td></tr><tr><th scope="row"><code>PUT /teas/7</code></th><td data-l="Means">replace it completely</td><td data-l="Good answer">200</td></tr><tr><th scope="row"><code>PATCH /teas/7</code></th><td data-l="Means">change a part</td><td data-l="Good answer">200</td></tr><tr><th scope="row"><code>DELETE /teas/7</code></th><td data-l="Means">remove it</td><td data-l="Good answer">204, without contents</td></tr></tbody></table></div><p>Not good: <code>GET /deleteTea?id=7</code>. A search engine that follows links would empty your shop.</p><p><strong>Idempotent</strong> means: doing it twice has the same effect as once. GET, PUT and DELETE are. POST is not: two clicks, two orders.</p><h2 id="the-numbers">The numbers</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Number</th><th scope="col">Says</th><th scope="col">Whose fault?</th></tr></thead><tbody><tr><th scope="row">200, 201, 204</th><td data-l="Says">good; made; good and nothing to say</td><td data-l="Whose fault?"></td></tr><tr><th scope="row">301, 304</th><td data-l="Says">moved; nothing new since last time</td><td data-l="Whose fault?"></td></tr><tr><th scope="row">400</th><td data-l="Says">I don't understand this</td><td data-l="Whose fault?">client</td></tr><tr><th scope="row">401</th><td data-l="Says">who are you?</td><td data-l="Whose fault?">client</td></tr><tr><th scope="row">403</th><td data-l="Says">I know you, but you may not</td><td data-l="Whose fault?">client</td></tr><tr><th scope="row">404</th><td data-l="Says">not here</td><td data-l="Whose fault?">client</td></tr><tr><th scope="row">409</th><td data-l="Says">doesn't fit the present state</td><td data-l="Whose fault?">client</td></tr><tr><th scope="row">422</th><td data-l="Says">well written, but the values are wrong</td><td data-l="Whose fault?">client</td></tr><tr><th scope="row">429</th><td data-l="Says">too many requests</td><td data-l="Whose fault?">client</td></tr><tr><th scope="row">500, 503</th><td data-l="Says">my mistake; closed for the moment</td><td data-l="Whose fault?">server</td></tr></tbody></table></div><section class="demo" data-demo="status"></section><h2 id="never-trust-what-comes-in">Never trust what comes in</h2><div class="box" data-run><div class="lbl"><span>Check at the door</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+app.use(express.json());
+
+<span class="k">function</span> readTea(body) {
+  <span class="k">const</span> errors = {};
+  <span class="k">if</span> (<span class="k">typeof</span> body?.name !== <span class="s">'string'</span> || !body.name.trim()) errors.name = <span class="s">'a text, please'</span>;
+  <span class="k">if</span> (!Number.isInteger(body?.price) || body.price &lt; <span class="n">1</span>) errors.price = <span class="s">'a whole number from 1 on'</span>;
+  <span class="k">if</span> (Object.keys(errors).length) <span class="k">return</span> { errors };
+  <span class="k">return</span> { tea: { name: body.name.trim(), price: body.price } };   <span class="c">// only what we know</span>
+}
+
+app.post(<span class="s">'/teas'</span>, (req, res) =&gt; {
+  <span class="k">const</span> { errors, tea } = readTea(req.body);
+  <span class="k">if</span> (errors) <span class="k">return</span> res.status(<span class="n">400</span>).json({ errors });
+  res.status(<span class="n">201</span>).json({ id: <span class="n">1</span>, ...tea });
+});
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; POST /teas {"name":" Masala ","price":120}</span>
+<span class="rq">//&gt; POST /teas {"name":"","price":"free"}</span>
+<span class="rq">//&gt; POST /teas {"name":"Green","price":80,"isAdmin":true}</span></pre><div class="out"><div class="term"><p class="ask">→ POST /teas {"name":" Masala ","price":120}</p><p class="got"><b class="s2">201</b> <i>application/json</i><span>{"id":1,"name":"Masala","price":120}</span></p><p class="ask">→ POST /teas {"name":"","price":"free"}</p><p class="got"><b class="s4">400</b> <i>application/json</i><span>{"errors":{"name":"a text, please","price":"a whole number from 1 on"}}</span></p><p class="ask">→ POST /teas {"name":"Green","price":80,"isAdmin":true}</p><p class="got"><b class="s2">201</b> <i>application/json</i><span>{"id":1,"name":"Green","price":80}</span></p></div></div></div><p>The third request tries to smuggle in <code>isAdmin</code>. Because we only take the known fields, it is gone. Saving <code>req.body</code> directly is a well-known hole: <strong>mass assignment</strong>.</p><p>In real projects you describe the form once with a library such as Zod or Joi. The idea stays the same: check at the border, and trust inside.</p><h2 id="long-lists-pages">Long lists: pages</h2><div class="box"><div class="lbl"><span>Two ways to turn the page</span></div><pre tabindex="0">GET /orders?page=<span class="n">3</span>&amp;limit=<span class="n">20</span>            offset: skip <span class="n">40</span>, take <span class="n">20</span>
+GET /orders?after=order_812&amp;limit=<span class="n">20</span>   cursor: <span class="n">20</span> that come after <span class="k">this</span> one</pre><div class="out"></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Offset</th><th scope="col">Cursor</th></tr></thead><tbody><tr><th scope="row">Jump to page 50</th><td data-l="Offset">yes</td><td data-l="Cursor">no</td></tr><tr><th scope="row">New items at the top</th><td data-l="Offset">items shift, some are seen twice</td><td data-l="Cursor">stays right</td></tr><tr><th scope="row">Speed at page 5000</th><td data-l="Offset">slow: the database counts through all before it</td><td data-l="Cursor">the same everywhere</td></tr></tbody></table></div><p>Always set an upper limit. <code>?limit=1000000</code> shouldn't be able to stop your server.</p><h2 id="layers">Layers</h2><figure class="fig flow" role="img" aria-label="A request goes to the route, then the service, then the repository, then the database.">
+<div><b>Route</b><span>knows HTTP: reads the request, sends the number</span></div><i>→</i><div class="hot"><b>Service</b><span>knows the rules: sold out? allowed?</span></div><i>→</i><div><b>Repository</b><span>knows the queries</span></div><i>→</i><div class="ok"><b>Database</b><span>keeps the data</span></div>
+<figcaption>Each box only talks to its neighbour.</figcaption></figure>
+<p>Each layer has one job. The <strong>route</strong> knows HTTP. The <strong>service</strong> knows the rules of the shop, and nothing of <code>req</code> and <code>res</code>. The <strong>repository</strong> knows the database. So you can test the rules without a server, and change the database without touching the rules.</p><div class="box" data-run><div class="lbl"><span>The rules know nothing about HTTP</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+
+<span class="c">// repository</span>
+<span class="k">const</span> db = <span class="k">new</span> Map([[<span class="n">1</span>, { id: <span class="n">1</span>, name: <span class="s">'Masala'</span>, cups: <span class="n">1</span> }]]);
+<span class="k">const</span> teas = { find: <span class="k">async</span> id =&gt; db.get(id), save: <span class="k">async</span> t =&gt; db.set(t.id, t) };
+
+<span class="c">// service</span>
+<span class="k">async</span> <span class="k">function</span> order(teas, id) {
+  <span class="k">const</span> tea = <span class="k">await</span> teas.find(id);
+  <span class="k">if</span> (!tea) <span class="k">throw</span> Object.assign(<span class="k">new</span> Error(<span class="s">'no such tea'</span>), { status: <span class="n">404</span> });
+  <span class="k">if</span> (tea.cups === <span class="n">0</span>) <span class="k">throw</span> Object.assign(<span class="k">new</span> Error(<span class="s">'sold out'</span>), { status: <span class="n">409</span> });
+  <span class="k">await</span> teas.save({ ...tea, cups: tea.cups - <span class="n">1</span> });
+  <span class="k">return</span> { ordered: tea.name };
+}
+
+<span class="c">// route</span>
+<span class="k">const</span> app = express();
+app.post(<span class="s">'/teas/:id/order'</span>, <span class="k">async</span> (req, res) =&gt; res.status(<span class="n">201</span>).json(<span class="k">await</span> order(teas, Number(req.params.id))));
+app.use((err, req, res, next) =&gt; res.status(err.status ?? <span class="n">500</span>).json({ error: err.message }));
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; POST /teas/1/order</span>
+<span class="rq">//&gt; POST /teas/1/order</span>
+<span class="rq">//&gt; POST /teas/9/order</span></pre><div class="out"><div class="term"><p class="ask">→ POST /teas/1/order</p><p class="got"><b class="s2">201</b> <i>application/json</i><span>{"ordered":"Masala"}</span></p><p class="ask">→ POST /teas/1/order</p><p class="got"><b class="s4">409</b> <i>application/json</i><span>{"error":"sold out"}</span></p><p class="ask">→ POST /teas/9/order</p><p class="got"><b class="s4">404</b> <i>application/json</i><span>{"error":"no such tea"}</span></p></div></div></div><p>The service gets <code>teas</code> from outside. That is <strong>dependency injection</strong>, without any framework.</p><h2 id="safe-to-repeat">Safe to repeat</h2><p>The answer to a payment gets lost, and the app sends it again. Pay twice? The client sends its own number with it, an <strong>idempotency key</strong>. The server keeps the answer for this number, and gives the same one again.</p><div class="task" id="t-i1"><p class="tq"><b>Try it</b> Build a small API for notes: <code>GET /notes</code> (200), <code>POST /notes</code> with <code>{ &quot;text&quot;: &quot;…&quot; }</code> (201 with <code>{ id, text }</code>, ids from 1 on), <code>DELETE /notes/:id</code> (204, or 404). Without a real text POST gives 400.</p><noscript><pre><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+app.use(express.json());
+
+<span class="k">const</span> notes = <span class="k">new</span> Map();
+<span class="k">let</span> next = <span class="n">1</span>;
+
+app.get(<span class="s">'/notes'</span>, (req, res) =&gt; res.json([...notes.values()]));
+
+app.post(<span class="s">'/notes'</span>, (req, res) =&gt; {
+  <span class="k">const</span> text = req.body?.text;
+  <span class="k">if</span> (<span class="k">typeof</span> text !== <span class="s">'string'</span> || !text.trim()) {
+    <span class="k">return</span> res.status(<span class="n">400</span>).json({ error: <span class="s">'text is missing'</span> });
+  }
+  <span class="k">const</span> note = { id: next++, text };
+  notes.set(note.id, note);
+  res.status(<span class="n">201</span>).json(note);
+});
+
+app.delete(<span class="s">'/notes/:id'</span>, (req, res) =&gt; {
+  res.sendStatus(notes.delete(Number(req.params.id)) ? <span class="n">204</span> : <span class="n">404</span>);
+});
+
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /notes</span>
+<span class="rq">//&gt; POST /notes {"text":"buy milk"}</span>
+<span class="rq">//&gt; DELETE /notes/1</span></pre></noscript><script type="application/json">{"id":"t-i1","q":"Build a small API for notes: `GET /notes` (200), `POST /notes` with `{ \"text\": \"…\" }` (201 with `{ id, text }`, ids from 1 on), `DELETE /notes/:id` (204, or 404). Without a real text POST gives 400.","sol":"import express from 'express';\nconst app = express();\napp.use(express.json());\n\nconst notes = new Map();\nlet next = 1;\n\napp.get('/notes', (req, res) => res.json([...notes.values()]));\n\napp.post('/notes', (req, res) => {\n  const text = req.body?.text;\n  if (typeof text !== 'string' || !text.trim()) {\n    return res.status(400).json({ error: 'text is missing' });\n  }\n  const note = { id: next++, text };\n  notes.set(note.id, note);\n  res.status(201).json(note);\n});\n\napp.delete('/notes/:id', (req, res) => {\n  res.sendStatus(notes.delete(Number(req.params.id)) ? 204 : 404);\n});\n\napp.listen(3000);\n//> GET /notes\n//> POST /notes {\"text\":\"buy milk\"}\n//> DELETE /notes/1","hint":"A Map or an array. typeof req.body?.text !== 'string' gives 400. res.sendStatus(204) for DELETE.","test":["eq((await http('GET', '/notes')).json, [], 'The list at the start'); const p = await http('POST', '/notes', { body: { text: 'buy milk' } }); eq([p.status, p.json], [201, { id: 1, text: 'buy milk' }], 'POST /notes'); eq((await http('GET', '/notes')).json, [{ id: 1, text: 'buy milk' }], 'The list after that')","for (const body of [{}, { text: '' }, { text: 5 }]) eq((await http('POST', '/notes', { body })).status, 400, 'POST with ' + JSON.stringify(body)); const { id } = (await http('POST', '/notes', { body: { text: 'x' } })).json; eq((await http('DELETE', '/notes/' + id)).status, 204, 'DELETE'); eq((await http('DELETE', '/notes/' + id)).status, 404, 'DELETE a second time'); const n = await http('POST', '/notes', { body: { text: 'y' } }); ok(n.json.id > id, 'An id must not be used twice.')"],"start":"import express from 'express';\nconst app = express();\napp.use(express.json());\n\napp.listen(3000);\n//> GET /notes"}</script></div><div class="task" id="t-i2"><p class="tq"><b>Try it</b> <code>GET /items</code> gives pages. <code>limit</code> is 10 without a wish, at most 50, and at least 1. <code>after</code> is the last id you saw. Answer with <code>{ items, next }</code>. <code>next</code> is the last id of this page, or <code>null</code> if there is nothing more.</p><noscript><pre><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+<span class="k">const</span> all = Array.<span class="k">from</span>({ length: <span class="n">120</span> }, (_, i) =&gt; ({ id: i + <span class="n">1</span> }));
+
+app.get(<span class="s">'/items'</span>, (req, res) =&gt; {
+  <span class="k">const</span> limit = Math.min(<span class="n">50</span>, Math.max(<span class="n">1</span>, Number(req.query.limit) || <span class="n">10</span>));
+  <span class="k">const</span> after = Number(req.query.after) || <span class="n">0</span>;
+  <span class="k">const</span> found = all.filter(x =&gt; x.id &gt; after).slice(<span class="n">0</span>, limit + <span class="n">1</span>);
+  <span class="k">const</span> items = found.slice(<span class="n">0</span>, limit);
+  res.json({ items, next: found.length &gt; limit ? items.at(-<span class="n">1</span>).id : <span class="k">null</span> });
+});
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /items?limit=3</span></pre></noscript><script type="application/json">{"id":"t-i2","q":"`GET /items` gives pages. `limit` is 10 without a wish, at most 50, and at least 1. `after` is the last id you saw. Answer with `{ items, next }`. `next` is the last id of this page, or `null` if there is nothing more.","sol":"import express from 'express';\nconst app = express();\nconst all = Array.from({ length: 120 }, (_, i) => ({ id: i + 1 }));\n\napp.get('/items', (req, res) => {\n  const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 10));\n  const after = Number(req.query.after) || 0;\n  const found = all.filter(x => x.id > after).slice(0, limit + 1);\n  const items = found.slice(0, limit);\n  res.json({ items, next: found.length > limit ? items.at(-1).id : null });\n});\napp.listen(3000);\n//> GET /items?limit=3","hint":"Number(req.query.limit) may be NaN: use || 10. Take limit + 1 items to know if there are more.","test":["const a = (await http('GET', '/items')).json; eq([a.items?.length, a.items?.[0]?.id, a.next], [10, 1, 10], 'GET /items: how many, first id, next'); const b = (await http('GET', '/items?limit=20&after=30')).json; eq([b.items?.map(x => x.id)[0], b.next], [31, 50], 'GET /items?limit=20&after=30')","eq((await http('GET', '/items?limit=1000')).json.items?.length, 50, 'How many with limit=1000'); eq((await http('GET', '/items?limit=-5')).json.items?.length, 1, 'How many with limit=-5'); eq((await http('GET', '/items?limit=abc')).json.items?.length, 10, 'How many with limit=abc'); const l = (await http('GET', '/items?after=110')).json; eq([l.items?.length, l.next], [10, null], 'The last page: how many, next')"],"start":"import express from 'express';\nconst app = express();\nconst all = Array.from({ length: 120 }, (_, i) => ({ id: i + 1 }));\n\napp.get('/items', (req, res) => {\n  res.json({ items: all, next: null });\n});\napp.listen(3000);\n//> GET /items?limit=3"}</script></div><div class="task" id="t-i3"><p class="tq"><b>Try it</b> Make <code>POST /pay</code> safe to repeat. With the same header <code>idempotency-key</code> it must not charge again, but give the same answer as the first time. Without the header: 400.</p><noscript><pre><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+app.use(express.json());
+
+<span class="k">let</span> n = <span class="n">0</span>;
+<span class="k">async</span> <span class="k">function</span> charge(amount) {
+  <span class="k">await</span> <span class="k">new</span> Promise(r =&gt; setTimeout(r, <span class="n">10</span>));
+  <span class="k">return</span> { payment: ++n, amount };
+}
+
+<span class="k">const</span> done = <span class="k">new</span> Map();
+app.post(<span class="s">'/pay'</span>, <span class="k">async</span> (req, res) =&gt; {
+  <span class="k">const</span> key = req.get(<span class="s">'idempotency-key'</span>);
+  <span class="k">if</span> (!key) <span class="k">return</span> res.status(<span class="n">400</span>).json({ error: <span class="s">'idempotency-key is missing'</span> });
+  <span class="k">if</span> (!done.has(key)) done.set(key, charge(req.body.amount));   <span class="c">// the promise, at once</span>
+  res.json(<span class="k">await</span> done.get(key));
+});
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; POST /pay [idempotency-key: a1] {"amount":50}</span>
+<span class="rq">//&gt; POST /pay [idempotency-key: a1] {"amount":50}</span></pre></noscript><script type="application/json">{"id":"t-i3","q":"Make `POST /pay` safe to repeat. With the same header `idempotency-key` it must not charge again, but give the same answer as the first time. Without the header: 400.","sol":"import express from 'express';\nconst app = express();\napp.use(express.json());\n\nlet n = 0;\nasync function charge(amount) {\n  await new Promise(r => setTimeout(r, 10));\n  return { payment: ++n, amount };\n}\n\nconst done = new Map();\napp.post('/pay', async (req, res) => {\n  const key = req.get('idempotency-key');\n  if (!key) return res.status(400).json({ error: 'idempotency-key is missing' });\n  if (!done.has(key)) done.set(key, charge(req.body.amount));   // the promise, at once\n  res.json(await done.get(key));\n});\napp.listen(3000);\n//> POST /pay [idempotency-key: a1] {\"amount\":50}\n//> POST /pay [idempotency-key: a1] {\"amount\":50}","hint":"A Map from key to answer. Look there first. For two requests at the same moment keep the promise, not the finished answer.","test":["const h = { headers: { 'idempotency-key': 'k-' + Math.random() }, body: { amount: 5 } }; const a = await http('POST', '/pay', h), b = await http('POST', '/pay', h); eq(b.json, a.json, 'The second answer'); eq((await http('POST', '/pay', { body: { amount: 5 } })).status, 400, 'Without the header')","const h = { headers: { 'idempotency-key': 'z-' + Math.random() }, body: { amount: 5 } }; const [a, b] = await Promise.all([http('POST', '/pay', h), http('POST', '/pay', h)]); eq(a.json, b.json, 'Two requests at the same moment'); const c = await http('POST', '/pay', { headers: { 'idempotency-key': 'other' + Math.random() }, body: { amount: 5 } }); ok(c.json.payment !== a.json.payment, 'Another key is another payment.')"],"start":"import express from 'express';\nconst app = express();\napp.use(express.json());\n\nlet n = 0;\nasync function charge(amount) {\n  await new Promise(r => setTimeout(r, 10));\n  return { payment: ++n, amount };\n}\n\napp.post('/pay', async (req, res) => {\n  res.json(await charge(req.body.amount));\n});\napp.listen(3000);\n//> POST /pay [idempotency-key: a1] {\"amount\":50}\n//> POST /pay [idempotency-key: a1] {\"amount\":50}"}</script></div><div class="quiz" data-quiz="a-user-is-logged-in-and-asks-for-another-user-s-bill-which-number-fits"><p class="qz">A user is logged in and asks for another user's bill. Which number fits?</p><div class="opts"><button type="button" data-ok="1" data-why="You know who it is, but this person may not see it.">403, or 404 if you don't want to show that it exists</button><button type="button" data-ok="0" data-why="401 means: I don't know who you are.">401</button><button type="button" data-ok="0" data-why="The request itself is written correctly.">400</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What makes an API RESTful?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Addresses are things, methods say what to do, the server keeps no state between two requests, and status codes have their usual meaning.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between PUT and PATCH?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>PUT replaces the whole thing, PATCH changes some fields. PUT is idempotent. PATCH need not be.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between 401 and 403?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>401: not logged in, or the token is bad. 403: known, but without the right to do this.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you check inputs?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>At the border, with a schema (Zod, Joi, Ajv). Take only known fields, give 400 with clear reasons, and let the inner code trust the result.</p></div></details>
+<details class="qa "><summary><span class="qt">What does idempotent mean?</span></summary><div class="ans"><p>Repeating has no further effect. This is important because networks lose answers and clients try again. For POST you use an idempotency key.</p></div></details>
+<details class="qa "><summary><span class="qt">Offset or cursor for pages?</span></summary><div class="ans"><p>Offset is simple and can jump. Cursor stays right when new items come, and stays quick on late pages. For endless lists take a cursor.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you change an API without breaking old clients?</span></summary><div class="ans"><p>Adding fields is fine. For real breaks give a new version, such as <code>/v2/</code>, run both for a while, and say when the old one ends.</p></div></details>
+<details class="qa "><summary><span class="qt">Why separate route, service and repository?</span></summary><div class="ans"><p>Each has one reason to change. You can test the rules without HTTP and without a database.</p></div></details>
+<details class="qa next"><summary><span class="qt">REST or GraphQL?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>REST is simple and easy to cache. With GraphQL the client says which fields it wants, which helps when many screens need different data. But caching, limits and permissions get harder.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="api">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="errors.html"><small>Previous</small>Errors and shutting down</a><a rel="next" href="security.html"><small>Next</small>Security</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="node-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

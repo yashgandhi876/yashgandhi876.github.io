@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node.js streams, buffers and backpressure · Node.js Field Guide</title>
+<meta name="description" content="Streams in Node.js: readable, writable, transform, pipeline, Buffers and backpressure with runnable examples.">
+<meta property="og:title" content="Node.js streams, buffers and backpressure · Node.js Field Guide">
+<meta property="og:description" content="Streams in Node.js: readable, writable, transform, pipeline, Buffers and backpressure with runnable examples.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/node-field-guide/streams">
+<meta property="og:image" content="https://yashgandhi.app/node-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Node.js Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/node-field-guide/streams">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Node.js streams, buffers and backpressure · Node.js Field Guide","description":"Streams in Node.js: readable, writable, transform, pipeline, Buffers and backpressure with runnable examples.","url":"https://yashgandhi.app/node-field-guide/streams","image":"https://yashgandhi.app/node-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Node.js Field Guide","item":"https://yashgandhi.app/node-field-guide/"},{"@type":"ListItem","position":3,"name":"Streams and buffers","item":"https://yashgandhi.app/node-field-guide/streams"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%232f6b2a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3End%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="streams">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Node.js Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How Node works</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Node.js is</span></a><a href="modules.html" data-ch="modules"><span class="n">2</span><span>Modules and npm</span></a><a href="loop.html" data-ch="loop"><span class="n">3</span><span>The event loop</span></a><a href="async.html" data-ch="async"><span class="n">4</span><span>Callbacks, promises, await</span></a><p class="part">Data and power</p><a href="events.html" data-ch="events"><span class="n">5</span><span>Events</span></a><a href="streams.html" aria-current="page" data-ch="streams"><span class="n">6</span><span>Streams and buffers</span></a><a href="cpu.html" data-ch="cpu"><span class="n">7</span><span>When one thread is not enough</span></a><p class="part">Express</p><a href="http.html" data-ch="http"><span class="n">8</span><span>HTTP and Express</span></a><a href="middleware.html" data-ch="middleware"><span class="n">9</span><span>Middleware</span></a><a href="errors.html" data-ch="errors"><span class="n">10</span><span>Errors and shutting down</span></a><a href="api.html" data-ch="api"><span class="n">11</span><span>Designing an API</span></a><p class="part">In real life</p><a href="security.html" data-ch="security"><span class="n">12</span><span>Security</span></a><a href="data.html" data-ch="data"><span class="n">13</span><span>Databases and caching</span></a><a href="running.html" data-ch="running"><span class="n">14</span><span>Running it every day</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 6 of 16</p>
+<h1>Streams and buffers</h1>
+<p class="lede">Big data in small pieces, at the speed of the slowest part.</p>
+
+<p class="jump">On this page: <a href="#the-problem-with-the-bucket">The problem with the bucket</a> <a href="#buffer-bytes-without-a-meaning">Buffer: bytes without a meaning</a> <a href="#four-kinds">Four kinds</a> <a href="#connect-them-with-pipeline">Connect them with pipeline</a> <a href="#backpressure">Backpressure</a> <a href="#read-with-for-await">Read with for await</a> <a href="#streams-on-the-web">Streams on the web</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Fill a bath with a bucket, or with a hose. The bucket must hold all the water at once. The hose only ever holds a little, and the bath fills from the first second. Streams are hoses for data.</p></div><h2 id="the-problem-with-the-bucket">The problem with the bucket</h2><p><code>fs.readFile</code> reads the whole file into memory. With a file of 2 GB and ten users, that is 20 GB. A <strong>stream</strong> gives you small pieces (<strong>chunks</strong>), and you work on each one when it arrives.</p><div class="box" data-run><div class="lbl"><span>In pieces of 64 KB</span></div><pre tabindex="0"><span class="k">const</span> fs = <span class="d">require</span>(<span class="s">'node:fs'</span>);
+fs.writeFileSync(<span class="s">'big.log'</span>, <span class="s">'x'</span>.repeat(<span class="n">200_000</span>));
+
+<span class="k">const</span> stream = fs.createReadStream(<span class="s">'big.log'</span>);
+stream.on(<span class="s">'data'</span>, chunk =&gt; <span class="d">console</span>.log(<span class="s">'piece with'</span>, chunk.length, <span class="s">'bytes'</span>));
+stream.on(<span class="s">'end'</span>, () =&gt; <span class="d">console</span>.log(<span class="s">'finished'</span>));</pre><div class="out"><div class="term"><p>piece with 65536 bytes</p><p>piece with 65536 bytes</p><p>piece with 65536 bytes</p><p>piece with 3392 bytes</p><p>finished</p></div></div></div><h2 id="buffer-bytes-without-a-meaning">Buffer: bytes without a meaning</h2><p>A chunk is a <strong>Buffer</strong>: a row of bytes. Only an encoding makes text out of it.</p><div class="box" data-run><div class="lbl"><span>One letter is not always one byte</span></div><pre tabindex="0"><span class="k">const</span> b = Buffer.<span class="k">from</span>(<span class="s">'chai ☕'</span>);
+<span class="d">console</span>.log(b);
+<span class="d">console</span>.log(<span class="s">'letters:'</span>, <span class="s">'chai ☕'</span>.length, <span class="s">'bytes:'</span>, b.length);
+<span class="d">console</span>.log(b.toString(<span class="s">'base64'</span>), b.toString(<span class="s">'hex'</span>).slice(<span class="n">0</span>, <span class="n">8</span>));
+<span class="d">console</span>.log(b.subarray(<span class="n">0</span>, <span class="n">6</span>).toString());      <span class="c">// cut through the cup</span></pre><div class="out"><div class="term"><p>&lt;Buffer 63 68 61 69 20 e2 98 95&gt;</p><p>letters: 6 bytes: 8</p><p>Y2hhaSDimJU= 63686169</p><p>chai �</p></div></div></div><p>The last line shows a real bug: a chunk may end in the middle of a letter. Set the encoding on the stream (<code>setEncoding('utf8')</code>), and Node puts the pieces together correctly.</p><h2 id="four-kinds">Four kinds</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Kind</th><th scope="col">You can</th><th scope="col">Examples</th></tr></thead><tbody><tr><th scope="row">Readable</th><td data-l="You can">read from it</td><td data-l="Examples">a file, a request that comes in</td></tr><tr><th scope="row">Writable</th><td data-l="You can">write to it</td><td data-l="Examples">a file, the answer to a request</td></tr><tr><th scope="row">Duplex</th><td data-l="You can">both, independently</td><td data-l="Examples">a network socket</td></tr><tr><th scope="row">Transform</th><td data-l="You can">both: what you write comes out changed</td><td data-l="Examples">gzip, encryption</td></tr></tbody></table></div><h2 id="connect-them-with-pipeline">Connect them with pipeline</h2><div class="box" data-run><div class="lbl"><span>Read, change, write</span></div><pre tabindex="0"><span class="k">import</span> fs <span class="k">from</span> <span class="s">'node:fs'</span>;
+<span class="k">import</span> { Transform } <span class="k">from</span> <span class="s">'node:stream'</span>;
+<span class="k">import</span> { pipeline } <span class="k">from</span> <span class="s">'node:stream/promises'</span>;
+fs.writeFileSync(<span class="s">'menu.txt'</span>, <span class="s">'masala tea\nfilter coffee\n'</span>);
+
+<span class="k">const</span> shout = <span class="k">new</span> Transform({
+  transform(chunk, encoding, done) { done(<span class="k">null</span>, chunk.toString().toUpperCase()); },
+});
+
+<span class="k">await</span> pipeline(fs.createReadStream(<span class="s">'menu.txt'</span>), shout, fs.createWriteStream(<span class="s">'loud.txt'</span>));
+<span class="d">console</span>.log(fs.readFileSync(<span class="s">'loud.txt'</span>, <span class="s">'utf8'</span>));</pre><div class="out"><div class="term"><p>MASALA TEA
+FILTER COFFEE
+</p></div></div></div><p><code>a.pipe(b)</code> is older and does nearly the same. But if <code>a</code> fails, <code>b</code> stays open: a leak. <code>pipeline</code> closes everything and gives you <strong>one</strong> place for errors.</p><div class="note tip"><strong>Remember</strong><p>Use <code>pipeline</code>, not <code>pipe</code>.</p></div><h2 id="backpressure">Backpressure</h2><p>The source is quick, the target is slow. Where does the data wait in between? In memory, and that grows. <strong>Backpressure</strong> is the signal “stop for a moment”. <code>write</code> returns <code>false</code> when the target's buffer is full. Then you wait for the event <code>drain</code>.</p><section class="demo" data-demo="pressure"></section><div class="box" data-run><div class="lbl"><span>write says: that's enough</span></div><pre tabindex="0"><span class="k">import</span> { Writable } <span class="k">from</span> <span class="s">'node:stream'</span>;
+<span class="k">import</span> { once } <span class="k">from</span> <span class="s">'node:events'</span>;
+
+<span class="k">const</span> slow = <span class="k">new</span> Writable({
+  highWaterMark: <span class="n">4</span>,                                    <span class="c">// room for 4 bytes</span>
+  write(chunk, enc, done) { setTimeout(done, <span class="n">5</span>); },
+});
+
+<span class="k">for</span> (<span class="k">const</span> word <span class="k">of</span> [<span class="s">'tea'</span>, <span class="s">'cup'</span>, <span class="s">'milk'</span>]) {
+  <span class="k">const</span> go = slow.write(word);
+  <span class="d">console</span>.log(word, <span class="s">'→ go on?'</span>, go);
+  <span class="k">if</span> (!go) { <span class="k">await</span> once(slow, <span class="s">'drain'</span>); <span class="d">console</span>.log(<span class="s">'   drained'</span>); }
+}</pre><div class="out"><div class="term"><p>tea → go on? true</p><p>cup → go on? false</p><p>   drained</p><p>milk → go on? false</p><p>   drained</p></div></div></div><p><code>pipe</code>, <code>pipeline</code> and <code>for await</code> do this for you. If you call <code>write</code> in a loop, you have to do it yourself.</p><div class="note say"><strong>Say it in an interview</strong><p>“A stream works with small pieces, so memory stays flat. Backpressure means the slow side can tell the quick side to pause. <code>pipeline</code> handles that, and the errors, for me.”</p></div><h2 id="read-with-for-await">Read with for await</h2><div class="box" data-run><div class="lbl"><span>Line by line</span></div><pre tabindex="0"><span class="k">import</span> fs <span class="k">from</span> <span class="s">'node:fs'</span>;
+fs.writeFileSync(<span class="s">'orders.csv'</span>, <span class="s">'tea,2\ncup,1\ntea,3\n'</span>);
+
+<span class="k">let</span> rest = <span class="s">''</span>, cups = <span class="n">0</span>;
+<span class="k">for</span> <span class="k">await</span> (<span class="k">const</span> piece <span class="k">of</span> fs.createReadStream(<span class="s">'orders.csv'</span>, { encoding: <span class="s">'utf8'</span>, highWaterMark: <span class="n">5</span> })) {
+  <span class="k">const</span> lines = (rest + piece).split(<span class="s">'\n'</span>);
+  rest = lines.pop();                                  <span class="c">// the last line may be cut</span>
+  <span class="k">for</span> (<span class="k">const</span> line <span class="k">of</span> lines) <span class="k">if</span> (line.startsWith(<span class="s">'tea'</span>)) cups += Number(line.split(<span class="s">','</span>)[<span class="n">1</span>]);
+}
+<span class="d">console</span>.log(<span class="s">'cups of tea:'</span>, cups);</pre><div class="out"><div class="term"><p>cups of tea: 5</p></div></div></div><p>For real files take <code>readline</code> or a CSV package. But interviewers like to see that you know the trick with <code>rest</code>.</p><h2 id="streams-on-the-web">Streams on the web</h2><p>A request is a readable stream, an answer a writable one. So a big file goes out without filling the memory: <code>pipeline(fs.createReadStream('film.mp4'), res, …)</code>. The person sees the first seconds while the rest is still on its way.</p><div class="task" id="t-s1"><p class="tq"><b>Try it</b> Write a Transform <code>Mask</code> that replaces each digit by <code>*</code>. Use the class.</p><noscript><pre><span class="k">const</span> { Transform } = <span class="d">require</span>(<span class="s">'node:stream'</span>);
+
+<span class="k">class</span> Mask <span class="k">extends</span> Transform {
+  _transform(chunk, encoding, done) {
+    done(<span class="k">null</span>, chunk.toString().replace(/\d/g, <span class="s">'*'</span>));
+  }
+}</pre></noscript><script type="application/json">{"id":"t-s1","q":"Write a Transform `Mask` that replaces each digit by `*`. Use the class.","sol":"const { Transform } = require('node:stream');\n\nclass Mask extends Transform {\n  _transform(chunk, encoding, done) {\n    done(null, chunk.toString().replace(/\\d/g, '*'));\n  }\n}","hint":"class Mask extends Transform { _transform(chunk, enc, done) { done(null, …); } }","test":["const M = value('Mask'), m = new M(); const out = []; m.on('data', c => out.push(c.toString())); await wait(() => new Promise(ok => { m.on('end', ok); m.write('card 4111'); m.end(' pin 12'); })); eq(out.join(''), 'card **** pin **', 'For “card 4111” and “ pin 12”')"],"start":"const { Transform } = require('node:stream');\n\nclass Mask extends Transform {\n\n}"}</script></div><div class="task" id="t-s2"><p class="tq"><b>Try it</b> Write <code>countLines(file)</code>: how many lines does the file have? Use a stream, not <code>readFile</code>. Each line ends with <code>\n</code>.</p><noscript><pre><span class="k">const</span> fs = <span class="d">require</span>(<span class="s">'node:fs'</span>);
+
+<span class="k">async</span> <span class="k">function</span> countLines(file) {
+  <span class="k">let</span> lines = <span class="n">0</span>;
+  <span class="k">for</span> <span class="k">await</span> (<span class="k">const</span> chunk <span class="k">of</span> fs.createReadStream(file)) {
+    <span class="k">for</span> (<span class="k">const</span> byte <span class="k">of</span> chunk) <span class="k">if</span> (byte === <span class="n">10</span>) lines++;
+  }
+  <span class="k">return</span> lines;
+}</pre></noscript><script type="application/json">{"id":"t-s2","q":"Write `countLines(file)`: how many lines does the file have? Use a stream, not `readFile`. Each line ends with `\\n`.","sol":"const fs = require('node:fs');\n\nasync function countLines(file) {\n  let lines = 0;\n  for await (const chunk of fs.createReadStream(file)) {\n    for (const byte of chunk) if (byte === 10) lines++;\n  }\n  return lines;\n}","hint":"for await (const chunk of fs.createReadStream(file)) … and count the byte 10, which is \\n.","test":["fs.writeFileSync('t.txt', 'a line with some words\\n'.repeat(9000)); eq(await wait(() => value('countLines')('t.txt')), 9000, 'A file with 9000 lines'); fs.writeFileSync('e.txt', ''); eq(await wait(() => value('countLines')('e.txt')), 0, 'An empty file'); const e = await fails(() => value('countLines')('no.txt')); eq(e?.code, 'ENOENT', 'The error for a file that isn’t there'); not(/readFile/, 'Use a stream.')"],"start":"const fs = require('node:fs');\n\nasync function countLines(file) {\n  return fs.readFileSync(file, 'utf8').split('\\n').length - 1;\n}"}</script></div><div class="task" id="t-s3"><p class="tq"><b>Try it</b> <code>writeAll(stream, items)</code> writes too fast. Wait for <code>drain</code> whenever <code>write</code> returns false. At the end call <code>end</code> and wait until everything is written.</p><noscript><pre><span class="k">import</span> { once } <span class="k">from</span> <span class="s">'node:events'</span>;
+
+<span class="k">async</span> <span class="k">function</span> writeAll(stream, items) {
+  <span class="k">for</span> (<span class="k">const</span> x <span class="k">of</span> items) {
+    <span class="k">if</span> (!stream.write(x)) <span class="k">await</span> once(stream, <span class="s">'drain'</span>);
+  }
+  stream.end();
+  <span class="k">await</span> once(stream, <span class="s">'finish'</span>);
+}</pre></noscript><script type="application/json">{"id":"t-s3","q":"`writeAll(stream, items)` writes too fast. Wait for `drain` whenever `write` returns false. At the end call `end` and wait until everything is written.","sol":"import { once } from 'node:events';\n\nasync function writeAll(stream, items) {\n  for (const x of items) {\n    if (!stream.write(x)) await once(stream, 'drain');\n  }\n  stream.end();\n  await once(stream, 'finish');\n}","hint":"import { once } from 'node:events'. if (!stream.write(x)) await once(stream, 'drain'); then stream.end(); await once(stream, 'finish');","test":["const got = []; let most = 0; const w = new stream.Writable({ highWaterMark: 4, write(c, e, cb) { most = Math.max(most, w.writableLength); setTimeout(() => { got.push(c.toString()); cb(); }, 1); } }); await wait(() => value('writeAll')(w, ['aaa', 'bbb', 'ccc', 'ddd', 'eee'])); eq(got, ['aaa', 'bbb', 'ccc', 'ddd', 'eee'], 'What arrived'); ok(most \u003c= 6, `Up to ${most} bytes were waiting in memory. Pause when write returns false.`); ok(w.writableFinished, 'Call end and wait for finish.')"],"start":"import { once } from 'node:events';\n\nasync function writeAll(stream, items) {\n  for (const x of items) stream.write(x);\n  stream.end();\n}"}</script></div><div class="quiz" data-quiz="you-copy-5-gb-with-readable-on-data-c-writable-write-c-the-disk-is-slow-what-happens"><p class="qz">You copy 5 GB with readable.on('data', c =&gt; writable.write(c)). The disk is slow. What happens?</p><div class="opts"><button type="button" data-ok="1" data-why="Nobody looks at the false from write.">The memory grows, maybe until the program dies</button><button type="button" data-ok="0" data-why="Only pipe and pipeline do that.">Node slows the reading down by itself</button><button type="button" data-ok="0" data-why="Nothing is lost. Everything waits in memory.">Data gets lost</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What are streams, and why use them?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>They handle data in small pieces instead of all at once. Memory stays flat, and work begins with the first piece. Use them for big files, uploads, downloads and exports.</p></div></details>
+<details class="qa often"><summary><span class="qt">What are the four types of streams?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Readable, Writable, Duplex (both, such as a socket) and Transform (what goes in comes out changed, such as gzip).</p></div></details>
+<details class="qa often"><summary><span class="qt">What is backpressure?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The target is slower than the source. <code>write()</code> returns <code>false</code> when the buffer has reached <code>highWaterMark</code>. The source pauses until <code>drain</code>. Without it, the memory fills up.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>pipe</code> and <code>pipeline</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Both connect streams and respect backpressure. <code>pipeline</code> also passes on errors and closes all streams. With <code>pipe</code>, a failed stream can leave the others open.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a Buffer?</span></summary><div class="ans"><p>A fixed row of bytes outside of the normal JavaScript memory. Files and the network speak bytes. <code>toString('utf8')</code> makes text.</p></div></details>
+<details class="qa "><summary><span class="qt">What are flowing and paused mode?</span></summary><div class="ans"><p>A readable stream starts paused. A <code>data</code> listener or <code>pipe</code> lets it flow. In paused mode you fetch pieces with <code>read()</code>, or with <code>for await</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>finish</code> and <code>end</code>?</span></summary><div class="ans"><p><code>end</code> belongs to the readable side: nothing more will come. <code>finish</code> belongs to the writable side: everything has been handed on.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you send a big file to a client?</span></summary><div class="ans"><p><code>pipeline(fs.createReadStream(path), res)</code>, or <code>res.sendFile</code> in Express. Not <code>readFile</code>, because that would load it completely.</p></div></details>
+<details class="qa next"><summary><span class="qt">What are object mode and highWaterMark?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>In object mode a stream carries JavaScript values instead of bytes, for example rows of a database. <code>highWaterMark</code> is the level at which it says “enough”: 64 KB by default, or 16 objects.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="streams">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="events.html"><small>Previous</small>Events</a><a rel="next" href="cpu.html"><small>Next</small>When one thread is not enough</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="node-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

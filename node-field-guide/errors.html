@@ -1,0 +1,135 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Express error handling and graceful shutdown · Node.js Field Guide</title>
+<meta name="description" content="Error middleware in Express 5, async errors, uncaughtException, unhandledRejection and graceful shutdown.">
+<meta property="og:title" content="Express error handling and graceful shutdown · Node.js Field Guide">
+<meta property="og:description" content="Error middleware in Express 5, async errors, uncaughtException, unhandledRejection and graceful shutdown.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/node-field-guide/errors">
+<meta property="og:image" content="https://yashgandhi.app/node-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Node.js Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/node-field-guide/errors">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Express error handling and graceful shutdown · Node.js Field Guide","description":"Error middleware in Express 5, async errors, uncaughtException, unhandledRejection and graceful shutdown.","url":"https://yashgandhi.app/node-field-guide/errors","image":"https://yashgandhi.app/node-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Node.js Field Guide","item":"https://yashgandhi.app/node-field-guide/"},{"@type":"ListItem","position":3,"name":"Errors and shutting down","item":"https://yashgandhi.app/node-field-guide/errors"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%232f6b2a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3End%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="errors">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Node.js Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How Node works</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Node.js is</span></a><a href="modules.html" data-ch="modules"><span class="n">2</span><span>Modules and npm</span></a><a href="loop.html" data-ch="loop"><span class="n">3</span><span>The event loop</span></a><a href="async.html" data-ch="async"><span class="n">4</span><span>Callbacks, promises, await</span></a><p class="part">Data and power</p><a href="events.html" data-ch="events"><span class="n">5</span><span>Events</span></a><a href="streams.html" data-ch="streams"><span class="n">6</span><span>Streams and buffers</span></a><a href="cpu.html" data-ch="cpu"><span class="n">7</span><span>When one thread is not enough</span></a><p class="part">Express</p><a href="http.html" data-ch="http"><span class="n">8</span><span>HTTP and Express</span></a><a href="middleware.html" data-ch="middleware"><span class="n">9</span><span>Middleware</span></a><a href="errors.html" aria-current="page" data-ch="errors"><span class="n">10</span><span>Errors and shutting down</span></a><a href="api.html" data-ch="api"><span class="n">11</span><span>Designing an API</span></a><p class="part">In real life</p><a href="security.html" data-ch="security"><span class="n">12</span><span>Security</span></a><a href="data.html" data-ch="data"><span class="n">13</span><span>Databases and caching</span></a><a href="running.html" data-ch="running"><span class="n">14</span><span>Running it every day</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 10 of 16</p>
+<h1>Errors and shutting down</h1>
+<p class="lede">One place for all errors, and a polite goodbye.</p>
+
+<p class="jump">On this page: <a href="#expected-errors-and-bugs">Expected errors and bugs</a> <a href="#one-place-for-all-errors">One place for all errors</a> <a href="#the-hole-in-the-net">The hole in the net</a> <a href="#the-last-net">The last net</a> <a href="#close-the-door-politely">Close the door politely</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Two kinds of trouble in a café. “We are out of milk” happens every day, and there is a plan for it. “The kitchen floor is gone” doesn't: then you close, repair, and open again. Good error handling knows the difference.</p></div><h2 id="expected-errors-and-bugs">Expected errors and bugs</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Expected (operational)</th><th scope="col">Bug (programmer)</th></tr></thead><tbody><tr><th scope="row">Examples</th><td data-l="Expected (operational)">wrong input, no such user, database away for a moment</td><td data-l="Bug (programmer)">reading from <code>undefined</code>, wrong name</td></tr><tr><th scope="row">What to do</th><td data-l="Expected (operational)">tell the caller clearly, or try again</td><td data-l="Bug (programmer)">write it to the log, answer 500, repair the code</td></tr><tr><th scope="row">Is the program healthy?</th><td data-l="Expected (operational)">yes</td><td data-l="Bug (programmer)">you can't know</td></tr></tbody></table></div><h2 id="one-place-for-all-errors">One place for all errors</h2><p>A middleware with <strong>four</strong> parameters is the error handler. Express recognises it by the number four. It stands at the very end.</p><div class="box" data-run><div class="lbl"><span>Everything arrives in one place</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+
+<span class="k">class</span> HttpError <span class="k">extends</span> Error {
+  constructor(status, message) { <span class="k">super</span>(message); <span class="k">this</span>.status = status; }
+}
+
+app.get(<span class="s">'/tea/:id'</span>, <span class="k">async</span> (req, res) =&gt; {
+  <span class="k">if</span> (req.params.id === <span class="s">'1'</span>) <span class="k">return</span> res.json({ name: <span class="s">'Masala'</span> });
+  <span class="k">if</span> (req.params.id === <span class="s">'2'</span>) <span class="k">throw</span> <span class="k">new</span> HttpError(<span class="n">404</span>, <span class="s">'no such tea'</span>);
+  <span class="k">null</span>.name;                                    <span class="c">// a bug</span>
+});
+
+app.use((err, req, res, next) =&gt; {
+  <span class="k">const</span> status = err.status ?? <span class="n">500</span>;
+  <span class="k">if</span> (status === <span class="n">500</span>) <span class="d">console</span>.log(<span class="s">'for the log:'</span>, err.message);
+  res.status(status).json({ error: status === <span class="n">500</span> ? <span class="s">'something went wrong'</span> : err.message });
+});
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /tea/1</span>
+<span class="rq">//&gt; GET /tea/2</span>
+<span class="rq">//&gt; GET /tea/3</span></pre><div class="out"><div class="term"><p class="ask">→ GET /tea/1</p><p class="got"><b class="s2">200</b> <i>application/json</i><span>{"name":"Masala"}</span></p><p class="ask">→ GET /tea/2</p><p class="got"><b class="s4">404</b> <i>application/json</i><span>{"error":"no such tea"}</span></p><p class="ask">→ GET /tea/3</p><p>for the log: Cannot read properties of null (reading 'name')</p><p class="got"><b class="s5">500</b> <i>application/json</i><span>{"error":"something went wrong"}</span></p></div></div></div><p>Two things to notice. The function is <code>async</code>, and its error arrives by itself: that is new in <strong>Express 5</strong>. In Express 4 the request would hang, and you needed <code>try</code> with <code>next(err)</code>, or a wrapper.</p><p>And the user doesn't see the text of the bug. Error texts and stack traces tell attackers how your app is built.</p><section class="demo" data-demo="errorpath"></section><h2 id="the-hole-in-the-net">The hole in the net</h2><p>Express only sees what happens in your function or in the promise it returns. An error in an old callback is outside.</p><div class="box" data-run><div class="lbl"><span>This one ends the whole program</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+
+app.get(<span class="s">'/'</span>, (req, res) =&gt; {
+  setTimeout(() =&gt; { <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">'from the timer'</span>); }, <span class="n">5</span>);
+});
+app.use((err, req, res, next) =&gt; res.status(<span class="n">500</span>).send(<span class="s">'caught'</span>));   <span class="c">// not reached</span>
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /</span></pre><div class="out"><div class="term"><p class="ask">→ GET /</p><p class="bad">Uncaught Error: from the timer</p></div></div></div><p>The cure: turn callbacks into promises and <code>await</code> them. Or catch the error there and call <code>next(err)</code>.</p><h2 id="the-last-net">The last net</h2><div class="box" data-run><div class="lbl"><span>Say goodbye, don't go on</span></div><pre tabindex="0"><span class="d">process</span>.on(<span class="s">'uncaughtException'</span>, err =&gt; {
+  <span class="d">console</span>.log(<span class="s">'last words:'</span>, err.message);
+  <span class="d">process</span>.exit(<span class="n">1</span>);
+});
+
+setTimeout(() =&gt; { <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">'nobody caught me'</span>); }, <span class="n">5</span>);
+setTimeout(() =&gt; <span class="d">console</span>.log(<span class="s">'never printed'</span>), <span class="n">50</span>);</pre><div class="out"><div class="term"><p>last words: nobody caught me</p></div></div></div><p>After an uncaught error nobody knows whether the state is still good. A connection may be half used, a counter half changed. So write the error down, end, and let something start you again: Docker, Kubernetes, PM2.</p><div class="note tip"><strong>Remember</strong><p><code>uncaughtException</code> is for last words, not for “carry on as if nothing happened”.</p></div><h2 id="close-the-door-politely">Close the door politely</h2><p>When a new version is rolled out, the old one gets the signal <strong>SIGTERM</strong>. If it dies at once, people lose their requests. A <strong>graceful shutdown</strong> has four steps:</p><div class="box"><div class="lbl"><span>The order when closing</span></div><pre tabindex="0"><span class="d">process</span>.on(<span class="s">'SIGTERM'</span>, () =&gt; {
+  ready = <span class="k">false</span>;                    <span class="c">// 1. tell the load balancer: no new guests</span>
+  server.close(<span class="k">async</span> () =&gt; {        <span class="c">// 2. take no new requests, finish the open ones</span>
+    <span class="k">await</span> database.end();           <span class="c">// 3. close connections</span>
+    <span class="d">process</span>.exit(<span class="n">0</span>);                <span class="c">// 4. go</span>
+  });
+  setTimeout(() =&gt; <span class="d">process</span>.exit(<span class="n">1</span>), <span class="n">10_000</span>).unref();   <span class="c">// but don't wait forever</span>
+});</pre><div class="out"></div></div><div class="box" data-run><div class="lbl"><span>server.close waits for open requests</span></div><pre tabindex="0"><span class="k">import</span> http <span class="k">from</span> <span class="s">'node:http'</span>;
+<span class="k">const</span> server = http.createServer((req, res) =&gt; {
+  res.setHeader(<span class="s">'Connection'</span>, <span class="s">'close'</span>);         <span class="c">// hang up after the answer</span>
+  setTimeout(() =&gt; { res.end(<span class="s">'done'</span>); <span class="d">console</span>.log(<span class="s">'answer sent'</span>); }, <span class="n">200</span>);
+}).listen(<span class="n">3000</span>);
+
+<span class="k">const</span> open = fetch(<span class="s">'http://localhost:3000/'</span>).then(r =&gt; r.text());
+setTimeout(() =&gt; {
+  <span class="d">console</span>.log(<span class="s">'please close'</span>);
+  server.close(<span class="k">async</span> () =&gt; <span class="d">console</span>.log(<span class="s">'closed. The client got:'</span>, <span class="k">await</span> open));
+}, <span class="n">100</span>);</pre><div class="out"><div class="term"><p>please close</p><p>answer sent</p><p>closed. The client got: done</p></div></div></div><div class="note say"><strong>Say it in an interview</strong><p>“I throw errors with a status. One error handler at the end turns them into answers. Bugs give 500 without details, and go to the log. For uncaught errors I log and exit, and the platform starts me again.”</p></div><div class="task" id="t-r1"><p class="tq"><b>Try it</b> Finish the error handler. An error with a <code>status</code> sends this status and its <code>message</code>. All others send 500 and <code>internal error</code>. The form is <code>{ &quot;error&quot;: … }</code>.</p><noscript><pre><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+app.get(<span class="s">'/a'</span>, () =&gt; { <span class="k">throw</span> Object.assign(<span class="k">new</span> Error(<span class="s">'already sold'</span>), { status: <span class="n">409</span> }); });
+app.get(<span class="s">'/b'</span>, <span class="k">async</span> () =&gt; { <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">'password of the database is wrong'</span>); });
+
+app.use((err, req, res, next) =&gt; {
+  <span class="k">if</span> (err.status) <span class="k">return</span> res.status(err.status).json({ error: err.message });
+  res.status(<span class="n">500</span>).json({ error: <span class="s">'internal error'</span> });
+});
+
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /a</span>
+<span class="rq">//&gt; GET /b</span></pre></noscript><script type="application/json">{"id":"t-r1","q":"Finish the error handler. An error with a `status` sends this status and its `message`. All others send 500 and `internal error`. The form is `{ \"error\": … }`.","sol":"import express from 'express';\nconst app = express();\napp.get('/a', () => { throw Object.assign(new Error('already sold'), { status: 409 }); });\napp.get('/b', async () => { throw new Error('password of the database is wrong'); });\n\napp.use((err, req, res, next) => {\n  if (err.status) return res.status(err.status).json({ error: err.message });\n  res.status(500).json({ error: 'internal error' });\n});\n\napp.listen(3000);\n//> GET /a\n//> GET /b","hint":"Four parameters: (err, req, res, next). Without the fourth it is a normal middleware.","test":["const a = await http('GET', '/a'); eq([a.status, a.json], [409, { error: 'already sold' }], 'GET /a, an error with status 409')","const b = await http('GET', '/b'); eq([b.status, b.json], [500, { error: 'internal error' }], 'GET /b, a bug')"],"start":"import express from 'express';\nconst app = express();\napp.get('/a', () => { throw Object.assign(new Error('already sold'), { status: 409 }); });\napp.get('/b', async () => { throw new Error('password of the database is wrong'); });\n\napp.listen(3000);\n//> GET /a\n//> GET /b"}</script></div><div class="task" id="t-r2"><p class="tq"><b>Try it</b> In Express 4, async errors got lost. Write the famous helper <code>wrap(fn)</code> that hands each error to <code>next</code>. It must also work when <code>fn</code> is not async.</p><noscript><pre><span class="k">function</span> wrap(fn) {
+  <span class="k">return</span> <span class="k">async</span> (req, res, next) =&gt; {
+    <span class="k">try</span> {
+      <span class="k">await</span> fn(req, res, next);
+    } <span class="k">catch</span> (err) {
+      next(err);
+    }
+  };
+}</pre></noscript><script type="application/json">{"id":"t-r2","q":"In Express 4, async errors got lost. Write the famous helper `wrap(fn)` that hands each error to `next`. It must also work when `fn` is not async.","sol":"function wrap(fn) {\n  return async (req, res, next) => {\n    try {\n      await fn(req, res, next);\n    } catch (err) {\n      next(err);\n    }\n  };\n}","hint":"return (req, res, next) => Promise.resolve().then(() => fn(req, res, next)).catch(next);","test":["const w = value('wrap'); const got = []; const call = async fn => { w(fn)('req', 'res', e => got.push(e?.message)); await sleep(5); }; await call(async () => { throw new Error('late'); }); await call(() => { throw new Error('early'); }); eq(got, ['late', 'early'], 'What next got'); await call(async () => 1); eq(got.length, 2, 'Without an error next must not be called.')","let seen; value('wrap')((...a) => { seen = a.slice(0, 2); })('q', 's', () => {}); await sleep(5); eq(seen, ['q', 's'], 'What fn got')"],"start":"function wrap(fn) {\n  return fn;\n}"}</script></div><div class="quiz" data-quiz="app-use-err-req-res-res-status-500-send-oops-stands-at-the-end-an-error-happens-what-does-the-client-get"><p class="qz">app.use((err, req, res) =&gt; res.status(500).send('oops')) stands at the end. An error happens. What does the client get?</p><div class="opts"><button type="button" data-ok="1" data-why="With three parameters it is a normal middleware. Errors go past it.">Not “oops”, but the default page of Express</button><button type="button" data-ok="0" data-why="It has only three parameters. Express counts them.">“oops”</button><button type="button" data-ok="0" data-why="Express has its own handler for the end.">Nothing, the request hangs</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do you handle errors in Express?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Throw them, or call <code>next(err)</code>. One middleware with four parameters at the very end turns them into answers. In Express 5 errors from async functions arrive there by themselves.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between operational errors and programmer errors?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Operational ones are expected: bad input, a network that is away. You handle them. Programmer errors are bugs: log them, answer 500, repair the code.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>uncaughtException</code> and <code>unhandledRejection</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The first is a thrown error that nobody caught. The second is a rejected promise without <code>catch</code>. Without a listener, both end the program today.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a graceful shutdown?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>At SIGTERM the server takes no new requests, finishes the open ones, closes its connections and then ends. So nobody loses a request at a new release.</p></div></details>
+<details class="qa "><summary><span class="qt">Why not simply go on after <code>uncaughtException</code>?</span></summary><div class="ans"><p>The state may be broken: open transactions, half-changed values. A fresh start is safer.</p></div></details>
+<details class="qa "><summary><span class="qt">Why should the client not see the stack trace?</span></summary><div class="ans"><p>It shows paths, packages and sometimes data. Give a short text and a request number, and keep the details in the log.</p></div></details>
+<details class="qa "><summary><span class="qt">What did people do in Express 4 for async errors?</span></summary><div class="ans"><p>They wrapped each handler in a function that calls <code>next</code> in <code>catch</code>, or used the package <code>express-async-errors</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">What should an error answer look like?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The same form everywhere, with a code that programs can read, for example <code>{ &quot;error&quot;: { &quot;code&quot;: &quot;OUT_OF_STOCK&quot;, &quot;message&quot;: &quot;…&quot; } }</code>. There is also a standard, “Problem Details” (RFC 9457).</p></div></details>
+<div class="done"><button type="button" class="go" data-done="errors">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="middleware.html"><small>Previous</small>Middleware</a><a rel="next" href="api.html"><small>Next</small>Designing an API</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="node-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

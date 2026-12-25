@@ -1,0 +1,2 @@
+const quiet = { hasSubscribers: false, publish() {}, subscribe() {}, unsubscribe() {}, traceSync: (f, c, t, ...a) => f.apply(t, a), tracePromise: (f, c, t, ...a) => f.apply(t, a), start: { hasSubscribers: false }, end: { hasSubscribers: false }, asyncStart: { hasSubscribers: false }, asyncEnd: { hasSubscribers: false }, error: { hasSubscribers: false } };
+export const channel = () => quiet, tracingChannel = () => quiet; export default { channel, tracingChannel };
