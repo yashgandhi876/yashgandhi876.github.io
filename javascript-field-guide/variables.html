@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript var, let, const, scope and hoisting · JavaScript Field Guide</title>
+<meta name="description" content="Scope, hoisting and the temporal dead zone in plain words, with a demo that steps through the code.">
+<meta property="og:title" content="JavaScript var, let, const, scope and hoisting · JavaScript Field Guide">
+<meta property="og:description" content="Scope, hoisting and the temporal dead zone in plain words, with a demo that steps through the code.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/javascript-field-guide/variables">
+<meta property="og:image" content="https://yashgandhi.app/javascript-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaScript Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/javascript-field-guide/variables">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"JavaScript var, let, const, scope and hoisting · JavaScript Field Guide","description":"Scope, hoisting and the temporal dead zone in plain words, with a demo that steps through the code.","url":"https://yashgandhi.app/javascript-field-guide/variables","image":"https://yashgandhi.app/javascript-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"JavaScript Field Guide","item":"https://yashgandhi.app/javascript-field-guide/"},{"@type":"ListItem","position":3,"name":"Variables and scope","item":"https://yashgandhi.app/javascript-field-guide/variables"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%236b5700%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="variables">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">JavaScript Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="start.html" data-ch="start"><span class="n">1</span><span>What JavaScript is</span></a><a href="values.html" data-ch="values"><span class="n">2</span><span>Values and types</span></a><a href="equal.html" data-ch="equal"><span class="n">3</span><span>Comparing and converting</span></a><a href="variables.html" aria-current="page" data-ch="variables"><span class="n">4</span><span>Variables and scope</span></a><a href="flow.html" data-ch="flow"><span class="n">5</span><span>Choices and loops</span></a><p class="part">Functions</p><a href="functions.html" data-ch="functions"><span class="n">6</span><span>Functions</span></a><a href="stack.html" data-ch="stack"><span class="n">7</span><span>How code runs</span></a><a href="closures.html" data-ch="closures"><span class="n">8</span><span>Closures</span></a><a href="this.html" data-ch="this"><span class="n">9</span><span>The word this</span></a><p class="part">Data</p><a href="objects.html" data-ch="objects"><span class="n">10</span><span>Objects and copies</span></a><a href="arrays.html" data-ch="arrays"><span class="n">11</span><span>Arrays</span></a><a href="maps.html" data-ch="maps"><span class="n">12</span><span>Map, Set and JSON</span></a><a href="classes.html" data-ch="classes"><span class="n">13</span><span>Prototypes and classes</span></a><p class="part">Waiting</p><a href="promises.html" data-ch="promises"><span class="n">14</span><span>Promises</span></a><a href="async.html" data-ch="async"><span class="n">15</span><span>async and await</span></a><a href="loop.html" data-ch="loop"><span class="n">16</span><span>The event loop</span></a><p class="part">In the browser</p><a href="dom.html" data-ch="dom"><span class="n">17</span><span>The page and its events</span></a><a href="calm.html" data-ch="calm"><span class="n">18</span><span>Debounce and throttle</span></a><a href="fetch.html" data-ch="fetch"><span class="n">19</span><span>Fetching and storing data</span></a><p class="part">Going deeper</p><a href="errors.html" data-ch="errors"><span class="n">20</span><span>Errors and debugging</span></a><a href="modules.html" data-ch="modules"><span class="n">21</span><span>Modules</span></a><a href="generators.html" data-ch="generators"><span class="n">22</span><span>Iterators and generators</span></a><a href="memory.html" data-ch="memory"><span class="n">23</span><span>Memory and speed</span></a><a href="modern.html" data-ch="modern"><span class="n">24</span><span>Newer JavaScript</span></a><p class="part">TypeScript</p><a href="types.html" data-ch="types"><span class="n">25</span><span>What TypeScript adds</span></a><a href="shapes.html" data-ch="shapes"><span class="n">26</span><span>Shapes, unions and narrowing</span></a><a href="generics.html" data-ch="generics"><span class="n">27</span><span>Generics</span></a><a href="utility.html" data-ch="utility"><span class="n">28</span><span>Types made from types</span></a><a href="tswork.html" data-ch="tswork"><span class="n">29</span><span>TypeScript at work</span></a><p class="part">Get ready</p><a href="predict.html" data-ch="predict"><span class="n">30</span><span>What does it print?</span></a><a href="code.html" data-ch="code"><span class="n">31</span><span>Write it yourself</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 4 of 31</p>
+<h1>Variables and scope</h1>
+<p class="lede">let, const, var and hoisting.</p>
+
+<p class="jump">On this page: <a href="#scope-who-can-see-a-name">Scope: who can see a name</a> <a href="#hoisting">Hoisting</a> <a href="#what-const-protects">What const protects</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A <strong>variable</strong> is a label stuck on a value. <code>const</code> means the label can’t be moved. <code>let</code> means it can. <code>var</code> is the old way, and you should only need to read it, not write it.</p></div><h2 id="scope-who-can-see-a-name">Scope: who can see a name</h2><p><strong>Scope</strong> is the area where a name can be seen. Think of rooms in a house: from inside a room you can see into the hall, but from the hall you can’t see into the room.</p><div class="box" data-run data-lang="js"><div class="lbl"><span>Rooms inside rooms</span></div><pre tabindex="0"><span class="k">const</span> hall = <span class="s">'hall'</span>;
+{
+  <span class="k">const</span> room = <span class="s">'room'</span>;
+  console.log(hall, room);
+}
+console.log(<span class="k">typeof</span> room);   <span class="c">// room can't be seen out here</span></pre><div class="out"><pre class="o">hall room
+undefined</pre></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col"><code>var</code></th><th scope="col"><code>let</code></th><th scope="col"><code>const</code></th></tr></thead><tbody><tr><th scope="row">Visible in</th><td data-l="var">The whole function</td><td data-l="let">The nearest <code>{ }</code></td><td data-l="const">The nearest <code>{ }</code></td></tr><tr><th scope="row">Before its line</th><td data-l="var"><code>undefined</code></td><td data-l="let">Error</td><td data-l="const">Error</td></tr><tr><th scope="row">Give it a new value</th><td data-l="var">Yes</td><td data-l="let">Yes</td><td data-l="const">No</td></tr><tr><th scope="row">Declare it twice</th><td data-l="var">Yes</td><td data-l="let">No</td><td data-l="const">No</td></tr></tbody></table></div><h2 id="hoisting">Hoisting</h2><p>Before running a block, the engine first looks for all the names declared in it. That is why a function can be called above the line where you wrote it. People call this <strong>hoisting</strong>, because the names seem to be lifted to the top. Step through it:</p><section class="demo" data-demo="hoist"></section><p>The time between entering the block and reaching the <code>let</code> line is the <strong>temporal dead zone</strong>: the name is known, but you may not touch it yet.</p><h2 id="what-const-protects">What const protects</h2><div class="box" data-run data-lang="js"><div class="lbl"><span>const locks the label, not the box</span></div><pre tabindex="0"><span class="k">const</span> cart = [<span class="s">'tea'</span>];
+cart.push(<span class="s">'milk'</span>);            <span class="c">// fine: same array, new content</span>
+console.log(cart);
+<span class="k">try</span> { cart = []; } <span class="k">catch</span> (error) { console.log(error.name); }
+<span class="k">const</span> fixed = Object.freeze({ price: 20 });
+fixed.price = 99;             <span class="c">// ignored without a word (in strict mode: an error)</span>
+console.log(fixed.price);</pre><div class="out"><pre class="o">['tea', 'milk']
+TypeError
+20</pre></div></div><div class="note tip"><strong>Remember</strong><p>Start with <code>const</code>. Change it to <code>let</code> only when you need to give the name a new value. Don’t use <code>var</code>.</p></div><h2 id="practice">Practice</h2><div class="quiz" data-quiz="const-list-1-list-push-2-what-happens"><p class="qz"><code>const list = [1]; list.push(2);</code> What happens?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. const only stops you from pointing the name at something else.">It works: list is now [1, 2]</button><button type="button" data-ok="0" data-why="That error comes from &lt;code&gt;list = […]&lt;/code&gt;, not from push.">TypeError, because list is const</button><button type="button" data-ok="0" data-why="Only Object.freeze protects the content.">Nothing, the push is ignored</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-shadow"><p class="tq"><b>The sum that stays zero <span class="lv easy">Easy</span></b></p><p>This function should add up the prices, but it stops with an error. Repair it.</p><noscript><pre><span class="k">function</span> total(prices) {
+  <span class="k">let</span> sum = 0;
+  <span class="k">for</span> (<span class="k">const</span> price <span class="k">of</span> prices) {
+    sum = sum + price;
+  }
+  <span class="k">return</span> sum;
+}</pre></noscript><script type="application/json">{"id":"t-shadow","q":"The sum that stays zero","lang":"js","sol":"function total(prices) {\n  let sum = 0;\n  for (const price of prices) {\n    sum = sum + price;\n  }\n  return sum;\n}","test":"check('three prices', total([20, 35, 15]), 70); check('no prices', total([]), 0)","start":"function total(prices) {\n  let sum = 0;\n  for (const price of prices) {\n    let sum = sum + price;\n  }\n  return sum;\n}","hint":"How many variables are called sum? The word let inside the loop makes a new one.","after":"An inner variable with the same name hides the outer one. This is called shadowing."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between var, let and const?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>var</code> belongs to the whole function, is <code>undefined</code> before its line and can be declared twice. <code>let</code> and <code>const</code> belong to the nearest block and throw if you use them too early. <code>const</code> can’t be given a new value, but the object inside it can still change.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is hoisting?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Before running a block, the engine registers the names declared in it. Function declarations are ready to call. <code>var</code> is <code>undefined</code> until its line. <code>let</code>, <code>const</code> and <code>class</code> are known but can’t be used yet. No code is really moved.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the temporal dead zone?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The time between entering a block and reaching the <code>let</code> or <code>const</code> line. Using the name in that time throws a ReferenceError. It turns a silent mistake into a loud one.</p></div></details>
+<details class="qa "><summary><span class="qt">What is lexical scope?</span></summary><div class="ans"><p>A function sees the names around the place where it was <strong>written</strong>, not where it is called. The engine looks in the inner scope first, then outwards, until it reaches the global scope.</p></div></details>
+<details class="qa "><summary><span class="qt">Why should you avoid global variables?</span></summary><div class="ans"><p>Any script can change them, names can clash, tests affect each other, and they are never cleaned from memory. Use modules and pass values in.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="variables">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="equal.html"><small>Previous</small>Comparing and converting</a><a rel="next" href="flow.html"><small>Next</small>Choices and loops</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="javascript-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="../guide-kit/stage.js?v=2"></script>
+<script src="runner.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="programs.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

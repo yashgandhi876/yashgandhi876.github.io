@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript async await with examples · JavaScript Field Guide</title>
+<meta name="description" content="async and await, errors with try and catch, one after the other or together, retries and limits.">
+<meta property="og:title" content="JavaScript async await with examples · JavaScript Field Guide">
+<meta property="og:description" content="async and await, errors with try and catch, one after the other or together, retries and limits.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/javascript-field-guide/async">
+<meta property="og:image" content="https://yashgandhi.app/javascript-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaScript Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/javascript-field-guide/async">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"JavaScript async await with examples · JavaScript Field Guide","description":"async and await, errors with try and catch, one after the other or together, retries and limits.","url":"https://yashgandhi.app/javascript-field-guide/async","image":"https://yashgandhi.app/javascript-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"JavaScript Field Guide","item":"https://yashgandhi.app/javascript-field-guide/"},{"@type":"ListItem","position":3,"name":"async and await","item":"https://yashgandhi.app/javascript-field-guide/async"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%236b5700%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="async">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">JavaScript Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="start.html" data-ch="start"><span class="n">1</span><span>What JavaScript is</span></a><a href="values.html" data-ch="values"><span class="n">2</span><span>Values and types</span></a><a href="equal.html" data-ch="equal"><span class="n">3</span><span>Comparing and converting</span></a><a href="variables.html" data-ch="variables"><span class="n">4</span><span>Variables and scope</span></a><a href="flow.html" data-ch="flow"><span class="n">5</span><span>Choices and loops</span></a><p class="part">Functions</p><a href="functions.html" data-ch="functions"><span class="n">6</span><span>Functions</span></a><a href="stack.html" data-ch="stack"><span class="n">7</span><span>How code runs</span></a><a href="closures.html" data-ch="closures"><span class="n">8</span><span>Closures</span></a><a href="this.html" data-ch="this"><span class="n">9</span><span>The word this</span></a><p class="part">Data</p><a href="objects.html" data-ch="objects"><span class="n">10</span><span>Objects and copies</span></a><a href="arrays.html" data-ch="arrays"><span class="n">11</span><span>Arrays</span></a><a href="maps.html" data-ch="maps"><span class="n">12</span><span>Map, Set and JSON</span></a><a href="classes.html" data-ch="classes"><span class="n">13</span><span>Prototypes and classes</span></a><p class="part">Waiting</p><a href="promises.html" data-ch="promises"><span class="n">14</span><span>Promises</span></a><a href="async.html" aria-current="page" data-ch="async"><span class="n">15</span><span>async and await</span></a><a href="loop.html" data-ch="loop"><span class="n">16</span><span>The event loop</span></a><p class="part">In the browser</p><a href="dom.html" data-ch="dom"><span class="n">17</span><span>The page and its events</span></a><a href="calm.html" data-ch="calm"><span class="n">18</span><span>Debounce and throttle</span></a><a href="fetch.html" data-ch="fetch"><span class="n">19</span><span>Fetching and storing data</span></a><p class="part">Going deeper</p><a href="errors.html" data-ch="errors"><span class="n">20</span><span>Errors and debugging</span></a><a href="modules.html" data-ch="modules"><span class="n">21</span><span>Modules</span></a><a href="generators.html" data-ch="generators"><span class="n">22</span><span>Iterators and generators</span></a><a href="memory.html" data-ch="memory"><span class="n">23</span><span>Memory and speed</span></a><a href="modern.html" data-ch="modern"><span class="n">24</span><span>Newer JavaScript</span></a><p class="part">TypeScript</p><a href="types.html" data-ch="types"><span class="n">25</span><span>What TypeScript adds</span></a><a href="shapes.html" data-ch="shapes"><span class="n">26</span><span>Shapes, unions and narrowing</span></a><a href="generics.html" data-ch="generics"><span class="n">27</span><span>Generics</span></a><a href="utility.html" data-ch="utility"><span class="n">28</span><span>Types made from types</span></a><a href="tswork.html" data-ch="tswork"><span class="n">29</span><span>TypeScript at work</span></a><p class="part">Get ready</p><a href="predict.html" data-ch="predict"><span class="n">30</span><span>What does it print?</span></a><a href="code.html" data-ch="code"><span class="n">31</span><span>Write it yourself</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 15 of 31</p>
+<h1>async and await</h1>
+<p class="lede">Waiting that reads like a list.</p>
+
+<p class="jump">On this page: <a href="#try-catch-finally">try, catch, finally</a> <a href="#one-after-the-other-or-together">One after the other, or together</a> <a href="#two-traps">Two traps</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p><code>async</code> and <code>await</code> are a nicer way to use promises. <code>await</code> means “pause <strong>this function</strong> until the buzzer goes”. The rest of the program carries on.</p></div><h2 id="try-catch-finally">try, catch, finally</h2><div class="box" data-run data-lang="js"><div class="lbl"><span>Errors work the normal way</span></div><pre tabindex="0"><span class="k">const</span> wait = (ms, value) =&gt; <span class="k">new</span> Promise(resolve =&gt; setTimeout(resolve, ms, value));
+<span class="k">async</span> <span class="k">function</span> brew(kind) {
+  <span class="k">await</span> wait(20);
+  <span class="k">if</span> (kind === <span class="s">'coffee'</span>) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">'We only sell tea'</span>);
+  <span class="k">return</span> <span class="s">`${kind} is ready`</span>;             <span class="c">// an async function always returns a promise</span>
+}
+<span class="k">async</span> <span class="k">function</span> serve(kind) {
+  <span class="k">try</span> {
+    console.log(<span class="k">await</span> brew(kind));
+  } <span class="k">catch</span> (error) {
+    console.log(<span class="s">'Sorry:'</span>, error.message);
+  } <span class="k">finally</span> {
+    console.log(<span class="s">'next!'</span>);
+  }
+}
+<span class="k">await</span> serve(<span class="s">'chai'</span>);
+<span class="k">await</span> serve(<span class="s">'coffee'</span>);</pre><div class="out"><pre class="o">chai is ready
+next!
+Sorry: We only sell tea
+next!</pre></div></div><h2 id="one-after-the-other-or-together">One after the other, or together</h2><p><strong>One after the other, or together?</strong> If the second task doesn’t need the first one’s answer, start them together. Move the sliders:</p><section class="demo" data-demo="serial"></section><div class="box" data-run data-lang="js"><div class="lbl"><span>The slow loop and the fast one</span></div><pre tabindex="0"><span class="k">const</span> wait = (ms, value) =&gt; <span class="k">new</span> Promise(resolve =&gt; setTimeout(resolve, ms, value));
+<span class="k">const</span> load = id =&gt; wait(60, <span class="s">`item ${id}`</span>);
+<span class="k">let</span> start = Date.now();
+<span class="k">for</span> (<span class="k">const</span> id <span class="k">of</span> [1, 2, 3]) <span class="k">await</span> load(id);                <span class="c">// one after the other</span>
+console.log(<span class="s">'slow took over 150 ms:'</span>, Date.now() - start &gt; 150);
+start = Date.now();
+<span class="k">const</span> items = <span class="k">await</span> Promise.all([1, 2, 3].map(load));      <span class="c">// all together</span>
+console.log(<span class="s">'fast took under 150 ms:'</span>, Date.now() - start &lt; 150);
+console.log(items);</pre><div class="out"><pre class="o">slow took over 150 ms: true
+fast took under 150 ms: true
+['item 1', 'item 2', 'item 3']</pre></div></div><h2 id="two-traps">Two traps</h2><div class="note warn"><strong>Watch out</strong><p><code>forEach(async …)</code> does not wait for anything. Use <code>for…of</code> with <code>await</code>, or <code>Promise.all</code> with <code>map</code>.</p></div><div class="note warn"><strong>Watch out</strong><p><code>return brew()</code> inside <code>try</code> won’t be caught there. Write <code>return await brew()</code> if this function should handle the error.</p></div><h2 id="practice">Practice</h2><div class="quiz" data-quiz="three-requests-of-1-second-each-don-t-need-each-other-how-long-does-await-a-await-b-await-c-take"><p class="qz">Three requests of 1 second each don’t need each other. How long does <code>await a(); await b(); await c();</code> take?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. Start them together with Promise.all, and it is about 1 second.">About 3 seconds</button><button type="button" data-ok="0" data-why="Only if all three start before the first await.">About 1 second</button><button type="button" data-ok="0" data-why="JavaScript waits here because you told it to.">It depends on the number of threads</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-order"><p class="tq"><b>One after the other <span class="lv medium">Medium</span></b></p><p><code>inOrder(jobs)</code> runs functions that return promises. Start each job only when the one before is done. Give back the results.</p><noscript><pre><span class="k">async</span> <span class="k">function</span> inOrder(jobs) {
+  <span class="k">const</span> results = [];
+  <span class="k">for</span> (<span class="k">const</span> job <span class="k">of</span> jobs) results.push(<span class="k">await</span> job());
+  <span class="k">return</span> results;
+}</pre></noscript><script type="application/json">{"id":"t-order","q":"One after the other","lang":"js","sol":"async function inOrder(jobs) {\n  const results = [];\n  for (const job of jobs) results.push(await job());\n  return results;\n}","test":"const log = []; const job = (n, ms) => async () => { log.push('start ' + n); await wait(ms); log.push('end ' + n); return n; }; check('results', await inOrder([job(1, 20), job(2, 5)]), [1, 2]); check('one at a time', log, ['start 1', 'end 1', 'start 2', 'end 2']); check('no jobs', await inOrder([]), [])","start":"async function inOrder(jobs) {\n  // your code\n}","hint":"A for…of loop with await inside is all you need.","after":"forEach(async …) would start all of them at once."}</script></div><div class="task" id="t-retry"><p class="tq"><b>Retry with a wait <span class="lv hard">Hard</span></b></p><p>Write async <code>retry(fn, times, ms)</code>. Call fn. If it fails, wait ms milliseconds and try again, with at most times tries in all. After the last failure, throw its error, without waiting.</p><noscript><pre><span class="k">async</span> <span class="k">function</span> retry(fn, times, ms) {
+  <span class="k">for</span> (<span class="k">let</span> i = 1; ; i++) {
+    <span class="k">try</span> {
+      <span class="k">return</span> <span class="k">await</span> fn();
+    } <span class="k">catch</span> (error) {
+      <span class="k">if</span> (i &gt;= times) <span class="k">throw</span> error;
+      <span class="k">await</span> <span class="k">new</span> Promise(resolve =&gt; setTimeout(resolve, ms));
+    }
+  }
+}</pre></noscript><script type="application/json">{"id":"t-retry","q":"Retry with a wait","lang":"js","sol":"async function retry(fn, times, ms) {\n  for (let i = 1; ; i++) {\n    try {\n      return await fn();\n    } catch (error) {\n      if (i >= times) throw error;\n      await new Promise(resolve => setTimeout(resolve, ms));\n    }\n  }\n}","test":"let n = 0; check('works at the third try', await retry(async () => { if (++n \u003c 3) throw new Error('no'); return 'yes'; }, 5, 5), 'yes'); check('stops after a success', n, 3); let m = 0, why; try { await retry(async () => { m++; throw new Error('try ' + m); }, 3, 5); } catch (e) { why = e.message; } check('throws the last error', why, 'try 3'); check('tries three times', m, 3); const t = Date.now(); let k = 0; await retry(async () => { if (++k \u003c 3) throw 1; }, 3, 40); check('waits between the tries', Date.now() - t >= 70, true);","start":"async function retry(fn, times, ms) {\n  // your code here\n}","hint":"Use a loop with try/catch inside. On the last round, throw the error again."}</script></div><div class="task" id="t-pool"><p class="tq"><b>A pool: only a few at a time <span class="lv hard">Hard</span></b></p><p>Write async <code>pool(jobs, limit)</code>. jobs is a list of functions that return promises. Run them all, but never more than limit at the same time. Give back the results in order.</p><noscript><pre><span class="k">async</span> <span class="k">function</span> pool(jobs, limit) {
+  <span class="k">const</span> results = [];
+  <span class="k">let</span> next = 0;
+  <span class="k">async</span> <span class="k">function</span> worker() {
+    <span class="k">while</span> (next &lt; jobs.length) {
+      <span class="k">const</span> i = next++;
+      results[i] = <span class="k">await</span> jobs[i]();
+    }
+  }
+  <span class="k">await</span> Promise.all(Array.from({ length: limit }, worker));
+  <span class="k">return</span> results;
+}</pre></noscript><script type="application/json">{"id":"t-pool","q":"A pool: only a few at a time","lang":"js","sol":"async function pool(jobs, limit) {\n  const results = [];\n  let next = 0;\n  async function worker() {\n    while (next \u003c jobs.length) {\n      const i = next++;\n      results[i] = await jobs[i]();\n    }\n  }\n  await Promise.all(Array.from({ length: limit }, worker));\n  return results;\n}","test":"let now = 0, most = 0; const job = (ms, v) => async () => { now++; most = Math.max(most, now); await wait(ms); now--; return v; }; const t = Date.now(); check('results in order', await pool([job(60, 'a'), job(10, 'b'), job(30, 'c'), job(10, 'd'), job(40, 'e')], 2), ['a', 'b', 'c', 'd', 'e']); check('two at a time, not more and not fewer', most, 2); check('starts the next one as soon as one is done', Date.now() - t \u003c 135, true); check('no jobs', await pool([], 3), []);","start":"async function pool(jobs, limit) {\n  // your code here\n}","hint":"Start limit workers. Each one takes the next index in a loop until no jobs are left. Then wait for all the workers."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What does async/await do under the hood?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>An <code>async</code> function always returns a promise. <code>await</code> pauses that function, gives the worker back, and continues in a microtask when the promise is settled. Rejections become exceptions, so <code>try/catch</code> works.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you handle errors in async code?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>With <code>try/catch</code> around <code>await</code>, or with <code>.catch()</code> at the end of a chain. Every promise needs an owner: await it, return it or catch it. Otherwise you get an unhandled rejection, which ends a Node process by default.</p></div></details>
+<details class="qa "><summary><span class="qt">What goes wrong with await inside forEach?</span></summary><div class="ans"><p><code>forEach</code> ignores the promises, so the code after it runs too early and errors get lost. Use <code>for…of</code> to go one by one, or <code>await Promise.all(list.map(fn))</code> to go together.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you run many requests, but only five at a time?</span></summary><div class="ans"><p>Start five workers that share one list. Each takes the next item, awaits it, and goes on until the list is empty. Then <code>await Promise.all(workers)</code>. It is the “pool” task in this guide.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="async">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="promises.html"><small>Previous</small>Promises</a><a rel="next" href="loop.html"><small>Next</small>The event loop</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="javascript-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="../guide-kit/stage.js?v=2"></script>
+<script src="runner.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="programs.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

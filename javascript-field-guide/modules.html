@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript modules: import, export, CommonJS · JavaScript Field Guide</title>
+<meta name="description" content="ES modules and CommonJS, tree shaking, the old module pattern and circular imports.">
+<meta property="og:title" content="JavaScript modules: import, export, CommonJS · JavaScript Field Guide">
+<meta property="og:description" content="ES modules and CommonJS, tree shaking, the old module pattern and circular imports.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/javascript-field-guide/modules">
+<meta property="og:image" content="https://yashgandhi.app/javascript-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaScript Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/javascript-field-guide/modules">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"JavaScript modules: import, export, CommonJS · JavaScript Field Guide","description":"ES modules and CommonJS, tree shaking, the old module pattern and circular imports.","url":"https://yashgandhi.app/javascript-field-guide/modules","image":"https://yashgandhi.app/javascript-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"JavaScript Field Guide","item":"https://yashgandhi.app/javascript-field-guide/"},{"@type":"ListItem","position":3,"name":"Modules","item":"https://yashgandhi.app/javascript-field-guide/modules"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%236b5700%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="modules">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">JavaScript Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="start.html" data-ch="start"><span class="n">1</span><span>What JavaScript is</span></a><a href="values.html" data-ch="values"><span class="n">2</span><span>Values and types</span></a><a href="equal.html" data-ch="equal"><span class="n">3</span><span>Comparing and converting</span></a><a href="variables.html" data-ch="variables"><span class="n">4</span><span>Variables and scope</span></a><a href="flow.html" data-ch="flow"><span class="n">5</span><span>Choices and loops</span></a><p class="part">Functions</p><a href="functions.html" data-ch="functions"><span class="n">6</span><span>Functions</span></a><a href="stack.html" data-ch="stack"><span class="n">7</span><span>How code runs</span></a><a href="closures.html" data-ch="closures"><span class="n">8</span><span>Closures</span></a><a href="this.html" data-ch="this"><span class="n">9</span><span>The word this</span></a><p class="part">Data</p><a href="objects.html" data-ch="objects"><span class="n">10</span><span>Objects and copies</span></a><a href="arrays.html" data-ch="arrays"><span class="n">11</span><span>Arrays</span></a><a href="maps.html" data-ch="maps"><span class="n">12</span><span>Map, Set and JSON</span></a><a href="classes.html" data-ch="classes"><span class="n">13</span><span>Prototypes and classes</span></a><p class="part">Waiting</p><a href="promises.html" data-ch="promises"><span class="n">14</span><span>Promises</span></a><a href="async.html" data-ch="async"><span class="n">15</span><span>async and await</span></a><a href="loop.html" data-ch="loop"><span class="n">16</span><span>The event loop</span></a><p class="part">In the browser</p><a href="dom.html" data-ch="dom"><span class="n">17</span><span>The page and its events</span></a><a href="calm.html" data-ch="calm"><span class="n">18</span><span>Debounce and throttle</span></a><a href="fetch.html" data-ch="fetch"><span class="n">19</span><span>Fetching and storing data</span></a><p class="part">Going deeper</p><a href="errors.html" data-ch="errors"><span class="n">20</span><span>Errors and debugging</span></a><a href="modules.html" aria-current="page" data-ch="modules"><span class="n">21</span><span>Modules</span></a><a href="generators.html" data-ch="generators"><span class="n">22</span><span>Iterators and generators</span></a><a href="memory.html" data-ch="memory"><span class="n">23</span><span>Memory and speed</span></a><a href="modern.html" data-ch="modern"><span class="n">24</span><span>Newer JavaScript</span></a><p class="part">TypeScript</p><a href="types.html" data-ch="types"><span class="n">25</span><span>What TypeScript adds</span></a><a href="shapes.html" data-ch="shapes"><span class="n">26</span><span>Shapes, unions and narrowing</span></a><a href="generics.html" data-ch="generics"><span class="n">27</span><span>Generics</span></a><a href="utility.html" data-ch="utility"><span class="n">28</span><span>Types made from types</span></a><a href="tswork.html" data-ch="tswork"><span class="n">29</span><span>TypeScript at work</span></a><p class="part">Get ready</p><a href="predict.html" data-ch="predict"><span class="n">30</span><span>What does it print?</span></a><a href="code.html" data-ch="code"><span class="n">31</span><span>Write it yourself</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 21 of 31</p>
+<h1>Modules</h1>
+<p class="lede">One file, one job.</p>
+
+<p class="jump">On this page: <a href="#import-and-export">import and export</a> <a href="#two-kinds-of-modules">Two kinds of modules</a> <a href="#tree-shaking">Tree shaking</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A module is a file with its own scope. It shows only what it exports.</p></div><h2 id="import-and-export">import and export</h2><div class="box"><div class="lbl"><span>Two files</span></div><pre tabindex="0"><span class="c">// price.js</span>
+<span class="k">export</span> <span class="k">const</span> TAX = 0.05;
+<span class="k">export</span> <span class="k">function</span> withTax(net) { <span class="k">return</span> net * (1 + TAX); }
+<span class="k">export</span> <span class="k">default</span> <span class="k">class</span> Till {}
+
+<span class="c">// shop.js</span>
+<span class="k">import</span> Till, { withTax, TAX <span class="k">as</span> tax } <span class="k">from</span> <span class="s">'./price.js'</span>;
+<span class="k">const</span> { drawChart } = <span class="k">await</span> <span class="k">import</span>(<span class="s">'./chart.js'</span>);   <span class="c">// load it only when it is needed</span></pre></div><h2 id="two-kinds-of-modules">Two kinds of modules</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">ES modules</th><th scope="col">CommonJS</th></tr></thead><tbody><tr><th scope="row">Looks like</th><td data-l="ES modules"><code>import</code> / <code>export</code></td><td data-l="CommonJS"><code>require()</code> / <code>module.exports</code></td></tr><tr><th scope="row">Used in</th><td data-l="ES modules">Browsers and modern Node</td><td data-l="CommonJS">Older Node code</td></tr><tr><th scope="row">Loaded</th><td data-l="ES modules">Imports are known before the code runs</td><td data-l="CommonJS">While the code runs, line by line</td></tr><tr><th scope="row">You get</th><td data-l="ES modules">A live link to the exported variable</td><td data-l="CommonJS">The value of <code>module.exports</code></td></tr><tr><th scope="row">Top-level <code>await</code></th><td data-l="ES modules">Yes</td><td data-l="CommonJS">No</td></tr></tbody></table></div><h2 id="tree-shaking">Tree shaking</h2><p>Because ES imports are known in advance, tools can leave out exports that nobody uses. That is called <strong>tree shaking</strong>, and it makes files smaller. A module runs only once, however many files import it.</p><div class="box" data-run data-lang="js"><div class="lbl"><span>A module in the old days</span></div><pre tabindex="0"><span class="k">const</span> cart = (() =&gt; {
+  <span class="k">const</span> items = [];                  <span class="c">// private: nobody outside sees it</span>
+  <span class="k">return</span> { add: item =&gt; items.push(item), size: () =&gt; items.length };
+})();
+cart.add(<span class="s">'tea'</span>);
+console.log(cart.size(), cart.items);</pre><div class="out"><pre class="o">1 undefined</pre></div></div><p>Before modules, people used a function that runs at once and gives back only what may be seen. You still find this in older code.</p><h2 id="practice">Practice</h2><div class="quiz" data-quiz="two-files-import-the-same-module-how-often-does-its-code-run"><p class="qz">Two files import the same module. How often does its code run?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. Both get the same live values, so a module can hold shared state.">Once</button><button type="button" data-ok="0" data-why="The second import gets what is already loaded.">Twice</button><button type="button" data-ok="0" data-why="Imports are links, not calls.">Each time you use something from it</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-store"><p class="tq"><b>A small module <span class="lv medium">Medium</span></b></p><p>Write <code>makeStore(first)</code> in that old style. It gives back an object with <code>get()</code>, <code>set(value)</code> and <code>listen(fn)</code>. <code>fn</code> is called with the new value after every <code>set</code>. Nothing else may be visible.</p><noscript><pre><span class="k">function</span> makeStore(first) {
+  <span class="k">let</span> value = first;
+  <span class="k">const</span> listeners = <span class="k">new</span> Set();
+  <span class="k">return</span> {
+    get: () =&gt; value,
+    <span class="k">set</span>(next) {
+      value = next;
+      <span class="k">for</span> (<span class="k">const</span> fn <span class="k">of</span> listeners) fn(value);
+    },
+    listen: fn =&gt; { listeners.add(fn); },
+  };
+}</pre></noscript><script type="application/json">{"id":"t-store","q":"A small module","lang":"js","sol":"function makeStore(first) {\n  let value = first;\n  const listeners = new Set();\n  return {\n    get: () => value,\n    set(next) {\n      value = next;\n      for (const fn of listeners) fn(value);\n    },\n    listen: fn => { listeners.add(fn); },\n  };\n}","test":"const s = makeStore(1), got = []; s.listen(v => got.push(v)); s.set(2); s.set(3); check('get', s.get(), 3); check('listeners', got, [2, 3]); check('nothing else is visible', Object.keys(s).sort(), ['get', 'listen', 'set'])","start":"function makeStore(first) {\n  // your code\n}","hint":"Keep value and a Set of listeners in the function. Return an object with three small functions.","after":"This is the heart of Redux and other state libraries."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between ES modules and CommonJS?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>ES modules use <code>import</code> and <code>export</code>, are known before the code runs, give live links and allow tree shaking. CommonJS uses <code>require</code> and <code>module.exports</code> and loads files while the code runs. New code should use ES modules.</p></div></details>
+<details class="qa "><summary><span class="qt">What is tree shaking?</span></summary><div class="ans"><p>A build step that leaves out exports nobody imports. It works because ES imports are fixed before the code runs. Modules that do something just by being imported can get in its way.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is a circular import?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>File A imports B, and B imports A. One of them runs first and sees names of the other that aren’t ready yet, which gives a ReferenceError if it uses them at once. Move the shared part into a third file.</p></div></details>
+<details class="qa next"><summary><span class="qt">Default export or named export?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Named exports keep the same name everywhere, so editors and searches find them, and typos are errors. A default export can get a new name in each file. Many teams use only named exports.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="modules">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="errors.html"><small>Previous</small>Errors and debugging</a><a rel="next" href="generators.html"><small>Next</small>Iterators and generators</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="javascript-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="../guide-kit/stage.js?v=2"></script>
+<script src="runner.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="programs.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

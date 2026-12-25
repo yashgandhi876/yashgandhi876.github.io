@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript event loop, microtasks and tasks · JavaScript Field Guide</title>
+<meta name="description" content="The event loop step by step: call stack, microtasks, tasks, why promises run before setTimeout.">
+<meta property="og:title" content="JavaScript event loop, microtasks and tasks · JavaScript Field Guide">
+<meta property="og:description" content="The event loop step by step: call stack, microtasks, tasks, why promises run before setTimeout.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/javascript-field-guide/loop">
+<meta property="og:image" content="https://yashgandhi.app/javascript-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaScript Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/javascript-field-guide/loop">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"JavaScript event loop, microtasks and tasks · JavaScript Field Guide","description":"The event loop step by step: call stack, microtasks, tasks, why promises run before setTimeout.","url":"https://yashgandhi.app/javascript-field-guide/loop","image":"https://yashgandhi.app/javascript-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"JavaScript Field Guide","item":"https://yashgandhi.app/javascript-field-guide/"},{"@type":"ListItem","position":3,"name":"The event loop","item":"https://yashgandhi.app/javascript-field-guide/loop"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%236b5700%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="loop">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">JavaScript Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="start.html" data-ch="start"><span class="n">1</span><span>What JavaScript is</span></a><a href="values.html" data-ch="values"><span class="n">2</span><span>Values and types</span></a><a href="equal.html" data-ch="equal"><span class="n">3</span><span>Comparing and converting</span></a><a href="variables.html" data-ch="variables"><span class="n">4</span><span>Variables and scope</span></a><a href="flow.html" data-ch="flow"><span class="n">5</span><span>Choices and loops</span></a><p class="part">Functions</p><a href="functions.html" data-ch="functions"><span class="n">6</span><span>Functions</span></a><a href="stack.html" data-ch="stack"><span class="n">7</span><span>How code runs</span></a><a href="closures.html" data-ch="closures"><span class="n">8</span><span>Closures</span></a><a href="this.html" data-ch="this"><span class="n">9</span><span>The word this</span></a><p class="part">Data</p><a href="objects.html" data-ch="objects"><span class="n">10</span><span>Objects and copies</span></a><a href="arrays.html" data-ch="arrays"><span class="n">11</span><span>Arrays</span></a><a href="maps.html" data-ch="maps"><span class="n">12</span><span>Map, Set and JSON</span></a><a href="classes.html" data-ch="classes"><span class="n">13</span><span>Prototypes and classes</span></a><p class="part">Waiting</p><a href="promises.html" data-ch="promises"><span class="n">14</span><span>Promises</span></a><a href="async.html" data-ch="async"><span class="n">15</span><span>async and await</span></a><a href="loop.html" aria-current="page" data-ch="loop"><span class="n">16</span><span>The event loop</span></a><p class="part">In the browser</p><a href="dom.html" data-ch="dom"><span class="n">17</span><span>The page and its events</span></a><a href="calm.html" data-ch="calm"><span class="n">18</span><span>Debounce and throttle</span></a><a href="fetch.html" data-ch="fetch"><span class="n">19</span><span>Fetching and storing data</span></a><p class="part">Going deeper</p><a href="errors.html" data-ch="errors"><span class="n">20</span><span>Errors and debugging</span></a><a href="modules.html" data-ch="modules"><span class="n">21</span><span>Modules</span></a><a href="generators.html" data-ch="generators"><span class="n">22</span><span>Iterators and generators</span></a><a href="memory.html" data-ch="memory"><span class="n">23</span><span>Memory and speed</span></a><a href="modern.html" data-ch="modern"><span class="n">24</span><span>Newer JavaScript</span></a><p class="part">TypeScript</p><a href="types.html" data-ch="types"><span class="n">25</span><span>What TypeScript adds</span></a><a href="shapes.html" data-ch="shapes"><span class="n">26</span><span>Shapes, unions and narrowing</span></a><a href="generics.html" data-ch="generics"><span class="n">27</span><span>Generics</span></a><a href="utility.html" data-ch="utility"><span class="n">28</span><span>Types made from types</span></a><a href="tswork.html" data-ch="tswork"><span class="n">29</span><span>TypeScript at work</span></a><p class="part">Get ready</p><a href="predict.html" data-ch="predict"><span class="n">30</span><span>What does it print?</span></a><a href="code.html" data-ch="code"><span class="n">31</span><span>Write it yourself</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 16 of 31</p>
+<h1>The event loop</h1>
+<p class="lede">One worker, two queues.</p>
+
+<p class="jump">On this page: <a href="#the-rule">The rule</a> <a href="#what-blocks-the-page">What blocks the page</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Now the big one. JavaScript has <strong>one worker</strong>, but the page still feels alive while it waits. How?</p></div><h2 id="the-rule">The rule</h2><p>Slow work, such as timers and downloads, is done by the browser, not by your worker. When it is ready, a small job is put in a <strong>queue</strong>. The worker always follows the same rule:</p><ol><li>Finish the current code until the call stack is empty.</li><li>Do <strong>all</strong> the <strong>microtasks</strong>: promise callbacks, the code after an <code>await</code>, <code>queueMicrotask</code>.</li><li>The browser may now paint the screen.</li><li>Do <strong>one task</strong>: a timer, a click, a message. Then go back to 2.</li></ol><p>Think of a doctor. The patient in the room comes first. Then all the quick questions from people already seen (microtasks). Only then the next patient from the waiting room (a task).</p><section class="demo" data-demo="loop"></section><h2 id="what-blocks-the-page">What blocks the page</h2><div class="note tip"><strong>Remember</strong><p><code>setTimeout(fn, 0)</code> doesn’t mean “now”. It means “as soon as the current code and every microtask are finished”.</p></div><p>A long loop blocks everything: no clicks, no timers, no painting. Split the work into parts, or give it to a <strong>Web Worker</strong>, which is a second worker with its own memory. This page’s Run button uses one, so your endless loop can’t freeze the page.</p><p>Node.js has the same idea with a few more queues. <code>process.nextTick</code> callbacks usually run before promise callbacks, and <code>setImmediate</code> runs right after the phase that handles files and network. The <a href="../node-field-guide/loop.html">Node.js guide</a> shows them step by step.</p><div class="note say"><strong>Say it in an interview</strong><p>JavaScript runs one thing at a time. When the stack is empty, it runs all the microtasks, such as promise callbacks, then one task, such as a timer, and repeats. So a resolved promise always runs before a zero timeout.</p></div><div class="quiz guess" data-quiz="g-which-order-"><p class="qz">Which order?</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0">console.log(<span class="s">'A'</span>);
+setTimeout(() =&gt; console.log(<span class="s">'B'</span>), 0);
+Promise.resolve().then(() =&gt; console.log(<span class="s">'C'</span>)).then(() =&gt; console.log(<span class="s">'D'</span>));
+(<span class="k">async</span> () =&gt; {
+  console.log(<span class="s">'E'</span>);
+  <span class="k">await</span> <span class="k">null</span>;
+  console.log(<span class="s">'F'</span>);
+})();
+console.log(<span class="s">'G'</span>);</pre><div class="out"><pre class="o">A
+E
+G
+C
+F
+D
+B</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="Normal code first: A, E (async code is normal code until its first await), G. Then the microtasks in the order they were added: C, F, and then D, which was added when C was done. The timer comes last."><code>A
+G
+C
+D
+E
+F
+B</code></button><button type="button" data-ok="0" data-why="Normal code first: A, E (async code is normal code until its first await), G. Then the microtasks in the order they were added: C, F, and then D, which was added when C was done. The timer comes last."><code>A
+E
+G
+B
+C
+F
+D</code></button><button type="button" data-ok="0" data-why="Normal code first: A, E (async code is normal code until its first await), G. Then the microtasks in the order they were added: C, F, and then D, which was added when C was done. The timer comes last."><code>A
+E
+F
+G
+C
+D
+B</code></button><button type="button" data-ok="1" data-why="Normal code first: A, E (async code is normal code until its first await), G. Then the microtasks in the order they were added: C, F, and then D, which was added when C was done. The timer comes last."><code>A
+E
+G
+C
+F
+D
+B</code></button></div><p class="why" role="status" hidden></p></div><h2 id="practice">Practice</h2><div class="task" id="t-batch"><p class="tq"><b>Once is enough <span class="lv hard">Hard</span></b></p><p>Many parts of a program ask for the same work, for example “draw the page again”. <code>batch(fn)</code> gives a function that you can call many times. <code>fn</code> runs only once, after the current code is finished, and before any timer.</p><noscript><pre><span class="k">function</span> batch(fn) {
+  <span class="k">let</span> waiting = <span class="k">false</span>;
+  <span class="k">return</span> () =&gt; {
+    <span class="k">if</span> (waiting) <span class="k">return</span>;
+    waiting = <span class="k">true</span>;
+    queueMicrotask(() =&gt; {
+      waiting = <span class="k">false</span>;
+      fn();
+    });
+  };
+}</pre></noscript><script type="application/json">{"id":"t-batch","q":"Once is enough","lang":"js","sol":"function batch(fn) {\n  let waiting = false;\n  return () => {\n    if (waiting) return;\n    waiting = true;\n    queueMicrotask(() => {\n      waiting = false;\n      fn();\n    });\n  };\n}","test":"let n = 0; const draw = batch(() => { n++; }); const log = []; setTimeout(() => log.push('timer saw ' + n), 0); draw(); draw(); draw(); check('not at once', n, 0); await null; await null; check('one time', n, 1); await wait(10); check('before the timer', log, ['timer saw 1']); draw(); await wait(5); check('works again', n, 2)","start":"function batch(fn) {\n  // your code\n}","hint":"“After the current code, before any timer” is a microtask. Remember in the closure whether one is already waiting.","after":"React and Vue collect several changes into one update in a similar way."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">Explain the event loop.</span><span class="tag star">Asked often</span></summary><div class="ans"><p>JavaScript runs one thing at a time on a call stack. When the stack is empty, it runs all microtasks (promise callbacks), then the browser may paint, then it runs one task (timer, click, message), and repeats. Slow work such as network requests happens outside and comes back as a task or a microtask.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between a microtask and a task?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Microtasks are promise callbacks, code after <code>await</code>, and <code>queueMicrotask</code>. Tasks are timers, events and messages. The whole microtask queue is emptied after each task, so microtasks come first. Endless microtasks can freeze the page.</p></div></details>
+<details class="qa "><summary><span class="qt">Is setTimeout exact?</span></summary><div class="ans"><p>No. The delay is a minimum. The callback waits until the stack and the microtasks are done. Timers nested several levels deep wait at least 4 ms, and browsers slow timers down in background tabs.</p></div></details>
+<details class="qa "><summary><span class="qt">If JavaScript has one thread, how can it do heavy work?</span></summary><div class="ans"><p>Give it to a Web Worker (or worker threads in Node). A worker has its own memory and event loop and talks through <code>postMessage</code>. It can’t touch the DOM. Or split the work into small pieces so that the page can breathe in between.</p></div></details>
+<details class="qa next"><summary><span class="qt">Can microtasks starve the page?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Yes. If each microtask adds another one, the queue never gets empty, and no click, timer or painting gets a turn. A chain of <code>setTimeout</code> doesn’t have this problem, because the browser can do other things between two tasks.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="loop">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="async.html"><small>Previous</small>async and await</a><a rel="next" href="dom.html"><small>Next</small>The page and its events</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="javascript-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="../guide-kit/stage.js?v=2"></script>
+<script src="runner.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="programs.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

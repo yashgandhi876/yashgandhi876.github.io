@@ -1,0 +1,204 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript output questions with answers · JavaScript Field Guide</title>
+<meta name="description" content="Tricky JavaScript output questions with the rule behind each answer. Decide, check, then run the code.">
+<meta property="og:title" content="JavaScript output questions with answers · JavaScript Field Guide">
+<meta property="og:description" content="Tricky JavaScript output questions with the rule behind each answer. Decide, check, then run the code.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/javascript-field-guide/predict">
+<meta property="og:image" content="https://yashgandhi.app/javascript-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaScript Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/javascript-field-guide/predict">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"JavaScript output questions with answers · JavaScript Field Guide","description":"Tricky JavaScript output questions with the rule behind each answer. Decide, check, then run the code.","url":"https://yashgandhi.app/javascript-field-guide/predict","image":"https://yashgandhi.app/javascript-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"JavaScript Field Guide","item":"https://yashgandhi.app/javascript-field-guide/"},{"@type":"ListItem","position":3,"name":"What does it print?","item":"https://yashgandhi.app/javascript-field-guide/predict"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%236b5700%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="predict">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">JavaScript Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="start.html" data-ch="start"><span class="n">1</span><span>What JavaScript is</span></a><a href="values.html" data-ch="values"><span class="n">2</span><span>Values and types</span></a><a href="equal.html" data-ch="equal"><span class="n">3</span><span>Comparing and converting</span></a><a href="variables.html" data-ch="variables"><span class="n">4</span><span>Variables and scope</span></a><a href="flow.html" data-ch="flow"><span class="n">5</span><span>Choices and loops</span></a><p class="part">Functions</p><a href="functions.html" data-ch="functions"><span class="n">6</span><span>Functions</span></a><a href="stack.html" data-ch="stack"><span class="n">7</span><span>How code runs</span></a><a href="closures.html" data-ch="closures"><span class="n">8</span><span>Closures</span></a><a href="this.html" data-ch="this"><span class="n">9</span><span>The word this</span></a><p class="part">Data</p><a href="objects.html" data-ch="objects"><span class="n">10</span><span>Objects and copies</span></a><a href="arrays.html" data-ch="arrays"><span class="n">11</span><span>Arrays</span></a><a href="maps.html" data-ch="maps"><span class="n">12</span><span>Map, Set and JSON</span></a><a href="classes.html" data-ch="classes"><span class="n">13</span><span>Prototypes and classes</span></a><p class="part">Waiting</p><a href="promises.html" data-ch="promises"><span class="n">14</span><span>Promises</span></a><a href="async.html" data-ch="async"><span class="n">15</span><span>async and await</span></a><a href="loop.html" data-ch="loop"><span class="n">16</span><span>The event loop</span></a><p class="part">In the browser</p><a href="dom.html" data-ch="dom"><span class="n">17</span><span>The page and its events</span></a><a href="calm.html" data-ch="calm"><span class="n">18</span><span>Debounce and throttle</span></a><a href="fetch.html" data-ch="fetch"><span class="n">19</span><span>Fetching and storing data</span></a><p class="part">Going deeper</p><a href="errors.html" data-ch="errors"><span class="n">20</span><span>Errors and debugging</span></a><a href="modules.html" data-ch="modules"><span class="n">21</span><span>Modules</span></a><a href="generators.html" data-ch="generators"><span class="n">22</span><span>Iterators and generators</span></a><a href="memory.html" data-ch="memory"><span class="n">23</span><span>Memory and speed</span></a><a href="modern.html" data-ch="modern"><span class="n">24</span><span>Newer JavaScript</span></a><p class="part">TypeScript</p><a href="types.html" data-ch="types"><span class="n">25</span><span>What TypeScript adds</span></a><a href="shapes.html" data-ch="shapes"><span class="n">26</span><span>Shapes, unions and narrowing</span></a><a href="generics.html" data-ch="generics"><span class="n">27</span><span>Generics</span></a><a href="utility.html" data-ch="utility"><span class="n">28</span><span>Types made from types</span></a><a href="tswork.html" data-ch="tswork"><span class="n">29</span><span>TypeScript at work</span></a><p class="part">Get ready</p><a href="predict.html" aria-current="page" data-ch="predict"><span class="n">30</span><span>What does it print?</span></a><a href="code.html" data-ch="code"><span class="n">31</span><span>Write it yourself</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 30 of 31</p>
+<h1>What does it print?</h1>
+<p class="lede">The interviewer’s favourite game.</p>
+
+<p class="jump">On this page: <a href="#values-and-objects">Values and objects</a> <a href="#scope-this-and-classes">Scope, this and classes</a> <a href="#what-waits-and-what-doesn-t">What waits, and what doesn’t</a> <a href="#asked">Interview questions</a></p>
+<p>Short puzzles, like the ones on real screening tests. Say your answer <strong>and the reason</strong> before you tap. The reason is what gets you the job. Afterwards you can change the code and run it.</p><div class="note plain"><strong>In plain words</strong><p>You play the computer: go line by line, keep the values on paper, and write down what is printed.</p></div><h2 id="values-and-objects">Values and objects</h2><div class="quiz guess" data-quiz="g-plus-from-left-to-right"><p class="qz">Plus from left to right</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0">console.log(1 + <span class="s">'2'</span> + 3);
+console.log(1 + 2 + <span class="s">'3'</span>);</pre><div class="out"><pre class="o">123
+33</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="The sums run from left to right. As soon as one side is text, + joins. In the second line, 1 + 2 is 3 before any text appears."><code>6
+6</code></button><button type="button" data-ok="1" data-why="The sums run from left to right. As soon as one side is text, + joins. In the second line, 1 + 2 is 3 before any text appears."><code>123
+33</code></button><button type="button" data-ok="0" data-why="The sums run from left to right. As soon as one side is text, + joins. In the second line, 1 + 2 is 3 before any text appears."><code>123
+123</code></button><button type="button" data-ok="0" data-why="The sums run from left to right. As soon as one side is text, + joins. In the second line, 1 + 2 is 3 before any text appears."><code>33
+33</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-two-empty-lists"><p class="qz">Two empty lists</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0">console.log([] + []);
+console.log([] == <span class="k">false</span>);
+console.log(!![]);</pre><div class="out"><pre class="o">
+true
+true</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="An empty array becomes empty text, so the first line is blank. For ==, both sides become 0. But an array on its own is an object, so it is truthy."><code>[]
+false
+true</code></button><button type="button" data-ok="0" data-why="An empty array becomes empty text, so the first line is blank. For ==, both sides become 0. But an array on its own is an object, so it is truthy."><code>
+false
+false</code></button><button type="button" data-ok="0" data-why="An empty array becomes empty text, so the first line is blank. For ==, both sides become 0. But an array on its own is an object, so it is truthy."><code>0
+true
+false</code></button><button type="button" data-ok="1" data-why="An empty array becomes empty text, so the first line is blank. For ==, both sides become 0. But an array on its own is an object, so it is truthy."><code>
+true
+true</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-three-numbers-in-a-row"><p class="qz">Three numbers in a row</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0">console.log(3 &gt; 2 &gt; 1);</pre><div class="out"><pre class="o">false</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="3 &amp;gt; 2 is true. Then true &amp;gt; 1 becomes 1 &amp;gt; 1, which is false. Write a &amp;gt; b &amp;amp;&amp;amp; b &amp;gt; c."><code>true</code></button><button type="button" data-ok="0" data-why="3 &amp;gt; 2 is true. Then true &amp;gt; 1 becomes 1 &amp;gt; 1, which is false. Write a &amp;gt; b &amp;amp;&amp;amp; b &amp;gt; c."><code>TypeError</code></button><button type="button" data-ok="0" data-why="3 &amp;gt; 2 is true. Then true &amp;gt; 1 becomes 1 &amp;gt; 1, which is false. Write a &amp;gt; b &amp;amp;&amp;amp; b &amp;gt; c."><code>undefined</code></button><button type="button" data-ok="1" data-why="3 &amp;gt; 2 is true. Then true &amp;gt; 1 becomes 1 &amp;gt; 1, which is false. Write a &amp;gt; b &amp;amp;&amp;amp; b &amp;gt; c."><code>false</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-a-new-address"><p class="qz">A new address</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">let</span> a = { n: 1 };
+<span class="k">let</span> b = a;
+a = { n: 2 };
+console.log(a.n, b.n);</pre><div class="out"><pre class="o">2 1</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="The third line gives a a new address. b still has the old one. Compare with a.n = 2, which would change the shared object."><code>2 2</code></button><button type="button" data-ok="0" data-why="The third line gives a a new address. b still has the old one. Compare with a.n = 2, which would change the shared object."><code>1 1</code></button><button type="button" data-ok="1" data-why="The third line gives a a new address. b still has the old one. Compare with a.n = 2, which would change the shared object."><code>2 1</code></button><button type="button" data-ok="0" data-why="The third line gives a a new address. b still has the old one. Compare with a.n = 2, which would change the shared object."><code>1 2</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-a-gap-in-the-list"><p class="qz">A gap in the list</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">const</span> list = [1, 2, 3];
+list[5] = 6;
+console.log(list.length);
+console.log(list[4]);</pre><div class="out"><pre class="o">6
+undefined</pre></div></div><div class="opts"><button type="button" data-ok="1" data-why="length is the highest index plus one. The boxes in between are empty and read as undefined."><code>6
+undefined</code></button><button type="button" data-ok="0" data-why="length is the highest index plus one. The boxes in between are empty and read as undefined."><code>4
+undefined</code></button><button type="button" data-ok="0" data-why="length is the highest index plus one. The boxes in between are empty and read as undefined."><code>6
+null</code></button><button type="button" data-ok="0" data-why="length is the highest index plus one. The boxes in between are empty and read as undefined."><code>5
+6</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-a-lonely-return"><p class="qz">A lonely return</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">function</span> test() {
+  <span class="k">return</span>
+  { ok: <span class="k">true</span> };
+}
+console.log(test());</pre><div class="out"><pre class="o">undefined</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="JavaScript puts a semicolon after a return that stands alone on its line. Start the object on the same line as return."><code>{ ok: true }</code></button><button type="button" data-ok="0" data-why="JavaScript puts a semicolon after a return that stands alone on its line. Start the object on the same line as return."><code>true</code></button><button type="button" data-ok="0" data-why="JavaScript puts a semicolon after a return that stands alone on its line. Start the object on the same line as return."><code>SyntaxError</code></button><button type="button" data-ok="1" data-why="JavaScript puts a semicolon after a return that stands alone on its line. Start the object on the same line as return."><code>undefined</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-typeof-a-stranger"><p class="qz">typeof a stranger</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">let</span> x = 1;
+{
+  console.log(<span class="k">typeof</span> y);
+  <span class="k">let</span> x = 2;
+}
+console.log(x);</pre><div class="out"><pre class="o">undefined
+1</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="y was never declared, and typeof is safe for such names. The inner x lives only in its block, so the outer x is still 1."><code>undefined
+2</code></button><button type="button" data-ok="1" data-why="y was never declared, and typeof is safe for such names. The inner x lives only in its block, so the outer x is still 1."><code>undefined
+1</code></button><button type="button" data-ok="0" data-why="y was never declared, and typeof is safe for such names. The inner x lives only in its block, so the outer x is still 1."><code>ReferenceError
+1</code></button><button type="button" data-ok="0" data-why="y was never declared, and typeof is safe for such names. The inner x lives only in its block, so the outer x is still 1."><code>number
+2</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-sorted-twice"><p class="qz">Sorted twice</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">const</span> a = [3, 1, 2];
+<span class="k">const</span> b = a.sort();
+console.log(a === b, a[0]);</pre><div class="out"><pre class="o">true 1</pre></div></div><div class="opts"><button type="button" data-ok="1" data-why="sort changes the array itself and returns the same one. toSorted() would leave a alone."><code>true 1</code></button><button type="button" data-ok="0" data-why="sort changes the array itself and returns the same one. toSorted() would leave a alone."><code>false 3</code></button><button type="button" data-ok="0" data-why="sort changes the array itself and returns the same one. toSorted() would leave a alone."><code>false 1</code></button><button type="button" data-ok="0" data-why="sort changes the array itself and returns the same one. toSorted() would leave a alone."><code>true 3</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-map-meets-parseint"><p class="qz">map meets parseInt</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0">console.log([<span class="s">'1'</span>, <span class="s">'2'</span>, <span class="s">'3'</span>].map(parseInt));</pre><div class="out"><pre class="o">[1, NaN, NaN]</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="map passes the value and the index. parseInt reads the index as the number base: base 1 doesn’t exist, and 3 is not a digit in base 2. Use map(Number)."><code>[1, 2, 3]</code></button><button type="button" data-ok="0" data-why="map passes the value and the index. parseInt reads the index as the number base: base 1 doesn’t exist, and 3 is not a digit in base 2. Use map(Number)."><code>[1, 2, NaN]</code></button><button type="button" data-ok="0" data-why="map passes the value and the index. parseInt reads the index as the number base: base 1 doesn’t exist, and 3 is not a digit in base 2. Use map(Number)."><code>[NaN, NaN, NaN]</code></button><button type="button" data-ok="1" data-why="map passes the value and the index. parseInt reads the index as the number base: base 1 doesn’t exist, and 3 is not a digit in base 2. Use map(Number)."><code>[1, NaN, NaN]</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-defaults-and-null"><p class="qz">Defaults and null</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">const</span> { a = 10, b = 20 } = { a: <span class="k">undefined</span>, b: <span class="k">null</span> };
+console.log(a, b);</pre><div class="out"><pre class="o">10 null</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="Defaults step in only for undefined, not for null."><code>10 20</code></button><button type="button" data-ok="0" data-why="Defaults step in only for undefined, not for null."><code>undefined null</code></button><button type="button" data-ok="0" data-why="Defaults step in only for undefined, not for null."><code>undefined 20</code></button><button type="button" data-ok="1" data-why="Defaults step in only for undefined, not for null."><code>10 null</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-the-order-of-keys"><p class="qz">The order of keys</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">const</span> o = { b: 1, 2: <span class="s">'two'</span>, a: 1, 1: <span class="s">'one'</span> };
+console.log(Object.keys(o).join());</pre><div class="out"><pre class="o">1,2,b,a</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="Keys that look like whole numbers come first, in number order. The others follow in the order they were added."><code>b,2,a,1</code></button><button type="button" data-ok="1" data-why="Keys that look like whole numbers come first, in number order. The others follow in the order they were added."><code>1,2,b,a</code></button><button type="button" data-ok="0" data-why="Keys that look like whole numbers come first, in number order. The others follow in the order they were added."><code>1,2,a,b</code></button><button type="button" data-ok="0" data-why="Keys that look like whole numbers come first, in number order. The others follow in the order they were added."><code>a,b,1,2</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-changing-text"><p class="qz">Changing text</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">const</span> text = <span class="s">'chai'</span>;
+text[0] = <span class="s">'C'</span>;
+text.toUpperCase();
+console.log(text);</pre><div class="out"><pre class="o">chai</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="Strings never change. In sloppy mode the write is ignored (in strict mode it throws), and the result of toUpperCase was not stored."><code>Chai</code></button><button type="button" data-ok="1" data-why="Strings never change. In sloppy mode the write is ignored (in strict mode it throws), and the result of toUpperCase was not stored."><code>chai</code></button><button type="button" data-ok="0" data-why="Strings never change. In sloppy mode the write is ignored (in strict mode it throws), and the result of toUpperCase was not stored."><code>CHAI</code></button><button type="button" data-ok="0" data-why="Strings never change. In sloppy mode the write is ignored (in strict mode it throws), and the result of toUpperCase was not stored."><code>TypeError</code></button></div><p class="why" role="status" hidden></p></div><h2 id="scope-this-and-classes">Scope, this and classes</h2><div class="quiz guess" data-quiz="g-the-hidden-var"><p class="qz">The hidden var</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">var</span> a = 1;
+<span class="k">function</span> show() {
+  console.log(a);
+  <span class="k">var</span> a = 2;
+}
+show();</pre><div class="out"><pre class="o">undefined</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="The function has its own var a. It is hoisted to the top of the function as undefined and hides the outer a."><code>1</code></button><button type="button" data-ok="0" data-why="The function has its own var a. It is hoisted to the top of the function as undefined and hides the outer a."><code>2</code></button><button type="button" data-ok="0" data-why="The function has its own var a. It is hoisted to the top of the function as undefined and hides the outer a."><code>ReferenceError</code></button><button type="button" data-ok="1" data-why="The function has its own var a. It is hoisted to the top of the function as undefined and hides the outer a."><code>undefined</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-three-small-functions"><p class="qz">Three small functions</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">const</span> fns = [];
+<span class="k">for</span> (<span class="k">let</span> i = 0; i &lt; 3; i++) fns.push(() =&gt; i * 10);
+console.log(fns.map(f =&gt; f()));</pre><div class="out"><pre class="o">[0, 10, 20]</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="let makes a new i in each round, and each function keeps its own. With var it would be [30, 30, 30]."><code>[30, 30, 30]</code></button><button type="button" data-ok="1" data-why="let makes a new i in each round, and each function keeps its own. With var it would be [30, 30, 30]."><code>[0, 10, 20]</code></button><button type="button" data-ok="0" data-why="let makes a new i in each round, and each function keeps its own. With var it would be [30, 30, 30]."><code>[20, 20, 20]</code></button><button type="button" data-ok="0" data-why="let makes a new i in each round, and each function keeps its own. With var it would be [30, 30, 30]."><code>[10, 20, 30]</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-late-change"><p class="qz">Late change</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">let</span> n = 1;
+<span class="k">const</span> read = () =&gt; n;
+n = 5;
+console.log(read());</pre><div class="out"><pre class="o">5</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="A closure keeps the variable, not a copy of its value at that time."><code>1</code></button><button type="button" data-ok="0" data-why="A closure keeps the variable, not a copy of its value at that time."><code>undefined</code></button><button type="button" data-ok="0" data-why="A closure keeps the variable, not a copy of its value at that time."><code>ReferenceError</code></button><button type="button" data-ok="1" data-why="A closure keeps the variable, not a copy of its value at that time."><code>5</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-an-arrow-in-an-object"><p class="qz">An arrow in an object</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">const</span> user = {
+  name: <span class="s">'Asha'</span>,
+  hi: () =&gt; <span class="k">typeof</span> <span class="k">this</span>,
+  hey() { <span class="k">return</span> <span class="k">typeof</span> <span class="k">this</span>.name; },
+};
+console.log(user.hi() === user.hey());</pre><div class="out"><pre class="o">false</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="hey is called on user, so this.name is a string. The arrow doesn’t get user as this; it uses the this from outside, whose type is not &amp;quot;string&amp;quot;."><code>true</code></button><button type="button" data-ok="0" data-why="hey is called on user, so this.name is a string. The arrow doesn’t get user as this; it uses the this from outside, whose type is not &amp;quot;string&amp;quot;."><code>TypeError</code></button><button type="button" data-ok="1" data-why="hey is called on user, so this.name is a string. The arrow doesn’t get user as this; it uses the this from outside, whose type is not &amp;quot;string&amp;quot;."><code>false</code></button><button type="button" data-ok="0" data-why="hey is called on user, so this.name is a string. The arrow doesn’t get user as this; it uses the this from outside, whose type is not &amp;quot;string&amp;quot;."><code>undefined</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-deleting-a-method"><p class="qz">Deleting a method</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">class</span> A { hi() { <span class="k">return</span> <span class="s">'A'</span>; } }
+<span class="k">class</span> B <span class="k">extends</span> A { hi() { <span class="k">return</span> <span class="k">super</span>.hi() + <span class="s">'B'</span>; } }
+<span class="k">const</span> b = <span class="k">new</span> B();
+<span class="k">delete</span> b.hi;
+console.log(b.hi());</pre><div class="out"><pre class="o">AB</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="hi lives on B.prototype, not on b itself, so delete finds nothing to remove."><code>A</code></button><button type="button" data-ok="1" data-why="hi lives on B.prototype, not on b itself, so delete finds nothing to remove."><code>AB</code></button><button type="button" data-ok="0" data-why="hi lives on B.prototype, not on b itself, so delete finds nothing to remove."><code>B</code></button><button type="button" data-ok="0" data-why="hi lives on B.prototype, not on b itself, so delete finds nothing to remove."><code>TypeError</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-own-and-inherited"><p class="qz">Own and inherited</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">function</span> Dog() { <span class="k">this</span>.legs = 4; }
+Dog.prototype.legs = 3;
+<span class="k">const</span> rex = <span class="k">new</span> Dog();
+<span class="k">delete</span> rex.legs;
+console.log(rex.legs);</pre><div class="out"><pre class="o">3</pre></div></div><div class="opts"><button type="button" data-ok="1" data-why="The own property is deleted, so the lookup goes on to the prototype and finds 3."><code>3</code></button><button type="button" data-ok="0" data-why="The own property is deleted, so the lookup goes on to the prototype and finds 3."><code>4</code></button><button type="button" data-ok="0" data-why="The own property is deleted, so the lookup goes on to the prototype and finds 3."><code>undefined</code></button><button type="button" data-ok="0" data-why="The own property is deleted, so the lookup goes on to the prototype and finds 3."><code>null</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-yield-and-return"><p class="qz">yield and return</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">function</span>* count() { <span class="k">yield</span> 1; <span class="k">return</span> 2; <span class="k">yield</span> 3; }
+console.log([...count()]);</pre><div class="out"><pre class="o">[1]</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="Spread stops when done is true and ignores the value given by return."><code>[1, 2]</code></button><button type="button" data-ok="0" data-why="Spread stops when done is true and ignores the value given by return."><code>[1, 2, 3]</code></button><button type="button" data-ok="0" data-why="Spread stops when done is true and ignores the value given by return."><code>[1, 3]</code></button><button type="button" data-ok="1" data-why="Spread stops when done is true and ignores the value given by return."><code>[1]</code></button></div><p class="why" role="status" hidden></p></div><h2 id="what-waits-and-what-doesn-t">What waits, and what doesn’t</h2><div class="quiz guess" data-quiz="g-three-kinds-of-now"><p class="qz">Three kinds of now</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0">setTimeout(() =&gt; console.log(1), 0);
+queueMicrotask(() =&gt; console.log(2));
+console.log(3);</pre><div class="out"><pre class="o">3
+2
+1</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="The current code, then microtasks, then timers."><code>3
+1
+2</code></button><button type="button" data-ok="0" data-why="The current code, then microtasks, then timers."><code>1
+2
+3</code></button><button type="button" data-ok="0" data-why="The current code, then microtasks, then timers."><code>2
+3
+1</code></button><button type="button" data-ok="1" data-why="The current code, then microtasks, then timers."><code>3
+2
+1</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-inside-new-promise"><p class="qz">Inside new Promise</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">new</span> Promise(resolve =&gt; {
+  console.log(1);
+  resolve();
+  console.log(2);
+}).then(() =&gt; console.log(3));
+console.log(4);</pre><div class="out"><pre class="o">1
+2
+4
+3</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="The function inside new Promise runs at once, and resolve doesn’t stop it. Only the then callback waits."><code>4
+1
+2
+3</code></button><button type="button" data-ok="0" data-why="The function inside new Promise runs at once, and resolve doesn’t stop it. Only the then callback waits."><code>1
+4
+2
+3</code></button><button type="button" data-ok="1" data-why="The function inside new Promise runs at once, and resolve doesn’t stop it. Only the then callback waits."><code>1
+2
+4
+3</code></button><button type="button" data-ok="0" data-why="The function inside new Promise runs at once, and resolve doesn’t stop it. Only the then callback waits."><code>1
+2
+3
+4</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-a-repaired-chain"><p class="qz">A repaired chain</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0">Promise.reject(<span class="s">'no'</span>)
+  .catch(reason =&gt; reason + <span class="s">'!'</span>)
+  .then(value =&gt; console.log(<span class="s">'then'</span>, value))
+  .catch(() =&gt; console.log(<span class="s">'catch'</span>));</pre><div class="out"><pre class="o">then no!</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="A catch that returns normally repairs the chain, so the next then runs with its value."><code>catch</code></button><button type="button" data-ok="0" data-why="A catch that returns normally repairs the chain, so the next then runs with its value."><code>no</code></button><button type="button" data-ok="0" data-why="A catch that returns normally repairs the chain, so the next then runs with its value."><code>then no</code></button><button type="button" data-ok="1" data-why="A catch that returns normally repairs the chain, so the next then runs with its value."><code>then no!</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-foreach-and-await"><p class="qz">forEach and await</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">const</span> wait = ms =&gt; <span class="k">new</span> Promise(r =&gt; setTimeout(r, ms));
+[1, 2].forEach(<span class="k">async</span> n =&gt; {
+  <span class="k">await</span> wait(10);
+  console.log(n);
+});
+console.log(<span class="s">'done'</span>);</pre><div class="out"><pre class="o">done
+1
+2</pre></div></div><div class="opts"><button type="button" data-ok="1" data-why="forEach doesn’t wait for async functions. Use for…of with await if “done” must come last."><code>done
+1
+2</code></button><button type="button" data-ok="0" data-why="forEach doesn’t wait for async functions. Use for…of with await if “done” must come last."><code>1
+2
+done</code></button><button type="button" data-ok="0" data-why="forEach doesn’t wait for async functions. Use for…of with await if “done” must come last."><code>done
+2
+1</code></button><button type="button" data-ok="0" data-why="forEach doesn’t wait for async functions. Use for…of with await if “done” must come last."><code>1
+done
+2</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-return-and-finally"><p class="qz">return and finally</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">async</span> <span class="k">function</span> f() {
+  <span class="k">try</span> {
+    <span class="k">return</span> <span class="s">'try'</span>;
+  } <span class="k">finally</span> {
+    console.log(<span class="s">'finally'</span>);
+  }
+}
+f().then(console.log);
+console.log(<span class="s">'out'</span>);</pre><div class="out"><pre class="o">finally
+out
+try</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="An async function without await runs right through, including finally. Its result arrives in a microtask, after “out”."><code>try
+finally
+out</code></button><button type="button" data-ok="1" data-why="An async function without await runs right through, including finally. Its result arrives in a microtask, after “out”."><code>finally
+out
+try</code></button><button type="button" data-ok="0" data-why="An async function without await runs right through, including finally. Its result arrives in a microtask, after “out”."><code>out
+finally
+try</code></button><button type="button" data-ok="0" data-why="An async function without await runs right through, including finally. Its result arrives in a microtask, after “out”."><code>finally
+try
+out</code></button></div><p class="why" role="status" hidden></p></div><div class="quiz guess" data-quiz="g-then-without-a-chain"><p class="qz">then without a chain</p><div class="box" data-run data-lang="js"><div class="lbl"><span>What does it print?</span></div><pre tabindex="0"><span class="k">const</span> p = Promise.resolve(1);
+p.then(v =&gt; v + 1);
+p.then(v =&gt; console.log(v));</pre><div class="out"><pre class="o">1</pre></div></div><div class="opts"><button type="button" data-ok="0" data-why="then returns a new promise and never changes p. The result of the first then is thrown away."><code>2</code></button><button type="button" data-ok="0" data-why="then returns a new promise and never changes p. The result of the first then is thrown away."><code>undefined</code></button><button type="button" data-ok="1" data-why="then returns a new promise and never changes p. The result of the first then is thrown away."><code>1</code></button><button type="button" data-ok="0" data-why="then returns a new promise and never changes p. The result of the first then is thrown away."><code>1
+2</code></button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do you answer “what does this print”?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Go line by line and say what you see: which names exist, what each one points to, what runs now and what waits in a queue. If you aren’t sure, say the rule you are using. A clear way of thinking counts more than the last line.</p></div></details>
+<details class="qa next"><summary><span class="qt">Why do interviewers like these puzzles?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Each one tests a single rule: coercion, scope, <code>this</code>, references or the event loop. When you miss one, find the rule behind it and read that chapter again, rather than learning the puzzle by heart.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="predict">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="tswork.html"><small>Previous</small>TypeScript at work</a><a rel="next" href="code.html"><small>Next</small>Write it yourself</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="javascript-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="../guide-kit/stage.js?v=2"></script>
+<script src="runner.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="programs.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

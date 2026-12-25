@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript objects, shallow and deep copy · JavaScript Field Guide</title>
+<meta name="description" content="References, shallow and deep copies, destructuring, spread, getters and property descriptors.">
+<meta property="og:title" content="JavaScript objects, shallow and deep copy · JavaScript Field Guide">
+<meta property="og:description" content="References, shallow and deep copies, destructuring, spread, getters and property descriptors.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/javascript-field-guide/objects">
+<meta property="og:image" content="https://yashgandhi.app/javascript-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaScript Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/javascript-field-guide/objects">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"JavaScript objects, shallow and deep copy · JavaScript Field Guide","description":"References, shallow and deep copies, destructuring, spread, getters and property descriptors.","url":"https://yashgandhi.app/javascript-field-guide/objects","image":"https://yashgandhi.app/javascript-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"JavaScript Field Guide","item":"https://yashgandhi.app/javascript-field-guide/"},{"@type":"ListItem","position":3,"name":"Objects and copies","item":"https://yashgandhi.app/javascript-field-guide/objects"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%236b5700%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="objects">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">JavaScript Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="start.html" data-ch="start"><span class="n">1</span><span>What JavaScript is</span></a><a href="values.html" data-ch="values"><span class="n">2</span><span>Values and types</span></a><a href="equal.html" data-ch="equal"><span class="n">3</span><span>Comparing and converting</span></a><a href="variables.html" data-ch="variables"><span class="n">4</span><span>Variables and scope</span></a><a href="flow.html" data-ch="flow"><span class="n">5</span><span>Choices and loops</span></a><p class="part">Functions</p><a href="functions.html" data-ch="functions"><span class="n">6</span><span>Functions</span></a><a href="stack.html" data-ch="stack"><span class="n">7</span><span>How code runs</span></a><a href="closures.html" data-ch="closures"><span class="n">8</span><span>Closures</span></a><a href="this.html" data-ch="this"><span class="n">9</span><span>The word this</span></a><p class="part">Data</p><a href="objects.html" aria-current="page" data-ch="objects"><span class="n">10</span><span>Objects and copies</span></a><a href="arrays.html" data-ch="arrays"><span class="n">11</span><span>Arrays</span></a><a href="maps.html" data-ch="maps"><span class="n">12</span><span>Map, Set and JSON</span></a><a href="classes.html" data-ch="classes"><span class="n">13</span><span>Prototypes and classes</span></a><p class="part">Waiting</p><a href="promises.html" data-ch="promises"><span class="n">14</span><span>Promises</span></a><a href="async.html" data-ch="async"><span class="n">15</span><span>async and await</span></a><a href="loop.html" data-ch="loop"><span class="n">16</span><span>The event loop</span></a><p class="part">In the browser</p><a href="dom.html" data-ch="dom"><span class="n">17</span><span>The page and its events</span></a><a href="calm.html" data-ch="calm"><span class="n">18</span><span>Debounce and throttle</span></a><a href="fetch.html" data-ch="fetch"><span class="n">19</span><span>Fetching and storing data</span></a><p class="part">Going deeper</p><a href="errors.html" data-ch="errors"><span class="n">20</span><span>Errors and debugging</span></a><a href="modules.html" data-ch="modules"><span class="n">21</span><span>Modules</span></a><a href="generators.html" data-ch="generators"><span class="n">22</span><span>Iterators and generators</span></a><a href="memory.html" data-ch="memory"><span class="n">23</span><span>Memory and speed</span></a><a href="modern.html" data-ch="modern"><span class="n">24</span><span>Newer JavaScript</span></a><p class="part">TypeScript</p><a href="types.html" data-ch="types"><span class="n">25</span><span>What TypeScript adds</span></a><a href="shapes.html" data-ch="shapes"><span class="n">26</span><span>Shapes, unions and narrowing</span></a><a href="generics.html" data-ch="generics"><span class="n">27</span><span>Generics</span></a><a href="utility.html" data-ch="utility"><span class="n">28</span><span>Types made from types</span></a><a href="tswork.html" data-ch="tswork"><span class="n">29</span><span>TypeScript at work</span></a><p class="part">Get ready</p><a href="predict.html" data-ch="predict"><span class="n">30</span><span>What does it print?</span></a><a href="code.html" data-ch="code"><span class="n">31</span><span>Write it yourself</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 10 of 31</p>
+<h1>Objects and copies</h1>
+<p class="lede">Two names, one box.</p>
+
+<p class="jump">On this page: <a href="#two-names-one-object">Two names, one object</a> <a href="#shallow-and-deep-copies">Shallow and deep copies</a> <a href="#taking-apart-putting-together">Taking apart, putting together</a> <a href="#getters-and-hidden-settings">Getters and hidden settings</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A primitive is like a number written on paper: copy it, and you have two separate papers. An object is like a house. A variable holds only its <strong>address</strong>. Copy the variable, and you have two notes with the same address, not two houses.</p></div><h2 id="two-names-one-object">Two names, one object</h2><div class="box" data-run data-lang="js"><div class="lbl"><span>Same address, same house</span></div><pre tabindex="0"><span class="k">const</span> a = { city: <span class="s">'Pune'</span> };
+<span class="k">const</span> b = a;
+b.city = <span class="s">'Goa'</span>;
+console.log(a.city);   <span class="c">// one house, two notes</span>
+console.log({ x: 1 } === { x: 1 });   <span class="c">// two houses that look alike</span>
+<span class="k">function</span> move(person) { person.city = <span class="s">'Delhi'</span>; person = { city: <span class="s">'Nowhere'</span> }; }
+move(a);
+console.log(a.city);   <span class="c">// the function got a copy of the address</span></pre><div class="out"><pre class="o">Goa
+false
+Delhi</pre></div></div><h2 id="shallow-and-deep-copies">Shallow and deep copies</h2><p>A <strong>shallow copy</strong> makes a new outer object, but objects inside it are still shared. A <strong>deep copy</strong> copies everything.</p><section class="demo" data-demo="copy"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">Way to copy</th><th scope="col">Depth</th><th scope="col">Mind this</th></tr></thead><tbody><tr><th scope="row"><code>{ ...user }</code>, <code>[...list]</code></th><td data-l="Depth">Shallow</td><td data-l="Mind this">Inner objects are shared</td></tr><tr><th scope="row"><code>structuredClone(user)</code></th><td data-l="Depth">Deep</td><td data-l="Mind this">Handles dates, maps and loops. Fails on functions, and loses the class</td></tr><tr><th scope="row"><code>JSON.parse(JSON.stringify(user))</code></th><td data-l="Depth">Deep</td><td data-l="Mind this">Dates become text; <code>undefined</code> and functions disappear</td></tr></tbody></table></div><h2 id="taking-apart-putting-together">Taking apart, putting together</h2><div class="box" data-run data-lang="js"><div class="lbl"><span>Taking objects apart and putting them together</span></div><pre tabindex="0"><span class="k">const</span> user = { name: <span class="s">'Asha'</span>, address: { city: <span class="s">'Pune'</span> }, role: <span class="s">'admin'</span> };
+<span class="k">const</span> { name, address: { city }, phone = <span class="s">'none'</span>, ...rest } = user;   <span class="c">// destructuring</span>
+console.log(name, city, phone, rest);
+<span class="k">const</span> key = <span class="s">'role'</span>;
+console.log(user[key], Object.keys(user));
+console.log({ ...user, role: <span class="s">'guest'</span> }.role);   <span class="c">// the later one wins</span>
+console.log(<span class="s">'role'</span> <span class="k">in</span> user, Object.hasOwn(user, <span class="s">'toString'</span>));
+<span class="k">delete</span> user.role;
+console.log(user.role);</pre><div class="out"><pre class="o">Asha Pune none { role: 'admin' }
+admin ['name', 'address', 'role']
+guest
+true false
+undefined</pre></div></div><h2 id="getters-and-hidden-settings">Getters and hidden settings</h2><div class="box" data-run data-lang="js"><div class="lbl"><span>Getters, setters and hidden settings</span></div><pre tabindex="0"><span class="k">const</span> bill = {
+  net: 100,
+  <span class="k">get</span> total() { <span class="k">return</span> <span class="k">this</span>.net * 1.05; },          <span class="c">// read it like a property</span>
+  <span class="k">set</span> total(value) { <span class="k">this</span>.net = value / 1.05; },
+};
+bill.total = 210;
+console.log(bill.net, bill.total);
+Object.defineProperty(bill, <span class="s">'id'</span>, { value: 7, enumerable: <span class="k">false</span>, writable: <span class="k">false</span> });
+console.log(bill.id, Object.keys(bill));</pre><div class="out"><pre class="o">200 210
+7 ['net', 'total']</pre></div></div><h2 id="practice">Practice</h2><div class="quiz" data-quiz="const-copy-user-copy-address-city-goa-does-user-change"><p class="qz"><code>const copy = { ...user }; copy.address.city = 'Goa';</code> Does user change?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. Spread copies one level. The address is shared.">Yes, user.address.city is Goa too</button><button type="button" data-ok="0" data-why="The outer object is new, but not the address inside.">No, copy is a new object</button><button type="button" data-ok="0" data-why="Nothing is frozen here.">It throws an error</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-move"><p class="tq"><b>Change without changing <span class="lv easy">Easy</span></b></p><p><code>moveTo(user, city)</code> gives back a new user with the new city. The old user, and its address, must stay as they were.</p><noscript><pre><span class="k">function</span> moveTo(user, city) {
+  <span class="k">return</span> { ...user, address: { ...user.address, city } };
+}</pre></noscript><script type="application/json">{"id":"t-move","q":"Change without changing","lang":"js","sol":"function moveTo(user, city) {\n  return { ...user, address: { ...user.address, city } };\n}","test":"const u = { name: 'Asha', address: { city: 'Pune', zip: '411' } }; const v = moveTo(u, 'Goa'); check('the new one', v, { name: 'Asha', address: { city: 'Goa', zip: '411' } }); check('the old one', u.address.city, 'Pune')","start":"function moveTo(user, city) {\n  user.address.city = city;\n  return user;\n}","hint":"Spread the user, and inside it spread the address: { ...user, address: { ...user.address, city } }.","after":"React and Redux need exactly this: copy each level on the way to the change."}</script></div><div class="task" id="t-equal"><p class="tq"><b>Deep equal <span class="lv hard">Hard</span></b></p><p>Write <code>deepEqual(a, b)</code> for simple values, lists and plain objects. NaN equals NaN. The order of the keys doesn’t matter. A list never equals an object.</p><noscript><pre><span class="k">function</span> deepEqual(a, b) {
+  <span class="k">if</span> (Object.is(a, b)) <span class="k">return</span> <span class="k">true</span>;
+  <span class="k">if</span> (<span class="k">typeof</span> a !== <span class="s">'object'</span> || <span class="k">typeof</span> b !== <span class="s">'object'</span> || !a || !b) <span class="k">return</span> <span class="k">false</span>;
+  <span class="k">if</span> (Array.isArray(a) !== Array.isArray(b)) <span class="k">return</span> <span class="k">false</span>;
+  <span class="k">const</span> keys = Object.keys(a);
+  <span class="k">if</span> (keys.length !== Object.keys(b).length) <span class="k">return</span> <span class="k">false</span>;
+  <span class="k">return</span> keys.every(key =&gt; Object.hasOwn(b, key) &amp;&amp; deepEqual(a[key], b[key]));
+}</pre></noscript><script type="application/json">{"id":"t-equal","q":"Deep equal","lang":"js","sol":"function deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== 'object' || typeof b !== 'object' || !a || !b) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  const keys = Object.keys(a);\n  if (keys.length !== Object.keys(b).length) return false;\n  return keys.every(key => Object.hasOwn(b, key) && deepEqual(a[key], b[key]));\n}","test":"check('nested objects', deepEqual({ a: [1, { b: 2 }] }, { a: [1, { b: 2 }] }), true); check('a small difference', deepEqual({ a: [1, { b: 2 }] }, { a: [1, { b: 3 }] }), false); check('the key order doesn’t matter', deepEqual({ a: 1, b: 2 }, { b: 2, a: 1 }), true); check('an extra key', deepEqual({ a: 1 }, { a: 1, b: 2 }), false); check('null and an object', deepEqual(null, {}), false); check('a list and an object', deepEqual([], {}), false); check('NaN', deepEqual(NaN, NaN), true); check('undefined is not the same as missing', deepEqual({ a: undefined }, { b: 1 }), false);","start":"function deepEqual(a, b) {\n  // your code here\n}","hint":"Object.is first. Then rule out everything that isn’t two objects. Then compare the number of keys, and each key in turn."}</script></div><div class="task" id="t-clone"><p class="tq"><b>Deep clone <span class="lv hard">Hard</span></b></p><p>Write <code>deepClone(value)</code> for simple values, lists, plain objects and dates. It must also survive an object that contains itself. Don’t use structuredClone or JSON.</p><noscript><pre><span class="k">function</span> deepClone(value, seen = <span class="k">new</span> Map()) {
+  <span class="k">if</span> (<span class="k">typeof</span> value !== <span class="s">'object'</span> || value === <span class="k">null</span>) <span class="k">return</span> value;
+  <span class="k">if</span> (value <span class="k">instanceof</span> Date) <span class="k">return</span> <span class="k">new</span> Date(value);
+  <span class="k">if</span> (seen.has(value)) <span class="k">return</span> seen.get(value);
+  <span class="k">const</span> copy = Array.isArray(value) ? [] : {};
+  seen.set(value, copy);
+  <span class="k">for</span> (<span class="k">const</span> key <span class="k">of</span> Object.keys(value)) copy[key] = deepClone(value[key], seen);
+  <span class="k">return</span> copy;
+}</pre></noscript><script type="application/json">{"id":"t-clone","q":"Deep clone","lang":"js","sol":"function deepClone(value, seen = new Map()) {\n  if (typeof value !== 'object' || value === null) return value;\n  if (value instanceof Date) return new Date(value);\n  if (seen.has(value)) return seen.get(value);\n  const copy = Array.isArray(value) ? [] : {};\n  seen.set(value, copy);\n  for (const key of Object.keys(value)) copy[key] = deepClone(value[key], seen);\n  return copy;\n}","test":"const a = { n: 1, list: [1, { x: 2 }], none: null }; const b = deepClone(a); check('the same content', b, a); b.list[1].x = 9; check('nothing is shared', a.list[1].x, 2); check('a list stays a list', Array.isArray(deepClone([1])), true); const d = new Date(5), e = deepClone({ d }).d; check('dates are copied', [e instanceof Date, e?.getTime?.(), e !== d], [true, 5, true]); const me = { name: 'x' }; me.self = me; const c = deepClone(me); check('survives a circle', c.self === c && c !== me, true);","start":"function deepClone(value, seen = new Map()) {\n  // your code here\n}","hint":"Keep a Map from each original to its copy. Put the copy into the Map before you go into its fields."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between a shallow and a deep copy?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A shallow copy, <code>{ ...obj }</code>, makes a new outer object but shares the inner ones. A deep copy, <code>structuredClone(obj)</code>, copies every level. <code>structuredClone</code> can’t copy functions, and objects of your own classes lose their class.</p></div></details>
+<details class="qa often"><summary><span class="qt">Is JavaScript pass-by-value or pass-by-reference?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Always by value, but for an object that value is its address. So a function can change your object, but giving its parameter a new object doesn’t affect yours.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between Object.freeze and const?</span></summary><div class="ans"><p><code>const</code> protects the name: you can’t point it at something else. <code>Object.freeze</code> protects the object: you can’t add, change or remove its fields. Freeze is shallow, so inner objects can still change. <code>Object.seal</code> allows changes but no new or removed fields.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you compare two objects?</span></summary><div class="ans"><p><code>===</code> only tells you whether they are the same object. To compare the content, check the keys and values one by one, going into inner objects. <code>JSON.stringify</code> works only when the key order is the same and there are no dates, functions or undefined.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you check whether an object has a key?</span></summary><div class="ans"><p><code>Object.hasOwn(obj, 'key')</code> for its own keys. <code>'key' in obj</code> also looks up the prototype chain. <code>obj.key !== undefined</code> is wrong when the value itself is undefined.</p></div></details>
+<details class="qa "><summary><span class="qt">What are getters, setters and property descriptors?</span></summary><div class="ans"><p>A getter and a setter are functions that you use like a property. A descriptor holds a property’s hidden settings: <code>writable</code>, <code>enumerable</code> (does it show up in loops) and <code>configurable</code> (may it be removed or redefined).</p></div></details>
+<div class="done"><button type="button" class="go" data-done="objects">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="this.html"><small>Previous</small>The word this</a><a rel="next" href="arrays.html"><small>Next</small>Arrays</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="javascript-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="../guide-kit/stage.js?v=2"></script>
+<script src="runner.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="programs.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

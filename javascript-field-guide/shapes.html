@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeScript interface vs type, unions, narrowing · JavaScript Field Guide</title>
+<meta name="description" content="interface and type, union types, narrowing, discriminated unions and type guards, with tasks the compiler checks.">
+<meta property="og:title" content="TypeScript interface vs type, unions, narrowing · JavaScript Field Guide">
+<meta property="og:description" content="interface and type, union types, narrowing, discriminated unions and type guards, with tasks the compiler checks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/javascript-field-guide/shapes">
+<meta property="og:image" content="https://yashgandhi.app/javascript-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaScript Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/javascript-field-guide/shapes">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"TypeScript interface vs type, unions, narrowing · JavaScript Field Guide","description":"interface and type, union types, narrowing, discriminated unions and type guards, with tasks the compiler checks.","url":"https://yashgandhi.app/javascript-field-guide/shapes","image":"https://yashgandhi.app/javascript-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"JavaScript Field Guide","item":"https://yashgandhi.app/javascript-field-guide/"},{"@type":"ListItem","position":3,"name":"Shapes, unions and narrowing","item":"https://yashgandhi.app/javascript-field-guide/shapes"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%236b5700%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="shapes">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">JavaScript Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="start.html" data-ch="start"><span class="n">1</span><span>What JavaScript is</span></a><a href="values.html" data-ch="values"><span class="n">2</span><span>Values and types</span></a><a href="equal.html" data-ch="equal"><span class="n">3</span><span>Comparing and converting</span></a><a href="variables.html" data-ch="variables"><span class="n">4</span><span>Variables and scope</span></a><a href="flow.html" data-ch="flow"><span class="n">5</span><span>Choices and loops</span></a><p class="part">Functions</p><a href="functions.html" data-ch="functions"><span class="n">6</span><span>Functions</span></a><a href="stack.html" data-ch="stack"><span class="n">7</span><span>How code runs</span></a><a href="closures.html" data-ch="closures"><span class="n">8</span><span>Closures</span></a><a href="this.html" data-ch="this"><span class="n">9</span><span>The word this</span></a><p class="part">Data</p><a href="objects.html" data-ch="objects"><span class="n">10</span><span>Objects and copies</span></a><a href="arrays.html" data-ch="arrays"><span class="n">11</span><span>Arrays</span></a><a href="maps.html" data-ch="maps"><span class="n">12</span><span>Map, Set and JSON</span></a><a href="classes.html" data-ch="classes"><span class="n">13</span><span>Prototypes and classes</span></a><p class="part">Waiting</p><a href="promises.html" data-ch="promises"><span class="n">14</span><span>Promises</span></a><a href="async.html" data-ch="async"><span class="n">15</span><span>async and await</span></a><a href="loop.html" data-ch="loop"><span class="n">16</span><span>The event loop</span></a><p class="part">In the browser</p><a href="dom.html" data-ch="dom"><span class="n">17</span><span>The page and its events</span></a><a href="calm.html" data-ch="calm"><span class="n">18</span><span>Debounce and throttle</span></a><a href="fetch.html" data-ch="fetch"><span class="n">19</span><span>Fetching and storing data</span></a><p class="part">Going deeper</p><a href="errors.html" data-ch="errors"><span class="n">20</span><span>Errors and debugging</span></a><a href="modules.html" data-ch="modules"><span class="n">21</span><span>Modules</span></a><a href="generators.html" data-ch="generators"><span class="n">22</span><span>Iterators and generators</span></a><a href="memory.html" data-ch="memory"><span class="n">23</span><span>Memory and speed</span></a><a href="modern.html" data-ch="modern"><span class="n">24</span><span>Newer JavaScript</span></a><p class="part">TypeScript</p><a href="types.html" data-ch="types"><span class="n">25</span><span>What TypeScript adds</span></a><a href="shapes.html" aria-current="page" data-ch="shapes"><span class="n">26</span><span>Shapes, unions and narrowing</span></a><a href="generics.html" data-ch="generics"><span class="n">27</span><span>Generics</span></a><a href="utility.html" data-ch="utility"><span class="n">28</span><span>Types made from types</span></a><a href="tswork.html" data-ch="tswork"><span class="n">29</span><span>TypeScript at work</span></a><p class="part">Get ready</p><a href="predict.html" data-ch="predict"><span class="n">30</span><span>What does it print?</span></a><a href="code.html" data-ch="code"><span class="n">31</span><span>Write it yourself</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 26 of 31</p>
+<h1>Shapes, unions and narrowing</h1>
+<p class="lede">Say what a thing looks like, and which one it is.</p>
+
+<p class="jump">On this page: <a href="#describe-an-object">Describe an object</a> <a href="#unions-and-narrowing">Unions and narrowing</a> <a href="#a-tag-that-tells-them-apart">A tag that tells them apart</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A type is a list of requirements, like a job advert. TypeScript doesn’t ask where somebody comes from. Whoever can do everything on the list gets the job.</p></div><h2 id="describe-an-object">Describe an object</h2><div class="box" data-run data-lang="ts"><div class="lbl"><span>interface and type</span></div><pre tabindex="0"><span class="k">interface</span> Order {
+  <span class="k">readonly</span> id: number;                       <span class="c">// can't be changed later</span>
+  total: number;
+  status: <span class="s">'created'</span> | <span class="s">'paid'</span> | <span class="s">'failed'</span>;     <span class="c">// only these three</span>
+  note?: string;                             <span class="c">// may be missing</span>
+}
+<span class="k">type</span> Priced = { total: number };             <span class="c">// the other way to write a shape</span>
+
+<span class="k">const</span> addTax = (thing: Priced) =&gt; thing.total * 1.05;
+<span class="k">const</span> order: Order = { id: 1, total: 200, status: <span class="s">'paid'</span> };
+console.log(addTax(order));                  <span class="c">// an Order has a total, so it fits</span>
+order.id = 2;
+order.status = <span class="s">'payed'</span>;</pre><div class="out"><p class="msg bad">Line 12: Cannot assign to 'id' because it is a read-only property. (TS2540)</p><p class="msg bad">Line 13: Type '"payed"' is not assignable to type '"created" | "paid" | "failed"'. (TS2322)</p><pre class="o">210</pre></div></div><p>An <code>Order</code> fits where a <code>Priced</code> is wanted, although nobody said that they are related. Only the shape counts. This is called <strong>structural typing</strong>.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col"><code>interface</code></th><th scope="col"><code>type</code></th></tr></thead><tbody><tr><th scope="row">Shape of an object</th><td data-l="interface">yes</td><td data-l="type">yes</td></tr><tr><th scope="row">Unions, tuples, other names</th><td data-l="interface">no</td><td data-l="type">yes</td></tr><tr><th scope="row">Build on another</th><td data-l="interface"><code>extends</code></td><td data-l="type"><code>&amp;</code></td></tr><tr><th scope="row">Declare it twice</th><td data-l="interface">the parts are merged</td><td data-l="type">error</td></tr></tbody></table></div><div class="note tip"><strong>Remember</strong><p>Many teams use <code>interface</code> for objects and <code>type</code> for the rest. Both are fine. Choose one habit.</p></div><div class="note warn"><strong>Watch out</strong><p>A fresh object is checked more strictly: <code>addTax({ total: 1, colour: 'red' })</code> is an error, because the extra field is probably a typing mistake.</p></div><h2 id="unions-and-narrowing">Unions and narrowing</h2><p><code>A | B</code> means one or the other. You may only use what both have, until you check which one it is. After a check, the compiler knows more. This is <strong>narrowing</strong>.</p><section class="demo" data-demo="narrow"></section><div class="box" data-run data-lang="ts"><div class="lbl"><span>The compiler follows your if</span></div><pre tabindex="0"><span class="k">function</span> size(value: string | string[] | <span class="k">null</span>) {
+  <span class="k">if</span> (value === <span class="k">null</span>) <span class="k">return</span> 0;
+  <span class="k">if</span> (<span class="k">typeof</span> value === <span class="s">'string'</span>) <span class="k">return</span> value.trim().length;   <span class="c">// here: string</span>
+  <span class="k">return</span> value.length;                                         <span class="c">// here: string[]</span>
+}
+console.log(size(<span class="s">' tea '</span>), size([<span class="s">'a'</span>, <span class="s">'b'</span>]), size(<span class="k">null</span>));</pre><div class="out"><pre class="o">3 2 0</pre></div></div><h2 id="a-tag-that-tells-them-apart">A tag that tells them apart</h2><p>Give each member of a union a field with a fixed value. One look at the tag, and the compiler knows the rest. This is a <strong>discriminated union</strong>, and it is the most useful idea in TypeScript.</p><div class="box" data-run data-lang="ts"><div class="lbl"><span>Loading, success, failure</span></div><pre tabindex="0"><span class="k">type</span> State =
+  | { status: <span class="s">'loading'</span> }
+  | { status: <span class="s">'done'</span>; teas: string[] }
+  | { status: <span class="s">'failed'</span>; reason: string };
+
+<span class="k">function</span> show(state: State): string {
+  <span class="k">switch</span> (state.status) {
+    <span class="k">case</span> <span class="s">'loading'</span>: <span class="k">return</span> <span class="s">'Please wait'</span>;
+    <span class="k">case</span> <span class="s">'done'</span>: <span class="k">return</span> state.teas.join(<span class="s">', '</span>);     <span class="c">// teas exists only here</span>
+    <span class="k">case</span> <span class="s">'failed'</span>: <span class="k">return</span> <span class="s">`Sorry: ${state.reason}`</span>;
+  }
+}
+console.log(show({ status: <span class="s">'done'</span>, teas: [<span class="s">'Chai'</span>, <span class="s">'Green'</span>] }));
+console.log(show({ status: <span class="s">'failed'</span>, reason: <span class="s">'offline'</span> }));</pre><div class="out"><pre class="o">Chai, Green
+Sorry: offline</pre></div></div><p>A state such as “loading and failed at the same time” can’t even be written down.</p><p>Add a last case that accepts only <code>never</code>, and the compiler reminds you when somebody adds a new member:</p><div class="box" data-run data-lang="ts"><div class="lbl"><span>Nothing forgotten</span></div><pre tabindex="0"><span class="k">type</span> Payment = { kind: <span class="s">'cash'</span> } | { kind: <span class="s">'card'</span>; last4: string } | { kind: <span class="s">'upi'</span>; id: string };
+<span class="k">function</span> text(p: Payment): string {
+  <span class="k">if</span> (p.kind === <span class="s">'cash'</span>) <span class="k">return</span> <span class="s">'Cash'</span>;
+  <span class="k">if</span> (p.kind === <span class="s">'card'</span>) <span class="k">return</span> <span class="s">`Card ${p.last4}`</span>;
+  <span class="k">const</span> rest: never = p;                          <span class="c">// upi is still possible here</span>
+  <span class="k">return</span> rest;
+}
+console.log(text({ kind: <span class="s">'cash'</span> }));</pre><div class="out"><p class="msg bad">Line 5: Type '{ kind: "upi"; id: string; }' is not assignable to type 'never'. (TS2322)</p><pre class="o">Cash</pre></div></div><h2 id="practice">Practice</h2><div class="task" id="t-area"><p class="tq"><b>Two shapes <span class="lv medium">Medium</span></b></p><p>Write the type <code>Shape</code>: either a circle, <code>{ kind: 'circle', radius }</code>, or a box, <code>{ kind: 'box', width, height }</code>. Then finish <code>area</code>. Use 3 for pi, to keep it simple.</p><noscript><pre><span class="k">type</span> Shape =
+  | { kind: <span class="s">'circle'</span>; radius: number }
+  | { kind: <span class="s">'box'</span>; width: number; height: number };
+
+<span class="k">function</span> area(shape: Shape): number {
+  <span class="k">if</span> (shape.kind === <span class="s">'circle'</span>) <span class="k">return</span> 3 * shape.radius ** 2;
+  <span class="k">return</span> shape.width * shape.height;
+}</pre></noscript><script type="application/json">{"id":"t-area","q":"Two shapes","lang":"ts","sol":"type Shape =\n  | { kind: 'circle'; radius: number }\n  | { kind: 'box'; width: number; height: number };\n\nfunction area(shape: Shape): number {\n  if (shape.kind === 'circle') return 3 * shape.radius ** 2;\n  return shape.width * shape.height;\n}","test":"check('circle', area({ kind: 'circle', radius: 2 }), 12); check('box', area({ kind: 'box', width: 2, height: 5 }), 10);\n() => {\n// @ts-expect-error\narea({ kind: 'circle', width: 2 });\n// @ts-expect-error\narea({ kind: 'star', radius: 2 });\n};","start":"type Shape = any;\n\nfunction area(shape: Shape): number {\n  // your code\n}","hint":"type Shape = { kind: 'circle'; radius: number } | { kind: 'box'; … }. In area, look at shape.kind first.","after":"Because of the tag, a circle with a width is refused before the program runs."}</script></div><div class="task" id="t-guard"><p class="tq"><b>Your own check <span class="lv medium">Medium</span></b></p><p>Write a <strong>type guard</strong> <code>isTea(x)</code>: true if <code>x</code> is an object with a <code>name</code> that is text and a <code>price</code> that is a number. After the check, the compiler must know that it is a <code>Tea</code>.</p><noscript><pre><span class="k">interface</span> Tea { name: string; price: number }
+
+<span class="k">function</span> isTea(x: unknown): x <span class="k">is</span> Tea {
+  <span class="k">return</span> <span class="k">typeof</span> x === <span class="s">'object'</span> &amp;&amp; x !== <span class="k">null</span>
+    &amp;&amp; <span class="s">'name'</span> <span class="k">in</span> x &amp;&amp; <span class="k">typeof</span> x.name === <span class="s">'string'</span>
+    &amp;&amp; <span class="s">'price'</span> <span class="k">in</span> x &amp;&amp; <span class="k">typeof</span> x.price === <span class="s">'number'</span>;
+}</pre></noscript><script type="application/json">{"id":"t-guard","q":"Your own check","lang":"ts","sol":"interface Tea { name: string; price: number }\n\nfunction isTea(x: unknown): x is Tea {\n  return typeof x === 'object' && x !== null\n    && 'name' in x && typeof x.name === 'string'\n    && 'price' in x && typeof x.price === 'number';\n}","test":"check('good', isTea({ name: 'Chai', price: 20 }), true); check('price is text', isTea({ name: 'Chai', price: '20' }), false); check('null', isTea(null), false); check('text', isTea('tea'), false);\nconst data: unknown = { name: 'Chai', price: 20 }; if (isTea(data)) { const price: number = data.price; }","start":"interface Tea { name: string; price: number }\n\nfunction isTea(x: unknown) {\n  return false;\n}","hint":"The result type is `x is Tea`. Check typeof x === 'object' && x !== null, then 'name' in x && typeof x.name === 'string', and the same for price.","after":"This is how data from outside becomes safe. `as Tea` would only silence the compiler."}</script></div><div class="quiz" data-quiz="a-value-has-the-type-string-number-what-may-you-call-on-it-at-once"><p class="qz">A value has the type <code>string | number</code>. What may you call on it at once?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. Both have it. For anything else, check first.">value.toString()</button><button type="button" data-ok="0" data-why="Only text has that.">value.toUpperCase()</button><button type="button" data-ok="0" data-why="Only numbers have that.">value.toFixed(2)</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between interface and type?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Both describe the shape of an object. An <code>interface</code> can be extended and is merged if you declare it twice. A <code>type</code> can also name unions, tuples and types made from others. Many teams use <code>interface</code> for objects and <code>type</code> for everything else.</p></div></details>
+<details class="qa often"><summary><span class="qt">What are union and intersection types?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>A | B</code> is one or the other, so you may use only what both share until you narrow. <code>A &amp; B</code> is both at once, so it has everything from both.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a discriminated union?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A union whose members share a tag field with a fixed value, such as <code>status: 'done'</code>. Checking the tag tells the compiler which one it is. It suits loading states, API results and Redux actions.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a type guard?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A check that narrows a type: <code>typeof</code>, <code>instanceof</code>, <code>in</code>, comparing a tag, or your own function that returns <code>x is Tea</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What does structural typing mean?</span></summary><div class="ans"><p>Types fit if the shapes fit. The name and the class don’t matter. In Java or C#, you must say <code>implements</code>; in TypeScript, having the right fields is enough.</p></div></details>
+<details class="qa "><summary><span class="qt">What does strictNullChecks do?</span></summary><div class="ans"><p><code>null</code> and <code>undefined</code> no longer fit into every type. If something can be missing, the type says so, and you must handle it with <code>?.</code>, <code>??</code> or an <code>if</code>. It is part of <code>strict</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you make sure that a switch covers every case?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Give the function a result type, so that a missing case is an error. Or put the value into a variable of type <code>never</code> in the last branch: that only compiles when nothing is left.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="shapes">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="types.html"><small>Previous</small>What TypeScript adds</a><a rel="next" href="generics.html"><small>Next</small>Generics</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="javascript-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="../guide-kit/stage.js?v=2"></script>
+<script src="runner.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="programs.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

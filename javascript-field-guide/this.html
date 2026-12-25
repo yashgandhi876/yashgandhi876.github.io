@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript this, call, apply and bind · JavaScript Field Guide</title>
+<meta name="description" content="How this is decided, arrow functions, a lost this and how to repair it, and call, apply and bind.">
+<meta property="og:title" content="JavaScript this, call, apply and bind · JavaScript Field Guide">
+<meta property="og:description" content="How this is decided, arrow functions, a lost this and how to repair it, and call, apply and bind.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/javascript-field-guide/this">
+<meta property="og:image" content="https://yashgandhi.app/javascript-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaScript Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/javascript-field-guide/this">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"JavaScript this, call, apply and bind · JavaScript Field Guide","description":"How this is decided, arrow functions, a lost this and how to repair it, and call, apply and bind.","url":"https://yashgandhi.app/javascript-field-guide/this","image":"https://yashgandhi.app/javascript-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"JavaScript Field Guide","item":"https://yashgandhi.app/javascript-field-guide/"},{"@type":"ListItem","position":3,"name":"The word this","item":"https://yashgandhi.app/javascript-field-guide/this"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%236b5700%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="this">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">JavaScript Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="start.html" data-ch="start"><span class="n">1</span><span>What JavaScript is</span></a><a href="values.html" data-ch="values"><span class="n">2</span><span>Values and types</span></a><a href="equal.html" data-ch="equal"><span class="n">3</span><span>Comparing and converting</span></a><a href="variables.html" data-ch="variables"><span class="n">4</span><span>Variables and scope</span></a><a href="flow.html" data-ch="flow"><span class="n">5</span><span>Choices and loops</span></a><p class="part">Functions</p><a href="functions.html" data-ch="functions"><span class="n">6</span><span>Functions</span></a><a href="stack.html" data-ch="stack"><span class="n">7</span><span>How code runs</span></a><a href="closures.html" data-ch="closures"><span class="n">8</span><span>Closures</span></a><a href="this.html" aria-current="page" data-ch="this"><span class="n">9</span><span>The word this</span></a><p class="part">Data</p><a href="objects.html" data-ch="objects"><span class="n">10</span><span>Objects and copies</span></a><a href="arrays.html" data-ch="arrays"><span class="n">11</span><span>Arrays</span></a><a href="maps.html" data-ch="maps"><span class="n">12</span><span>Map, Set and JSON</span></a><a href="classes.html" data-ch="classes"><span class="n">13</span><span>Prototypes and classes</span></a><p class="part">Waiting</p><a href="promises.html" data-ch="promises"><span class="n">14</span><span>Promises</span></a><a href="async.html" data-ch="async"><span class="n">15</span><span>async and await</span></a><a href="loop.html" data-ch="loop"><span class="n">16</span><span>The event loop</span></a><p class="part">In the browser</p><a href="dom.html" data-ch="dom"><span class="n">17</span><span>The page and its events</span></a><a href="calm.html" data-ch="calm"><span class="n">18</span><span>Debounce and throttle</span></a><a href="fetch.html" data-ch="fetch"><span class="n">19</span><span>Fetching and storing data</span></a><p class="part">Going deeper</p><a href="errors.html" data-ch="errors"><span class="n">20</span><span>Errors and debugging</span></a><a href="modules.html" data-ch="modules"><span class="n">21</span><span>Modules</span></a><a href="generators.html" data-ch="generators"><span class="n">22</span><span>Iterators and generators</span></a><a href="memory.html" data-ch="memory"><span class="n">23</span><span>Memory and speed</span></a><a href="modern.html" data-ch="modern"><span class="n">24</span><span>Newer JavaScript</span></a><p class="part">TypeScript</p><a href="types.html" data-ch="types"><span class="n">25</span><span>What TypeScript adds</span></a><a href="shapes.html" data-ch="shapes"><span class="n">26</span><span>Shapes, unions and narrowing</span></a><a href="generics.html" data-ch="generics"><span class="n">27</span><span>Generics</span></a><a href="utility.html" data-ch="utility"><span class="n">28</span><span>Types made from types</span></a><a href="tswork.html" data-ch="tswork"><span class="n">29</span><span>TypeScript at work</span></a><p class="part">Get ready</p><a href="predict.html" data-ch="predict"><span class="n">30</span><span>What does it print?</span></a><a href="code.html" data-ch="code"><span class="n">31</span><span>Write it yourself</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 9 of 31</p>
+<h1>The word this</h1>
+<p class="lede">It depends on who is calling.</p>
+
+<p class="jump">On this page: <a href="#who-is-calling">Who is calling?</a> <a href="#arrow-functions">Arrow functions</a> <a href="#call-apply-and-bind">call, apply and bind</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p><code>this</code> is like the word “me”. When I say “me”, it means me. When you say it, it means you. The word is the same, but it depends on <strong>who is speaking</strong>. In JavaScript, it depends on <strong>how the function is called</strong>, not on where it was written.</p></div><h2 id="who-is-calling">Who is calling?</h2><section class="demo" data-demo="this"></section><p>Check these four in order. The first one that fits wins:</p><ol><li>Called with <code>new</code>? Then <code>this</code> is the brand-new object.</li><li>Called with <code>call</code>, <code>apply</code> or <code>bind</code>? Then it is the object you passed in.</li><li>Called as <code>object.method()</code>? Then it is the object before the dot.</li><li>A plain call, <code>method()</code>? Then it is <code>undefined</code> in strict mode, and the global object otherwise.</li></ol><h2 id="arrow-functions">Arrow functions</h2><p><strong>Arrow functions skip all four.</strong> They have no <code>this</code> of their own and use the one from the code around them. That makes them right for callbacks and wrong for object methods.</p><div class="box" data-run data-lang="js"><div class="lbl"><span>The lost this, and two repairs</span></div><pre tabindex="0"><span class="k">const</span> cafe = {
+  shop: <span class="s">'Tea House'</span>,
+  greet() { <span class="k">return</span> <span class="s">`Welcome to ${this?.shop}`</span>; },
+  later() { <span class="k">return</span> [1].map(() =&gt; <span class="k">this</span>.shop); },   <span class="c">// the arrow uses the this of later()</span>
+};
+<span class="k">const</span> loose = cafe.greet;                   <span class="c">// only the function, without its object</span>
+console.log(cafe.greet());
+console.log(loose());
+console.log(loose.call(cafe));
+console.log(cafe.greet.bind(cafe)());
+console.log(cafe.later());</pre><div class="out"><pre class="o">Welcome to Tea House
+Welcome to undefined
+Welcome to Tea House
+Welcome to Tea House
+['Tea House']</pre></div></div><h2 id="call-apply-and-bind">call, apply and bind</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Runs now?</th><th scope="col">How you pass arguments</th></tr></thead><tbody><tr><th scope="row"><code>fn.call(me, 1, 2)</code></th><td data-l="Runs now?">Yes</td><td data-l="How you pass arguments">One by one</td></tr><tr><th scope="row"><code>fn.apply(me, [1, 2])</code></th><td data-l="Runs now?">Yes</td><td data-l="How you pass arguments">In an array</td></tr><tr><th scope="row"><code>fn.bind(me, 1)</code></th><td data-l="Runs now?">No, it returns a new function</td><td data-l="How you pass arguments">One by one, now or later</td></tr></tbody></table></div><h2 id="practice">Practice</h2><div class="quiz" data-quiz="button-onclick-cart-save-inside-save-this-is"><p class="qz"><code>button.onclick = cart.save;</code> Inside save, this is …</p><div class="opts"><button type="button" data-ok="1" data-why="Right. The browser calls it as button.onclick(). Write &lt;code&gt;() =&amp;gt; cart.save()&lt;/code&gt; instead.">the button</button><button type="button" data-ok="0" data-why="Only if it is called as cart.save().">cart</button><button type="button" data-ok="0" data-why="It is called on an object: the button.">undefined</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-lost"><p class="tq"><b>Repair the lost this <span class="lv easy">Easy</span></b></p><p><code>addAll</code> stops with a TypeError. Change as little as possible.</p><noscript><pre><span class="k">class</span> Cart {
+  items = [];
+  add(item) { <span class="k">this</span>.items.push(item); }
+  addAll(list) {
+    list.forEach(item =&gt; <span class="k">this</span>.add(item));
+  }
+}</pre></noscript><script type="application/json">{"id":"t-lost","q":"Repair the lost this","lang":"js","sol":"class Cart {\n  items = [];\n  add(item) { this.items.push(item); }\n  addAll(list) {\n    list.forEach(item => this.add(item));\n  }\n}","test":"const c = new Cart(); c.add('tea'); c.addAll(['milk', 'sugar']); check('all items', c.items, ['tea', 'milk', 'sugar'])","start":"class Cart {\n  items = [];\n  add(item) { this.items.push(item); }\n  addAll(list) {\n    list.forEach(function (item) { this.add(item); });\n  }\n}","hint":"A normal function inside forEach is a plain call, so its this is undefined. Which kind of function has no this of its own?","after":"Other ways: for…of, or list.forEach(this.add, this)."}</script></div><div class="task" id="t-bind"><p class="tq"><b>Your own bind <span class="lv medium">Medium</span></b></p><p>Write <code>bind(fn, me, ...first)</code> without using the built-in bind. It returns a function that always has this = me and puts the first arguments in front.</p><noscript><pre><span class="k">function</span> bind(fn, me, ...first) {
+  <span class="k">return</span> (...rest) =&gt; fn.apply(me, [...first, ...rest]);
+}</pre></noscript><script type="application/json">{"id":"t-bind","q":"Your own bind","lang":"js","sol":"function bind(fn, me, ...first) {\n  return (...rest) => fn.apply(me, [...first, ...rest]);\n}","test":"function hi(a, b) { return [this.name, a, b].join(' '); } const me = { name: 'Asha' }; check('sets this', bind(hi, me)(1, 2), 'Asha 1 2'); check('puts arguments in front', bind(hi, me, 'x')('y'), 'Asha x y'); check('can’t be changed by call', bind(hi, me).call({ name: 'Ben' }, 1, 2), 'Asha 1 2');","start":"function bind(fn, me, ...first) {\n  // your code here\n}","hint":"Return a function that uses apply (or call)."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How is the value of this decided?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>By how the function is called. With <code>new</code>: the new object. With <code>call</code>, <code>apply</code> or <code>bind</code>: the object you pass. As <code>obj.fn()</code>: <code>obj</code>. A plain call: <code>undefined</code> in strict mode, otherwise the global object. Arrow functions have no <code>this</code> of their own and take it from the code around them.</p></div></details>
+<details class="qa often"><summary><span class="qt">How are arrow functions different from normal ones?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>No own <code>this</code>, <code>arguments</code> or <code>prototype</code>, and you can’t call them with <code>new</code>. They are good for callbacks. Don’t use them as object methods or for <code>addEventListener</code> handlers that need <code>this</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What do call, apply and bind do?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>All set <code>this</code>. <code>call</code> runs the function now with arguments one by one. <code>apply</code> runs it now with an array of arguments. <code>bind</code> doesn’t run it; it returns a new function whose <code>this</code> is fixed.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="this">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="closures.html"><small>Previous</small>Closures</a><a rel="next" href="objects.html"><small>Next</small>Objects and copies</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="javascript-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="../guide-kit/stage.js?v=2"></script>
+<script src="runner.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="programs.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

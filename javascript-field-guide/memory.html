@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript memory leaks and performance · JavaScript Field Guide</title>
+<meta name="description" content="Garbage collection, the usual memory leaks and how to find them, memoize, big O and speed.">
+<meta property="og:title" content="JavaScript memory leaks and performance · JavaScript Field Guide">
+<meta property="og:description" content="Garbage collection, the usual memory leaks and how to find them, memoize, big O and speed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/javascript-field-guide/memory">
+<meta property="og:image" content="https://yashgandhi.app/javascript-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaScript Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/javascript-field-guide/memory">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"JavaScript memory leaks and performance · JavaScript Field Guide","description":"Garbage collection, the usual memory leaks and how to find them, memoize, big O and speed.","url":"https://yashgandhi.app/javascript-field-guide/memory","image":"https://yashgandhi.app/javascript-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"JavaScript Field Guide","item":"https://yashgandhi.app/javascript-field-guide/"},{"@type":"ListItem","position":3,"name":"Memory and speed","item":"https://yashgandhi.app/javascript-field-guide/memory"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%236b5700%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="memory">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">JavaScript Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="start.html" data-ch="start"><span class="n">1</span><span>What JavaScript is</span></a><a href="values.html" data-ch="values"><span class="n">2</span><span>Values and types</span></a><a href="equal.html" data-ch="equal"><span class="n">3</span><span>Comparing and converting</span></a><a href="variables.html" data-ch="variables"><span class="n">4</span><span>Variables and scope</span></a><a href="flow.html" data-ch="flow"><span class="n">5</span><span>Choices and loops</span></a><p class="part">Functions</p><a href="functions.html" data-ch="functions"><span class="n">6</span><span>Functions</span></a><a href="stack.html" data-ch="stack"><span class="n">7</span><span>How code runs</span></a><a href="closures.html" data-ch="closures"><span class="n">8</span><span>Closures</span></a><a href="this.html" data-ch="this"><span class="n">9</span><span>The word this</span></a><p class="part">Data</p><a href="objects.html" data-ch="objects"><span class="n">10</span><span>Objects and copies</span></a><a href="arrays.html" data-ch="arrays"><span class="n">11</span><span>Arrays</span></a><a href="maps.html" data-ch="maps"><span class="n">12</span><span>Map, Set and JSON</span></a><a href="classes.html" data-ch="classes"><span class="n">13</span><span>Prototypes and classes</span></a><p class="part">Waiting</p><a href="promises.html" data-ch="promises"><span class="n">14</span><span>Promises</span></a><a href="async.html" data-ch="async"><span class="n">15</span><span>async and await</span></a><a href="loop.html" data-ch="loop"><span class="n">16</span><span>The event loop</span></a><p class="part">In the browser</p><a href="dom.html" data-ch="dom"><span class="n">17</span><span>The page and its events</span></a><a href="calm.html" data-ch="calm"><span class="n">18</span><span>Debounce and throttle</span></a><a href="fetch.html" data-ch="fetch"><span class="n">19</span><span>Fetching and storing data</span></a><p class="part">Going deeper</p><a href="errors.html" data-ch="errors"><span class="n">20</span><span>Errors and debugging</span></a><a href="modules.html" data-ch="modules"><span class="n">21</span><span>Modules</span></a><a href="generators.html" data-ch="generators"><span class="n">22</span><span>Iterators and generators</span></a><a href="memory.html" aria-current="page" data-ch="memory"><span class="n">23</span><span>Memory and speed</span></a><a href="modern.html" data-ch="modern"><span class="n">24</span><span>Newer JavaScript</span></a><p class="part">TypeScript</p><a href="types.html" data-ch="types"><span class="n">25</span><span>What TypeScript adds</span></a><a href="shapes.html" data-ch="shapes"><span class="n">26</span><span>Shapes, unions and narrowing</span></a><a href="generics.html" data-ch="generics"><span class="n">27</span><span>Generics</span></a><a href="utility.html" data-ch="utility"><span class="n">28</span><span>Types made from types</span></a><a href="tswork.html" data-ch="tswork"><span class="n">29</span><span>TypeScript at work</span></a><p class="part">Get ready</p><a href="predict.html" data-ch="predict"><span class="n">30</span><span>What does it print?</span></a><a href="code.html" data-ch="code"><span class="n">31</span><span>Write it yourself</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 23 of 31</p>
+<h1>Memory and speed</h1>
+<p class="lede">Cleaning up after yourself.</p>
+
+<p class="jump">On this page: <a href="#leaks">Leaks</a> <a href="#remembering-answers">Remembering answers</a> <a href="#speed">Speed</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You never free memory by hand. The <strong>garbage collector</strong> starts from the things your program can still reach, such as global names and running functions, and follows every link. What it can’t reach is thrown away.</p></div><h2 id="leaks">Leaks</h2><p>So a <strong>memory leak</strong> is something you no longer need but can still reach. The usual suspects:</p><ul><li>Timers from <code>setInterval</code> that nobody stops.</li><li>Event listeners on <code>window</code> or <code>document</code> that stay after their part of the page is gone.</li><li>A cache that only grows. Give it a limit, or use a <code>WeakMap</code>.</li><li>Removed page elements that an array or a closure still holds.</li></ul><section class="demo" data-demo="reach"></section><h2 id="remembering-answers">Remembering answers</h2><div class="box" data-run data-lang="js"><div class="lbl"><span>Remembering answers: memoize</span></div><pre tabindex="0"><span class="k">function</span> memoize(fn) {
+  <span class="k">const</span> answers = <span class="k">new</span> Map();
+  <span class="k">return</span> key =&gt; {
+    <span class="k">if</span> (!answers.has(key)) answers.set(key, fn(key));
+    <span class="k">return</span> answers.get(key);
+  };
+}
+<span class="k">const</span> square = memoize(n =&gt; { console.log(<span class="s">'working…'</span>); <span class="k">return</span> n * n; });
+console.log(square(9));
+console.log(square(9));</pre><div class="out"><pre class="o">working…
+81
+81</pre></div></div><h2 id="speed">Speed</h2><p><strong>Speed, in the right order:</strong> measure first, with the Performance tab. Then do less work: fewer requests, smaller files, load parts when they are needed. Then avoid blocking the worker for more than about 50 ms at a time. Clever tricks inside a loop come last.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Big O</th><th scope="col">In plain words</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">O(1)</th><td data-l="In plain words">The same time, however long the list</td><td data-l="Example"><code>map.get(key)</code></td></tr><tr><th scope="row">O(n)</th><td data-l="In plain words">Twice the list, twice the time</td><td data-l="Example"><code>list.includes(x)</code>, one loop</td></tr><tr><th scope="row">O(n log n)</th><td data-l="In plain words">A bit more than that</td><td data-l="Example"><code>sort</code></td></tr><tr><th scope="row">O(n²)</th><td data-l="In plain words">Twice the list, four times the time</td><td data-l="Example">A loop in a loop. Try a <code>Map</code> or a <code>Set</code></td></tr></tbody></table></div><h2 id="practice">Practice</h2><div class="quiz" data-quiz="which-one-is-a-memory-leak"><p class="qz">Which one is a memory leak?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. You can still reach the entries, so nobody may remove them. Set a limit.">A Map of answers that only grows</button><button type="button" data-ok="0" data-why="Nobody can reach it any more, so it is cleaned up.">An array inside a function that has returned</button><button type="button" data-ok="0" data-why="The collector starts from the roots, so circles are no problem.">Two objects that point at each other, and nobody else points at them</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-memoize"><p class="tq"><b>memoize <span class="lv medium">Medium</span></b></p><p>Write <code>memoize(fn)</code> for a function with any number of simple arguments. The same arguments must not run fn again. <code>memoize(f)</code>(1, &quot;2&quot;) and <code>memoize(f)</code>(&quot;1&quot;, 2) are different calls.</p><noscript><pre><span class="k">function</span> memoize(fn) {
+  <span class="k">const</span> answers = <span class="k">new</span> Map();
+  <span class="k">return</span> <span class="k">function</span> (...args) {
+    <span class="k">const</span> key = JSON.stringify(args);
+    <span class="k">if</span> (!answers.has(key)) answers.set(key, fn.apply(<span class="k">this</span>, args));
+    <span class="k">return</span> answers.get(key);
+  };
+}</pre></noscript><script type="application/json">{"id":"t-memoize","q":"memoize","lang":"js","sol":"function memoize(fn) {\n  const answers = new Map();\n  return function (...args) {\n    const key = JSON.stringify(args);\n    if (!answers.has(key)) answers.set(key, fn.apply(this, args));\n    return answers.get(key);\n  };\n}","test":"let n = 0; const f = memoize((a, b) => { n++; return a + '-' + b; }); check('works', f(1, 2), '1-2'); f(1, 2); check('the same call runs once', n, 1); f(2, 1); check('the order matters', n, 2); f('1', 2); check('text and numbers are different', n, 3); let m = 0; const g = memoize(() => { m++; }); g(); g(); check('remembers undefined too', m, 1);","start":"function memoize(fn) {\n  // your code here\n}","hint":"Use a Map. JSON.stringify(args) makes a key that keeps text and numbers apart. Ask with has, not with get."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa "><summary><span class="qt">What is memoization?</span></summary><div class="ans"><p>Remembering the results of a function so that the same input isn’t worked out twice. It suits slow, pure functions. Limit the size of the memory, or it becomes a leak.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you show 10,000 rows without freezing the page?</span></summary><div class="ans"><p>Put only the visible rows in the page and swap them while scrolling (virtualisation), or show them in pages. If you must add many, build them in a <code>DocumentFragment</code> and add them in one go.</p></div></details>
+<details class="qa often"><summary><span class="qt">How does garbage collection work?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The engine starts from the roots, such as globals and the current stack, and marks everything it can reach. The rest is removed. New objects are checked often and old ones less often, because most objects live a short time.</p></div></details>
+<details class="qa often"><summary><span class="qt">What causes memory leaks, and how do you find them?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Forgotten timers and listeners, caches without a limit, and removed elements that are still held somewhere. In DevTools, open the Memory tab, take a heap snapshot, repeat the action a few times, take another one, and compare what grew.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you make a slow page faster?</span></summary><div class="ans"><p>Measure first. Then send less JavaScript (code splitting, tree shaking), load images late, cache, and break up tasks longer than 50 ms. Measure again, and look at what users feel: loading, response to a tap, and jumping content.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="memory">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="generators.html"><small>Previous</small>Iterators and generators</a><a rel="next" href="modern.html"><small>Next</small>Newer JavaScript</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="javascript-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="../guide-kit/stage.js?v=2"></script>
+<script src="runner.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="programs.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
