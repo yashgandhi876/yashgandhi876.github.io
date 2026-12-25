@@ -21,4 +21,6 @@ A guide is a folder beside this one with `guide.mjs` (title, colours, chapters),
 
 Other blocks are handled by the guide's own `build.mjs`.
 
+In `guide.mjs`, `seo` is the title a chapter gets in the browser tab and in Google, and `desc` is the text under it. When you add a chapter, also add its address to `../sitemap.xml` (without `.html`).
+
 After a change here, rebuild and test every guide that uses the kit.
