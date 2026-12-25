@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript data types explained · JavaScript Field Guide</title>
+<meta name="description" content="The seven primitive types and objects, null and undefined, why 0.1 + 0.2 is not 0.3, and working with text.">
+<meta property="og:title" content="JavaScript data types explained · JavaScript Field Guide">
+<meta property="og:description" content="The seven primitive types and objects, null and undefined, why 0.1 + 0.2 is not 0.3, and working with text.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/javascript-field-guide/values">
+<meta property="og:image" content="https://yashgandhi.app/javascript-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaScript Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/javascript-field-guide/values">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"JavaScript data types explained · JavaScript Field Guide","description":"The seven primitive types and objects, null and undefined, why 0.1 + 0.2 is not 0.3, and working with text.","url":"https://yashgandhi.app/javascript-field-guide/values","image":"https://yashgandhi.app/javascript-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"JavaScript Field Guide","item":"https://yashgandhi.app/javascript-field-guide/"},{"@type":"ListItem","position":3,"name":"Values and types","item":"https://yashgandhi.app/javascript-field-guide/values"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%236b5700%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="values">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">JavaScript Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="start.html" data-ch="start"><span class="n">1</span><span>What JavaScript is</span></a><a href="values.html" aria-current="page" data-ch="values"><span class="n">2</span><span>Values and types</span></a><a href="equal.html" data-ch="equal"><span class="n">3</span><span>Comparing and converting</span></a><a href="variables.html" data-ch="variables"><span class="n">4</span><span>Variables and scope</span></a><a href="flow.html" data-ch="flow"><span class="n">5</span><span>Choices and loops</span></a><p class="part">Functions</p><a href="functions.html" data-ch="functions"><span class="n">6</span><span>Functions</span></a><a href="stack.html" data-ch="stack"><span class="n">7</span><span>How code runs</span></a><a href="closures.html" data-ch="closures"><span class="n">8</span><span>Closures</span></a><a href="this.html" data-ch="this"><span class="n">9</span><span>The word this</span></a><p class="part">Data</p><a href="objects.html" data-ch="objects"><span class="n">10</span><span>Objects and copies</span></a><a href="arrays.html" data-ch="arrays"><span class="n">11</span><span>Arrays</span></a><a href="maps.html" data-ch="maps"><span class="n">12</span><span>Map, Set and JSON</span></a><a href="classes.html" data-ch="classes"><span class="n">13</span><span>Prototypes and classes</span></a><p class="part">Waiting</p><a href="promises.html" data-ch="promises"><span class="n">14</span><span>Promises</span></a><a href="async.html" data-ch="async"><span class="n">15</span><span>async and await</span></a><a href="loop.html" data-ch="loop"><span class="n">16</span><span>The event loop</span></a><p class="part">In the browser</p><a href="dom.html" data-ch="dom"><span class="n">17</span><span>The page and its events</span></a><a href="calm.html" data-ch="calm"><span class="n">18</span><span>Debounce and throttle</span></a><a href="fetch.html" data-ch="fetch"><span class="n">19</span><span>Fetching and storing data</span></a><p class="part">Going deeper</p><a href="errors.html" data-ch="errors"><span class="n">20</span><span>Errors and debugging</span></a><a href="modules.html" data-ch="modules"><span class="n">21</span><span>Modules</span></a><a href="generators.html" data-ch="generators"><span class="n">22</span><span>Iterators and generators</span></a><a href="memory.html" data-ch="memory"><span class="n">23</span><span>Memory and speed</span></a><a href="modern.html" data-ch="modern"><span class="n">24</span><span>Newer JavaScript</span></a><p class="part">TypeScript</p><a href="types.html" data-ch="types"><span class="n">25</span><span>What TypeScript adds</span></a><a href="shapes.html" data-ch="shapes"><span class="n">26</span><span>Shapes, unions and narrowing</span></a><a href="generics.html" data-ch="generics"><span class="n">27</span><span>Generics</span></a><a href="utility.html" data-ch="utility"><span class="n">28</span><span>Types made from types</span></a><a href="tswork.html" data-ch="tswork"><span class="n">29</span><span>TypeScript at work</span></a><p class="part">Get ready</p><a href="predict.html" data-ch="predict"><span class="n">30</span><span>What does it print?</span></a><a href="code.html" data-ch="code"><span class="n">31</span><span>Write it yourself</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 2 of 31</p>
+<h1>Values and types</h1>
+<p class="lede">Seven simple kinds, and objects.</p>
+
+<p class="jump">On this page: <a href="#eight-types">Eight types</a> <a href="#numbers">Numbers</a> <a href="#text">Text</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<h2 id="eight-types">Eight types</h2><p>Every value has a <strong>type</strong>. Seven types are simple values, called <strong>primitives</strong>. Everything else is an <strong>object</strong>, and that includes arrays and functions.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Type</th><th scope="col">Example</th><th scope="col">Use it for</th></tr></thead><tbody><tr><th scope="row">string</th><td data-l="Example"><code>'tea'</code></td><td data-l="Use it for">Text</td></tr><tr><th scope="row">number</th><td data-l="Example"><code>42</code>, <code>3.5</code></td><td data-l="Use it for">All ordinary numbers, with or without decimals</td></tr><tr><th scope="row">boolean</th><td data-l="Example"><code>true</code></td><td data-l="Use it for">Yes or no</td></tr><tr><th scope="row">undefined</th><td data-l="Example"><code>undefined</code></td><td data-l="Use it for">Nothing was set yet</td></tr><tr><th scope="row">null</th><td data-l="Example"><code>null</code></td><td data-l="Use it for">Empty on purpose</td></tr><tr><th scope="row">bigint</th><td data-l="Example"><code>10n</code></td><td data-l="Use it for">Whole numbers of any size</td></tr><tr><th scope="row">symbol</th><td data-l="Example"><code>Symbol('id')</code></td><td data-l="Use it for">A name that can never clash with another</td></tr><tr><th scope="row">object</th><td data-l="Example"><code>{ }</code>, <code>[ ]</code>, <code>() =&gt; 1</code></td><td data-l="Use it for">Everything else</td></tr></tbody></table></div><div class="box" data-run data-lang="js"><div class="lbl"><span>Ask a value for its type</span></div><pre tabindex="0">console.log(<span class="k">typeof</span> <span class="s">'tea'</span>);
+console.log(<span class="k">typeof</span> 42);
+console.log(<span class="k">typeof</span> <span class="k">undefined</span>);
+console.log(<span class="k">typeof</span> <span class="k">null</span>);   <span class="c">// a very old bug that can never be fixed</span>
+console.log(<span class="k">typeof</span> [1, 2]);
+console.log(Array.isArray([1]));   <span class="c">// the right way to spot an array</span>
+console.log(<span class="k">typeof</span> console.log);</pre><div class="out"><pre class="o">string
+number
+undefined
+object
+object
+true
+function</pre></div></div><div class="note plain"><strong>In plain words</strong><p><strong>Undefined or null?</strong> Imagine a form. <code>undefined</code> is a box nobody has filled in. <code>null</code> is a box where somebody wrote “none”.</p></div><h2 id="numbers">Numbers</h2><p>Numbers are stored in binary, and some decimals don’t fit exactly, just as 1/3 doesn’t fit in 0.333.</p><div class="box" data-run data-lang="js"><div class="lbl"><span>Numbers have limits</span></div><pre tabindex="0">console.log(0.1 + 0.2);
+console.log(0.1 + 0.2 === 0.3);
+console.log((0.1 + 0.2).toFixed(2));   <span class="c">// this is text now</span>
+console.log(Number.MAX_SAFE_INTEGER);
+console.log(1 / 0, -1 / 0);
+console.log(Number(<span class="s">'abc'</span>), <span class="k">typeof</span> NaN);   <span class="c">// NaN means "not a valid number"</span></pre><div class="out"><pre class="o">0.30000000000000004
+false
+0.30
+9007199254740991
+Infinity -Infinity
+NaN number</pre></div></div><div class="note warn"><strong>Watch out</strong><p>For money, count the smallest unit: 1999 paise, not 19.99 rupees. Whole numbers are exact.</p></div><h2 id="text">Text</h2><p>Strings can’t be changed. Every method gives you a new string.</p><div class="box" data-run data-lang="js"><div class="lbl"><span>Working with text</span></div><pre tabindex="0"><span class="k">const</span> name = <span class="s">'  Masala Chai '</span>;
+console.log(name.trim().toUpperCase());
+console.log(name.trim().slice(0, 6));
+console.log(name.includes(<span class="s">'Chai'</span>));
+console.log(<span class="s">'a-b-c'</span>.split(<span class="s">'-'</span>));
+console.log(<span class="s">'7'</span>.padStart(3, <span class="s">'0'</span>), <span class="s">'ab'</span>.at(-1));</pre><div class="out"><pre class="o">MASALA CHAI
+Masala
+true
+['a', 'b', 'c']
+007 b</pre></div></div><h2 id="practice">Practice</h2><div class="quiz" data-quiz="what-does-typeof-null-give"><p class="qz">What does typeof null give?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. It is a bug from 1995 that would break too many pages if it were fixed. Test with &lt;code&gt;value === null&lt;/code&gt;.">'object'</button><button type="button" data-ok="0" data-why="That would make sense, but it isn’t so.">'null'</button><button type="button" data-ok="0" data-why="undefined is a type of its own.">'undefined'</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-paise"><p class="tq"><b>Rupees to paise <span class="lv easy">Easy</span></b></p><p><code>toPaise(text)</code> turns an amount in rupees, such as <code>'19.99'</code>, into whole paise.</p><noscript><pre><span class="k">function</span> toPaise(text) {
+  <span class="k">return</span> Math.round(Number(text) * 100);
+}</pre></noscript><script type="application/json">{"id":"t-paise","q":"Rupees to paise","lang":"js","sol":"function toPaise(text) {\n  return Math.round(Number(text) * 100);\n}","test":"check('19.99', toPaise('19.99'), 1999); check('whole rupees', toPaise('5'), 500); check('spaces around it', toPaise(' 0.07 '), 7)","start":"function toPaise(text) {\n  // '19.99' gives 1999\n}","hint":"Number(text) * 100 is not always whole: 19.99 * 100 is 1998.9999999999998. Math.round repairs it.","after":"Store money as a whole number of the smallest unit, and format it only when you show it."}</script></div><div class="task" id="t-initials"><p class="tq"><b>First letters <span class="lv easy">Easy</span></b></p><p><code>initials(name)</code> gives the first letter of each word, in capitals. There may be extra spaces.</p><noscript><pre><span class="k">function</span> initials(name) {
+  <span class="k">return</span> name.trim().split(/\s+/).map(word =&gt; word[0].toUpperCase()).join(<span class="s">''</span>);
+}</pre></noscript><script type="application/json">{"id":"t-initials","q":"First letters","lang":"js","sol":"function initials(name) {\n  return name.trim().split(/\\s+/).map(word => word[0].toUpperCase()).join('');\n}","test":"check('two words', initials('asha rao'), 'AR'); check('extra spaces', initials('  mary  ann lee '), 'MAL'); check('one word', initials('Ben'), 'B')","start":"function initials(name) {\n  // 'asha rao' gives 'AR'\n}","hint":"trim, then split(/\\s+/). Then take the first letter of each word and join them.","after":"The pattern \\s+ means “one or more spaces”."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What data types does JavaScript have?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Seven primitives: string, number, boolean, undefined, null, bigint and symbol. Everything else is an object, including arrays, functions and dates. Primitives are compared by value, objects by address.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between null, undefined and undeclared?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>undefined</code>: the variable exists but has no value yet. <code>null</code>: somebody set it to “empty” on purpose. Undeclared: the name doesn’t exist, and reading it throws a ReferenceError. <code>typeof</code> on an undeclared name is safe and gives <code>'undefined'</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">Why is 0.1 + 0.2 not equal to 0.3?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Numbers are stored in binary with 64 bits, and 0.1 and 0.2 don’t fit exactly. The tiny errors add up to 0.30000000000000004. For money, count paise or cents as whole numbers. For other cases, check that the difference is very small.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you check for NaN?</span></summary><div class="ans"><p><code>Number.isNaN(x)</code>. NaN is the only value that is not equal to itself, so <code>x === NaN</code> is always false. The older <code>isNaN(x)</code> converts first, so <code>isNaN('abc')</code> is true even though it is only text.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you check that something is an array?</span></summary><div class="ans"><p><code>Array.isArray(x)</code>. <code>typeof []</code> gives <code>'object'</code>, and <code>instanceof Array</code> can fail for arrays that come from another frame.</p></div></details>
+<details class="qa "><summary><span class="qt">What are template literals and tagged templates?</span></summary><div class="ans"><p>Text in backticks, with <code>${ }</code> for values and real line breaks. A tag is a function placed in front, which receives the text parts and the values separately. Libraries use it for CSS or for safe SQL.</p></div></details>
+<details class="qa "><summary><span class="qt">When do you need BigInt?</span></summary><div class="ans"><p>For whole numbers above <code>Number.MAX_SAFE_INTEGER</code> (about 9 quadrillion), for example large database ids. You can’t mix BigInt and number in one sum, and <code>JSON.stringify</code> can’t write it.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="values">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="start.html"><small>Previous</small>What JavaScript is</a><a rel="next" href="equal.html"><small>Next</small>Comparing and converting</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="javascript-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="../guide-kit/stage.js?v=2"></script>
+<script src="runner.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="programs.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

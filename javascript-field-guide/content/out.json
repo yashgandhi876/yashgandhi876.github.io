@@ -1,0 +1,765 @@
+{
+ "05ff8fb6a8a1": [
+  {
+   "line": "filled 300 ml"
+  },
+  {
+   "line": "true"
+  },
+  {
+   "line": "from the parent"
+  }
+ ],
+ "07bd85c87b01": [
+  {
+   "line": "10 null"
+  }
+ ],
+ "12376d5131ea": [
+  {
+   "line": "Chai"
+  },
+  {
+   "line": "Green"
+  },
+  {
+   "line": "Black"
+  },
+  {
+   "line": "0 Chai"
+  },
+  {
+   "line": "2 Black"
+  },
+  {
+   "line": "chai 20"
+  },
+  {
+   "line": "green 35"
+  }
+ ],
+ "14fa754e5570": [
+  {
+   "line": "true 1"
+  }
+ ],
+ "17fadd23288d": [
+  {
+   "line": "false"
+  }
+ ],
+ "1803dd3c5c5d": [
+  {
+   "line": "Chai, Green"
+  },
+  {
+   "line": "Sorry: offline"
+  }
+ ],
+ "1e93dd474dec": [
+  {
+   "line": "[250, 150]"
+  },
+  {
+   "line": "400"
+  },
+  {
+   "line": "2"
+  },
+  {
+   "line": "true false"
+  },
+  {
+   "line": "['Pune', 'Delhi'] 2"
+  }
+ ],
+ "1eda45af1477": [
+  {
+   "line": "undefined"
+  },
+  {
+   "line": "1"
+  }
+ ],
+ "1f5d61a51d49": [
+  {
+   "bad": "Line 5: Type '{ kind: \"upi\"; id: string; }' is not assignable to type 'never'. (TS2322)"
+  },
+  {
+   "line": "Cash"
+  }
+ ],
+ "2236438ba33d": [
+  {
+   "line": ""
+  },
+  {
+   "line": "true"
+  },
+  {
+   "line": "true"
+  }
+ ],
+ "2977e4a05617": [
+  {
+   "line": "[0, 10, 20]"
+  }
+ ],
+ "2abaf2d8653a": [
+  {
+   "line": "120"
+  },
+  {
+   "line": "[2, 4, 6]"
+  }
+ ],
+ "2b26834010b3": [
+  {
+   "line": "Tea House"
+  },
+  {
+   "line": "3 cups cost ₹60"
+  }
+ ],
+ "30e94967ec9e": [
+  {
+   "line": "20 no colour here"
+  },
+  {
+   "line": "price below zero"
+  }
+ ],
+ "3239d582c67a": [
+  {
+   "line": "no more CHAI"
+  },
+  {
+   "line": "drinking water"
+  },
+  {
+   "line": "washing up"
+  }
+ ],
+ "33fb6c60c9e3": [
+  {
+   "line": "[1]"
+  }
+ ],
+ "36b962e3bafe": [
+  {
+   "line": "24"
+  },
+  {
+   "line": "tea is not a number"
+  }
+ ],
+ "3de4fd496bd6": [
+  {
+   "line": "green with 2 extras: honey, lemon"
+  },
+  {
+   "line": "chai with 0 extras: "
+  },
+  {
+   "line": "35"
+  }
+ ],
+ "42ff394767c3": [
+  {
+   "bad": "Line 7: Argument of type '\"colour\"' is not assignable to parameter of type '\"name\" | \"price\"'. (TS2345)"
+  },
+  {
+   "line": "[20, 35] ['Chai', 'Green']"
+  }
+ ],
+ "431b73bd29c5": [
+  {
+   "line": "Assam: ₹40 (black) 25 1"
+  },
+  {
+   "line": "true false"
+  },
+  {
+   "line": "function"
+  }
+ ],
+ "45ca538bfc58": [
+  {
+   "line": "3"
+  },
+  {
+   "line": "2"
+  },
+  {
+   "line": "1"
+  }
+ ],
+ "46b9a4739a92": [
+  {
+   "line": "searching for chai"
+  }
+ ],
+ "48257a30a78e": [
+  {
+   "bad": "Line 5: 'careful' is of type 'unknown'. (TS18046)"
+  },
+  {
+   "line": "undefined"
+  },
+  {
+   "line": "20"
+  }
+ ],
+ "4aa2448e99b5": [
+  {
+   "bad": "Line 7: Argument of type '\"huge\"' is not assignable to parameter of type '\"small\" | \"medium\" | \"large\"'. (TS2345)"
+  },
+  {
+   "line": "3 30"
+  }
+ ],
+ "51b952be7983": [
+  {
+   "bad": "Line 8: Property 'toUpperCase' does not exist on type 'number'. (TS2339)"
+  },
+  {
+   "line": "true"
+  },
+  {
+   "line": "60.00 CHAI"
+  },
+  {
+   "bad": "TypeError: price?.toUpperCase is not a function"
+  }
+ ],
+ "54e2c39c5822": [
+  {
+   "line": "true A"
+  }
+ ],
+ "57ce1d05bae1": [
+  {
+   "line": "slow took over 150 ms: true"
+  },
+  {
+   "line": "fast took under 150 ms: true"
+  },
+  {
+   "line": "['item 1', 'item 2', 'item 3']"
+  }
+ ],
+ "5d06f6c6d556": [
+  {
+   "bad": "Line 10: Type 'Promise<number>' is not assignable to type 'number'. (TS2322)"
+  },
+  {
+   "line": "40"
+  }
+ ],
+ "6d36d869fea4": [
+  {
+   "line": "working…"
+  },
+  {
+   "line": "81"
+  },
+  {
+   "line": "81"
+  }
+ ],
+ "7618d466b503": [
+  {
+   "line": "6"
+  },
+  {
+   "line": "undefined"
+  }
+ ],
+ "78bfe291a3fb": [
+  {
+   "line": "party family just me"
+  },
+  {
+   "line": "Come in"
+  }
+ ],
+ "7f9bb4bbcc4e": [
+  {
+   "line": "[10, 20, 30] [30, 10, 20]"
+  },
+  {
+   "line": "20 [99, 10, 20]"
+  },
+  {
+   "line": "20"
+  },
+  {
+   "line": "ready"
+  },
+  {
+   "line": "Untitled 1000000"
+  }
+ ],
+ "832cc7c62340": [
+  {
+   "line": "A"
+  },
+  {
+   "line": "E"
+  },
+  {
+   "line": "G"
+  },
+  {
+   "line": "C"
+  },
+  {
+   "line": "F"
+  },
+  {
+   "line": "D"
+  },
+  {
+   "line": "B"
+  }
+ ],
+ "869d87ec31eb": [
+  {
+   "line": "[1, 10, 9]"
+  },
+  {
+   "line": "[1, 9, 10]"
+  },
+  {
+   "line": "['a', 'é', 'z']"
+  },
+  {
+   "line": "[1, 2, 3] [1, 2]"
+  }
+ ],
+ "898992051dea": [
+  {
+   "line": "1"
+  },
+  {
+   "line": "2"
+  },
+  {
+   "line": "4"
+  },
+  {
+   "line": "3"
+  }
+ ],
+ "89f736b3f1c2": [
+  {
+   "line": "3"
+  }
+ ],
+ "8dd1fbe5bd7f": [
+  {
+   "line": "Welcome to Tea House"
+  },
+  {
+   "line": "Welcome to undefined"
+  },
+  {
+   "line": "Welcome to Tea House"
+  },
+  {
+   "line": "Welcome to Tea House"
+  },
+  {
+   "line": "['Tea House']"
+  }
+ ],
+ "8e9b51bba2c9": [
+  {
+   "bad": "Line 5: Type 'string' is not assignable to type 'number'. (TS2322)"
+  },
+  {
+   "line": "Tea House three [4, 5]"
+  }
+ ],
+ "971ad6d6df87": [
+  {
+   "line": "undefined"
+  }
+ ],
+ "983e00d7afaa": [
+  {
+   "line": "Asha Pune none { role: 'admin' }"
+  },
+  {
+   "line": "admin ['name', 'address', 'role']"
+  },
+  {
+   "line": "guest"
+  },
+  {
+   "line": "true false"
+  },
+  {
+   "line": "undefined"
+  }
+ ],
+ "98db4644d254": [
+  {
+   "line": "1,2,b,a"
+  }
+ ],
+ "9c430f2749a4": [
+  {
+   "line": "undefined"
+  }
+ ],
+ "a05417325724": [
+  {
+   "bad": "Line 12: Object literal may only specify known properties, and 'password' does not exist in type 'PublicUser'. (TS2353)"
+  },
+  {
+   "line": "Asha R"
+  }
+ ],
+ "a467e078f37f": [
+  {
+   "line": "hall room"
+  },
+  {
+   "line": "undefined"
+  }
+ ],
+ "a759a7430abe": [
+  {
+   "line": "false"
+  }
+ ],
+ "a8bdd8131a4e": [
+  {
+   "line": "5 6 4.5"
+  }
+ ],
+ "a8cf5b0c785f": [
+  {
+   "bad": "Line 3: Property 'toUpperCase' does not exist on type 'number'. (TS2339)"
+  },
+  {
+   "bad": "Line 8: Expected 2 arguments, but got 1. (TS2554)"
+  },
+  {
+   "bad": "TypeError: total.toUpperCase is not a function"
+  }
+ ],
+ "abec3b481954": [
+  {
+   "line": "50"
+  },
+  {
+   "line": "0"
+  },
+  {
+   "line": "undefined"
+  },
+  {
+   "line": ""
+  }
+ ],
+ "af19bbd7add2": [
+  {
+   "line": "StockError Out of milk delivery is late"
+  }
+ ],
+ "b35cbf276267": [
+  {
+   "line": "string"
+  },
+  {
+   "line": "TypeError: This is not a rate"
+  }
+ ],
+ "ba57b24d7e86": [
+  {
+   "line": "[2, 4, 6]"
+  },
+  {
+   "line": "[1, 2, 3]"
+  }
+ ],
+ "bb21b7548b71": [
+  {
+   "line": "then no!"
+  }
+ ],
+ "bcff85178f38": [
+  {
+   "line": "3 2 0"
+  }
+ ],
+ "c0242b6756d8": [
+  {
+   "line": "11 2 false"
+  },
+  {
+   "line": "2 ['a', 'b']"
+  },
+  {
+   "line": "Set(2) {2, 3}"
+  }
+ ],
+ "c1111103873a": [
+  {
+   "line": "string"
+  },
+  {
+   "line": "number"
+  },
+  {
+   "line": "undefined"
+  },
+  {
+   "line": "object"
+  },
+  {
+   "line": "object"
+  },
+  {
+   "line": "true"
+  },
+  {
+   "line": "function"
+  }
+ ],
+ "c3c020b944c8": [
+  {
+   "bad": "Line 6: Object literal may only specify known properties, and 'name' does not exist in type '{ price: number; }'. (TS2353)"
+  },
+  {
+   "line": "Chai"
+  }
+ ],
+ "c53c478a6d18": [
+  {
+   "line": "charging 60"
+  },
+  {
+   "line": "paid paid"
+  }
+ ],
+ "c576e6d0cebc": [
+  {
+   "line": "2 1"
+  }
+ ],
+ "c69f6939fb11": [
+  {
+   "line": "['tea', 'milk']"
+  },
+  {
+   "line": "TypeError"
+  },
+  {
+   "line": "20"
+  }
+ ],
+ "ce34c0dd2ea5": [
+  {
+   "bad": "Line 12: Cannot assign to 'id' because it is a read-only property. (TS2540)"
+  },
+  {
+   "bad": "Line 13: Type '\"payed\"' is not assignable to type '\"created\" | \"paid\" | \"failed\"'. (TS2322)"
+  },
+  {
+   "line": "210"
+  }
+ ],
+ "ceb6485540e1": [
+  {
+   "line": "200 210"
+  },
+  {
+   "line": "7 ['net', 'total']"
+  }
+ ],
+ "cfc5b5847b4d": [
+  {
+   "line": "done"
+  },
+  {
+   "line": "1"
+  },
+  {
+   "line": "2"
+  }
+ ],
+ "d23569913073": [
+  {
+   "line": "{\"tea\":\"chai\",\"price\":20,\"at\":\"1970-01-01T00:00:00.000Z\"}"
+  },
+  {
+   "line": "string"
+  },
+  {
+   "line": "SyntaxError"
+  }
+ ],
+ "d905e13283ac": [
+  {
+   "line": "0.30000000000000004"
+  },
+  {
+   "line": "false"
+  },
+  {
+   "line": "0.30"
+  },
+  {
+   "line": "9007199254740991"
+  },
+  {
+   "line": "Infinity -Infinity"
+  },
+  {
+   "line": "NaN number"
+  }
+ ],
+ "da179d3f1091": [
+  {
+   "line": "RangeError"
+  },
+  {
+   "line": "done"
+  }
+ ],
+ "db4351adbffb": [
+  {
+   "line": "working"
+  },
+  {
+   "line": "16 16"
+  },
+  {
+   "line": "tea"
+  }
+ ],
+ "dd1e57e6209e": [
+  {
+   "line": "AB"
+  }
+ ],
+ "de60902aacfb": [
+  {
+   "line": "1 undefined"
+  }
+ ],
+ "df090cda6e5e": [
+  {
+   "line": "1"
+  }
+ ],
+ "df9ebc25fd48": [
+  {
+   "line": "chai"
+  }
+ ],
+ "e023a805154d": [
+  {
+   "line": "53"
+  },
+  {
+   "line": "2"
+  },
+  {
+   "line": "10"
+  },
+  {
+   "line": "2"
+  },
+  {
+   "line": "0 12 NaN"
+  },
+  {
+   "line": "12"
+  }
+ ],
+ "e15cf6542d2a": [
+  {
+   "line": "MASALA CHAI"
+  },
+  {
+   "line": "Masala"
+  },
+  {
+   "line": "true"
+  },
+  {
+   "line": "['a', 'b', 'c']"
+  },
+  {
+   "line": "007 b"
+  }
+ ],
+ "e4b0ab2eb4f3": [
+  {
+   "line": "5"
+  }
+ ],
+ "e56bbf8084bc": [
+  {
+   "line": "finally"
+  },
+  {
+   "line": "out"
+  },
+  {
+   "line": "try"
+  }
+ ],
+ "e96bb8bd7b6b": [
+  {
+   "line": "Goa"
+  },
+  {
+   "line": "false"
+  },
+  {
+   "line": "Delhi"
+  }
+ ],
+ "ea0412fb1776": [
+  {
+   "line": "[1, NaN, NaN]"
+  }
+ ],
+ "f4be3ceb4016": [
+  {
+   "line": "{ name: true, price: false } { name: 'Chai' } Green"
+  }
+ ],
+ "f59542dbf91a": [
+  {
+   "line": "123"
+  },
+  {
+   "line": "33"
+  }
+ ],
+ "f7ef0b295eb0": [
+  {
+   "line": "chai is ready"
+  },
+  {
+   "line": "next!"
+  },
+  {
+   "line": "Sorry: We only sell tea"
+  },
+  {
+   "line": "next!"
+  }
+ ],
+ "f9058a848700": [
+  {
+   "line": "2 1"
+  }
+ ]
+}

@@ -1,7 +1,7 @@
-/* Runs the code on this page: colours it, prints values, and runs code in a Web Worker. Used by the page, build.mjs and the tests. */
+/* Colours code, prints values, and runs code in a Web Worker. Used by the page, build.mjs and the tests. */
 (root => {
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const WORDS = 'async|await|break|case|catch|class|const|continue|default|delete|do|else|export|extends|false|finally|for|from|function|get|if|import|in|instanceof|let|new|null|of|return|set|static|super|switch|this|throw|true|try|typeof|undefined|var|while|yield';
+  const WORDS = 'abstract|as|declare|enum|implements|infer|interface|is|keyof|namespace|private|protected|public|readonly|satisfies|type|async|await|break|case|catch|class|const|continue|default|delete|do|else|export|extends|false|finally|for|from|function|get|if|import|in|instanceof|let|new|null|of|return|set|static|super|switch|this|throw|true|try|typeof|undefined|var|while|yield';
   const TOKENS = new RegExp(`(\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)|('(?:[^'\\\\\\n]|\\\\.)*'|"(?:[^"\\\\\\n]|\\\\.)*"|\`(?:[^\`\\\\]|\\\\.)*\`)|(?<![.\\w$])(${WORDS})(?![\\w$]|\\s*:)`, 'g');
   /* code as HTML: comments, strings and keywords get a colour */
   const tint = code => { let out = '', at = 0; for (const m of code.matchAll(TOKENS)) { out += esc(code.slice(at, m.index)) + `<span class="${m[1] ? 'c' : m[2] ? 's' : 'k'}">${esc(m[0])}</span>`; at = m.index + m[0].length; } return out + esc(code.slice(at)); };
@@ -72,5 +72,9 @@ ${code}
 ${tests}
 })(self.__t).catch(e => self.__t.fail(e)).finally(() => postMessage({ end: true }));`, (m, stop) => { if (m.test) got.push(m.test); if (m.bad) got.push([false, m.bad]); if (m.end) stop('done'); }, why => { if (why === 'time') got.push([false, 'Stopped after 5 seconds. Is there a loop or a promise that never ends?']); done(got.length ? got : [[false, 'No test finished.']]); }, 5000); });
 
-  root.JSRUN = { esc, tint, show, run, judge };
+  /* what a run printed, and the result of a check, as HTML */
+  const html = rows => { let o = '', open = false; for (const r of rows) { if (r.line !== undefined) { o += (open ? '\n' : '<pre class="o">') + esc(r.line); open = true; continue; } if (open) { o += '</pre>'; open = false; } o += `<p class="msg bad">${esc(r.bad)}</p>`; } return o + (open ? '</pre>' : ''); };
+  const cases = got => `<ul class="cases">${got.map(([ok, t]) => `<li class="${ok ? 'y' : 'n'}">${esc(t)}</li>`).join('')}</ul>`;
+  const rows = code => new Promise(done => { const got = []; run(code, r => got.push(r), why => { if (why === 'time') got.push({ bad: 'Stopped after 5 seconds.' }); done(got); }); });
+  root.JSRUN = { esc, tint, show, run, rows, judge, html, cases };
 })(globalThis);

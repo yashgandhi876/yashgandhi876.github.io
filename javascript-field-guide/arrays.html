@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript array methods: map, filter, reduce, sort · JavaScript Field Guide</title>
+<meta name="description" content="Which array methods change the list and which give a new one, map, filter, reduce, sort and flat.">
+<meta property="og:title" content="JavaScript array methods: map, filter, reduce, sort · JavaScript Field Guide">
+<meta property="og:description" content="Which array methods change the list and which give a new one, map, filter, reduce, sort and flat.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/javascript-field-guide/arrays">
+<meta property="og:image" content="https://yashgandhi.app/javascript-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaScript Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/javascript-field-guide/arrays">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"JavaScript array methods: map, filter, reduce, sort · JavaScript Field Guide","description":"Which array methods change the list and which give a new one, map, filter, reduce, sort and flat.","url":"https://yashgandhi.app/javascript-field-guide/arrays","image":"https://yashgandhi.app/javascript-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"JavaScript Field Guide","item":"https://yashgandhi.app/javascript-field-guide/"},{"@type":"ListItem","position":3,"name":"Arrays","item":"https://yashgandhi.app/javascript-field-guide/arrays"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%236b5700%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="arrays">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">JavaScript Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="start.html" data-ch="start"><span class="n">1</span><span>What JavaScript is</span></a><a href="values.html" data-ch="values"><span class="n">2</span><span>Values and types</span></a><a href="equal.html" data-ch="equal"><span class="n">3</span><span>Comparing and converting</span></a><a href="variables.html" data-ch="variables"><span class="n">4</span><span>Variables and scope</span></a><a href="flow.html" data-ch="flow"><span class="n">5</span><span>Choices and loops</span></a><p class="part">Functions</p><a href="functions.html" data-ch="functions"><span class="n">6</span><span>Functions</span></a><a href="stack.html" data-ch="stack"><span class="n">7</span><span>How code runs</span></a><a href="closures.html" data-ch="closures"><span class="n">8</span><span>Closures</span></a><a href="this.html" data-ch="this"><span class="n">9</span><span>The word this</span></a><p class="part">Data</p><a href="objects.html" data-ch="objects"><span class="n">10</span><span>Objects and copies</span></a><a href="arrays.html" aria-current="page" data-ch="arrays"><span class="n">11</span><span>Arrays</span></a><a href="maps.html" data-ch="maps"><span class="n">12</span><span>Map, Set and JSON</span></a><a href="classes.html" data-ch="classes"><span class="n">13</span><span>Prototypes and classes</span></a><p class="part">Waiting</p><a href="promises.html" data-ch="promises"><span class="n">14</span><span>Promises</span></a><a href="async.html" data-ch="async"><span class="n">15</span><span>async and await</span></a><a href="loop.html" data-ch="loop"><span class="n">16</span><span>The event loop</span></a><p class="part">In the browser</p><a href="dom.html" data-ch="dom"><span class="n">17</span><span>The page and its events</span></a><a href="calm.html" data-ch="calm"><span class="n">18</span><span>Debounce and throttle</span></a><a href="fetch.html" data-ch="fetch"><span class="n">19</span><span>Fetching and storing data</span></a><p class="part">Going deeper</p><a href="errors.html" data-ch="errors"><span class="n">20</span><span>Errors and debugging</span></a><a href="modules.html" data-ch="modules"><span class="n">21</span><span>Modules</span></a><a href="generators.html" data-ch="generators"><span class="n">22</span><span>Iterators and generators</span></a><a href="memory.html" data-ch="memory"><span class="n">23</span><span>Memory and speed</span></a><a href="modern.html" data-ch="modern"><span class="n">24</span><span>Newer JavaScript</span></a><p class="part">TypeScript</p><a href="types.html" data-ch="types"><span class="n">25</span><span>What TypeScript adds</span></a><a href="shapes.html" data-ch="shapes"><span class="n">26</span><span>Shapes, unions and narrowing</span></a><a href="generics.html" data-ch="generics"><span class="n">27</span><span>Generics</span></a><a href="utility.html" data-ch="utility"><span class="n">28</span><span>Types made from types</span></a><a href="tswork.html" data-ch="tswork"><span class="n">29</span><span>TypeScript at work</span></a><p class="part">Get ready</p><a href="predict.html" data-ch="predict"><span class="n">30</span><span>What does it print?</span></a><a href="code.html" data-ch="code"><span class="n">31</span><span>Write it yourself</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 11 of 31</p>
+<h1>Arrays</h1>
+<p class="lede">A list and its tools.</p>
+
+<p class="jump">On this page: <a href="#change-it-or-make-a-new-one">Change it, or make a new one</a> <a href="#filter-map-reduce">filter, map, reduce</a> <a href="#sorting-and-flattening">Sorting and flattening</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>An array is a row of numbered boxes, starting at 0. Learn which tools <strong>change</strong> the row and which give you a <strong>new</strong> one. That difference causes many bugs.</p></div><h2 id="change-it-or-make-a-new-one">Change it, or make a new one</h2><section class="demo" data-demo="arrays"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">Changes the original</th><th scope="col">Gives you something new</th></tr></thead><tbody><tr><th scope="row"><code>push</code>, <code>pop</code>, <code>shift</code>, <code>unshift</code></th><td data-l="Gives you something new"><code>concat</code>, <code>[...list, x]</code>, <code>slice</code></td></tr><tr><th scope="row"><code>sort</code>, <code>reverse</code></th><td data-l="Gives you something new"><code>toSorted</code>, <code>toReversed</code></td></tr><tr><th scope="row"><code>splice</code>, <code>fill</code>, <code>list[i] = x</code></th><td data-l="Gives you something new"><code>toSpliced</code>, <code>with(i, x)</code>, <code>map</code>, <code>filter</code></td></tr></tbody></table></div><h2 id="filter-map-reduce">filter, map, reduce</h2><div class="box" data-run data-lang="js"><div class="lbl"><span>A real chain, step by step</span></div><pre tabindex="0"><span class="k">const</span> orders = [
+  { id: 1, city: <span class="s">'Pune'</span>, total: 250 },
+  { id: 2, city: <span class="s">'Delhi'</span>, total: 900 },
+  { id: 3, city: <span class="s">'Pune'</span>, total: 150 },
+];
+<span class="k">const</span> pune = orders.filter(o =&gt; o.city === <span class="s">'Pune'</span>).map(o =&gt; o.total);
+console.log(pune);
+console.log(pune.reduce((sum, n) =&gt; sum + n, 0));
+console.log(orders.find(o =&gt; o.total &gt; 500).id);
+console.log(orders.some(o =&gt; o.total &gt; 800), orders.every(o =&gt; o.total &gt; 200));
+<span class="k">const</span> byCity = Object.groupBy(orders, o =&gt; o.city);
+console.log(Object.keys(byCity), byCity.Pune.length);</pre><div class="out"><pre class="o">[250, 150]
+400
+2
+true false
+['Pune', 'Delhi'] 2</pre></div></div><p><strong>reduce</strong> sounds hard but isn’t. It walks along the list with a bag. At each item, your function decides what the bag looks like next. The last bag is the answer.</p><h2 id="sorting-and-flattening">Sorting and flattening</h2><div class="box" data-run data-lang="js"><div class="lbl"><span>sort compares as text by default</span></div><pre tabindex="0">console.log([10, 9, 1].sort());
+console.log([10, 9, 1].sort((a, b) =&gt; a - b));   <span class="c">// negative: a first</span>
+console.log([<span class="s">'é'</span>, <span class="s">'z'</span>, <span class="s">'a'</span>].sort((a, b) =&gt; a.localeCompare(b)));
+console.log([1, [2, [3]]].flat(Infinity), [...new Set([1, 1, 2])]);</pre><div class="out"><pre class="o">[1, 10, 9]
+[1, 9, 10]
+['a', 'é', 'z']
+[1, 2, 3] [1, 2]</pre></div></div><div class="note warn"><strong>Watch out</strong><p><code>map</code> always gives back a list of the same length. If you don’t use its result, use <code>for…of</code> or <code>forEach</code>.</p></div><h2 id="practice">Practice</h2><div class="quiz" data-quiz="which-one-changes-the-list-itself"><p class="qz">Which one changes the list itself?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. toSorted() gives a new list.">list.sort()</button><button type="button" data-ok="0" data-why="map always gives a new list.">list.map(fn)</button><button type="button" data-ok="0" data-why="slice copies. splice is the one that cuts.">list.slice(0, 2)</button><button type="button" data-ok="0" data-why="filter gives a new list.">list.filter(fn)</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-totals"><p class="tq"><b>Totals per city <span class="lv medium">Medium</span></b></p><p><code>totals(orders)</code> adds up the totals for each city and gives an object, such as <code>{ Pune: 400, Delhi: 900 }</code>.</p><noscript><pre><span class="k">function</span> totals(orders) {
+  <span class="k">return</span> orders.reduce((bag, { city, total }) =&gt; {
+    bag[city] = (bag[city] ?? 0) + total;
+    <span class="k">return</span> bag;
+  }, {});
+}</pre></noscript><script type="application/json">{"id":"t-totals","q":"Totals per city","lang":"js","sol":"function totals(orders) {\n  return orders.reduce((bag, { city, total }) => {\n    bag[city] = (bag[city] ?? 0) + total;\n    return bag;\n  }, {});\n}","test":"check('two cities', totals([{ city: 'Pune', total: 250 }, { city: 'Delhi', total: 900 }, { city: 'Pune', total: 150 }]), { Pune: 400, Delhi: 900 }); check('no orders', totals([]), {})","start":"function totals(orders) {\n  // your code\n}","hint":"Use reduce with {} as the first bag. bag[city] = (bag[city] ?? 0) + total.","after":"This is one of the most common tasks in frontend interviews. A plain for…of loop is just as good."}</script></div><div class="task" id="t-chunk"><p class="tq"><b>Cut into pieces: chunk <span class="lv easy">Easy</span></b></p><p>Write <code>chunk(list, size)</code>. It cuts a list into smaller lists of that size. The last one may be shorter. Don’t change the original.</p><noscript><pre><span class="k">function</span> chunk(list, size) {
+  <span class="k">const</span> pieces = [];
+  <span class="k">for</span> (<span class="k">let</span> i = 0; i &lt; list.length; i += size) pieces.push(list.slice(i, i + size));
+  <span class="k">return</span> pieces;
+}</pre></noscript><script type="application/json">{"id":"t-chunk","q":"Cut into pieces: chunk","lang":"js","sol":"function chunk(list, size) {\n  const pieces = [];\n  for (let i = 0; i \u003c list.length; i += size) pieces.push(list.slice(i, i + size));\n  return pieces;\n}","test":"check('five by two', chunk([1, 2, 3, 4, 5], 2), [[1, 2], [3, 4], [5]]); const l = [1, 2]; check('bigger than the list', chunk(l, 9), [[1, 2]]); check('the original is unchanged', l, [1, 2]); check('empty list', chunk([], 3), []);","start":"function chunk(list, size) {\n  // your code here\n}","hint":"Use a loop that jumps by size, and slice."}</script></div><div class="task" id="t-map"><p class="tq"><b>Your own map <span class="lv easy">Easy</span></b></p><p>Write <code>map(list, fn)</code> without using the built-in map. fn gets the value, the index and the whole list.</p><noscript><pre><span class="k">function</span> map(list, fn) {
+  <span class="k">const</span> result = [];
+  <span class="k">for</span> (<span class="k">let</span> i = 0; i &lt; list.length; i++) result.push(fn(list[i], i, list));
+  <span class="k">return</span> result;
+}</pre></noscript><script type="application/json">{"id":"t-map","q":"Your own map","lang":"js","sol":"function map(list, fn) {\n  const result = [];\n  for (let i = 0; i \u003c list.length; i++) result.push(fn(list[i], i, list));\n  return result;\n}","test":"check('doubles', map([1, 2, 3], n => n * 2), [2, 4, 6]); check('passes the index', map(['a', 'b'], (x, i) => x + i), ['a0', 'b1']); check('passes the list', map([5, 6], (x, i, all) => all.length), [2, 2]); check('empty list', map([], x => x), []);","start":"function map(list, fn) {\n  // your code here\n}","hint":"Make an empty list, loop, and push fn(list[i], i, list)."}</script></div><div class="task" id="t-reduce"><p class="tq"><b>Your own reduce <span class="lv medium">Medium</span></b></p><p>Write <code>reduce(list, fn, first)</code>. If no first value is passed, start with the first item. An empty list without a first value throws a TypeError.</p><noscript><pre><span class="k">function</span> reduce(list, fn, ...rest) {
+  <span class="k">let</span> i = 0, bag;
+  <span class="k">if</span> (rest.length) bag = rest[0];
+  <span class="k">else</span> <span class="k">if</span> (list.length) bag = list[i++];
+  <span class="k">else</span> <span class="k">throw</span> <span class="k">new</span> TypeError(<span class="s">'Reduce of empty array with no initial value'</span>);
+  <span class="k">for</span> (; i &lt; list.length; i++) bag = fn(bag, list[i], i, list);
+  <span class="k">return</span> bag;
+}</pre></noscript><script type="application/json">{"id":"t-reduce","q":"Your own reduce","lang":"js","sol":"function reduce(list, fn, ...rest) {\n  let i = 0, bag;\n  if (rest.length) bag = rest[0];\n  else if (list.length) bag = list[i++];\n  else throw new TypeError('Reduce of empty array with no initial value');\n  for (; i \u003c list.length; i++) bag = fn(bag, list[i], i, list);\n  return bag;\n}","test":"check('sum', reduce([1, 2, 3], (a, b) => a + b, 10), 16); check('without a first value', reduce([1, 2, 3], (a, b) => a + b), 6); check('empty list with a first value', reduce([], (a, b) => a + b, 7), 7); const seen = []; reduce([4, 5], (a, b, i) => { seen.push(i); return a; }); check('starts at index 1 without a first value', seen, [1]); let name; try { reduce([], () => 1); } catch (e) { name = e.name; } check('empty list without a first value throws', name, 'TypeError'); check('undefined counts as a first value', reduce([1], a => a === undefined, undefined), true);","start":"function reduce(list, fn, ...rest) {\n  // your code here\n}","hint":"Somebody may pass undefined on purpose. Use rest parameters, (list, fn, ...rest), and look at rest.length."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between map, filter, reduce and forEach?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>map</code> changes each item and returns a list of the same length. <code>filter</code> keeps some items. <code>reduce</code> boils the list down to one result. <code>forEach</code> returns nothing and is only for side effects.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between slice and splice?</span></summary><div class="ans"><p><code>slice(start, end)</code> returns a copy of a part and leaves the original alone. <code>splice(start, count, ...items)</code> cuts items out of the original, can put others in, and returns what was removed. <code>toSpliced</code> does the same on a copy.</p></div></details>
+<details class="qa "><summary><span class="qt">Why does [10, 9, 1].sort() give [1, 10, 9]?</span></summary><div class="ans"><p>Without a function, <code>sort</code> compares items as text, and <code>'10'</code> comes before <code>'9'</code>. Use <code>sort((a, b) =&gt; a - b)</code> for numbers. It also changes the original; <code>toSorted</code> doesn’t.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you remove duplicates from an array?</span></summary><div class="ans"><p><code>[...new Set(list)]</code> for simple values. For objects, use a Map with the id as key: <code>[...new Map(list.map(x =&gt; [x.id, x])).values()]</code>. That keeps the last one for each id.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="arrays">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="objects.html"><small>Previous</small>Objects and copies</a><a rel="next" href="maps.html"><small>Next</small>Map, Set and JSON</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="javascript-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="../guide-kit/stage.js?v=2"></script>
+<script src="runner.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="programs.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,18 +1,19 @@
 # JavaScript Field Guide
 
-JavaScript in plain words: live demos, code you can run on the page, output puzzles, coding tasks and interview questions.
+JavaScript from the first line to the interview, with TypeScript as its last part. Live at https://yashgandhi.app/javascript-field-guide/. Built with the shared kit in `../guide-kit/` (its README has the writing format).
 
-**Use it here: https://yashgandhi.app/javascript-field-guide/**
+- `content/*.md`: the chapters. `guide.mjs` has the list of chapters; raise `v` there when a `.js` or `.css` file changes.
+- ```` ```js label ```` and ```` ```ts label ````: examples that run in the page. What they print comes from `content/out.json`. TypeScript examples show the errors of the compiler first; many have a mistake on purpose.
+- ```` ```dom label ````: a line `html:` with the page, then code that works on it. It runs in `stage.html`, a frame of its own. ```` ```page ```` is only shown.
+- ```` ```guess title ````: an output puzzle: code, `===`, `* right` and `- wrong` answers (` | ` is a new line), `> why`.
+- ```` ```task id | title | easy ````, with `| ts` or `| dom` if it isn't JavaScript: text, then `hint:`, `after:`, `test:` lines, `start:` and `sol:`. A test calls `check(name, got, want)`; `wait(ms, value)` is there too. In TypeScript, `// @ts-expect-error` before a line tests that the types refuse it. In a page task, use `$`, `all` and `type`.
+- `runner.js` runs JavaScript in a worker. `types.js` and `ts-worker.js` check TypeScript with `ts.js`, which `entry.mjs` makes from the `typescript` package (version 6, the last one that runs in a browser as a single file).
+- `programs.js`: the programs of the step-by-step demos. `demos.js`: the demos.
+- The start page sends links of the old one-page guide, such as `#closures`, to the new pages.
 
-Code that readers run stays in their browser, in a Web Worker.
+After a change to an example:
 
-## Change it
-
-The page is built from `content/`. Edit a file there, then run `node build.mjs`. There is nothing to install. Puzzles, coding tasks and step-by-step programs are in `data.js`. If you change `style.css`, `runner.js`, `data.js` or `demos.js`, raise `V` in `build.mjs` so browsers fetch the new copy.
-
-In `content/guide.md`, a comment after `console.log(…)` is a promise about what that line prints, and the tests check it. Two spaces and a bracket start an explanation: `// true  (because …)`. When the order matters, use one last line instead: `// Prints: a | b`.
-
-## Tests
-
-- `node test/run.mjs`: runs every code box, puzzle, step-by-step program and coding task. Needs Node 22 or later.
-- `test/browser.js`: load it on the page and call `await testDemos()`. It plays every demo and marks the goals as done in that browser.
+1. `node test/run.mjs --write` runs all examples and saves what they print.
+2. `node build.mjs`
+3. `node test/run.mjs` checks pages, examples, puzzles, tasks and demo programs. `TSC=<path to another tsc>` also compares the errors with that compiler.
+4. `node ../guide-kit/test/browser.cjs javascript-field-guide` plays every page in a real browser.
