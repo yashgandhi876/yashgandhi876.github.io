@@ -8,12 +8,27 @@ The question is unclear on purpose. Three kinds of questions make it clear.
 - **How big is it?** “Are we talking about a thousand orders a day or a million?”
 - **What matters most?** “If something breaks, is it worse to show an old menu or to lose an order?”
 The third is the one people forget, and it guides every later choice. An old menu is annoying. A lost order is money and trust.
+## How the first minutes sound
+```talk
+They: Design a food delivery app.
+You: That is a big one, so let me make it smaller. Shall I cover ordering food, and leave out live tracking and reviews?
+Why: Nobody can design everything. You choose the heart of it and say what you leave out.
+They: Yes, ordering only.
+You: How many orders a day should I think of?
+They: About ten thousand.
+You: Most of them will come at lunch and dinner, so a busy minute may have fifty or more. That is not huge. I will start simple.
+Why: You turn a big number into one that you can picture, and use it to decide.
+You: What is worse, showing an old menu or losing an order?
+They: Losing an order.
+You: Then I will save each order before I do anything else with it. Let me draw that part first.
+Why: Their answer has just made your first design choice for you.
+```
 ## Every choice has a price
 A design round is a chain of choices. For each one, say three things: what you pick, why, and what it costs you.
 
 ```compare
 I will use a cache because it improves performance.
-Menus are read all day and change rarely, so I will keep a copy in a cache. The cost is that a price change may show up a minute late, so I check the price again when the order is placed.
+Menus are read all day and change rarely, so I will keep a copy in a cache, a place for quick reading. The cost is that a price change may show up a minute late, so I check the price again when the order is placed.
 ```
 > The words “it depends” are only half an answer. Finish the sentence: “It depends on how often the menu changes. If that is rare, I would...”
 ## Follow one request

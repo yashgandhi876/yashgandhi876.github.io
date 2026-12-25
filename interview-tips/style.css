@@ -32,3 +32,5 @@
 .demo [hidden]{display:none!important}
 .demo tbody th{white-space:nowrap}
 @media (max-width:600px){.demo tbody th{white-space:normal}}
+.talk{list-style:none;padding:0;margin:18px 0 24px;max-width:760px;display:grid;gap:8px}.talk li{margin:0;border-radius:16px;padding:10px 16px;max-width:86%}.talk p{margin:0}.talk b{font-size:.84rem;display:block}
+.talk .they{background:var(--sunk);justify-self:start;border-bottom-left-radius:4px}.talk .you{background:var(--soft);justify-self:end;border-bottom-right-radius:4px}.talk .you b{color:var(--accent)}.talk .why{justify-self:end;padding:0 16px 8px;font-size:.92rem;color:var(--muted)}.talk .why b{display:inline}.talk .why b::after{content:": "}.talk .why p{display:inline}

@@ -1,4 +1,4 @@
-= Some companies ban AI in interviews, some allow it, and a few insist on it. The same company can even have different rules for different rounds. So there is one safe habit: ask first, in writing.
+= AI here means tools such as ChatGPT, Claude or Copilot, which can write code and answers for you. Some companies ban them in interviews, some allow them, and a few insist on them. The same company can even have different rules for different rounds. So there is one safe habit: ask first, in writing.
 ## What the rules look like today
 Checked in December 2026. Rules change quickly, so trust the recruiter’s email over any list, including this one.
 | Company or survey | What they say |

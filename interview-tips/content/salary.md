@@ -1,11 +1,12 @@
 = The HR round is not only a formality. They check your pay, your joining date and whether you will really join. You check what you will really be paid. Both sides are allowed to ask.
 ## Read an offer correctly
-In India, offers are given as **CTC**, cost to company. It is everything that the company counts as spending on you. It is not what reaches your bank.
+In India, offers are given as **CTC**, cost to company. It is everything that the company counts as spending on you. It is not what reaches your bank. Amounts are usually in **lakh** rupees a year: 1 lakh is 100,000, so “12 lakh” is 1,200,000 a year, or 100,000 a month before tax.
 @fig ctc
 - **Fixed pay:** paid every month, before tax and your own PF share.
 - **Variable pay:** a bonus that depends on results. Ask how much was really paid in the last two years.
 - **Joining bonus:** paid once. Often you must return it if you leave early.
-- **Employer PF and gratuity:** real benefits, but not monthly cash. Gratuity usually needs some years of service.
+- **Employer PF:** money that the company puts into your provident fund, a savings account for retirement. It is yours, but not monthly cash.
+- **Gratuity:** a thank-you amount paid when you leave after enough years of service. Ask HR how many years apply to you.
 - **Insurance, food, shares:** useful, but ask what they are worth to **you**.
 Two offers with the same CTC can be very different.
 
@@ -28,10 +29,10 @@ Say the number, then **stop talking**. The silence feels long, but it is their t
 ## Your present salary
 Many Indian companies ask for it, and may ask for payslips. If you share it, share the true number, and then move the talk to the role. “I am at 9 now. The role here is bigger, so I am looking at the market range for it.”
 ## Notice period
-Know your real last date before the call: the notice in your contract, leave that you can adjust, and whether your company lets you pay to leave early. If the new company wants you sooner, ask if they will pay for that. Promise only a date that you are sure of.
+The notice period is the time you must still work after you resign, often 30 to 90 days. Know your real last date before the call: the notice in your contract, leave that you can adjust, and whether your company lets you pay to leave early. If the new company wants you sooner, ask if they will pay for that. Promise only a date that you are sure of.
 **Do not resign until you have the written offer** and have read the pay, title, place, joining date and notice period in it.
 ## Leaving well
-Tell your manager in person first, then by email. Hand over your work in writing. Collect your relieving letter and payslips. The next company may ask for them, and the people you leave today may interview you one day.
+Tell your manager in person first, then by email. Hand over your work in writing. Collect your payslips and your relieving letter, which is the paper that says you left properly. The next company may ask for them, and the people you leave today may interview you one day.
 
 ## What is the better reply?
 
@@ -67,7 +68,7 @@ Tell your manager in person first, then by email. Hand over your work in writing
 **What they want to know:** How quickly must we move?
 **How to answer:** The truth, with a date. “Yes, I need to reply by Monday. I would prefer to join you, so I hope we can finish before that.”
 **Avoid:** Threatening, or inventing one.
-? Will you sign a bond or service agreement?
+? Will you sign a bond (a promise to stay for a fixed time, or pay)?
 **What they want to know:** Will you stay after we train you?
 **How to answer:** Ask for it in writing. Read the length, the amount and what happens if they end the job. Take a day.
 **Avoid:** Signing in the room. If the amount is large, ask someone who knows contracts.

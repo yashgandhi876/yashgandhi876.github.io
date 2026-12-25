@@ -7,13 +7,16 @@ Pick two projects and prepare each one in this order. It should take about two m
 4. **One hard choice.** The options, what you picked and why.
 5. **Result.** What changed, and what you would do differently.
 ## See it on one example
-“Staff at the bookshop could not find an order quickly while a customer was on the phone. We were four people, and the search was mine. A request comes to the order service, which looks in a search index and gets back order numbers, then loads the details from the database. I could have only added database indexes, but staff search by part of a name, and that was still slow. The cost is that the index can be a few seconds behind. Search went from 15 seconds to 2. Next time I would measure first, because I spent a week on a part that was not slow.”
+“Staff at the bookshop could not find an order quickly while a customer was on the phone. We were four people, and the search was mine. A request comes to the order service, which looks in a search index (a copy of the data arranged for quick searching) and gets back order numbers, then loads the details from the database. I could have only added database indexes, but staff search by part of a name, and that was still slow. The cost is that the index can be a few seconds behind. Search went from 15 seconds to 2. Next time I would measure first, because I spent a week on a part that was not slow.”
 Look at what this does. It says “mine”, it names a cost, and it admits a mistake. All three make it believable.
 ## The ladder of questions
 Interviewers go down one step at a time. The top steps can be memorised. The lower ones cannot.
 
 @demo ladder
 > For every tool in your project, prepare one sentence that starts “We could have used something simpler, but...”. If you cannot finish it, the honest answer is “I would choose the simpler one today”, and that is a good answer too.
+## A student project works too
+“Students in my hostel kept losing track of who paid for what. I made a small web page on my own. You add an expense, the page saves it, and it shows who owes whom. I could have used a spreadsheet, but people did not open it on their phones. Twelve of us used it for a year. Next time I would ask two friends to try it in the first week, because my first version had a button that nobody found.”
+Problem, my part, how it works, one choice, result. It is the same five steps, with no big system needed.
 ## Draw it
 In many rounds you will be asked to draw. Practise until you can do it in one minute: the user on the left, your services in the middle, stored data on the right, and arrows with a word on each. Put a star on the part you built.
 @fig project
@@ -22,7 +25,7 @@ You can share the shape without the secret. “I cannot name the client, but it 
 
 ## What do you say?
 
-```quiz “Why did you use Redis here?” The truth is that it was there before you joined.
+```quiz “Why did you use Redis here?” (Redis keeps copies of data in memory, so that reading is fast.) The truth is that it was there before you joined.
 - “Because Redis is very fast.” | True for many tools. The next question is “fast compared to what?”
 * “It was there when I joined. It keeps product pages from hitting the database each time. If I started today, I would first check whether we need it.” | It is honest, shows you understand its job, and shows your own judgement.
 - “Our architect decided.” | It may be true, but it says you did not wonder why.

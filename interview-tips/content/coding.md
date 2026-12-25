@@ -14,6 +14,29 @@ These are rough times. The common mistake is to skip the first two blocks, start
 | Test | Walk through with a real value | “Let me run it with an empty list.” |
 
 @demo order
+## Listen to a full round
+Here is the whole round in short. The problem is a common one for beginners: **find two numbers in a list that add up to a target.** Read it aloud, both parts.
+```talk
+They: You get a list of numbers and a target. Return the two numbers that add up to the target.
+You: So for the list 2, 7, 11 and the target 9, I return 2 and 7. Is that right?
+Why: You repeat the problem with an example, so a mistake shows up now and not in 20 minutes.
+They: Yes.
+You: Can the list be empty? And is there always an answer?
+Why: These are the odd cases. Two good questions are enough.
+They: It can be empty. If there is no answer, return nothing.
+You: The simple way is to try every pair. With ten numbers that is fine. With a million it is far too slow.
+Why: You say the simple way first. Now you have something that works.
+You: When I am at 7, I know that I need 2. If I remember the numbers I have passed, I can check at once if 2 was there. So one walk through the list is enough. Does that sound fine?
+Why: You explain the better idea in plain words and check before you type.
+They: Good. Go ahead.
+You: I keep a set called seen. For each number I look for its partner in seen. If it is there, I am done. If not, I add the number.
+Why: You say what each part is for while you write it.
+You: Let me test it. Start with 2: the partner is 7, not seen, so I add 2. Next is 7: the partner is 2, and I have seen it. I return 2 and 7. For an empty list the loop never runs, so I return nothing.
+Why: You run a normal case and an odd case by hand, without being asked.
+They: What does it cost?
+You: One walk through the list, so time grows with the list. In the worst case I remember every number, so memory does too.
+```
+Notice how little of this is code. Most of it is a normal conversation.
 ## How to think out loud without rambling
 Say **what** you are deciding and **why**, not every key that you press. If you need silence, ask for it: “Give me a minute to think, then I will explain.” That is completely fine.
 

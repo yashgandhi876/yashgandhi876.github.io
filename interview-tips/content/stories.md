@@ -14,6 +14,7 @@ STAR gives a story four parts. The part that earns the marks is Action, and most
 There was a conflict in the team about the database. We discussed it and it was resolved, and the project was successful.
 A teammate and I disagreed on how to store orders, and the release was two weeks away. I had to get us to a decision. I asked for their reasons first and wrote both options on one page with the cost of each. Then I tested both with a copy of our real data for half a day. Their way was faster for reports, so we used it, and I wrote the changeover plan. We released on time. I learned to test early instead of arguing.
 ```
+Can you find the four parts? The first sentence is the situation, “I had to get us to a decision” is the task, the next three sentences are the action, and the last two are the result.
 In the strong one, the other person was right. That does not hurt you. It shows that you care more about the answer than about winning.
 ## Your six stories
 One good story can answer several questions. “I disagreed and then changed my mind” works for conflict, for feedback and for learning.
@@ -24,6 +25,7 @@ Write one here and read the notes as you type. It is saved only in this browser.
 @demo star
 ## If you have no work experience
 College projects, clubs, a family business, volunteer work and part-time jobs all count. A story about a teammate who stopped replying a week before the deadline is as good as one from an office.
+“In our final year project, one of the four of us stopped replying ten days before the deadline. I was the one who kept our plan. I called instead of sending more messages, and learned that there was an illness at home. I split the work into small parts, took two myself, and gave our teammate one that could be done from home. We finished a day early. Since then I call on the first day of silence, not the fifth.”
 > Never invent a story. The follow-ups (“What did they say then?”, “What would you change?”) are easy if it happened and very hard if it did not.
 
 ?* Tell me about a conflict with a teammate.

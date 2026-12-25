@@ -1,15 +1,24 @@
 = An interview is a company asking one question in many ways: “If we hire this person, will the work get done, and will we enjoy working together?” Each round checks one part of that. When you know which part, you know what to show.
+## Words you will hear
+| Word | What it means |
+|---|---|
+| Recruiter | The person who finds candidates and sets up your interviews. Usually your contact for every question. |
+| HR | Human resources: the team that looks after offers, pay and papers |
+| Round | One interview. Most jobs have three to six of them. |
+| Hiring manager | The person who will be your boss, and who often has the final word |
+| Fresher | Someone looking for a first job |
+| CV or resume | One or two pages about your skills and work |
 ## The rounds, one by one
 Most software jobs use the same few rounds. The names and the order change from company to company, and a small company may join two rounds into one.
 @fig rounds
 
 @demo rounds
 ## Two people read every answer
-The first is the person in front of you. The second is whoever reads their notes later, often a manager or a small group who never met you. So your answers must be easy to **write down**. “Good with databases” is hard to write down. “Found a missing index and cut a report from 40 seconds to 2” is easy.
+The first is the person in front of you. The second is whoever reads their notes later, often a manager or a small group who never met you. So your answers must be easy to **write down**. “Good with databases” is hard to write down. “Made a slow report open in 2 seconds instead of 40” is easy.
 
 ```compare
 I have strong knowledge of performance.
-Our order report took 40 seconds. I found a missing index, and it dropped to 2 seconds.
+Our order report took 40 seconds. The database was reading every row, so I added an index, which works like the index of a book. Now it takes 2 seconds.
 ```
 ## Why everyone gets the same questions
 Many companies use **structured interviews**: every candidate gets similar questions and is marked on the same scale. Google teaches this method in its [public hiring guide](https://rework.withgoogle.com/intl/en/guides/a-guide-to-structured-interviewing-for-better-hiring-practices). Research supports it too: a [large 2022 review](https://www.siop.org/tip-article/is-cognitive-ability-the-best-predictor-of-job-performance) of hiring studies found structured interviews to be among the best predictors of how well someone does the job.

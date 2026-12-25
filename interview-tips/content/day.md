@@ -19,7 +19,7 @@ Nobody knows everything, and interviewers often go on until you reach your limit
 
 ```compare
 Hmm... I think it is... something with threads? Maybe?
-I have not used that. From the name, I guess that it limits how many calls go through at once. I would check the docs, and then try it with a small load test. Is my guess close?
+I have not used that. From the name, I guess that it limits how many calls go through at once. I would check the docs, and then try it myself with many calls at once. Is my guess close?
 ```
 ## Listen, then answer
 - Let them finish. Take a breath before you speak.

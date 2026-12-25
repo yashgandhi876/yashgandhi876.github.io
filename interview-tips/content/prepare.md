@@ -19,6 +19,13 @@ Read the job description with a pen. Mark every skill, then sort the marks into 
 ## Make your plan
 
 @demo plan
+## If this is your first interview ever
+You do not need to know everything. Do these four things, in this order.
+1. **Say your introduction** to a mirror, then to a friend. [Chapter 3](intro.html) helps you write it.
+2. **Pick one project**, even a college one, and explain it to someone who does not write code.
+3. **Practise one small coding problem aloud** each day. The [coding chapter](coding.html) shows a full example.
+4. **Do one practice interview** with a friend who asks from the [question list](questions.html).
+Your first interview may still feel bad. That is normal, and the second one feels very different.
 ## If the interview is tomorrow
 Do not start a new topic tonight. Go over your introduction, your two best projects and four stories. Solve one easy problem that you already know, to warm up. Check the link, the time and the time zone. Then sleep. A rested brain recalls more than a tired one that read one more chapter.
 

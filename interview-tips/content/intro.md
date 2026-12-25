@@ -30,6 +30,7 @@ The second answer takes about 25 seconds, and the next question will almost sure
 @demo intro
 ## If you are a fresher
 Use the same three parts. “Now” is your course and what you like building. “Proof” is a project, an internship or a contest, with one detail that shows you did it yourself. “Next” is what you want to learn in this job.
+“I have just finished my computer science degree, and I like building web pages that people really use. In my last year I made a site where students swap old books. About 60 students used it, and I learned to fix things while people were waiting. I want my first job to be in a team that builds for real users, and your work on school software is close to that.”
 ## If you have a gap or changed jobs often
 Say it in one calm sentence, then move to what you did next. “I took eight months off for family reasons. I am fully available now, and in the last two months I rebuilt my skills with this project.” You do not owe anyone private details.
 
