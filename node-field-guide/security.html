@@ -1,0 +1,181 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node.js and Express security: auth, CORS, injection · Node.js Field Guide</title>
+<meta name="description" content="Sessions and tokens, password hashing, injection, path traversal, CORS and rate limits in Express.">
+<meta property="og:title" content="Node.js and Express security: auth, CORS, injection · Node.js Field Guide">
+<meta property="og:description" content="Sessions and tokens, password hashing, injection, path traversal, CORS and rate limits in Express.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/node-field-guide/security">
+<meta property="og:image" content="https://yashgandhi.app/node-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Node.js Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/node-field-guide/security">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Node.js and Express security: auth, CORS, injection · Node.js Field Guide","description":"Sessions and tokens, password hashing, injection, path traversal, CORS and rate limits in Express.","url":"https://yashgandhi.app/node-field-guide/security","image":"https://yashgandhi.app/node-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Node.js Field Guide","item":"https://yashgandhi.app/node-field-guide/"},{"@type":"ListItem","position":3,"name":"Security","item":"https://yashgandhi.app/node-field-guide/security"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%232f6b2a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3End%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="security">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Node.js Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How Node works</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Node.js is</span></a><a href="modules.html" data-ch="modules"><span class="n">2</span><span>Modules and npm</span></a><a href="loop.html" data-ch="loop"><span class="n">3</span><span>The event loop</span></a><a href="async.html" data-ch="async"><span class="n">4</span><span>Callbacks, promises, await</span></a><p class="part">Data and power</p><a href="events.html" data-ch="events"><span class="n">5</span><span>Events</span></a><a href="streams.html" data-ch="streams"><span class="n">6</span><span>Streams and buffers</span></a><a href="cpu.html" data-ch="cpu"><span class="n">7</span><span>When one thread is not enough</span></a><p class="part">Express</p><a href="http.html" data-ch="http"><span class="n">8</span><span>HTTP and Express</span></a><a href="middleware.html" data-ch="middleware"><span class="n">9</span><span>Middleware</span></a><a href="errors.html" data-ch="errors"><span class="n">10</span><span>Errors and shutting down</span></a><a href="api.html" data-ch="api"><span class="n">11</span><span>Designing an API</span></a><p class="part">In real life</p><a href="security.html" aria-current="page" data-ch="security"><span class="n">12</span><span>Security</span></a><a href="data.html" data-ch="data"><span class="n">13</span><span>Databases and caching</span></a><a href="running.html" data-ch="running"><span class="n">14</span><span>Running it every day</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 12 of 16</p>
+<h1>Security</h1>
+<p class="lede">Who are you, what may you do, and what if you mean harm?</p>
+
+<p class="jump">On this page: <a href="#who-are-you-and-what-may-you-do">Who are you, and what may you do?</a> <a href="#session-or-token">Session or token?</a> <a href="#passwords">Passwords</a> <a href="#don-t-mix-text-and-commands">Don't mix text and commands</a> <a href="#cors-a-rule-for-browsers">CORS: a rule for browsers</a> <a href="#too-many-knocks">Too many knocks</a> <a href="#a-short-list-for-the-door">A short list for the door</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A house with a good lock and an open window isn't safe. Security is not one thing you install. It is a habit: ask at every opening “what if somebody means harm?”.</p></div><h2 id="who-are-you-and-what-may-you-do">Who are you, and what may you do?</h2><p><strong>Authentication</strong> checks who you are. <strong>Authorization</strong> checks what you may do. First the first, then the second, and the second at <strong>every</strong> request.</p><div class="box" data-run><div class="lbl"><span>The most common hole: only checking who</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+<span class="k">const</span> bills = { <span class="n">1</span>: { owner: <span class="s">'asha'</span>, sum: <span class="n">120</span> }, <span class="n">2</span>: { owner: <span class="s">'ben'</span>, sum: <span class="n">900</span> } };
+
+app.use((req, res, next) =&gt; {
+  req.user = { <span class="s">'token-a'</span>: <span class="s">'asha'</span>, <span class="s">'token-b'</span>: <span class="s">'ben'</span> }[req.get(<span class="s">'authorization'</span>)];
+  req.user ? next() : res.status(<span class="n">401</span>).json({ error: <span class="s">'who are you?'</span> });
+});
+
+app.get(<span class="s">'/bad/:id'</span>, (req, res) =&gt; res.json(bills[req.params.id]));
+app.get(<span class="s">'/good/:id'</span>, (req, res) =&gt; {
+  <span class="k">const</span> bill = bills[req.params.id];
+  <span class="k">if</span> (bill?.owner !== req.user) <span class="k">return</span> res.status(<span class="n">404</span>).json({ error: <span class="s">'no such bill'</span> });
+  res.json(bill);
+});
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /bad/2</span>
+<span class="rq">//&gt; GET /bad/2 [authorization: token-a]</span>
+<span class="rq">//&gt; GET /good/2 [authorization: token-a]</span></pre><div class="out"><div class="term"><p class="ask">→ GET /bad/2</p><p class="got"><b class="s4">401</b> <i>application/json</i><span>{"error":"who are you?"}</span></p><p class="ask">→ GET /bad/2 [authorization: token-a]</p><p class="got"><b class="s2">200</b> <i>application/json</i><span>{"owner":"ben","sum":900}</span></p><p class="ask">→ GET /good/2 [authorization: token-a]</p><p class="got"><b class="s4">404</b> <i>application/json</i><span>{"error":"no such bill"}</span></p></div></div></div><p>Asha changes the number in the address and sees Ben's bill. This is <strong>broken access control</strong>, number one in the OWASP list.</p><h2 id="session-or-token">Session or token?</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Session</th><th scope="col">Token (JWT)</th></tr></thead><tbody><tr><th scope="row">What the browser has</th><td data-l="Session">a random number in a cookie</td><td data-l="Token (JWT)">a signed note with your name</td></tr><tr><th scope="row">What the server has</th><td data-l="Session">the data, for example in Redis</td><td data-l="Token (JWT)">nothing, only the key</td></tr><tr><th scope="row">Log out at once</th><td data-l="Session">easy: delete it</td><td data-l="Token (JWT)">hard: the note stays valid until it ends</td></tr><tr><th scope="row">Many services</th><td data-l="Session">all need the store</td><td data-l="Token (JWT)">each can check alone</td></tr></tbody></table></div><p>For a normal website a session is the simple, good choice. The <a href="/jwt-field-guide/">JWT guide</a> explains tokens in detail.</p><p>The cookie needs three words: <code>HttpOnly</code> (JavaScript can't read it), <code>Secure</code> (only HTTPS), <code>SameSite=Lax</code> (other sites can't use it for a POST).</p><h2 id="passwords">Passwords</h2><p>Never store the password. Store the result of a function that only goes one way and is <strong>slow on purpose</strong>: argon2, bcrypt or scrypt. A random <strong>salt</strong> makes sure that two equal passwords look different.</p><div class="box" data-run><div class="lbl"><span>Node has scrypt built in</span></div><pre tabindex="0"><span class="k">const</span> { scryptSync, randomBytes, timingSafeEqual } = <span class="d">require</span>(<span class="s">'node:crypto'</span>);
+
+<span class="k">function</span> hash(password) {
+  <span class="k">const</span> salt = randomBytes(<span class="n">16</span>);
+  <span class="k">return</span> salt.toString(<span class="s">'hex'</span>) + <span class="s">':'</span> + scryptSync(password, salt, <span class="n">32</span>).toString(<span class="s">'hex'</span>);
+}
+<span class="k">function</span> check(password, stored) {
+  <span class="k">const</span> [salt, key] = stored.split(<span class="s">':'</span>).map(x =&gt; Buffer.<span class="k">from</span>(x, <span class="s">'hex'</span>));
+  <span class="k">return</span> timingSafeEqual(key, scryptSync(password, salt, <span class="n">32</span>));
+}
+
+<span class="k">const</span> a = hash(<span class="s">'masala'</span>), b = hash(<span class="s">'masala'</span>);
+<span class="d">console</span>.log(<span class="s">'same password, same result?'</span>, a === b);
+<span class="d">console</span>.log(check(<span class="s">'masala'</span>, a), check(<span class="s">'coffee'</span>, a));</pre><div class="out"><div class="term"><p>same password, same result? false</p><p>true false</p></div></div></div><p><code>timingSafeEqual</code> always takes equally long. With <code>===</code> an attacker could measure how many characters were right. In a real server use the async <code>scrypt</code>, because the Sync one blocks the event loop.</p><div class="note warn"><strong>Watch out</strong><p>SHA-256 is wrong for passwords: a graphics card tries billions of them per second.</p></div><h2 id="don-t-mix-text-and-commands">Don't mix text and commands</h2><div class="box" data-run><div class="lbl"><span>The guest writes your query</span></div><pre tabindex="0"><span class="k">const</span> evil = <span class="s">"' OR '1'='1"</span>;
+
+<span class="k">const</span> bad = <span class="s">`SELECT * FROM users WHERE name = '${evil}'`</span>;
+<span class="d">console</span>.log(bad);                       <span class="c">// now it finds everybody</span>
+
+<span class="k">const</span> good = { text: <span class="s">'SELECT * FROM users WHERE name = $1'</span>, values: [evil] };
+<span class="d">console</span>.log(good);                      <span class="c">// text and value travel separately</span></pre><div class="out"><div class="term"><p>SELECT * FROM users WHERE name = '' OR '1'='1'</p><p>{
+  text: 'SELECT * FROM users WHERE name = $1',
+  values: [ "' OR '1'='1" ]
+}</p></div></div></div><p>This is <strong>SQL injection</strong>. The cure is always the same: placeholders. MongoDB has it too: a body with <code>{&quot;password&quot;: {&quot;$ne&quot;: null}}</code> fits everybody. Check that a password is a text.</p><p>Two more of the same family: <strong>path traversal</strong> (<code>GET /files?name=../../etc/passwd</code>) and command injection from chapter 7.</p><div class="box" data-run><div class="lbl"><span>Stay in your folder</span></div><pre tabindex="0"><span class="k">const</span> path = <span class="d">require</span>(<span class="s">'node:path'</span>);
+<span class="k">const</span> base = <span class="s">'/app/uploads'</span>;
+
+<span class="k">function</span> safe(name) {
+  <span class="k">const</span> full = path.resolve(base, name);
+  <span class="k">return</span> full.startsWith(base + path.sep) ? full : <span class="k">null</span>;
+}
+<span class="d">console</span>.log(safe(<span class="s">'photo.png'</span>));
+<span class="d">console</span>.log(safe(<span class="s">'../../etc/passwd'</span>));
+<span class="d">console</span>.log(safe(<span class="s">'/app/uploads-secret/x'</span>));</pre><div class="out"><div class="term"><p>/app/uploads/photo.png</p><p>null</p><p>null</p></div></div></div><h2 id="cors-a-rule-for-browsers">CORS: a rule for browsers</h2><p>A page from <code>shop.com</code> may not simply read answers from <code>bank.com</code>. The browser forbids it. With the header <code>Access-Control-Allow-Origin</code> the bank can allow it for some sites.</p><section class="demo" data-demo="cors"></section><div class="box" data-run><div class="lbl"><span>Allow one site</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+<span class="k">const</span> friends = [<span class="s">'https://shop.example'</span>];
+
+app.use((req, res, next) =&gt; {
+  <span class="k">const</span> origin = req.get(<span class="s">'origin'</span>);
+  <span class="k">if</span> (friends.includes(origin)) {
+    res.set(<span class="s">'Access-Control-Allow-Origin'</span>, origin).vary(<span class="s">'Origin'</span>);
+    res.set(<span class="s">'Access-Control-Allow-Headers'</span>, <span class="s">'content-type'</span>);
+  }
+  req.method === <span class="s">'OPTIONS'</span> ? res.sendStatus(<span class="n">204</span>) : next();    <span class="c">// the question before the question</span>
+});
+app.get(<span class="s">'/teas'</span>, (req, res) =&gt; {
+  res.json({ allowed: res.get(<span class="s">'Access-Control-Allow-Origin'</span>) ?? <span class="s">'nobody'</span> });
+});
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /teas [origin: https://shop.example]</span>
+<span class="rq">//&gt; GET /teas [origin: https://evil.example]</span></pre><div class="out"><div class="term"><p class="ask">→ GET /teas [origin: https://shop.example]</p><p class="got"><b class="s2">200</b> <i>application/json · access-control-allow-origin: https://shop.example · vary: Origin · access-control-allow-headers: content-type</i><span>{"allowed":"https://shop.example"}</span></p><p class="ask">→ GET /teas [origin: https://evil.example]</p><p class="got"><b class="s2">200</b> <i>application/json</i><span>{"allowed":"nobody"}</span></p></div></div></div><div class="note warn"><strong>Watch out</strong><p>CORS doesn't protect your server. <code>curl</code> and other servers don't care about it. It protects the people in front of the browser.</p></div><h2 id="too-many-knocks">Too many knocks</h2><p>A login without a limit invites guessing. Count per address or per user, and answer 429 when it is too much. With several servers, count in Redis.</p><h2 id="a-short-list-for-the-door">A short list for the door</h2><ul><li>HTTPS everywhere, <code>helmet()</code> for safe headers, <code>app.disable('x-powered-by')</code>.</li><li>A limit for the body: <code>express.json({ limit: '100kb' })</code>.</li><li>Secrets in the environment, never in Git.</li><li><code>npm audit</code>, few packages, updates every week.</li><li><code>app.set('trust proxy', 1)</code> behind one load balancer, or else <code>req.ip</code> is its address.</li></ul><div class="task" id="t-g1"><p class="tq"><b>Try it</b> Write the middleware <code>rateLimit(max, ms)</code>: at most <code>max</code> requests per <code>ms</code> milliseconds and per user (header <code>x-user</code>). More get 429 and the header <code>Retry-After</code> with whole seconds, at least 1.</p><noscript><pre><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+
+<span class="k">const</span> rateLimit = (max, ms) =&gt; {
+  <span class="k">const</span> users = <span class="k">new</span> Map();
+  <span class="k">return</span> (req, res, next) =&gt; {
+    <span class="k">const</span> user = req.get(<span class="s">'x-user'</span>), now = Date.now();
+    <span class="k">let</span> w = users.get(user);
+    <span class="k">if</span> (!w || now &gt;= w.until) users.set(user, w = { count: <span class="n">0</span>, until: now + ms });
+    <span class="k">if</span> (++w.count &gt; max) {
+      res.set(<span class="s">'Retry-After'</span>, String(Math.max(<span class="n">1</span>, Math.ceil((w.until - now) / <span class="n">1000</span>))));
+      <span class="k">return</span> res.status(<span class="n">429</span>).json({ error: <span class="s">'too many requests'</span> });
+    }
+    next();
+  };
+};
+
+app.use(rateLimit(<span class="n">3</span>, <span class="n">200</span>));
+app.get(<span class="s">'/'</span>, (req, res) =&gt; res.send(<span class="s">'ok'</span>));
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET / [x-user: asha]</span></pre></noscript><script type="application/json">{"id":"t-g1","q":"Write the middleware `rateLimit(max, ms)`: at most `max` requests per `ms` milliseconds and per user (header `x-user`). More get 429 and the header `Retry-After` with whole seconds, at least 1.","sol":"import express from 'express';\nconst app = express();\n\nconst rateLimit = (max, ms) => {\n  const users = new Map();\n  return (req, res, next) => {\n    const user = req.get('x-user'), now = Date.now();\n    let w = users.get(user);\n    if (!w || now >= w.until) users.set(user, w = { count: 0, until: now + ms });\n    if (++w.count > max) {\n      res.set('Retry-After', String(Math.max(1, Math.ceil((w.until - now) / 1000))));\n      return res.status(429).json({ error: 'too many requests' });\n    }\n    next();\n  };\n};\n\napp.use(rateLimit(3, 200));\napp.get('/', (req, res) => res.send('ok'));\napp.listen(3000);\n//> GET / [x-user: asha]","hint":"A Map from user to { count, until }. If now is past until, begin a new window.","test":["const u = () => ({ headers: { 'x-user': 'u' } }); const s = []; for (let i = 0; i \u003c 4; i++) s.push((await http('GET', '/', u())).status); eq(s, [200, 200, 200, 429], 'Four quick requests of one user'); const r = await http('GET', '/', u()); ok(Number(r.headers['retry-after']) >= 1, 'The header Retry-After is missing.'); eq((await http('GET', '/', { headers: { 'x-user': 'v' } })).status, 200, 'Another user')","for (let i = 0; i \u003c 4; i++) await http('GET', '/', { headers: { 'x-user': 'w' } }); await sleep(230); eq((await http('GET', '/', { headers: { 'x-user': 'w' } })).status, 200, 'The same user after the time is over')"],"start":"import express from 'express';\nconst app = express();\n\nconst rateLimit = (max, ms) => (req, res, next) => {\n  next();\n};\n\napp.use(rateLimit(3, 200));\napp.get('/', (req, res) => res.send('ok'));\napp.listen(3000);\n//> GET / [x-user: asha]"}</script></div><div class="task" id="t-g2"><p class="tq"><b>Try it</b> Build login with sessions. <code>POST /login</code> with the right password sets the cookie <code>sid</code> (random, <code>HttpOnly</code>) and answers 200, otherwise 401. <code>GET /me</code> gives <code>{ user }</code> with a good cookie, or 401. <code>POST /logout</code> ends the session.</p><noscript><pre><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">import</span> { randomUUID } <span class="k">from</span> <span class="s">'node:crypto'</span>;
+<span class="k">const</span> app = express();
+app.use(express.json());
+
+<span class="k">const</span> users = { asha: <span class="s">'masala'</span> };   <span class="c">// only here: a real app stores a hash</span>
+<span class="k">const</span> sessions = <span class="k">new</span> Map();
+<span class="k">const</span> sid = req =&gt; /(?:^|; )sid=([^;]+)/.exec(req.get(<span class="s">'cookie'</span>) ?? <span class="s">''</span>)?.[<span class="n">1</span>];
+
+app.post(<span class="s">'/login'</span>, (req, res) =&gt; {
+  <span class="k">const</span> { user, password } = req.body ?? {};
+  <span class="k">if</span> (!Object.hasOwn(users, user) || users[user] !== password) {
+    <span class="k">return</span> res.status(<span class="n">401</span>).json({ error: <span class="s">'name or password is wrong'</span> });
+  }
+  <span class="k">const</span> id = randomUUID();
+  sessions.set(id, user);
+  res.cookie(<span class="s">'sid'</span>, id, { httpOnly: <span class="k">true</span>, sameSite: <span class="s">'lax'</span> }).json({ user });
+});
+
+app.get(<span class="s">'/me'</span>, (req, res) =&gt; {
+  <span class="k">const</span> user = sessions.get(sid(req));
+  <span class="k">if</span> (!user) <span class="k">return</span> res.status(<span class="n">401</span>).json({ error: <span class="s">'please log in'</span> });
+  res.json({ user });
+});
+
+app.post(<span class="s">'/logout'</span>, (req, res) =&gt; {
+  sessions.delete(sid(req));
+  res.clearCookie(<span class="s">'sid'</span>).sendStatus(<span class="n">204</span>);
+});
+
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; POST /login {"user":"asha","password":"masala"}</span></pre></noscript><script type="application/json">{"id":"t-g2","q":"Build login with sessions. `POST /login` with the right password sets the cookie `sid` (random, `HttpOnly`) and answers 200, otherwise 401. `GET /me` gives `{ user }` with a good cookie, or 401. `POST /logout` ends the session.","sol":"import express from 'express';\nimport { randomUUID } from 'node:crypto';\nconst app = express();\napp.use(express.json());\n\nconst users = { asha: 'masala' };   // only here: a real app stores a hash\nconst sessions = new Map();\nconst sid = req => /(?:^|; )sid=([^;]+)/.exec(req.get('cookie') ?? '')?.[1];\n\napp.post('/login', (req, res) => {\n  const { user, password } = req.body ?? {};\n  if (!Object.hasOwn(users, user) || users[user] !== password) {\n    return res.status(401).json({ error: 'name or password is wrong' });\n  }\n  const id = randomUUID();\n  sessions.set(id, user);\n  res.cookie('sid', id, { httpOnly: true, sameSite: 'lax' }).json({ user });\n});\n\napp.get('/me', (req, res) => {\n  const user = sessions.get(sid(req));\n  if (!user) return res.status(401).json({ error: 'please log in' });\n  res.json({ user });\n});\n\napp.post('/logout', (req, res) => {\n  sessions.delete(sid(req));\n  res.clearCookie('sid').sendStatus(204);\n});\n\napp.listen(3000);\n//> POST /login {\"user\":\"asha\",\"password\":\"masala\"}","hint":"randomUUID() as key in a Map. res.cookie('sid', id, { httpOnly: true, sameSite: 'lax' }). Read it with req.get('cookie').","test":["const l = await http('POST', '/login', { body: { user: 'asha', password: 'masala' } }); eq(l.status, 200, 'Login with the right password'); const c = String(l.headers['set-cookie'] ?? ''); ok(/sid=.{16,}/.test(c), 'The cookie sid with a long random value is missing.'); ok(/HttpOnly/i.test(c), 'The cookie needs HttpOnly.'); const cookie = c.split(';')[0]; const me = await http('GET', '/me', { headers: { cookie } }); eq([me.status, me.json], [200, { user: 'asha' }], 'GET /me with the cookie'); await http('POST', '/logout', { headers: { cookie } }); eq((await http('GET', '/me', { headers: { cookie } })).status, 401, 'GET /me after logout')","eq((await http('POST', '/login', { body: { user: 'asha', password: 'x' } })).status, 401, 'A wrong password'); eq((await http('POST', '/login', { body: { user: 'nobody', password: 'x' } })).status, 401, 'An unknown user'); eq((await http('GET', '/me')).status, 401, 'GET /me without a cookie'); eq((await http('GET', '/me', { headers: { cookie: 'sid=1' } })).status, 401, 'GET /me with an invented cookie')"],"start":"import express from 'express';\nimport { randomUUID } from 'node:crypto';\nconst app = express();\napp.use(express.json());\n\nconst users = { asha: 'masala' };   // only here: a real app stores a hash\nconst sessions = new Map();\n\napp.listen(3000);\n//> POST /login {\"user\":\"asha\",\"password\":\"masala\"}"}</script></div><div class="quiz" data-quiz="you-remove-all-cors-headers-from-your-api-who-can-still-read-the-data"><p class="qz">You remove all CORS headers from your API. Who can still read the data?</p><div class="opts"><button type="button" data-ok="1" data-why="CORS is a rule browsers follow. curl doesn't ask.">Every program that isn't a page in a browser</button><button type="button" data-ok="0" data-why="Only pages from other sites in a browser are stopped.">Nobody</button><button type="button" data-ok="0" data-why="Other servers don't check CORS either.">Only your own server</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do you secure an Express app?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>HTTPS, helmet, checks of all inputs, placeholders in queries, slow password hashes, a permission check at each request, rate limits, a body limit, secrets outside the code, and updated packages.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between authentication and authorization?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Who are you, and what may you do. A failed first gives 401, a failed second 403.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is CORS?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A rule of browsers. A page may only read answers from another origin if that server allows it with headers. For some requests the browser asks first with OPTIONS: the <strong>preflight</strong>.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you store passwords?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Only as a slow hash with a salt: argon2id, bcrypt or scrypt. Never as text, and not with SHA-256.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between XSS and CSRF?</span></summary><div class="ans"><p>XSS: foreign script runs in your page. Against it: escape outputs, a Content Security Policy, <code>HttpOnly</code> cookies. CSRF: another site sends a request with your cookie. Against it: <code>SameSite</code>, and a CSRF token.</p></div></details>
+<details class="qa "><summary><span class="qt">What is NoSQL injection?</span></summary><div class="ans"><p>The user sends an object instead of a text, for example <code>{&quot;$ne&quot;: null}</code>, and it becomes part of the query. Check the types.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the event loop's weak point for attackers?</span></summary><div class="ans"><p>Anything that takes long on the one thread: regular expressions that explode (<strong>ReDoS</strong>), giant JSON bodies, slow Sync functions.</p></div></details>
+<details class="qa "><summary><span class="qt">What does helmet do?</span></summary><div class="ans"><p>It sets about a dozen headers, such as Content-Security-Policy and Strict-Transport-Security, and removes <code>X-Powered-By</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is prototype pollution?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Someone sends a key such as <code>__proto__</code>, and careless merging changes the parent of all objects. Take only known fields, and use <code>Map</code> or <code>Object.create(null)</code>.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="security">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="api.html"><small>Previous</small>Designing an API</a><a rel="next" href="data.html"><small>Next</small>Databases and caching</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="node-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

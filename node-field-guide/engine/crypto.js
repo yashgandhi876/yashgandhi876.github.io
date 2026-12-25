@@ -1,0 +1,8 @@
+import { sha1, md5 } from '@noble/hashes/legacy.js'; import { sha256, sha512 } from '@noble/hashes/sha2.js'; import { hmac } from '@noble/hashes/hmac.js'; import { scrypt as sc } from '@noble/hashes/scrypt.js';
+import { Buffer } from 'buffer'; import { start } from './loop.js';
+const H = { sha1, sha256, sha512, md5 }, web = globalThis.crypto, bytes = d => typeof d === 'string' ? Buffer.from(d) : d; const out = (b, enc) => { const r = Buffer.from(b); return enc ? r.toString(enc) : r; };
+const wrap = h => ({ update(d) { h.update(bytes(d)); return this; }, digest: enc => out(h.digest(), enc) });
+export const createHash = n => wrap(H[n.toLowerCase()].create()), createHmac = (n, k) => wrap(hmac.create(H[n.toLowerCase()], bytes(k))), randomUUID = () => web.randomUUID(), randomBytes = (n, cb) => { const b = Buffer.from(web.getRandomValues(new Uint8Array(n))); if (cb) start()(() => cb(null, b)); else return b; }, randomInt = (a, b) => b === undefined ? Math.floor(Math.random() * a) : a + Math.floor(Math.random() * (b - a));
+export const timingSafeEqual = (a, b) => { if (a.length !== b.length) throw new RangeError('Input buffers must have the same byte length'); let d = 0; for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i]; return d === 0; };
+export const scryptSync = (p, s, n, o = {}) => out(sc(bytes(p), bytes(s), { N: o.N || 16384, r: 8, p: 1, dkLen: n })), scrypt = (p, s, n, o, cb) => { cb ||= o; const done = start(), k = scryptSync(p, s, n, typeof o === 'object' ? o : {}); done(() => cb(null, k)); };
+export default { createHash, createHmac, randomUUID, randomBytes, randomInt, timingSafeEqual, scrypt, scryptSync, webcrypto: web };

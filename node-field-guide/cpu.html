@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node.js worker threads, cluster, child process · Node.js Field Guide</title>
+<meta name="description" content="What to do when a calculation blocks Node.js: worker threads, child processes, cluster and queues compared.">
+<meta property="og:title" content="Node.js worker threads, cluster, child process · Node.js Field Guide">
+<meta property="og:description" content="What to do when a calculation blocks Node.js: worker threads, child processes, cluster and queues compared.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/node-field-guide/cpu">
+<meta property="og:image" content="https://yashgandhi.app/node-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Node.js Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/node-field-guide/cpu">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Node.js worker threads, cluster, child process · Node.js Field Guide","description":"What to do when a calculation blocks Node.js: worker threads, child processes, cluster and queues compared.","url":"https://yashgandhi.app/node-field-guide/cpu","image":"https://yashgandhi.app/node-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Node.js Field Guide","item":"https://yashgandhi.app/node-field-guide/"},{"@type":"ListItem","position":3,"name":"When one thread is not enough","item":"https://yashgandhi.app/node-field-guide/cpu"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%232f6b2a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3End%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="cpu">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Node.js Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How Node works</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Node.js is</span></a><a href="modules.html" data-ch="modules"><span class="n">2</span><span>Modules and npm</span></a><a href="loop.html" data-ch="loop"><span class="n">3</span><span>The event loop</span></a><a href="async.html" data-ch="async"><span class="n">4</span><span>Callbacks, promises, await</span></a><p class="part">Data and power</p><a href="events.html" data-ch="events"><span class="n">5</span><span>Events</span></a><a href="streams.html" data-ch="streams"><span class="n">6</span><span>Streams and buffers</span></a><a href="cpu.html" aria-current="page" data-ch="cpu"><span class="n">7</span><span>When one thread is not enough</span></a><p class="part">Express</p><a href="http.html" data-ch="http"><span class="n">8</span><span>HTTP and Express</span></a><a href="middleware.html" data-ch="middleware"><span class="n">9</span><span>Middleware</span></a><a href="errors.html" data-ch="errors"><span class="n">10</span><span>Errors and shutting down</span></a><a href="api.html" data-ch="api"><span class="n">11</span><span>Designing an API</span></a><p class="part">In real life</p><a href="security.html" data-ch="security"><span class="n">12</span><span>Security</span></a><a href="data.html" data-ch="data"><span class="n">13</span><span>Databases and caching</span></a><a href="running.html" data-ch="running"><span class="n">14</span><span>Running it every day</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 7 of 16</p>
+<h1>When one thread is not enough</h1>
+<p class="lede">Worker threads, other programs, more copies, or later.</p>
+
+<p class="jump">On this page: <a href="#see-the-problem">See the problem</a> <a href="#three-ways-out">Three ways out</a> <a href="#worker-threads">Worker threads</a> <a href="#child-processes">Child processes</a> <a href="#cluster-one-server-per-core">Cluster: one server per core</a> <a href="#or-don-t-do-it-now">Or don't do it now</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>One waiter is enough as long as the work is carrying. If someone orders a cake that needs an hour of mixing, you call a baker. In Node the bakers are <strong>worker threads</strong>, and if there are simply too many guests, you open more counters: <strong>processes</strong>.</p></div><h2 id="see-the-problem">See the problem</h2><div class="box" data-run><div class="lbl"><span>A calculation holds up everybody</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+<span class="k">const</span> fib = n =&gt; n &lt; <span class="n">2</span> ? n : fib(n - <span class="n">1</span>) + fib(n - <span class="n">2</span>);
+
+app.get(<span class="s">'/slow'</span>, (req, res) =&gt; res.json({ result: fib(<span class="n">27</span>) }));
+app.get(<span class="s">'/hello'</span>, (req, res) =&gt; res.send(<span class="s">'hello'</span>));
+app.listen(<span class="n">3000</span>);
+
+<span class="k">const</span> order = [];
+<span class="k">await</span> Promise.all([<span class="s">'slow'</span>, <span class="s">'hello'</span>].map(<span class="k">async</span> p =&gt; {
+  <span class="k">await</span> fetch(<span class="s">'http://localhost:3000/'</span> + p);
+  order.push(p);
+}));
+<span class="d">console</span>.log(<span class="s">'answered in this order:'</span>, order.join(<span class="s">', '</span>));
+<span class="d">process</span>.exit();</pre><div class="out"><div class="term"><p>answered in this order: slow, hello</p></div></div></div><p><code>hello</code> needs no time at all, and still it has to wait behind <code>slow</code>.</p><h2 id="three-ways-out">Three ways out</h2><section class="demo" data-demo="helpers"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Worker threads</th><th scope="col">Child process</th><th scope="col">Cluster</th></tr></thead><tbody><tr><th scope="row">What is it</th><td data-l="Worker threads">another thread in the same process</td><td data-l="Child process">another program</td><td data-l="Cluster">copies of your server</td></tr><tr><th scope="row">Good for</th><td data-l="Worker threads">calculations</td><td data-l="Child process">other programs: ffmpeg, Python</td><td data-l="Cluster">more requests, all cores</td></tr><tr><th scope="row">Memory</th><td data-l="Worker threads">own, but can share a part</td><td data-l="Child process">own</td><td data-l="Cluster">own</td></tr><tr><th scope="row">Speaks through</th><td data-l="Worker threads">messages</td><td data-l="Child process">messages, or text in and out</td><td data-l="Cluster">messages</td></tr><tr><th scope="row">Share a port</th><td data-l="Worker threads">no</td><td data-l="Child process">no</td><td data-l="Cluster"><strong>yes</strong></td></tr></tbody></table></div><h2 id="worker-threads">Worker threads</h2><div class="box"><div class="lbl"><span>The main thread stays free</span></div><pre tabindex="0"><span class="c">// file: main.mjs</span>
+<span class="k">import</span> { Worker } <span class="k">from</span> <span class="s">'node:worker_threads'</span>;
+
+<span class="k">const</span> worker = <span class="k">new</span> Worker(<span class="k">new</span> URL(<span class="s">'./fib.mjs'</span>, <span class="k">import</span>.meta.url), { workerData: <span class="n">32</span> });
+worker.on(<span class="s">'message'</span>, n =&gt; <span class="d">console</span>.log(<span class="s">'result:'</span>, n));
+worker.on(<span class="s">'error'</span>, e =&gt; <span class="d">console</span>.log(<span class="s">'failed:'</span>, e.message));
+<span class="d">console</span>.log(<span class="s">'I am free for other guests'</span>);
+
+<span class="c">// file: fib.mjs</span>
+<span class="k">import</span> { parentPort, workerData } <span class="k">from</span> <span class="s">'node:worker_threads'</span>;
+<span class="k">const</span> fib = n =&gt; n &lt; <span class="n">2</span> ? n : fib(n - <span class="n">1</span>) + fib(n - <span class="n">2</span>);
+parentPort.postMessage(fib(workerData));</pre><div class="out"><div class="term"><p>I am free for other guests</p><p>result: 2178309</p></div></div></div><p>Each worker has its own V8 and its own event loop. Starting one costs some milliseconds and memory. So don't start one per request. Keep a few in a <strong>pool</strong>, for example with the package Piscina, and give them jobs.</p><p>Data is <strong>copied</strong> when you send it. For big amounts there is <code>SharedArrayBuffer</code>, which both sides can see.</p><div class="note warn"><strong>Watch out</strong><p>Worker threads don't make a database query quicker. Waiting is already free in Node. They only help with calculation.</p></div><h2 id="child-processes">Child processes</h2><div class="box"><div class="lbl"><span>Run another program</span></div><pre tabindex="0"><span class="k">import</span> { execFile, spawn } <span class="k">from</span> <span class="s">'node:child_process'</span>;
+<span class="k">import</span> { promisify } <span class="k">from</span> <span class="s">'node:util'</span>;
+
+<span class="k">const</span> { stdout } = <span class="k">await</span> promisify(execFile)(<span class="s">'echo'</span>, [<span class="s">'hello from another program'</span>]);
+<span class="d">console</span>.log(stdout.trim());
+
+<span class="k">const</span> child = spawn(<span class="s">'sh'</span>, [<span class="s">'-c'</span>, <span class="s">'echo one; sleep 0.1; echo two; exit 3'</span>]);
+child.stdout.on(<span class="s">'data'</span>, d =&gt; <span class="d">console</span>.log(<span class="s">'piece:'</span>, d.toString().trim()));
+child.on(<span class="s">'close'</span>, code =&gt; <span class="d">console</span>.log(<span class="s">'ended with code'</span>, code));</pre><div class="out"><div class="term"><p>hello from another program</p><p>piece: one</p><p>piece: two</p><p>ended with code 3</p></div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Function</th><th scope="col">Use it when</th></tr></thead><tbody><tr><th scope="row"><code>spawn</code></th><td data-l="Use it when">the output is long; you get streams</td></tr><tr><th scope="row"><code>execFile</code></th><td data-l="Use it when">short output, all at once</td></tr><tr><th scope="row"><code>exec</code></th><td data-l="Use it when">you need a shell. Dangerous with text from users</td></tr><tr><th scope="row"><code>fork</code></th><td data-l="Use it when">the other program is also Node, and you want to send messages</td></tr></tbody></table></div><div class="note warn"><strong>Watch out</strong><p><code>exec('convert ' + fileName)</code> with a name from a user is an open door: <code>a.png; rm -rf /</code>. This is <strong>command injection</strong>. Use <code>execFile</code> or <code>spawn</code> with a list of arguments.</p></div><h2 id="cluster-one-server-per-core">Cluster: one server per core</h2><p>One Node process uses one core. A machine with eight cores is mostly asleep. <code>cluster</code> starts several copies that share one port.</p><div class="box"><div class="lbl"><span>Three copies on one port</span></div><pre tabindex="0"><span class="k">import</span> cluster <span class="k">from</span> <span class="s">'node:cluster'</span>;
+<span class="k">import</span> http <span class="k">from</span> <span class="s">'node:http'</span>;
+
+<span class="k">if</span> (cluster.isPrimary) {
+  <span class="k">let</span> ready = <span class="n">0</span>;
+  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) cluster.fork();
+  cluster.on(<span class="s">'listening'</span>, <span class="k">async</span> () =&gt; {
+    <span class="k">if</span> (++ready &lt; <span class="n">3</span>) <span class="k">return</span>;
+    <span class="k">const</span> seen = <span class="k">new</span> Set();
+    <span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; <span class="n">6</span>; i++) seen.add(<span class="k">await</span> (<span class="k">await</span> fetch(<span class="s">'http://localhost:3457'</span>, { headers: { connection: <span class="s">'close'</span> } })).text());
+    <span class="d">console</span>.log(<span class="s">'different processes answered:'</span>, seen.size);
+    <span class="k">for</span> (<span class="k">const</span> w <span class="k">of</span> Object.values(cluster.workers)) w.kill();
+  });
+} <span class="k">else</span> {
+  http.createServer((req, res) =&gt; res.end(String(<span class="d">process</span>.pid))).listen(<span class="n">3457</span>);
+}</pre><div class="out"><div class="term"><p>different processes answered: 3</p></div></div></div><p>The copies share <strong>no memory</strong>. A counter or a session in a variable is different in each one. Put shared things into Redis or a database.</p><p>In practice many teams don't write this themselves. PM2 does it on one machine. With Kubernetes you start several containers with one process each.</p><div class="note say"><strong>Say it in an interview</strong><p>“If the event loop is busy with calculation, I move the work to a worker thread or to a queue with its own service. If I only have too many requests, I start more processes, and keep the state outside of them.”</p></div><h2 id="or-don-t-do-it-now">Or don't do it now</h2><p>Nobody needs the PDF within the request. Answer “202, we are working on it”, put the job into a <strong>queue</strong> (BullMQ with Redis, or RabbitMQ), and let another process do it. This also survives a restart.</p><div class="task" id="t-c1"><p class="tq"><b>Try it</b> Which tool fits? Fill in <code>worker</code>, <code>spawn</code>, <code>cluster</code>, <code>queue</code> or <code>nothing</code>.</p><noscript><pre><span class="k">const</span> answers = {
+  resize: <span class="s">'worker'</span>,    <span class="c">// calculation: keep it away from the event loop</span>
+  query: <span class="s">'nothing'</span>,    <span class="c">// waiting is already free</span>
+  cores: <span class="s">'cluster'</span>,    <span class="c">// more processes</span>
+  mail: <span class="s">'queue'</span>,       <span class="c">// later, and safe</span>
+  ffmpeg: <span class="s">'spawn'</span>,     <span class="c">// another program</span>
+};</pre></noscript><script type="application/json">{"id":"t-c1","q":"Which tool fits? Fill in `worker`, `spawn`, `cluster`, `queue` or `nothing`.","sol":"const answers = {\n  resize: 'worker',    // calculation: keep it away from the event loop\n  query: 'nothing',    // waiting is already free\n  cores: 'cluster',    // more processes\n  mail: 'queue',       // later, and safe\n  ffmpeg: 'spawn',     // another program\n};","hint":"Waiting needs nothing. Calculation needs a worker. More requests need more processes.","test":["eq(value('answers.resize'), 'worker', 'Resize a picture with a JavaScript library, the user waits for it'); eq(value('answers.query'), 'nothing', 'A slow database query'); eq(value('answers.cores'), 'cluster', 'The server uses only one of eight cores'); eq(value('answers.mail'), 'queue', 'Send 10,000 mails, and none may be lost at a restart'); eq(value('answers.ffmpeg'), 'spawn', 'Convert a video with the program ffmpeg')"],"start":"const answers = {\n  resize: '',     // resize a picture with a JavaScript library, the user waits for it\n  query: '',      // a slow database query\n  cores: '',      // the server uses only one of eight cores\n  mail: '',       // send 10,000 mails, and none may be lost at a restart\n  ffmpeg: '',     // convert a video with the program ffmpeg\n};"}</script></div><div class="quiz" data-quiz="you-start-4-copies-with-cluster-a-visitor-logs-in-and-the-session-is-kept-in-a-normal-variable-what-happens"><p class="qz">You start 4 copies with cluster. A visitor logs in, and the session is kept in a normal variable. What happens?</p><div class="opts"><button type="button" data-ok="1" data-why="Each copy has its own memory. It depends on who answers.">Sometimes the visitor is logged in, sometimes not</button><button type="button" data-ok="0" data-why="Processes share no memory.">It works, cluster shares variables</button><button type="button" data-ok="0" data-why="They run fine. The state is just in the wrong place.">All copies crash</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do you handle heavy calculations in Node?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Not in the request on the main thread. Use worker threads with a pool, or a queue with a separate service. Small work can be cut into pieces with <code>setImmediate</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between worker threads and cluster?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Worker threads are threads in one process, for calculation, and can share memory. Cluster makes several processes with their own memory, that share a port, for more requests.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>spawn</code>, <code>exec</code> and <code>fork</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>spawn</code> gives you streams, for long output. <code>exec</code> runs a shell and collects everything. <code>fork</code> starts another Node program with a channel for messages.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you use all cores of a machine?</span></summary><div class="ans"><p>Several processes: cluster, PM2, or several containers behind a load balancer. The state must be outside, for example in Redis.</p></div></details>
+<details class="qa "><summary><span class="qt">What is command injection?</span></summary><div class="ans"><p>A user's text ends up in a shell command and adds commands of its own. Use <code>execFile</code> or <code>spawn</code> with a list, never put texts together for <code>exec</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">Do worker threads share variables?</span></summary><div class="ans"><p>No. Messages are copied. Only a <code>SharedArrayBuffer</code> is really shared, and then you need <code>Atomics</code> to stay in order.</p></div></details>
+<details class="qa next"><summary><span class="qt">How many workers should a pool have?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>For pure calculation about as many as there are cores: <code>os.availableParallelism()</code>. More only make them wait for each other.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is a zero-downtime restart?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Start new copies one by one, and stop each old one only when it has finished its open requests. PM2 calls it “reload”, Kubernetes “rolling update”.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="cpu">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="streams.html"><small>Previous</small>Streams and buffers</a><a rel="next" href="http.html"><small>Next</small>HTTP and Express</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="node-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

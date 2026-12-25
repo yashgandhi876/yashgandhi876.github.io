@@ -1,0 +1,154 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Express routing: params, query, body, responses · Node.js Field Guide</title>
+<meta name="description" content="From the http module to Express 5: routes, params, query, body, responses, route order and routers, running in the page.">
+<meta property="og:title" content="Express routing: params, query, body, responses · Node.js Field Guide">
+<meta property="og:description" content="From the http module to Express 5: routes, params, query, body, responses, route order and routers, running in the page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/node-field-guide/http">
+<meta property="og:image" content="https://yashgandhi.app/node-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Node.js Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/node-field-guide/http">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Express routing: params, query, body, responses · Node.js Field Guide","description":"From the http module to Express 5: routes, params, query, body, responses, route order and routers, running in the page.","url":"https://yashgandhi.app/node-field-guide/http","image":"https://yashgandhi.app/node-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Node.js Field Guide","item":"https://yashgandhi.app/node-field-guide/"},{"@type":"ListItem","position":3,"name":"HTTP and Express","item":"https://yashgandhi.app/node-field-guide/http"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%232f6b2a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3End%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="http">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Node.js Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How Node works</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Node.js is</span></a><a href="modules.html" data-ch="modules"><span class="n">2</span><span>Modules and npm</span></a><a href="loop.html" data-ch="loop"><span class="n">3</span><span>The event loop</span></a><a href="async.html" data-ch="async"><span class="n">4</span><span>Callbacks, promises, await</span></a><p class="part">Data and power</p><a href="events.html" data-ch="events"><span class="n">5</span><span>Events</span></a><a href="streams.html" data-ch="streams"><span class="n">6</span><span>Streams and buffers</span></a><a href="cpu.html" data-ch="cpu"><span class="n">7</span><span>When one thread is not enough</span></a><p class="part">Express</p><a href="http.html" aria-current="page" data-ch="http"><span class="n">8</span><span>HTTP and Express</span></a><a href="middleware.html" data-ch="middleware"><span class="n">9</span><span>Middleware</span></a><a href="errors.html" data-ch="errors"><span class="n">10</span><span>Errors and shutting down</span></a><a href="api.html" data-ch="api"><span class="n">11</span><span>Designing an API</span></a><p class="part">In real life</p><a href="security.html" data-ch="security"><span class="n">12</span><span>Security</span></a><a href="data.html" data-ch="data"><span class="n">13</span><span>Databases and caching</span></a><a href="running.html" data-ch="running"><span class="n">14</span><span>Running it every day</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 8 of 16</p>
+<h1>HTTP and Express</h1>
+<p class="lede">A request comes in, exactly one answer goes out.</p>
+
+<p class="jump">On this page: <a href="#a-server-without-any-package">A server without any package</a> <a href="#the-same-with-express">The same with Express</a> <a href="#what-comes-in">What comes in</a> <a href="#what-goes-out">What goes out</a> <a href="#the-order-counts">The order counts</a> <a href="#routers-one-file-per-subject">Routers: one file per subject</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A letter comes in: who sends it, what they want, and maybe something in the envelope. A letter goes out: a number that says how it went, some labels, and the contents. That is all a web server does. <strong>Express</strong> is the assistant who sorts the letters.</p></div><h2 id="a-server-without-any-package">A server without any package</h2><div class="box" data-run><div class="lbl"><span>Node can do this alone</span></div><pre tabindex="0"><span class="k">import</span> http <span class="k">from</span> <span class="s">'node:http'</span>;
+
+<span class="k">const</span> server = http.createServer((req, res) =&gt; {
+  <span class="d">console</span>.log(req.method, req.url);
+  <span class="k">if</span> (req.url === <span class="s">'/tea'</span>) {
+    res.setHeader(<span class="s">'Content-Type'</span>, <span class="s">'application/json'</span>);
+    res.end(JSON.stringify({ name: <span class="s">'Masala'</span>, price: <span class="n">120</span> }));
+  } <span class="k">else</span> {
+    res.statusCode = <span class="n">404</span>;
+    res.end(<span class="s">'not here'</span>);
+  }
+});
+
+server.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /tea</span>
+<span class="rq">//&gt; GET /coffee</span></pre><div class="out"><div class="term"><p class="ask">→ GET /tea</p><p>GET /tea</p><p class="got"><b class="s2">200</b> <i>application/json</i><span>{"name":"Masala","price":120}</span></p><p class="ask">→ GET /coffee</p><p>GET /coffee</p><p class="got"><b class="s4">404</b> <i></i><span>not here</span></p></div></div></div><p>The lines with <code>//&gt;</code> are the requests that the practice box sends to your server. You can change them.</p><p>With ten addresses this becomes a long chain of <code>if</code>. You would also have to read the body and take the address apart by hand. That is what Express is for.</p><h2 id="the-same-with-express">The same with Express</h2><div class="box" data-run><div class="lbl"><span>Routes: a method, a path, a function</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+
+app.get(<span class="s">'/tea'</span>, (req, res) =&gt; {
+  res.json({ name: <span class="s">'Masala'</span>, price: <span class="n">120</span> });
+});
+
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /tea</span>
+<span class="rq">//&gt; POST /tea</span>
+<span class="rq">//&gt; GET /coffee</span></pre><div class="out"><div class="term"><p class="ask">→ GET /tea</p><p class="got"><b class="s2">200</b> <i>application/json</i><span>{"name":"Masala","price":120}</span></p><p class="ask">→ POST /tea</p><p class="got"><b class="s4">404</b> <i>text/html</i><span>an HTML page that says: Cannot POST /tea</span></p><p class="ask">→ GET /coffee</p><p class="got"><b class="s4">404</b> <i>text/html</i><span>an HTML page that says: Cannot GET /coffee</span></p></div></div></div><p>Express gives 404 by itself when no route fits. Express is thin: <code>req</code> and <code>res</code> are the objects of <code>node:http</code> with some extra methods.</p><h2 id="what-comes-in">What comes in</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">You want</th><th scope="col">Read</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">Part of the path</th><td data-l="Read"><code>req.params</code></td><td data-l="Example"><code>/tea/:id</code> with <code>/tea/7</code> gives <code>'7'</code></td></tr><tr><th scope="row">After the <code>?</code></th><td data-l="Read"><code>req.query</code></td><td data-l="Example"><code>?page=2</code> gives <code>'2'</code></td></tr><tr><th scope="row">The contents</th><td data-l="Read"><code>req.body</code></td><td data-l="Example">needs <code>express.json()</code></td></tr><tr><th scope="row">A label</th><td data-l="Read"><code>req.get('Authorization')</code></td><td data-l="Example">upper or lower case doesn't matter</td></tr></tbody></table></div><div class="box" data-run><div class="lbl"><span>Everything a request brings</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+app.use(express.json());
+
+app.post(<span class="s">'/tea/:id/order'</span>, (req, res) =&gt; {
+  res.status(<span class="n">201</span>).json({
+    id: req.params.id,
+    cups: req.body.cups,
+    gift: req.query.gift,
+    <span class="k">type</span>: <span class="k">typeof</span> req.params.id,
+  });
+});
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; POST /tea/7/order?gift=yes {"cups":2}</span>
+<span class="rq">//&gt; POST /tea/7/order {"cups":</span></pre><div class="out"><div class="term"><p class="ask">→ POST /tea/7/order?gift=yes {"cups":2}</p><p class="got"><b class="s2">201</b> <i>application/json</i><span>{"id":"7","cups":2,"gift":"yes","type":"string"}</span></p><p class="ask">→ POST /tea/7/order {"cups":</p><p class="bad">SyntaxError: Unexpected end of JSON input { expose: true, statusCode: 400, status: 400, body: '{"cups":', type: 'entity.parse.failed' }</p><p class="got"><b class="s4">400</b> <i>text/html</i><span>an HTML page that says: Bad Request</span></p></div></div></div><p>Look at <code>type</code>: parts of the path and of the query are <strong>always texts</strong>. And the second request shows that broken JSON is answered with 400 before your function runs.</p><div class="note warn"><strong>Watch out</strong><p>Without <code>app.use(express.json())</code>, <code>req.body</code> is <code>undefined</code>. This is the most common first mistake.</p></div><h2 id="what-goes-out">What goes out</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Method</th><th scope="col">Does</th></tr></thead><tbody><tr><th scope="row"><code>res.json(value)</code></th><td data-l="Does">sends JSON</td></tr><tr><th scope="row"><code>res.send(text)</code></th><td data-l="Does">sends text or HTML</td></tr><tr><th scope="row"><code>res.status(404)</code></th><td data-l="Does">sets the number; send something after it</td></tr><tr><th scope="row"><code>res.sendStatus(204)</code></th><td data-l="Does">sets the number and sends</td></tr><tr><th scope="row"><code>res.redirect('/new')</code></th><td data-l="Does">“go there instead”</td></tr><tr><th scope="row"><code>res.sendFile(path)</code></th><td data-l="Does">sends a file as a stream</td></tr></tbody></table></div><div class="box" data-run><div class="lbl"><span>Exactly one answer</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+
+app.get(<span class="s">'/two'</span>, (req, res) =&gt; {
+  <span class="k">if</span> (!req.query.name) res.status(<span class="n">400</span>).send(<span class="s">'name is missing'</span>);   <span class="c">// return is missing</span>
+  res.send(<span class="s">'hello '</span> + req.query.name);
+});
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /two</span></pre><div class="out"><div class="term"><p class="ask">→ GET /two</p><p class="bad">Error: Cannot set headers after they are sent to the client { code: 'ERR_HTTP_HEADERS_SENT' }</p><p class="got"><b class="s4">400</b> <i>text/html</i><span>name is missing</span></p></div></div></div><p>“Cannot set headers after they are sent” is a message you will meet. It means: this request already had an answer. The cure is <code>return res.status(400)…</code>.</p><p>And the other way round: if you never answer, the browser waits and waits.</p><div class="box" data-run><div class="lbl"><span>Nobody answers</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+app.get(<span class="s">'/quiet'</span>, (req, res) =&gt; { <span class="d">console</span>.log(<span class="s">'I got it, but I say nothing'</span>); });
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /quiet</span></pre><div class="out"><div class="term"><p class="ask">→ GET /quiet</p><p>I got it, but I say nothing</p><p class="bad">No answer. The request hangs until somebody gives up.</p></div></div></div><h2 id="the-order-counts">The order counts</h2><p>Express goes through the routes from top to bottom and takes the first one that fits.</p><section class="demo" data-demo="router"></section><div class="box" data-run><div class="lbl"><span>A route that is never reached</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+
+app.get(<span class="s">'/tea/:id'</span>, (req, res) =&gt; res.send(<span class="s">'one tea: '</span> + req.params.id));
+app.get(<span class="s">'/tea/best'</span>, (req, res) =&gt; res.send(<span class="s">'the best tea'</span>));
+
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /tea/best</span></pre><div class="out"><div class="term"><p class="ask">→ GET /tea/best</p><p class="got"><b class="s2">200</b> <i>text/html</i><span>one tea: best</span></p></div></div></div><p>Put fixed paths before those with <code>:</code>.</p><h2 id="routers-one-file-per-subject">Routers: one file per subject</h2><div class="box" data-run><div class="lbl"><span>A small app inside the app</span></div><pre tabindex="0"><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+
+<span class="k">const</span> teas = express.Router();
+teas.get(<span class="s">'/'</span>, (req, res) =&gt; res.json([<span class="s">'Masala'</span>, <span class="s">'Green'</span>]));
+teas.get(<span class="s">'/:id'</span>, (req, res) =&gt; res.json({ id: req.params.id }));
+
+<span class="k">const</span> app = express();
+app.use(<span class="s">'/teas'</span>, teas);          <span class="c">// everything in it starts with /teas</span>
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /teas</span>
+<span class="rq">//&gt; GET /teas/2</span></pre><div class="out"><div class="term"><p class="ask">→ GET /teas</p><p class="got"><b class="s2">200</b> <i>application/json</i><span>["Masala","Green"]</span></p><p class="ask">→ GET /teas/2</p><p class="got"><b class="s2">200</b> <i>application/json</i><span>{"id":"2"}</span></p></div></div></div><div class="note tip"><strong>Remember</strong><p><code>req.params</code> is for *which one*, <code>req.query</code> for *how to show it*, <code>req.body</code> for *new data*.</p></div><div class="task" id="t-h1"><p class="tq"><b>Try it</b> Build <code>GET /hello/:name</code>. It answers with JSON <code>{ &quot;text&quot;: &quot;Hello Asha&quot; }</code>. With <code>?loud=yes</code> the text is in capital letters.</p><noscript><pre><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+
+app.get(<span class="s">'/hello/:name'</span>, (req, res) =&gt; {
+  <span class="k">let</span> text = <span class="s">`Hello ${req.params.name}`</span>;
+  <span class="k">if</span> (req.query.loud === <span class="s">'yes'</span>) text = text.toUpperCase();
+  res.json({ text });
+});
+
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /hello/Asha</span></pre></noscript><script type="application/json">{"id":"t-h1","q":"Build `GET /hello/:name`. It answers with JSON `{ \"text\": \"Hello Asha\" }`. With `?loud=yes` the text is in capital letters.","sol":"import express from 'express';\nconst app = express();\n\napp.get('/hello/:name', (req, res) => {\n  let text = `Hello ${req.params.name}`;\n  if (req.query.loud === 'yes') text = text.toUpperCase();\n  res.json({ text });\n});\n\napp.listen(3000);\n//> GET /hello/Asha","hint":"req.params.name and req.query.loud. Build the text first, then change it.","test":["eq((await http('GET', '/hello/Asha')).json, { text: 'Hello Asha' }, 'GET /hello/Asha')","eq((await http('GET', '/hello/Ben?loud=yes')).json, { text: 'HELLO BEN' }, 'GET /hello/Ben?loud=yes'); eq((await http('GET', '/hello/Ben?loud=no')).json, { text: 'Hello Ben' }, 'GET /hello/Ben?loud=no')"],"start":"import express from 'express';\nconst app = express();\n\napp.listen(3000);\n//> GET /hello/Asha"}</script></div><div class="task" id="t-h2"><p class="tq"><b>Try it</b> Two mistakes: <code>/teas/count</code> gives the wrong answer, and an unknown tea is answered twice. Repair both.</p><noscript><pre><span class="k">import</span> express <span class="k">from</span> <span class="s">'express'</span>;
+<span class="k">const</span> app = express();
+<span class="k">const</span> teas = [{ id: <span class="n">1</span>, name: <span class="s">'Masala'</span> }, { id: <span class="n">2</span>, name: <span class="s">'Green'</span> }];
+
+app.get(<span class="s">'/teas/count'</span>, (req, res) =&gt; res.json({ count: teas.length }));
+app.get(<span class="s">'/teas/:id'</span>, (req, res) =&gt; {
+  <span class="k">const</span> tea = teas.find(t =&gt; t.id === Number(req.params.id));
+  <span class="k">if</span> (!tea) <span class="k">return</span> res.status(<span class="n">404</span>).json({ error: <span class="s">'no such tea'</span> });
+  res.json(tea);
+});
+
+app.listen(<span class="n">3000</span>);
+<span class="rq">//&gt; GET /teas/count</span>
+<span class="rq">//&gt; GET /teas/9</span></pre></noscript><script type="application/json">{"id":"t-h2","q":"Two mistakes: `/teas/count` gives the wrong answer, and an unknown tea is answered twice. Repair both.","sol":"import express from 'express';\nconst app = express();\nconst teas = [{ id: 1, name: 'Masala' }, { id: 2, name: 'Green' }];\n\napp.get('/teas/count', (req, res) => res.json({ count: teas.length }));\napp.get('/teas/:id', (req, res) => {\n  const tea = teas.find(t => t.id === Number(req.params.id));\n  if (!tea) return res.status(404).json({ error: 'no such tea' });\n  res.json(tea);\n});\n\napp.listen(3000);\n//> GET /teas/count\n//> GET /teas/9","hint":"The fixed path goes first. After the 404 the function must stop: return.","test":["eq((await http('GET', '/teas/count')).json, { count: 2 }, 'GET /teas/count')","const r = await http('GET', '/teas/9'); eq([r.status, r.json], [404, { error: 'no such tea' }], 'GET /teas/9'); eq((await http('GET', '/teas/1')).json, { id: 1, name: 'Masala' }, 'GET /teas/1'); ok(!rows.some(r => r.err), 'There is still an error in the log.')"],"start":"import express from 'express';\nconst app = express();\nconst teas = [{ id: 1, name: 'Masala' }, { id: 2, name: 'Green' }];\n\napp.get('/teas/:id', (req, res) => {\n  const tea = teas.find(t => t.id === Number(req.params.id));\n  if (!tea) res.status(404).json({ error: 'no such tea' });\n  res.json(tea);\n});\napp.get('/teas/count', (req, res) => res.json({ count: teas.length }));\n\napp.listen(3000);\n//> GET /teas/count\n//> GET /teas/9"}</script></div><div class="quiz" data-quiz="get-tea-5-size-big-what-is-req-params-id-5"><p class="qz">GET /tea/5?size=big. What is req.params.id === 5?</p><div class="opts"><button type="button" data-ok="1" data-why="Parts of the path are texts: '5' is not 5.">false</button><button type="button" data-ok="0" data-why="You have to change it yourself: Number(req.params.id).">true</button><button type="button" data-ok="0" data-why="There is an id, it is only a text.">an error</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is Express, and why use it?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A thin layer over <code>node:http</code>. It brings routes, middleware and helpers such as <code>res.json</code>. You could do it by hand, but you would write the same code in each project.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>req.params</code>, <code>req.query</code> and <code>req.body</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>params</code> are named parts of the path, <code>query</code> is what follows the <code>?</code>, <code>body</code> is the contents and needs a parser such as <code>express.json()</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What does “Cannot set headers after they are sent” mean?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The code tried to answer the same request twice. Usually a <code>return</code> is missing after an early answer.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>res.send</code> and <code>res.json</code>?</span></summary><div class="ans"><p><code>send</code> takes texts, Buffers or objects and guesses the type. <code>json</code> always makes JSON, also from <code>null</code> or a number.</p></div></details>
+<details class="qa "><summary><span class="qt">What is <code>express.Router</code>?</span></summary><div class="ans"><p>A small app with its own routes and middleware. You hang it under a path. So each subject gets its own file.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>app.use</code> and <code>app.get</code>?</span></summary><div class="ans"><p><code>use</code> runs for each method and for every path that begins with the given one. <code>get</code> is only for GET and only for the whole path.</p></div></details>
+<details class="qa "><summary><span class="qt">What changed in Express 5?</span></summary><div class="ans"><p>A failed async function goes to the error handler by itself. The wildcard needs a name: <code>/files/*path</code>. <code>req.query</code> can only be read. Old forms such as <code>res.send(404, …)</code> are gone.</p></div></details>
+<details class="qa next"><summary><span class="qt">Express, Fastify or NestJS?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Express is the best known and has a package for everything. Fastify is faster and checks inputs with a schema. NestJS brings a fixed structure for big teams, and uses one of the other two inside.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="http">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="cpu.html"><small>Previous</small>When one thread is not enough</a><a rel="next" href="middleware.html"><small>Next</small>Middleware</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="node-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

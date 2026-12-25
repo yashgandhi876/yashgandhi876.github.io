@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node.js event loop, nextTick and setImmediate · Node.js Field Guide</title>
+<meta name="description" content="The Node.js event loop step by step: phases, process.nextTick, microtasks, setImmediate and what blocks it. Run it in the page.">
+<meta property="og:title" content="Node.js event loop, nextTick and setImmediate · Node.js Field Guide">
+<meta property="og:description" content="The Node.js event loop step by step: phases, process.nextTick, microtasks, setImmediate and what blocks it. Run it in the page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/node-field-guide/loop">
+<meta property="og:image" content="https://yashgandhi.app/node-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Node.js Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/node-field-guide/loop">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Node.js event loop, nextTick and setImmediate · Node.js Field Guide","description":"The Node.js event loop step by step: phases, process.nextTick, microtasks, setImmediate and what blocks it. Run it in the page.","url":"https://yashgandhi.app/node-field-guide/loop","image":"https://yashgandhi.app/node-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Node.js Field Guide","item":"https://yashgandhi.app/node-field-guide/"},{"@type":"ListItem","position":3,"name":"The event loop","item":"https://yashgandhi.app/node-field-guide/loop"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%232f6b2a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3End%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="loop">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Node.js Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How Node works</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Node.js is</span></a><a href="modules.html" data-ch="modules"><span class="n">2</span><span>Modules and npm</span></a><a href="loop.html" aria-current="page" data-ch="loop"><span class="n">3</span><span>The event loop</span></a><a href="async.html" data-ch="async"><span class="n">4</span><span>Callbacks, promises, await</span></a><p class="part">Data and power</p><a href="events.html" data-ch="events"><span class="n">5</span><span>Events</span></a><a href="streams.html" data-ch="streams"><span class="n">6</span><span>Streams and buffers</span></a><a href="cpu.html" data-ch="cpu"><span class="n">7</span><span>When one thread is not enough</span></a><p class="part">Express</p><a href="http.html" data-ch="http"><span class="n">8</span><span>HTTP and Express</span></a><a href="middleware.html" data-ch="middleware"><span class="n">9</span><span>Middleware</span></a><a href="errors.html" data-ch="errors"><span class="n">10</span><span>Errors and shutting down</span></a><a href="api.html" data-ch="api"><span class="n">11</span><span>Designing an API</span></a><p class="part">In real life</p><a href="security.html" data-ch="security"><span class="n">12</span><span>Security</span></a><a href="data.html" data-ch="data"><span class="n">13</span><span>Databases and caching</span></a><a href="running.html" data-ch="running"><span class="n">14</span><span>Running it every day</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 3 of 16</p>
+<h1>The event loop</h1>
+<p class="lede">The favourite topic of interviewers, as a round that you can walk.</p>
+
+<p class="jump">On this page: <a href="#the-round">The round</a> <a href="#two-queues-that-go-first">Two queues that go first</a> <a href="#the-await-that-surprises-people">The await that surprises people</a> <a href="#how-to-starve-the-loop">How to starve the loop</a> <a href="#a-timer-is-a-promise-not-to-be-early">A timer is a promise not to be early</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>The waiter walks the same round again and again: look at the clock, look at the kitchen window, look at the notes on the counter, say goodbye to those who leave. At each stop the waiter finishes everything that lies there. This round is the <strong>event loop</strong>.</p></div><h2 id="the-round">The round</h2><section class="demo" data-demo="phases"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">Stop</th><th scope="col">What is waiting there</th></tr></thead><tbody><tr><th scope="row"><strong>Timers</strong></th><td data-l="What is waiting there"><code>setTimeout</code> and <code>setInterval</code> whose time is over</td></tr><tr><th scope="row"><strong>Poll</strong></th><td data-l="What is waiting there">results of files and network; here Node also waits when there is nothing to do</td></tr><tr><th scope="row"><strong>Check</strong></th><td data-l="What is waiting there"><code>setImmediate</code></td></tr><tr><th scope="row"><strong>Close</strong></th><td data-l="What is waiting there">goodbye callbacks, such as <code>socket.on('close')</code></td></tr></tbody></table></div><p>(There are two more small stops for Node's own use: “pending callbacks” and “idle, prepare”.)</p><h2 id="two-queues-that-go-first">Two queues that go first</h2><p>Between any two callbacks Node empties two small queues completely:</p><ol><li><code>process.nextTick</code></li><li><strong>microtasks</strong>: <code>.then</code>, code after <code>await</code>, <code>queueMicrotask</code></li></ol><p>They don't belong to a stop. They always push in.</p><div class="box" data-run><div class="lbl"><span>The classic interview question</span></div><pre tabindex="0"><span class="k">const</span> fs = <span class="d">require</span>(<span class="s">'node:fs'</span>);
+<span class="d">console</span>.log(<span class="s">'1 start'</span>);
+
+setTimeout(() =&gt; <span class="d">console</span>.log(<span class="s">'6 timeout'</span>), <span class="n">0</span>);
+
+fs.readFile(<span class="d">__filename</span>, () =&gt; {
+  setTimeout(() =&gt; <span class="d">console</span>.log(<span class="s">'9 timeout inside'</span>), <span class="n">0</span>);
+  setImmediate(() =&gt; <span class="d">console</span>.log(<span class="s">'8 immediate inside'</span>));
+  <span class="d">console</span>.log(<span class="s">'7 file'</span>);
+});
+
+Promise.resolve().then(() =&gt; <span class="d">console</span>.log(<span class="s">'4 promise'</span>));
+<span class="d">process</span>.nextTick(() =&gt; <span class="d">console</span>.log(<span class="s">'3 tick'</span>));
+queueMicrotask(() =&gt; <span class="d">console</span>.log(<span class="s">'5 microtask'</span>));
+
+<span class="d">console</span>.log(<span class="s">'2 end'</span>);</pre><div class="out"><div class="term"><p>1 start</p><p>2 end</p><p>3 tick</p><p>4 promise</p><p>5 microtask</p><p>6 timeout</p><p>7 file</p><p>8 immediate inside</p><p>9 timeout inside</p></div></div></div><p>Read it like this: first the whole program from top to bottom (1, 2). Then ticks (3), then microtasks (4, 5). Then the round begins: timers (6), later the file (7), right after it the check stop (8), and in the next round the timer (9).</p><div class="note tip"><strong>Remember</strong><p>Inside an I/O callback, <code>setImmediate</code> always comes before <code>setTimeout(…, 0)</code>. In the main program the order of these two is not certain. It depends on how quickly Node has started.</p></div><div class="note say"><strong>Say it in an interview</strong><p>“After the main code, Node empties the nextTick queue, then the promise queue. Then the loop goes through timers, poll, check and close. After each callback the two small queues are emptied again.”</p></div><h2 id="the-await-that-surprises-people">The await that surprises people</h2><p>Code after <code>await</code> is a microtask, even if there is nothing to wait for.</p><div class="box" data-run><div class="lbl"><span>Where does the function pause?</span></div><pre tabindex="0"><span class="k">async</span> <span class="k">function</span> brew() {
+  <span class="d">console</span>.log(<span class="s">'B'</span>);
+  <span class="k">await</span> <span class="k">null</span>;
+  <span class="d">console</span>.log(<span class="s">'D'</span>);
+}
+
+<span class="d">console</span>.log(<span class="s">'A'</span>);
+brew();
+<span class="d">console</span>.log(<span class="s">'C'</span>);</pre><div class="out"><div class="term"><p>A</p><p>B</p><p>C</p><p>D</p></div></div></div><h2 id="how-to-starve-the-loop">How to starve the loop</h2><p>A tick that makes a new tick, again and again, never lets the round go on. The same is true for microtasks. <code>setImmediate</code> is polite: each one waits for the next round.</p><div class="box" data-run><div class="lbl"><span>Three rounds of ticks before the timer gets its turn</span></div><pre tabindex="0"><span class="k">let</span> n = <span class="n">0</span>;
+<span class="k">function</span> tick() { <span class="d">console</span>.log(<span class="s">'tick'</span>, ++n); <span class="k">if</span> (n &lt; <span class="n">3</span>) <span class="d">process</span>.nextTick(tick); }
+
+setTimeout(() =&gt; <span class="d">console</span>.log(<span class="s">'timer, at last'</span>), <span class="n">0</span>);
+<span class="d">process</span>.nextTick(tick);</pre><div class="out"><div class="term"><p>tick 1</p><p>tick 2</p><p>tick 3</p><p>timer, at last</p></div></div></div><p>Without <code>n &lt; 3</code> the timer would never run, and a server would answer nobody.</p><div class="box" data-run><div class="lbl"><span>Big work in small pieces</span></div><pre tabindex="0"><span class="k">const</span> list = Array.<span class="k">from</span>({ length: <span class="n">9</span> }, (_, i) =&gt; i);
+
+<span class="k">function</span> work(<span class="k">from</span>) {
+  <span class="k">for</span> (<span class="k">let</span> i = <span class="k">from</span>; i &lt; Math.min(<span class="k">from</span> + <span class="n">3</span>, <span class="n">9</span>); i++) list[i] *= <span class="n">2</span>;
+  <span class="d">console</span>.log(<span class="s">'piece done, up to'</span>, <span class="k">from</span> + <span class="n">3</span>);
+  <span class="k">if</span> (<span class="k">from</span> + <span class="n">3</span> &lt; <span class="n">9</span>) setImmediate(work, <span class="k">from</span> + <span class="n">3</span>);
+}
+
+setImmediate(() =&gt; <span class="d">console</span>.log(<span class="s">'  a user is served'</span>));
+work(<span class="n">0</span>);</pre><div class="out"><div class="term"><p>piece done, up to 3</p><p>  a user is served</p><p>piece done, up to 6</p><p>piece done, up to 9</p></div></div></div><h2 id="a-timer-is-a-promise-not-to-be-early">A timer is a promise not to be early</h2><p><code>setTimeout(f, 100)</code> means: not before 100 ms. If the thread is busy, it comes later.</p><div class="box" data-run><div class="lbl"><span>Late, because somebody was in the way</span></div><pre tabindex="0"><span class="k">const</span> start = performance.now();
+
+setTimeout(() =&gt; {
+  <span class="k">const</span> ms = performance.now() - start;
+  <span class="d">console</span>.log(ms &gt;= <span class="n">50</span> ? <span class="s">'much too late'</span> : <span class="s">'on time'</span>);
+}, <span class="n">10</span>);
+
+<span class="k">while</span> (performance.now() - start &lt; <span class="n">60</span>) {}   <span class="c">// blocks for 60 ms</span></pre><div class="out"><div class="term"><p>much too late</p></div></div></div><p>This is also how you measure the health of a server: how late are the timers? The number is called <strong>event loop lag</strong>. <code>perf_hooks.monitorEventLoopDelay()</code> gives it to you.</p><div class="task" id="t-l1"><p class="tq"><b>Try it</b> Put the numbers right, so that the log says 1, 2, 3, 4, 5. Change only the numbers.</p><noscript><pre><span class="k">const</span> fs = <span class="d">require</span>(<span class="s">'node:fs'</span>);
+fs.readFile(<span class="d">__filename</span>, () =&gt; {
+  setImmediate(() =&gt; <span class="d">console</span>.log(<span class="n">4</span>));
+  Promise.resolve().then(() =&gt; <span class="d">console</span>.log(<span class="n">3</span>));
+  <span class="d">process</span>.nextTick(() =&gt; <span class="d">console</span>.log(<span class="n">2</span>));
+  setTimeout(() =&gt; <span class="d">console</span>.log(<span class="n">5</span>), <span class="n">0</span>);
+  <span class="d">console</span>.log(<span class="n">1</span>);
+});</pre></noscript><script type="application/json">{"id":"t-l1","q":"Put the numbers right, so that the log says 1, 2, 3, 4, 5. Change only the numbers.","sol":"const fs = require('node:fs');\nfs.readFile(__filename, () => {\n  setImmediate(() => console.log(4));\n  Promise.resolve().then(() => console.log(3));\n  process.nextTick(() => console.log(2));\n  setTimeout(() => console.log(5), 0);\n  console.log(1);\n});","hint":"Main code first, then tick, then promise, then the round.","test":["eq(logs, ['1', '2', '3', '4', '5'], 'The log'); uses(/setImmediate/, 'Keep all five lines.'); uses(/nextTick/, 'Keep all five lines.'); uses(/\\.then/, 'Keep all five lines.')"],"start":"const fs = require('node:fs');\nfs.readFile(__filename, () => {\n  setImmediate(() => console.log(1));\n  Promise.resolve().then(() => console.log(2));\n  process.nextTick(() => console.log(3));\n  setTimeout(() => console.log(4), 0);\n  console.log(5);\n});"}</script></div><div class="task" id="t-l2"><p class="tq"><b>Try it</b> <code>sum(numbers, done)</code> must not block. Add at most 1000 numbers, then let others work, and go on. At the end call <code>done(total)</code>.</p><noscript><pre><span class="k">function</span> sum(numbers, done) {
+  <span class="k">function</span> step(i, total) {
+    <span class="k">const</span> end = Math.min(i + <span class="n">1000</span>, numbers.length);
+    <span class="k">for</span> (; i &lt; end; i++) total += numbers[i];
+    <span class="k">if</span> (i &lt; numbers.length) setImmediate(step, i, total);
+    <span class="k">else</span> done(total);
+  }
+  step(<span class="n">0</span>, <span class="n">0</span>);
+}</pre></noscript><script type="application/json">{"id":"t-l2","q":"`sum(numbers, done)` must not block. Add at most 1000 numbers, then let others work, and go on. At the end call `done(total)`.","sol":"function sum(numbers, done) {\n  function step(i, total) {\n    const end = Math.min(i + 1000, numbers.length);\n    for (; i \u003c end; i++) total += numbers[i];\n    if (i \u003c numbers.length) setImmediate(step, i, total);\n    else done(total);\n  }\n  step(0, 0);\n}","hint":"A function step(i, total) that adds a piece and calls setImmediate(step, i + 1000, total).","test":["const s = value('sum'), order = []; const r = await wait(() => new Promise(ok => { s(Array(5000).fill(2), t => { order.push('done'); ok(t); }); setTimeout(() => order.push('timer'), 0); setImmediate(() => order.push('user')); })); eq(r, 10000, 'The sum of 5000 times 2'); ok(order.includes('user') && order.indexOf('user') \u003c order.indexOf('done'), 'Another callback had to wait until your sum was finished. Take a break with setImmediate.')","eq(await wait(() => new Promise(ok => value('sum')([], ok))), 0, 'The sum of an empty list')"],"start":"function sum(numbers, done) {\n  let total = 0;\n  for (const n of numbers) total += n;\n  done(total);\n}"}</script></div><div class="quiz" data-quiz="what-is-printed-settimeout-a-0-promise-resolve-then-b-process-nexttick-c-and-d-called-directly"><p class="qz">What is printed: setTimeout(a, 0), Promise.resolve().then(b), process.nextTick(c), and d() called directly?</p><div class="opts"><button type="button" data-ok="1" data-why="Direct code, then ticks, then promises, then the timers.">d, c, b, a</button><button type="button" data-ok="0" data-why="In CommonJS files, ticks go before promises.">d, b, c, a</button><button type="button" data-ok="0" data-why="0 ms doesn't mean “now”. It means “in the next round, at the earliest”.">a, b, c, d</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">Explain the event loop.</span><span class="tag star">Asked often</span></summary><div class="ans"><p>One thread goes round and round: timers, poll (files and network), check (<code>setImmediate</code>), close. At each stop it runs the callbacks that wait there. After every callback it first empties the <code>nextTick</code> queue, then the microtasks. If nothing waits any more, the program ends.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>process.nextTick</code> and <code>setImmediate</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The names are the wrong way round. <code>nextTick</code> runs right after the current code, before anything else. <code>setImmediate</code> runs in the check stop of the round. For breaks in long work use <code>setImmediate</code>, because <code>nextTick</code> can starve the loop.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>setImmediate</code> and <code>setTimeout(fn, 0)</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Both run later in the round, at different stops. Inside an I/O callback, <code>setImmediate</code> always comes first. From the main program the order is not certain. And 0 is changed to 1 ms.</p></div></details>
+<details class="qa often"><summary><span class="qt">Which comes first: a promise or <code>nextTick</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>In a CommonJS file <code>nextTick</code>. After a top-level <code>await</code> in an ES module it is the other way round, because this code is already part of the microtasks.</p></div></details>
+<details class="qa "><summary><span class="qt">What are microtasks and macrotasks?</span></summary><div class="ans"><p>Microtasks are promise callbacks and <code>queueMicrotask</code>. All of them run before the loop goes on. Macrotasks are timers, I/O and immediates. After each one, the microtasks get their turn.</p></div></details>
+<details class="qa "><summary><span class="qt">What blocks the event loop?</span></summary><div class="ans"><p>Long loops, <code>JSON.parse</code> on very big texts, <code>Sync</code> functions, and regular expressions that go wrong (ReDoS).</p></div></details>
+<details class="qa "><summary><span class="qt">How do you notice a blocked loop?</span></summary><div class="ans"><p>Measure its delay with <code>monitorEventLoopDelay</code>, and look at a CPU profile. Users notice it too: all requests get slow at the same time.</p></div></details>
+<details class="qa "><summary><span class="qt">When does a Node program end?</span></summary><div class="ans"><p>When nothing is left to wait for: no timer, no open connection, no server. <code>timer.unref()</code> says “don't stay alive only for this one”.</p></div></details>
+<details class="qa next"><summary><span class="qt">Does <code>await</code> block the thread?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>No. It pauses only this function. The thread does other things in the meantime.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="loop">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="modules.html"><small>Previous</small>Modules and npm</a><a rel="next" href="async.html"><small>Next</small>Callbacks, promises, await</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="node-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

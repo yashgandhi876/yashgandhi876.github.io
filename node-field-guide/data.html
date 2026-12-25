@@ -1,0 +1,166 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node.js database pool, N+1, transactions, caching · Node.js Field Guide</title>
+<meta name="description" content="Connection pools, the N+1 problem, transactions, race conditions between awaits and caching in Node.js.">
+<meta property="og:title" content="Node.js database pool, N+1, transactions, caching · Node.js Field Guide">
+<meta property="og:description" content="Connection pools, the N+1 problem, transactions, race conditions between awaits and caching in Node.js.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/node-field-guide/data">
+<meta property="og:image" content="https://yashgandhi.app/node-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Node.js Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/node-field-guide/data">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Node.js database pool, N+1, transactions, caching · Node.js Field Guide","description":"Connection pools, the N+1 problem, transactions, race conditions between awaits and caching in Node.js.","url":"https://yashgandhi.app/node-field-guide/data","image":"https://yashgandhi.app/node-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Node.js Field Guide","item":"https://yashgandhi.app/node-field-guide/"},{"@type":"ListItem","position":3,"name":"Databases and caching","item":"https://yashgandhi.app/node-field-guide/data"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%232f6b2a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3End%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="data">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Node.js Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How Node works</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Node.js is</span></a><a href="modules.html" data-ch="modules"><span class="n">2</span><span>Modules and npm</span></a><a href="loop.html" data-ch="loop"><span class="n">3</span><span>The event loop</span></a><a href="async.html" data-ch="async"><span class="n">4</span><span>Callbacks, promises, await</span></a><p class="part">Data and power</p><a href="events.html" data-ch="events"><span class="n">5</span><span>Events</span></a><a href="streams.html" data-ch="streams"><span class="n">6</span><span>Streams and buffers</span></a><a href="cpu.html" data-ch="cpu"><span class="n">7</span><span>When one thread is not enough</span></a><p class="part">Express</p><a href="http.html" data-ch="http"><span class="n">8</span><span>HTTP and Express</span></a><a href="middleware.html" data-ch="middleware"><span class="n">9</span><span>Middleware</span></a><a href="errors.html" data-ch="errors"><span class="n">10</span><span>Errors and shutting down</span></a><a href="api.html" data-ch="api"><span class="n">11</span><span>Designing an API</span></a><p class="part">In real life</p><a href="security.html" data-ch="security"><span class="n">12</span><span>Security</span></a><a href="data.html" aria-current="page" data-ch="data"><span class="n">13</span><span>Databases and caching</span></a><a href="running.html" data-ch="running"><span class="n">14</span><span>Running it every day</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 13 of 16</p>
+<h1>Databases and caching</h1>
+<p class="lede">Fewer trips to the storeroom, and no lost money.</p>
+
+<p class="jump">On this page: <a href="#connections-are-expensive-the-pool">Connections are expensive: the pool</a> <a href="#one-query-per-row-n-1">One query per row: N+1</a> <a href="#all-or-nothing">All or nothing</a> <a href="#one-thread-and-still-a-race">One thread, and still a race</a> <a href="#cache-keep-it-within-reach">Cache: keep it within reach</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>The way to the storeroom is long. A good waiter doesn't go once per spoon. They take everything for the table in one go, keep what is always wanted within reach, and there are only so many keys for the door.</p></div><h2 id="connections-are-expensive-the-pool">Connections are expensive: the pool</h2><p>A new connection to a database costs several round trips and memory on the other side. So you open a few and keep them. This is a <strong>pool</strong>. Who needs one borrows it, and gives it back.</p><section class="demo" data-demo="pool"></section><div class="box" data-run><div class="lbl"><span>A pool with two keys</span></div><pre tabindex="0"><span class="k">import</span> { setTimeout as sleep } <span class="k">from</span> <span class="s">'node:timers/promises'</span>;
+
+<span class="k">class</span> Pool {
+  constructor(size) { <span class="k">this</span>.free = size; <span class="k">this</span>.waiting = []; }
+  <span class="k">async</span> take() {
+    <span class="k">if</span> (<span class="k">this</span>.free &gt; <span class="n">0</span>) { <span class="k">this</span>.free--; <span class="k">return</span>; }
+    <span class="k">await</span> <span class="k">new</span> Promise(ok =&gt; <span class="k">this</span>.waiting.push(ok));      <span class="c">// stand in line</span>
+  }
+  give() {
+    <span class="k">const</span> next = <span class="k">this</span>.waiting.shift();
+    next ? next() : <span class="k">this</span>.free++;
+  }
+}
+
+<span class="k">const</span> pool = <span class="k">new</span> Pool(<span class="n">2</span>);
+<span class="k">async</span> <span class="k">function</span> query(name) {
+  <span class="k">await</span> pool.take();
+  <span class="d">console</span>.log(name, <span class="s">'works'</span>);
+  <span class="k">try</span> { <span class="k">await</span> sleep(<span class="n">20</span>); } <span class="k">finally</span> { pool.give(); }      <span class="c">// always give it back</span>
+  <span class="d">console</span>.log(name, <span class="s">'done'</span>);
+}
+<span class="k">await</span> Promise.all([<span class="s">'A'</span>, <span class="s">'B'</span>, <span class="s">'C'</span>].map(query));</pre><div class="out"><div class="term"><p>A works</p><p>B works</p><p>A done</p><p>C works</p><p>B done</p><p>C done</p></div></div></div><p>C has to wait until A or B is ready. If someone forgets <code>give()</code> after an error, the key is lost forever. Some lost keys later the whole app stands still, without any error message. That is why there is <code>finally</code>.</p><p>How big? Small: often 10 is enough. Ten servers with 50 connections each are 500, and many databases say no.</p><h2 id="one-query-per-row-n-1">One query per row: N+1</h2><div class="box" data-run><div class="lbl"><span>Count the ways to the storeroom</span></div><pre tabindex="0"><span class="k">let</span> ways = <span class="n">0</span>;
+<span class="k">const</span> authors = { <span class="n">1</span>: <span class="s">'Asha'</span>, <span class="n">2</span>: <span class="s">'Ben'</span>, <span class="n">3</span>: <span class="s">'Chitra'</span> };
+<span class="k">const</span> books = [{ t: <span class="s">'Tea'</span>, a: <span class="n">1</span> }, { t: <span class="s">'Milk'</span>, a: <span class="n">2</span> }, { t: <span class="s">'Cup'</span>, a: <span class="n">1</span> }, { t: <span class="s">'Pot'</span>, a: <span class="n">3</span> }];
+<span class="k">const</span> db = {
+  books: <span class="k">async</span> () =&gt; (ways++, books),
+  author: <span class="k">async</span> id =&gt; (ways++, authors[id]),
+  authors: <span class="k">async</span> ids =&gt; (ways++, ids.map(id =&gt; ({ id, name: authors[id] }))),
+};
+
+<span class="k">for</span> (<span class="k">const</span> b <span class="k">of</span> <span class="k">await</span> db.books()) <span class="k">await</span> db.author(b.a);
+<span class="d">console</span>.log(<span class="s">'one by one:'</span>, ways, <span class="s">'queries'</span>);
+
+ways = <span class="n">0</span>;
+<span class="k">const</span> list = <span class="k">await</span> db.books();
+<span class="k">const</span> names = <span class="k">new</span> Map((<span class="k">await</span> db.authors([...<span class="k">new</span> Set(list.map(b =&gt; b.a))])).map(x =&gt; [x.id, x.name]));
+<span class="d">console</span>.log(<span class="s">'together:'</span>, ways, <span class="s">'queries'</span>);
+<span class="d">console</span>.log(list.map(b =&gt; <span class="s">`${b.t} by ${names.get(b.a)}`</span>).join(<span class="s">', '</span>));</pre><div class="out"><div class="term"><p>one by one: 5 queries</p><p>together: 2 queries</p><p>Tea by Asha, Milk by Ben, Cup by Asha, Pot by Chitra</p></div></div></div><p>With 100 books it is 101 against 2. In SQL you do this with a <code>JOIN</code> or <code>WHERE id IN (…)</code>. ORMs such as Prisma or Sequelize have a word for it (<code>include</code>), but they do N+1 quietly if you forget it.</p><h2 id="all-or-nothing">All or nothing</h2><p>Take 100 from Asha, give 100 to Ben. If the program dies in between, the money is gone. A <strong>transaction</strong> makes one step of both.</p><div class="box"><div class="lbl"><span>All queries on the same connection</span></div><pre tabindex="0"><span class="k">const</span> client = <span class="k">await</span> pool.connect();
+<span class="k">try</span> {
+  <span class="k">await</span> client.query(<span class="s">'BEGIN'</span>);
+  <span class="k">await</span> client.query(<span class="s">'UPDATE accounts SET money = money - 100 WHERE id = $1'</span>, [asha]);
+  <span class="k">await</span> client.query(<span class="s">'UPDATE accounts SET money = money + 100 WHERE id = $1'</span>, [ben]);
+  <span class="k">await</span> client.query(<span class="s">'COMMIT'</span>);
+} <span class="k">catch</span> (err) {
+  <span class="k">await</span> client.query(<span class="s">'ROLLBACK'</span>);
+  <span class="k">throw</span> err;
+} <span class="k">finally</span> {
+  client.release();
+}</pre><div class="out"></div></div><div class="note warn"><strong>Watch out</strong><p><code>pool.query('BEGIN')</code> is a trap. Each <code>pool.query</code> may get another connection, and then your transaction is spread over several.</p></div><h2 id="one-thread-and-still-a-race">One thread, and still a race</h2><p>Many believe: one thread means no races. But at each <code>await</code> others get their turn.</p><div class="box" data-run><div class="lbl"><span>Two buyers, one last cup</span></div><pre tabindex="0"><span class="k">let</span> cups = <span class="n">1</span>;
+<span class="k">const</span> read = <span class="k">async</span> () =&gt; cups;
+<span class="k">const</span> write = <span class="k">async</span> n =&gt; { cups = n; };
+
+<span class="k">async</span> <span class="k">function</span> buy(who) {
+  <span class="k">const</span> n = <span class="k">await</span> read();
+  <span class="k">if</span> (n === <span class="n">0</span>) <span class="k">return</span> <span class="d">console</span>.log(who, <span class="s">'comes too late'</span>);
+  <span class="k">await</span> write(n - <span class="n">1</span>);
+  <span class="d">console</span>.log(who, <span class="s">'gets the cup'</span>);
+}
+<span class="k">await</span> Promise.all([buy(<span class="s">'Asha'</span>), buy(<span class="s">'Ben'</span>)]);
+<span class="d">console</span>.log(<span class="s">'cups left:'</span>, cups);</pre><div class="out"><div class="term"><p>Asha gets the cup</p><p>Ben gets the cup</p><p>cups left: 0</p></div></div></div><p>The cure belongs into the database, because there may be several servers: check and change in <strong>one</strong> step: <code>UPDATE stock SET cups = cups - 1 WHERE id = $1 AND cups &gt; 0</code>. Then look at how many rows were changed.</p><h2 id="cache-keep-it-within-reach">Cache: keep it within reach</h2><p><strong>Cache aside</strong> is the usual way: look into the cache. If it isn't there, ask the database and put the answer into the cache with an end time (<strong>TTL</strong>).</p><div class="box" data-run><div class="lbl"><span>The first one walks, the others wait at the counter</span></div><pre tabindex="0"><span class="k">let</span> ways = <span class="n">0</span>;
+<span class="k">const</span> slowMenu = <span class="k">async</span> () =&gt; { ways++; <span class="k">await</span> <span class="k">new</span> Promise(r =&gt; setTimeout(r, <span class="n">10</span>)); <span class="k">return</span> [<span class="s">'Masala'</span>, <span class="s">'Green'</span>]; };
+
+<span class="k">const</span> cache = <span class="k">new</span> Map();
+<span class="k">async</span> <span class="k">function</span> cached(key, ttl, load) {
+  <span class="k">const</span> hit = cache.get(key);
+  <span class="k">if</span> (hit &amp;&amp; hit.until &gt; Date.now()) <span class="k">return</span> hit.value;
+  <span class="k">const</span> value = load();                                  <span class="c">// the promise, not the result</span>
+  cache.set(key, { value, until: Date.now() + ttl });
+  value.<span class="k">catch</span>(() =&gt; cache.delete(key));                  <span class="c">// don't keep errors</span>
+  <span class="k">return</span> value;
+}
+
+<span class="k">await</span> Promise.all([<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>].map(() =&gt; cached(<span class="s">'menu'</span>, <span class="n">1000</span>, slowMenu)));
+<span class="d">console</span>.log(<span class="s">'three guests,'</span>, ways, <span class="s">'way'</span>);</pre><div class="out"><div class="term"><p>three guests, 1 way</p></div></div></div><p>Because the promise goes into the cache at once, three requests in the same moment make only one query. Without it you get a <strong>cache stampede</strong>: the end time passes, and a thousand requests run to the database together.</p><div class="note tip"><strong>Remember</strong><p>Hard are not the hits, but knowing when a value is too old. Choose a TTL you can live with, and delete the key when you change the data.</p></div><p>With several servers each one has its own <code>Map</code>. Then you take Redis.</p><div class="task" id="t-p1"><p class="tq"><b>Try it</b> <code>ordersWithNames</code> asks for each order separately. Make it at most two queries, whatever the number of orders. The result must stay the same.</p><noscript><pre><span class="k">const</span> people = { <span class="n">7</span>: <span class="s">'Asha'</span>, <span class="n">8</span>: <span class="s">'Ben'</span>, <span class="n">9</span>: <span class="s">'Chitra'</span> };
+<span class="k">const</span> db = {
+  count: <span class="n">0</span>,
+  <span class="k">async</span> orders() { <span class="k">this</span>.count++; <span class="k">return</span> [{ id: <span class="n">1</span>, user: <span class="n">7</span> }, { id: <span class="n">2</span>, user: <span class="n">8</span> }, { id: <span class="n">3</span>, user: <span class="n">7</span> }, { id: <span class="n">4</span>, user: <span class="n">9</span> }]; },
+  <span class="k">async</span> user(id) { <span class="k">this</span>.count++; <span class="k">return</span> { id, name: people[id] }; },
+  <span class="k">async</span> users(ids) { <span class="k">this</span>.count++; <span class="k">return</span> ids.map(id =&gt; ({ id, name: people[id] })); },
+};
+
+<span class="k">async</span> <span class="k">function</span> ordersWithNames() {
+  <span class="k">const</span> orders = <span class="k">await</span> db.orders();
+  <span class="k">const</span> users = <span class="k">await</span> db.users([...<span class="k">new</span> Set(orders.map(o =&gt; o.user))]);
+  <span class="k">const</span> names = <span class="k">new</span> Map(users.map(u =&gt; [u.id, u.name]));
+  <span class="k">return</span> orders.map(o =&gt; ({ id: o.id, name: names.get(o.user) }));
+}</pre></noscript><script type="application/json">{"id":"t-p1","q":"`ordersWithNames` asks for each order separately. Make it at most two queries, whatever the number of orders. The result must stay the same.","sol":"const people = { 7: 'Asha', 8: 'Ben', 9: 'Chitra' };\nconst db = {\n  count: 0,\n  async orders() { this.count++; return [{ id: 1, user: 7 }, { id: 2, user: 8 }, { id: 3, user: 7 }, { id: 4, user: 9 }]; },\n  async user(id) { this.count++; return { id, name: people[id] }; },\n  async users(ids) { this.count++; return ids.map(id => ({ id, name: people[id] })); },\n};\n\nasync function ordersWithNames() {\n  const orders = await db.orders();\n  const users = await db.users([...new Set(orders.map(o => o.user))]);\n  const names = new Map(users.map(u => [u.id, u.name]));\n  return orders.map(o => ({ id: o.id, name: names.get(o.user) }));\n}","hint":"Collect the ids with a Set, call db.users(ids) once, and make a Map from id to name.","test":["const db = value('db'); const f = value('ordersWithNames'); db.count = 0; const r = await wait(() => f()); eq(r, [{ id: 1, name: 'Asha' }, { id: 2, name: 'Ben' }, { id: 3, name: 'Asha' }, { id: 4, name: 'Chitra' }], 'The result'); ok(db.count \u003c= 2, `That took ${db.count} queries.`)"],"start":"const people = { 7: 'Asha', 8: 'Ben', 9: 'Chitra' };\nconst db = {\n  count: 0,\n  async orders() { this.count++; return [{ id: 1, user: 7 }, { id: 2, user: 8 }, { id: 3, user: 7 }, { id: 4, user: 9 }]; },\n  async user(id) { this.count++; return { id, name: people[id] }; },\n  async users(ids) { this.count++; return ids.map(id => ({ id, name: people[id] })); },\n};\n\nasync function ordersWithNames() {\n  const result = [];\n  for (const o of await db.orders()) {\n    const user = await db.user(o.user);\n    result.push({ id: o.id, name: user.name });\n  }\n  return result;\n}"}</script></div><div class="task" id="t-p2"><p class="tq"><b>Try it</b> Two requests at once add to the same balance, and one of them gets lost. Write <code>lock(fn)</code>: it runs async functions strictly one after the other, and gives back their results. An error in one must not stop the next.</p><noscript><pre><span class="k">let</span> balance = <span class="n">0</span>;
+
+<span class="k">let</span> last = Promise.resolve();
+<span class="k">function</span> lock(fn) {
+  <span class="k">const</span> run = last.then(fn);
+  last = run.<span class="k">catch</span>(() =&gt; {});
+  <span class="k">return</span> run;
+}
+
+<span class="k">async</span> <span class="k">function</span> add(amount) {
+  <span class="k">const</span> now = balance;
+  <span class="k">await</span> <span class="k">new</span> Promise(r =&gt; setTimeout(r, <span class="n">5</span>));
+  balance = now + amount;
+}
+
+<span class="k">await</span> Promise.all([lock(() =&gt; add(<span class="n">10</span>)), lock(() =&gt; add(<span class="n">20</span>))]);
+<span class="d">console</span>.log(<span class="s">'balance'</span>, balance);</pre></noscript><script type="application/json">{"id":"t-p2","q":"Two requests at once add to the same balance, and one of them gets lost. Write `lock(fn)`: it runs async functions strictly one after the other, and gives back their results. An error in one must not stop the next.","sol":"let balance = 0;\n\nlet last = Promise.resolve();\nfunction lock(fn) {\n  const run = last.then(fn);\n  last = run.catch(() => {});\n  return run;\n}\n\nasync function add(amount) {\n  const now = balance;\n  await new Promise(r => setTimeout(r, 5));\n  balance = now + amount;\n}\n\nawait Promise.all([lock(() => add(10)), lock(() => add(20))]);\nconsole.log('balance', balance);","hint":"Keep a promise `last`. const run = last.then(fn); last = run.catch(() => {}); return run;","test":["const l = value('lock'), log = []; const job = (n, ms) => async () => { log.push('start ' + n); await sleep(ms); log.push('end ' + n); return n; }; eq(await wait(() => Promise.all([l(job(1, 15)), l(job(2, 1))])), [1, 2], 'The results'); eq(log, ['start 1', 'end 1', 'start 2', 'end 2'], 'The order')","const l = value('lock'); const e = await fails(() => l(async () => { throw new Error('x'); })); eq(e?.message, 'x', 'The error must reach the caller'); eq(await wait(() => l(async () => 'next')), 'next', 'The job after an error'); eq(logs.at(-1), 'balance 30', 'The last line of the log')"],"start":"let balance = 0;\n\nfunction lock(fn) {\n  return fn();\n}\n\nasync function add(amount) {\n  const now = balance;\n  await new Promise(r => setTimeout(r, 5));\n  balance = now + amount;\n}\n\nawait Promise.all([lock(() => add(10)), lock(() => add(20))]);\nconsole.log('balance', balance);"}</script></div><div class="quiz" data-quiz="after-some-hours-the-app-no-longer-answers-anything-that-needs-the-database-no-errors-little-cpu-what-do-you-check-first"><p class="qz">After some hours the app no longer answers anything that needs the database. No errors, little CPU. What do you check first?</p><div class="opts"><button type="button" data-ok="1" data-why="All are borrowed, and everybody waits in line. Look for a missing release in finally.">Whether connections are not given back to the pool</button><button type="button" data-ok="0" data-why="Then the CPU would be busy, and also requests without a database would hang.">Whether the event loop is blocked</button><button type="button" data-ok="0" data-why="With little CPU that isn't the problem.">Whether there are enough cores</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is connection pooling?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Some open connections are kept and shared. Requests borrow one and give it back. This saves the slow start of a connection and protects the database from too many.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the N+1 problem?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>One query for the list, and one more for each row. Cure: a join, <code>IN</code>, or a loader that collects ids (DataLoader).</p></div></details>
+<details class="qa often"><summary><span class="qt">Can there be race conditions in Node?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Yes. Between two <code>await</code>s other requests run. Read, wait, write is not safe. Do it in one step in the database, in a transaction, or with a lock.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you do a transaction with a pool?</span></summary><div class="ans"><p>Borrow <strong>one</strong> connection, run all queries on it, <code>COMMIT</code> or <code>ROLLBACK</code>, and give it back in <code>finally</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What is cache aside?</span></summary><div class="ans"><p>The app looks into the cache first, and on a miss into the database, and then fills the cache. When data changes, it deletes the key.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a cache stampede?</span></summary><div class="ans"><p>A popular key ends, and all requests go to the database at once. Against it: share the running promise, a lock, or end times with a little chance.</p></div></details>
+<details class="qa "><summary><span class="qt">ORM or plain SQL?</span></summary><div class="ans"><p>An ORM is quick to write and gives types. Plain SQL shows what really happens. Many use an ORM for the simple things and SQL for reports. Whichever it is: look at the queries it makes.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you handle a database that is away for a moment?</span></summary><div class="ans"><p>Short time limits, some tries with growing breaks, and a <strong>circuit breaker</strong> that stops asking for a while when everything fails.</p></div></details>
+<details class="qa next"><summary><span class="qt">Where should state live in a Node app?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Not in the process. Sessions, counters and locks belong into Redis or a database. Then each request can go to any copy, and a restart loses nothing.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="data">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="security.html"><small>Previous</small>Security</a><a rel="next" href="running.html"><small>Next</small>Running it every day</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="node-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

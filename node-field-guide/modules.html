@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node.js modules: require vs import, npm, semver · Node.js Field Guide</title>
+<meta name="description" content="CommonJS and ES modules, the module cache, module.exports, circular imports, package.json, lock files and semantic versioning.">
+<meta property="og:title" content="Node.js modules: require vs import, npm, semver · Node.js Field Guide">
+<meta property="og:description" content="CommonJS and ES modules, the module cache, module.exports, circular imports, package.json, lock files and semantic versioning.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/node-field-guide/modules">
+<meta property="og:image" content="https://yashgandhi.app/node-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Node.js Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/node-field-guide/modules">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Node.js modules: require vs import, npm, semver · Node.js Field Guide","description":"CommonJS and ES modules, the module cache, module.exports, circular imports, package.json, lock files and semantic versioning.","url":"https://yashgandhi.app/node-field-guide/modules","image":"https://yashgandhi.app/node-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Node.js Field Guide","item":"https://yashgandhi.app/node-field-guide/"},{"@type":"ListItem","position":3,"name":"Modules and npm","item":"https://yashgandhi.app/node-field-guide/modules"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%232f6b2a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3End%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="modules">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Node.js Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How Node works</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Node.js is</span></a><a href="modules.html" aria-current="page" data-ch="modules"><span class="n">2</span><span>Modules and npm</span></a><a href="loop.html" data-ch="loop"><span class="n">3</span><span>The event loop</span></a><a href="async.html" data-ch="async"><span class="n">4</span><span>Callbacks, promises, await</span></a><p class="part">Data and power</p><a href="events.html" data-ch="events"><span class="n">5</span><span>Events</span></a><a href="streams.html" data-ch="streams"><span class="n">6</span><span>Streams and buffers</span></a><a href="cpu.html" data-ch="cpu"><span class="n">7</span><span>When one thread is not enough</span></a><p class="part">Express</p><a href="http.html" data-ch="http"><span class="n">8</span><span>HTTP and Express</span></a><a href="middleware.html" data-ch="middleware"><span class="n">9</span><span>Middleware</span></a><a href="errors.html" data-ch="errors"><span class="n">10</span><span>Errors and shutting down</span></a><a href="api.html" data-ch="api"><span class="n">11</span><span>Designing an API</span></a><p class="part">In real life</p><a href="security.html" data-ch="security"><span class="n">12</span><span>Security</span></a><a href="data.html" data-ch="data"><span class="n">13</span><span>Databases and caching</span></a><a href="running.html" data-ch="running"><span class="n">14</span><span>Running it every day</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 2 of 16</p>
+<h1>Modules and npm</h1>
+<p class="lede">Split code into files, and use the code of others with care.</p>
+
+<p class="jump">On this page: <a href="#two-systems">Two systems</a> <a href="#what-a-commonjs-file-really-is">What a CommonJS file really is</a> <a href="#a-circle-of-files">A circle of files</a> <a href="#npm-and-package-json">npm and package.json</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A kitchen with drawers. Each drawer holds things for one job, and it has a label with what you may take out. A <strong>module</strong> is a drawer: one file, with some things outside for others and the rest hidden.</p></div><h2 id="two-systems">Two systems</h2><p>Node has two ways to share code. The old one is <strong>CommonJS</strong> (CJS), the new one <strong>ES modules</strong> (ESM). You will meet both.</p><div class="box" data-run><div class="lbl"><span>CommonJS: require and module.exports</span></div><pre tabindex="0"><span class="k">const</span> fs = <span class="d">require</span>(<span class="s">'node:fs'</span>);
+fs.writeFileSync(<span class="s">'price.js'</span>, <span class="s">`
+  const tax = 0.05;                      // stays inside
+  exports.withTax = p =&gt; p * (1 + tax);
+  console.log('price.js is loading');
+`</span>);
+
+<span class="k">const</span> price = <span class="d">require</span>(<span class="s">'./price.js'</span>);
+<span class="k">const</span> again = <span class="d">require</span>(<span class="s">'./price.js'</span>);
+<span class="d">console</span>.log(price.withTax(<span class="n">100</span>));
+<span class="d">console</span>.log(<span class="s">'same object?'</span>, price === again);</pre><div class="out"><div class="term"><p>price.js is loading</p><p>105</p><p>same object? true</p></div></div></div><p>“loading” is printed <strong>once</strong>. Node keeps each module in a <strong>cache</strong>, and the second <code>require</code> gets the same object. So a module is also a simple way to share one thing, such as a database connection, in the whole app.</p><div class="box"><div class="lbl"><span>ES modules: import and export</span></div><pre tabindex="0"><span class="c">// file: main.mjs</span>
+<span class="k">import</span> { withTax } <span class="k">from</span> <span class="s">'./price.mjs'</span>;
+<span class="k">import</span> shop, * as all <span class="k">from</span> <span class="s">'./price.mjs'</span>;
+<span class="d">console</span>.log(withTax(<span class="n">100</span>));
+<span class="d">console</span>.log(shop, Object.keys(all));
+
+<span class="c">// file: price.mjs</span>
+<span class="k">const</span> tax = <span class="n">0.05</span>;
+<span class="k">export</span> <span class="k">const</span> withTax = p =&gt; p * (<span class="n">1</span> + tax);
+<span class="k">export</span> <span class="k">default</span> <span class="s">'Tea Shop'</span>;</pre><div class="out"><div class="term"><p>105</p><p>Tea Shop [ 'default', 'withTax' ]</p></div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">CommonJS</th><th scope="col">ES modules</th></tr></thead><tbody><tr><th scope="row">Words</th><td data-l="CommonJS"><code>require</code>, <code>module.exports</code></td><td data-l="ES modules"><code>import</code>, <code>export</code></td></tr><tr><th scope="row">File is one if</th><td data-l="CommonJS">it ends in <code>.cjs</code>, or <code>&quot;type&quot;: &quot;commonjs&quot;</code></td><td data-l="ES modules">it ends in <code>.mjs</code>, or <code>&quot;type&quot;: &quot;module&quot;</code></td></tr><tr><th scope="row">Loads</th><td data-l="CommonJS">while the program runs, step by step</td><td data-l="ES modules">first finds all imports, then runs</td></tr><tr><th scope="row"><code>await</code> at the top</th><td data-l="CommonJS">no</td><td data-l="ES modules">yes</td></tr><tr><th scope="row"><code>__dirname</code></th><td data-l="CommonJS">yes</td><td data-l="ES modules"><code>import.meta.dirname</code></td></tr><tr><th scope="row">File ending in the path</th><td data-l="CommonJS">may be left out</td><td data-l="ES modules">needed: <code>./price.js</code></td></tr></tbody></table></div><p>New projects use ES modules. Since Node 22, <code>require</code> can also load an ES module, as long as it has no <code>await</code> at the top.</p><h2 id="what-a-commonjs-file-really-is">What a CommonJS file really is</h2><p>Node puts your file into a function before it runs it. That is why <code>module</code>, <code>require</code> and <code>__dirname</code> are simply there, and why your variables don't leak out:</p><div class="box"><div class="lbl"><span>The hidden wrapper</span></div><pre tabindex="0">(<span class="k">function</span> (<span class="d">exports</span>, <span class="d">require</span>, <span class="d">module</span>, <span class="d">__filename</span>, <span class="d">__dirname</span>) {
+  <span class="c">// your file</span>
+});</pre><div class="out"></div></div><div class="box" data-run><div class="lbl"><span>exports is only a short name</span></div><pre tabindex="0"><span class="d">console</span>.log(<span class="d">exports</span> === <span class="d">module</span>.<span class="d">exports</span>);
+
+<span class="d">exports</span>.tea = <span class="n">120</span>;              <span class="c">// fine: adds to the shared object</span>
+<span class="d">console</span>.log(<span class="d">module</span>.<span class="d">exports</span>);
+
+<span class="d">exports</span> = { coffee: <span class="n">250</span> };      <span class="c">// wrong: only the short name points elsewhere now</span>
+<span class="d">console</span>.log(<span class="d">module</span>.<span class="d">exports</span>);</pre><div class="out"><div class="term"><p>true</p><p>{ tea: 120 }</p><p>{ tea: 120 }</p></div></div></div><div class="note warn"><strong>Watch out</strong><p>Others get <code>module.exports</code>. To hand out one function or class, write <code>module.exports = …</code>, never <code>exports = …</code>.</p></div><h2 id="a-circle-of-files">A circle of files</h2><p><code>a</code> loads <code>b</code>, and <code>b</code> loads <code>a</code>. Node doesn't hang. It gives <code>b</code> the <strong>unfinished</strong> <code>a</code>.</p><div class="box"><div class="lbl"><span>Who gets half a module?</span></div><pre tabindex="0"><span class="c">// file: main.cjs</span>
+<span class="d">require</span>(<span class="s">'./a.cjs'</span>);
+
+<span class="c">// file: a.cjs</span>
+<span class="d">exports</span>.ready = <span class="k">false</span>;
+<span class="k">const</span> b = <span class="d">require</span>(<span class="s">'./b.cjs'</span>);
+<span class="d">console</span>.log(<span class="s">'a sees b.ready ='</span>, b.ready);
+<span class="d">exports</span>.ready = <span class="k">true</span>;
+
+<span class="c">// file: b.cjs</span>
+<span class="k">const</span> a = <span class="d">require</span>(<span class="s">'./a.cjs'</span>);
+<span class="d">console</span>.log(<span class="s">'b sees a.ready ='</span>, a.ready);
+<span class="d">exports</span>.ready = <span class="k">true</span>;</pre><div class="out"><div class="term"><p>b sees a.ready = false</p><p>a sees b.ready = true</p></div></div></div><p>The cure: move what both need into a third file.</p><h2 id="npm-and-package-json">npm and package.json</h2><div class="box"><div class="lbl"><span>package.json: the label of your project</span></div><pre tabindex="0">{
+  <span class="s">"name"</span>: <span class="s">"tea-shop"</span>,
+  <span class="s">"version"</span>: <span class="s">"1.4.2"</span>,
+  <span class="s">"type"</span>: <span class="s">"module"</span>,
+  <span class="s">"scripts"</span>: { <span class="s">"start"</span>: <span class="s">"node server.js"</span>, <span class="s">"test"</span>: <span class="s">"node --test"</span> },
+  <span class="s">"dependencies"</span>: { <span class="s">"express"</span>: <span class="s">"^5.3.0"</span> },
+  <span class="s">"devDependencies"</span>: { <span class="s">"eslint"</span>: <span class="s">"~10.1.0"</span> },
+  <span class="s">"engines"</span>: { <span class="s">"node"</span>: <span class="s">"&gt;=24"</span> }
+}</pre><div class="out"></div></div><ul><li><code>dependencies</code>: needed to run. <code>devDependencies</code>: only needed while you work on it.</li><li><code>package-lock.json</code> writes down the <strong>exact</strong> version of everything. Put it into Git.</li><li><code>npm install</code> may change the lock file. <code>npm ci</code> installs exactly what is in it, and is the right one for servers and tests.</li></ul><p><strong>Semantic versioning</strong> has three numbers: <code>MAJOR.MINOR.PATCH</code>. A new major may break your code, a minor adds something, a patch repairs something.</p><section class="demo" data-demo="semver"></section><div class="note warn"><strong>Watch out</strong><p>A package runs with all rights of your app. Take few, look at who makes them, run <code>npm audit</code>, and be careful with new versions that are only hours old. In September 2025 widely used packages such as <code>chalk</code> and <code>debug</code> were published with harmful code after the maker's account was taken over.</p></div><div class="task" id="t-d1"><p class="tq"><b>Try it</b> <code>counter.js</code> should hand out <code>up</code> and <code>value</code>, but nobody outside may change <code>n</code> directly. Finish the text of the file. The log must be <code>2</code>, then <code>undefined</code>.</p><noscript><pre><span class="k">const</span> fs = <span class="d">require</span>(<span class="s">'node:fs'</span>);
+fs.writeFileSync(<span class="s">'counter.js'</span>, <span class="s">`
+  let n = 0;
+  exports.up = () =&gt; { n++; };
+  exports.value = () =&gt; n;
+`</span>);
+
+<span class="k">const</span> counter = <span class="d">require</span>(<span class="s">'./counter.js'</span>);
+counter.up();
+<span class="d">require</span>(<span class="s">'./counter.js'</span>).up();
+<span class="d">console</span>.log(counter.value());
+<span class="d">console</span>.log(counter.n);</pre></noscript><script type="application/json">{"id":"t-d1","q":"`counter.js` should hand out `up` and `value`, but nobody outside may change `n` directly. Finish the text of the file. The log must be `2`, then `undefined`.","sol":"const fs = require('node:fs');\nfs.writeFileSync('counter.js', `\n  let n = 0;\n  exports.up = () => { n++; };\n  exports.value = () => n;\n`);\n\nconst counter = require('./counter.js');\ncounter.up();\nrequire('./counter.js').up();\nconsole.log(counter.value());\nconsole.log(counter.n);","hint":"exports.up = …; exports.value = () => n;","test":["eq(logs, ['2', 'undefined'], 'The log'); uses(/exports/, 'Hand the functions out with exports.')"],"start":"const fs = require('node:fs');\nfs.writeFileSync('counter.js', `\n  let n = 0;\n`);\n\nconst counter = require('./counter.js');\ncounter.up();\nrequire('./counter.js').up();\nconsole.log(counter.value());\nconsole.log(counter.n);"}</script></div><div class="task" id="t-d2"><p class="tq"><b>Try it</b> Write <code>fits(version, range)</code> for ranges with <code>^</code> and <code>~</code> and versions from 1.0.0 on. <code>^1.4.2</code> allows 1.x.x from 1.4.2 up. <code>~1.4.2</code> allows 1.4.x from 1.4.2 up.</p><noscript><pre><span class="k">function</span> fits(version, range) {
+  <span class="k">const</span> v = version.split(<span class="s">'.'</span>).map(Number);
+  <span class="k">const</span> r = range.slice(<span class="n">1</span>).split(<span class="s">'.'</span>).map(Number);
+  <span class="k">if</span> (v[<span class="n">0</span>] !== r[<span class="n">0</span>]) <span class="k">return</span> <span class="k">false</span>;
+  <span class="k">if</span> (range[<span class="n">0</span>] === <span class="s">'~'</span> &amp;&amp; v[<span class="n">1</span>] !== r[<span class="n">1</span>]) <span class="k">return</span> <span class="k">false</span>;
+  <span class="k">if</span> (v[<span class="n">1</span>] !== r[<span class="n">1</span>]) <span class="k">return</span> v[<span class="n">1</span>] &gt; r[<span class="n">1</span>];
+  <span class="k">return</span> v[<span class="n">2</span>] &gt;= r[<span class="n">2</span>];
+}</pre></noscript><script type="application/json">{"id":"t-d2","q":"Write `fits(version, range)` for ranges with `^` and `~` and versions from 1.0.0 on. `^1.4.2` allows 1.x.x from 1.4.2 up. `~1.4.2` allows 1.4.x from 1.4.2 up.","sol":"function fits(version, range) {\n  const v = version.split('.').map(Number);\n  const r = range.slice(1).split('.').map(Number);\n  if (v[0] !== r[0]) return false;\n  if (range[0] === '~' && v[1] !== r[1]) return false;\n  if (v[1] !== r[1]) return v[1] > r[1];\n  return v[2] >= r[2];\n}","hint":"Split at the dots and make numbers. For ^ the major must be equal, for ~ also the minor. Then compare from left to right.","test":["const f = value('fits'); eq([f('1.4.2', '^1.4.2'), f('1.9.0', '^1.4.2'), f('2.0.0', '^1.4.2'), f('1.4.1', '^1.4.2')], [true, true, false, false], 'With ^1.4.2: 1.4.2, 1.9.0, 2.0.0, 1.4.1')","const f = value('fits'); eq([f('1.4.9', '~1.4.2'), f('1.5.0', '~1.4.2'), f('1.4.1', '~1.4.2'), f('1.10.0', '^1.4.2')], [true, false, false, true], 'With ~1.4.2: 1.4.9, 1.5.0, 1.4.1. And 1.10.0 with ^1.4.2')"],"start":"function fits(version, range) {\n\n}"}</script></div><div class="quiz" data-quiz="two-files-both-do-require-db-js-how-often-does-the-code-in-db-js-run"><p class="qz">Two files both do require('./db.js'). How often does the code in db.js run?</p><div class="opts"><button type="button" data-ok="1" data-why="The second one gets the object from the cache.">Once</button><button type="button" data-ok="0" data-why="Only if you delete it from require.cache.">Twice</button><button type="button" data-ok="0" data-why="The file runs at the first require.">Never, until a function is called</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>require</code> and <code>import</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>require</code> belongs to CommonJS, runs at the place where it stands, and gives you an object. <code>import</code> belongs to ES modules, is found before the code runs, gives live connections to the exports, and allows <code>await</code> at the top.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>module.exports</code> and <code>exports</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>exports</code> is a short name for the same object at the start. What counts is <code>module.exports</code>. If you give <code>exports</code> a new value, nobody outside sees it.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is <code>package-lock.json</code> for?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>It holds the exact version of each package, also of those your packages need. So everybody, and the server, gets the same. <code>npm ci</code> uses only this file.</p></div></details>
+<details class="qa "><summary><span class="qt">What do <code>^</code> and <code>~</code> mean?</span></summary><div class="ans"><p><code>^1.4.2</code> allows everything below 2.0.0. <code>~1.4.2</code> allows only 1.4.x. With <code>0.x</code> versions, <code>^</code> is stricter: <code>^0.4.2</code> stays below 0.5.0.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between dependencies and devDependencies?</span></summary><div class="ans"><p>The first are needed when the app runs, the second only while developing, such as a linter. On the server you leave them out with <code>npm ci --omit=dev</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What happens if two modules load each other?</span></summary><div class="ans"><p>The second one gets the first one half finished. With functions that run later it often works, with values at the start it doesn't. Better: take the shared part out.</p></div></details>
+<details class="qa "><summary><span class="qt">Why write <code>node:fs</code> and not only <code>fs</code>?</span></summary><div class="ans"><p><code>node:</code> says clearly that you mean the built-in module, not a package with the same name. Some new ones, such as <code>node:test</code>, only work with it.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is <code>npx</code> for?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>It runs the program of a package without installing it for good.</p></div></details>
+<details class="qa next"><summary><span class="qt">Where does Node look for <code>require('express')</code>?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>In the folder <code>node_modules</code> beside the file, then in the folder above, and so on up to the root.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="modules">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="basics.html"><small>Previous</small>What Node.js is</a><a rel="next" href="loop.html"><small>Next</small>The event loop</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="node-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

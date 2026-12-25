@@ -1,0 +1,134 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node.js EventEmitter explained · Node.js Field Guide</title>
+<meta name="description" content="How EventEmitter works, why emit is synchronous, the error event and listener leaks, and how to build your own.">
+<meta property="og:title" content="Node.js EventEmitter explained · Node.js Field Guide">
+<meta property="og:description" content="How EventEmitter works, why emit is synchronous, the error event and listener leaks, and how to build your own.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/node-field-guide/events">
+<meta property="og:image" content="https://yashgandhi.app/node-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Node.js Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/node-field-guide/events">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Node.js EventEmitter explained · Node.js Field Guide","description":"How EventEmitter works, why emit is synchronous, the error event and listener leaks, and how to build your own.","url":"https://yashgandhi.app/node-field-guide/events","image":"https://yashgandhi.app/node-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Node.js Field Guide","item":"https://yashgandhi.app/node-field-guide/"},{"@type":"ListItem","position":3,"name":"Events","item":"https://yashgandhi.app/node-field-guide/events"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%232f6b2a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3End%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="events">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Node.js Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">How Node works</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Node.js is</span></a><a href="modules.html" data-ch="modules"><span class="n">2</span><span>Modules and npm</span></a><a href="loop.html" data-ch="loop"><span class="n">3</span><span>The event loop</span></a><a href="async.html" data-ch="async"><span class="n">4</span><span>Callbacks, promises, await</span></a><p class="part">Data and power</p><a href="events.html" aria-current="page" data-ch="events"><span class="n">5</span><span>Events</span></a><a href="streams.html" data-ch="streams"><span class="n">6</span><span>Streams and buffers</span></a><a href="cpu.html" data-ch="cpu"><span class="n">7</span><span>When one thread is not enough</span></a><p class="part">Express</p><a href="http.html" data-ch="http"><span class="n">8</span><span>HTTP and Express</span></a><a href="middleware.html" data-ch="middleware"><span class="n">9</span><span>Middleware</span></a><a href="errors.html" data-ch="errors"><span class="n">10</span><span>Errors and shutting down</span></a><a href="api.html" data-ch="api"><span class="n">11</span><span>Designing an API</span></a><p class="part">In real life</p><a href="security.html" data-ch="security"><span class="n">12</span><span>Security</span></a><a href="data.html" data-ch="data"><span class="n">13</span><span>Databases and caching</span></a><a href="running.html" data-ch="running"><span class="n">14</span><span>Running it every day</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 5 of 16</p>
+<h1>Events</h1>
+<p class="lede">Objects that tell others when something happens.</p>
+
+<p class="jump">On this page: <a href="#on-emit-off">on, emit, off</a> <a href="#the-event-called-error">The event called error</a> <a href="#your-own-class">Your own class</a> <a href="#listeners-that-stay-forever">Listeners that stay forever</a> <a href="#events-and-await">Events and await</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A radio station. It sends, and it doesn't know who is listening. You can switch on, switch off, or listen to only one song. In Node this radio is the <strong>EventEmitter</strong>, and very many things are built on it: servers, streams, processes.</p></div><h2 id="on-emit-off">on, emit, off</h2><div class="box" data-run><div class="lbl"><span>The station and its listeners</span></div><pre tabindex="0"><span class="k">const</span> { EventEmitter } = <span class="d">require</span>(<span class="s">'node:events'</span>);
+<span class="k">const</span> shop = <span class="k">new</span> EventEmitter();
+
+shop.on(<span class="s">'order'</span>, (tea, cups) =&gt; <span class="d">console</span>.log(<span class="s">`kitchen: ${cups} × ${tea}`</span>));
+shop.on(<span class="s">'order'</span>, tea =&gt; <span class="d">console</span>.log(<span class="s">`statistics: ${tea}`</span>));
+shop.once(<span class="s">'order'</span>, () =&gt; <span class="d">console</span>.log(<span class="s">'first order of the day!'</span>));
+
+<span class="d">console</span>.log(<span class="s">'someone listened?'</span>, shop.emit(<span class="s">'order'</span>, <span class="s">'Masala'</span>, <span class="n">2</span>));
+shop.emit(<span class="s">'order'</span>, <span class="s">'Green'</span>, <span class="n">1</span>);
+<span class="d">console</span>.log(<span class="s">'someone listened?'</span>, shop.emit(<span class="s">'closed'</span>));</pre><div class="out"><div class="term"><p>kitchen: 2 × Masala</p><p>statistics: Masala</p><p>first order of the day!</p><p>someone listened? true</p><p>kitchen: 1 × Green</p><p>statistics: Green</p><p>someone listened? false</p></div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Method</th><th scope="col">Does</th></tr></thead><tbody><tr><th scope="row"><code>on(name, fn)</code></th><td data-l="Does">listen, each time</td></tr><tr><th scope="row"><code>once(name, fn)</code></th><td data-l="Does">listen only once</td></tr><tr><th scope="row"><code>off(name, fn)</code></th><td data-l="Does">stop, with the <strong>same</strong> function</td></tr><tr><th scope="row"><code>emit(name, …values)</code></th><td data-l="Does">send; <code>true</code> if someone listened</td></tr></tbody></table></div><div class="note tip"><strong>Remember</strong><p><code>emit</code> is <strong>synchronous</strong>. It calls all listeners one after the other, in the order in which they came, and only then goes on.</p></div><div class="box" data-run><div class="lbl"><span>Emit doesn't wait for the loop</span></div><pre tabindex="0"><span class="k">const</span> { EventEmitter } = <span class="d">require</span>(<span class="s">'node:events'</span>);
+<span class="k">const</span> e = <span class="k">new</span> EventEmitter();
+e.on(<span class="s">'x'</span>, () =&gt; <span class="d">console</span>.log(<span class="s">'2 listener'</span>));
+<span class="d">console</span>.log(<span class="s">'1 before'</span>);
+e.emit(<span class="s">'x'</span>);
+<span class="d">console</span>.log(<span class="s">'3 after'</span>);</pre><div class="out"><div class="term"><p>1 before</p><p>2 listener</p><p>3 after</p></div></div></div><section class="demo" data-demo="emitter"></section><h2 id="the-event-called-error">The event called error</h2><p><code>error</code> is special. If nobody listens to it, <code>emit</code> throws, and an uncaught error ends the program.</p><div class="box" data-run><div class="lbl"><span>Without a listener the program dies</span></div><pre tabindex="0"><span class="k">const</span> { EventEmitter } = <span class="d">require</span>(<span class="s">'node:events'</span>);
+<span class="k">const</span> pump = <span class="k">new</span> EventEmitter();
+
+pump.on(<span class="s">'error'</span>, e =&gt; <span class="d">console</span>.log(<span class="s">'handled:'</span>, e.message));
+pump.emit(<span class="s">'error'</span>, <span class="k">new</span> Error(<span class="s">'no water'</span>));
+
+pump.removeAllListeners(<span class="s">'error'</span>);
+pump.emit(<span class="s">'error'</span>, <span class="k">new</span> Error(<span class="s">'no power'</span>));
+<span class="d">console</span>.log(<span class="s">'you will not see this'</span>);</pre><div class="out"><div class="term"><p>handled: no water</p><p class="bad">Uncaught Error: no power</p></div></div></div><div class="note warn"><strong>Watch out</strong><p>Each server, stream and socket can send <code>error</code>. Always give it a listener, or use a helper such as <code>pipeline</code> that does it for you.</p></div><h2 id="your-own-class">Your own class</h2><div class="box" data-run><div class="lbl"><span>A shop that can speak</span></div><pre tabindex="0"><span class="k">import</span> { EventEmitter } <span class="k">from</span> <span class="s">'node:events'</span>;
+
+<span class="k">class</span> Stock <span class="k">extends</span> EventEmitter {
+  #count = <span class="n">3</span>;
+  take() {
+    <span class="k">this</span>.#count--;
+    <span class="k">this</span>.emit(<span class="s">'taken'</span>, <span class="k">this</span>.#count);
+    <span class="k">if</span> (<span class="k">this</span>.#count === <span class="n">0</span>) <span class="k">this</span>.emit(<span class="s">'empty'</span>);
+  }
+}
+
+<span class="k">const</span> cups = <span class="k">new</span> Stock();
+cups.on(<span class="s">'taken'</span>, left =&gt; <span class="d">console</span>.log(<span class="s">'left:'</span>, left));
+cups.on(<span class="s">'empty'</span>, () =&gt; <span class="d">console</span>.log(<span class="s">'buy new cups!'</span>));
+cups.take(); cups.take(); cups.take();</pre><div class="out"><div class="term"><p>left: 2</p><p>left: 1</p><p>left: 0</p><p>buy new cups!</p></div></div></div><p>The class doesn't know what happens when it is empty: a mail, a log, a red lamp. That is <strong>loose coupling</strong>: the parts know as little as possible about each other.</p><h2 id="listeners-that-stay-forever">Listeners that stay forever</h2><p>A listener keeps everything it uses in memory. If you add one for each request and never remove it, the memory grows. That is one of the most common <strong>memory leaks</strong>. At the eleventh listener for the same event Node prints a warning.</p><div class="box"><div class="lbl"><span>The warning at listener number 11</span></div><pre tabindex="0"><span class="k">const</span> { EventEmitter } = <span class="d">require</span>(<span class="s">'node:events'</span>);
+<span class="k">const</span> bus = <span class="k">new</span> EventEmitter();
+<span class="d">process</span>.on(<span class="s">'warning'</span>, w =&gt; <span class="d">console</span>.log(w.name, <span class="s">'|'</span>, w.message.split(<span class="s">'. '</span>)[<span class="n">0</span>]));
+<span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; <span class="n">11</span>; i++) bus.on(<span class="s">'news'</span>, () =&gt; {});</pre><div class="out"><div class="term"><p>MaxListenersExceededWarning | Possible EventEmitter memory leak detected</p></div></div></div><p>The cure is not <code>setMaxListeners(100)</code>. Remove listeners with <code>off</code>, use <code>once</code>, or hand over a <code>signal</code>.</p><h2 id="events-and-await">Events and await</h2><div class="box" data-run><div class="lbl"><span>Wait for one event</span></div><pre tabindex="0"><span class="k">import</span> { EventEmitter, once } <span class="k">from</span> <span class="s">'node:events'</span>;
+<span class="k">const</span> oven = <span class="k">new</span> EventEmitter();
+setTimeout(() =&gt; oven.emit(<span class="s">'ready'</span>, <span class="s">'bread'</span>), <span class="n">10</span>);
+
+<span class="k">const</span> [what] = <span class="k">await</span> once(oven, <span class="s">'ready'</span>);
+<span class="d">console</span>.log(<span class="s">'out of the oven:'</span>, what);</pre><div class="out"><div class="term"><p>out of the oven: bread</p></div></div></div><p><code>once</code> from <code>node:events</code> also rejects if an <code>error</code> comes first.</p><div class="task" id="t-e1"><p class="tq"><b>Try it</b> Build your own small <code>Emitter</code> with <code>on</code>, <code>off</code>, <code>once</code> and <code>emit</code>. <code>emit</code> returns whether somebody listened. No <code>require</code> of <code>events</code>.</p><noscript><pre><span class="k">class</span> Emitter {
+  #all = <span class="k">new</span> Map();
+
+  on(name, fn) {
+    <span class="k">this</span>.#all.set(name, [...(<span class="k">this</span>.#all.get(name) ?? []), fn]);
+    <span class="k">return</span> <span class="k">this</span>;
+  }
+
+  off(name, fn) {
+    <span class="k">this</span>.#all.set(name, (<span class="k">this</span>.#all.get(name) ?? []).filter(f =&gt; f !== fn &amp;&amp; f.original !== fn));
+    <span class="k">return</span> <span class="k">this</span>;
+  }
+
+  once(name, fn) {
+    <span class="k">const</span> wrapper = (...values) =&gt; {
+      <span class="k">this</span>.off(name, wrapper);
+      fn(...values);
+    };
+    wrapper.original = fn;
+    <span class="k">return</span> <span class="k">this</span>.on(name, wrapper);
+  }
+
+  emit(name, ...values) {
+    <span class="k">const</span> list = <span class="k">this</span>.#all.get(name) ?? [];
+    <span class="k">for</span> (<span class="k">const</span> fn <span class="k">of</span> list) fn(...values);
+    <span class="k">return</span> list.length &gt; <span class="n">0</span>;
+  }
+}</pre></noscript><script type="application/json">{"id":"t-e1","q":"Build your own small `Emitter` with `on`, `off`, `once` and `emit`. `emit` returns whether somebody listened. No `require` of `events`.","sol":"class Emitter {\n  #all = new Map();\n\n  on(name, fn) {\n    this.#all.set(name, [...(this.#all.get(name) ?? []), fn]);\n    return this;\n  }\n\n  off(name, fn) {\n    this.#all.set(name, (this.#all.get(name) ?? []).filter(f => f !== fn && f.original !== fn));\n    return this;\n  }\n\n  once(name, fn) {\n    const wrapper = (...values) => {\n      this.off(name, wrapper);\n      fn(...values);\n    };\n    wrapper.original = fn;\n    return this.on(name, wrapper);\n  }\n\n  emit(name, ...values) {\n    const list = this.#all.get(name) ?? [];\n    for (const fn of list) fn(...values);\n    return list.length > 0;\n  }\n}","hint":"A Map from name to an array of functions. once: a wrapper that first calls off and then the function. In emit go through a copy of the array.","test":["const E = value('Emitter'), e = new E(), got = []; const f = (a, b) => got.push(['f', a, b]); e.on('x', f); e.on('x', a => got.push(['g', a])); eq(e.emit('x', 1, 2), true, 'emit with listeners'); eq(got, [['f', 1, 2], ['g', 1]], 'The calls'); eq(e.emit('nobody'), false, 'emit without listeners'); e.off('x', f); got.length = 0; e.emit('x', 5); eq(got, [['g', 5]], 'After off')","const E = value('Emitter'), e = new E(); let n = 0; e.once('y', () => n++); e.once('y', () => n++); e.emit('y'); e.emit('y'); eq(n, 2, 'Two listeners with once, two times emit'); const h = () => n++; e.once('z', h); e.off('z', h); e.emit('z'); eq(n, 2, 'off must also remove a listener that was added with once')","not(/require|import/, 'Build it without a module.')"],"start":"class Emitter {\n  on(name, fn) {}\n  off(name, fn) {}\n  once(name, fn) {}\n  emit(name, ...values) {}\n}"}</script></div><div class="quiz" data-quiz="a-listener-takes-200-ms-to-calculate-what-does-emit-do"><p class="qz">A listener takes 200 ms to calculate. What does emit do?</p><div class="opts"><button type="button" data-ok="1" data-why="emit calls the listeners directly, one after the other.">It waits 200 ms</button><button type="button" data-ok="0" data-why="Only if the listener itself starts something asynchronous.">It goes on at once</button><button type="button" data-ok="0" data-why="Events don't make new threads.">It runs the listener in another thread</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is an EventEmitter?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A class from <code>node:events</code>. Objects send named events with <code>emit</code>, and others listen with <code>on</code>. Servers, streams and <code>process</code> are built on it.</p></div></details>
+<details class="qa often"><summary><span class="qt">Are the listeners called synchronously?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Yes. <code>emit</code> calls them in order and waits for each one to return. If a listener should not hold things up, it can start its work with <code>setImmediate</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What happens with an <code>error</code> event that nobody listens to?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Node throws the error. If nothing catches it, the program ends.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>on</code> and <code>once</code>?</span></summary><div class="ans"><p><code>on</code> runs each time, <code>once</code> only the first time and then removes itself.</p></div></details>
+<details class="qa "><summary><span class="qt">What does “MaxListenersExceededWarning” mean?</span></summary><div class="ans"><p>More than ten listeners for one event on one object. Usually listeners are added again and again and never removed. Look for the leak before you raise the limit.</p></div></details>
+<details class="qa "><summary><span class="qt">Events or callbacks?</span></summary><div class="ans"><p>A callback answers one question, once, to one caller. Events are for things that happen many times or that several parts want to know.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between an EventEmitter and a message queue such as Kafka?</span></summary><div class="ans"><p>An emitter lives in one process and forgets everything. A queue keeps messages, works between many servers and survives a restart.</p></div></details>
+<details class="qa next"><summary><span class="qt">What if a listener is an async function and fails?</span><span class="tag">Follow-up</span></summary><div class="ans"><p><code>emit</code> ignores the promise, so you get an unhandled rejection. Use <code>try</code> inside the listener, or <code>new EventEmitter({ captureRejections: true })</code>, which sends it to <code>error</code>.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="events">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="async.html"><small>Previous</small>Callbacks, promises, await</a><a rel="next" href="streams.html"><small>Next</small>Streams and buffers</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="node-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

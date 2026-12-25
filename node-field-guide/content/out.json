@@ -1,0 +1,954 @@
+{
+ "ef604504ef2a": [
+  {
+   "log": "1. I am not waiting for the file"
+  },
+  {
+   "log": "2. the file says: Masala Tea, 120"
+  }
+ ],
+ "637eaa27abc1": [
+  {
+   "log": "v26 linux"
+  },
+  {
+   "log": "2 arguments"
+  },
+  {
+   "log": "in the folder string"
+  },
+  {
+   "log": "Tea Shop"
+  },
+  {
+   "log": "goodbye, code 0"
+  }
+ ],
+ "bf89649aa526": [
+  {
+   "log": "300"
+  }
+ ],
+ "97a9b33415f1": [
+  {
+   "log": "price.js is loading"
+  },
+  {
+   "log": "105"
+  },
+  {
+   "log": "same object? true"
+  }
+ ],
+ "6f3188c87798": [
+  {
+   "log": "105"
+  },
+  {
+   "log": "Tea Shop [ 'default', 'withTax' ]"
+  }
+ ],
+ "c65a04c3bcd2": [
+  {
+   "log": "true"
+  },
+  {
+   "log": "{ tea: 120 }"
+  },
+  {
+   "log": "{ tea: 120 }"
+  }
+ ],
+ "38dc8826b6da": [
+  {
+   "log": "b sees a.ready = false"
+  },
+  {
+   "log": "a sees b.ready = true"
+  }
+ ],
+ "fa46260f8852": [
+  {
+   "log": "1 start"
+  },
+  {
+   "log": "2 end"
+  },
+  {
+   "log": "3 tick"
+  },
+  {
+   "log": "4 promise"
+  },
+  {
+   "log": "5 microtask"
+  },
+  {
+   "log": "6 timeout"
+  },
+  {
+   "log": "7 file"
+  },
+  {
+   "log": "8 immediate inside"
+  },
+  {
+   "log": "9 timeout inside"
+  }
+ ],
+ "4451fb02d0da": [
+  {
+   "log": "A"
+  },
+  {
+   "log": "B"
+  },
+  {
+   "log": "C"
+  },
+  {
+   "log": "D"
+  }
+ ],
+ "7d5fe71fa436": [
+  {
+   "log": "tick 1"
+  },
+  {
+   "log": "tick 2"
+  },
+  {
+   "log": "tick 3"
+  },
+  {
+   "log": "timer, at last"
+  }
+ ],
+ "49247c9a7db6": [
+  {
+   "log": "piece done, up to 3"
+  },
+  {
+   "log": "  a user is served"
+  },
+  {
+   "log": "piece done, up to 6"
+  },
+  {
+   "log": "piece done, up to 9"
+  }
+ ],
+ "75dd878b3fbc": [
+  {
+   "log": "much too late"
+  }
+ ],
+ "09530bec8ea0": [
+  {
+   "log": "callback: Masala"
+  }
+ ],
+ "18879dc1d17c": [
+  {
+   "log": "promise: Masala"
+  },
+  {
+   "log": "await: error ENOENT"
+  }
+ ],
+ "1db4cedf5469": [
+  {
+   "log": "green tea"
+  },
+  {
+   "log": "no coffee here"
+  }
+ ],
+ "faf180675d17": [
+  {
+   "log": "done a"
+  },
+  {
+   "log": "done b"
+  },
+  {
+   "log": "done c"
+  },
+  {
+   "log": "one by one: more than 100 ms? true"
+  },
+  {
+   "log": "done b"
+  },
+  {
+   "log": "done c"
+  },
+  {
+   "log": "done a"
+  },
+  {
+   "log": "together: more than 100 ms? false"
+  }
+ ],
+ "605dc356b6cc": [
+  {
+   "log": "all: no milk"
+  },
+  {
+   "log": "fulfilled tea"
+  },
+  {
+   "log": "rejected no milk"
+  },
+  {
+   "log": "fulfilled cup"
+  }
+ ],
+ "d76576b029d9": [
+  {
+   "log": "TimeoutError"
+  }
+ ],
+ "beff966ded26": [
+  {
+   "log": "[request 1] starts"
+  },
+  {
+   "log": "[request 2] starts"
+  },
+  {
+   "log": "[request 1] ends"
+  },
+  {
+   "log": "[request 2] ends"
+  }
+ ],
+ "ea70b5a00ce5": [
+  {
+   "log": "kitchen: 2 × Masala"
+  },
+  {
+   "log": "statistics: Masala"
+  },
+  {
+   "log": "first order of the day!"
+  },
+  {
+   "log": "someone listened? true"
+  },
+  {
+   "log": "kitchen: 1 × Green"
+  },
+  {
+   "log": "statistics: Green"
+  },
+  {
+   "log": "someone listened? false"
+  }
+ ],
+ "480183cfd4ac": [
+  {
+   "log": "1 before"
+  },
+  {
+   "log": "2 listener"
+  },
+  {
+   "log": "3 after"
+  }
+ ],
+ "bd31268966ab": [
+  {
+   "log": "handled: no water"
+  },
+  {
+   "err": "Uncaught Error: no power"
+  }
+ ],
+ "ca735fdd6c4d": [
+  {
+   "log": "left: 2"
+  },
+  {
+   "log": "left: 1"
+  },
+  {
+   "log": "left: 0"
+  },
+  {
+   "log": "buy new cups!"
+  }
+ ],
+ "3b0d1d4a5add": [
+  {
+   "log": "MaxListenersExceededWarning | Possible EventEmitter memory leak detected"
+  }
+ ],
+ "ffdd6482b4a2": [
+  {
+   "log": "out of the oven: bread"
+  }
+ ],
+ "9c374b13b9ac": [
+  {
+   "log": "piece with 65536 bytes"
+  },
+  {
+   "log": "piece with 65536 bytes"
+  },
+  {
+   "log": "piece with 65536 bytes"
+  },
+  {
+   "log": "piece with 3392 bytes"
+  },
+  {
+   "log": "finished"
+  }
+ ],
+ "d658ad7b0921": [
+  {
+   "log": "<Buffer 63 68 61 69 20 e2 98 95>"
+  },
+  {
+   "log": "letters: 6 bytes: 8"
+  },
+  {
+   "log": "Y2hhaSDimJU= 63686169"
+  },
+  {
+   "log": "chai �"
+  }
+ ],
+ "845fdc79dcbe": [
+  {
+   "log": "MASALA TEA\nFILTER COFFEE\n"
+  }
+ ],
+ "be6f0e563920": [
+  {
+   "log": "tea → go on? true"
+  },
+  {
+   "log": "cup → go on? false"
+  },
+  {
+   "log": "   drained"
+  },
+  {
+   "log": "milk → go on? false"
+  },
+  {
+   "log": "   drained"
+  }
+ ],
+ "c11130cce619": [
+  {
+   "log": "cups of tea: 5"
+  }
+ ],
+ "d129ae4141cc": [
+  {
+   "log": "answered in this order: slow, hello"
+  }
+ ],
+ "9c10cbabb1e5": [
+  {
+   "log": "I am free for other guests"
+  },
+  {
+   "log": "result: 2178309"
+  }
+ ],
+ "29c4fc31caa1": [
+  {
+   "log": "hello from another program"
+  },
+  {
+   "log": "piece: one"
+  },
+  {
+   "log": "piece: two"
+  },
+  {
+   "log": "ended with code 3"
+  }
+ ],
+ "97b22595cd40": [
+  {
+   "log": "different processes answered: 3"
+  }
+ ],
+ "c3d89f58d0f7": [
+  {
+   "ask": "GET /tea"
+  },
+  {
+   "log": "GET /tea"
+  },
+  {
+   "got": 200,
+   "type": "application/json",
+   "extra": [],
+   "body": "{\"name\":\"Masala\",\"price\":120}"
+  },
+  {
+   "ask": "GET /coffee"
+  },
+  {
+   "log": "GET /coffee"
+  },
+  {
+   "got": 404,
+   "type": "",
+   "extra": [],
+   "body": "not here"
+  }
+ ],
+ "b491f56e476a": [
+  {
+   "ask": "GET /tea"
+  },
+  {
+   "got": 200,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "{\"name\":\"Masala\",\"price\":120}"
+  },
+  {
+   "ask": "POST /tea"
+  },
+  {
+   "got": 404,
+   "type": "text/html; charset=utf-8",
+   "extra": [],
+   "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /tea</pre>\n</body>\n</html>\n"
+  },
+  {
+   "ask": "GET /coffee"
+  },
+  {
+   "got": 404,
+   "type": "text/html; charset=utf-8",
+   "extra": [],
+   "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /coffee</pre>\n</body>\n</html>\n"
+  }
+ ],
+ "c837e3b4309d": [
+  {
+   "ask": "POST /tea/7/order?gift=yes {\"cups\":2}"
+  },
+  {
+   "got": 201,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "{\"id\":\"7\",\"cups\":2,\"gift\":\"yes\",\"type\":\"string\"}"
+  },
+  {
+   "ask": "POST /tea/7/order {\"cups\":"
+  },
+  {
+   "err": "SyntaxError: Unexpected end of JSON input { expose: true, statusCode: 400, status: 400, body: '{\"cups\":', type: 'entity.parse.failed' }"
+  },
+  {
+   "got": 400,
+   "type": "text/html; charset=utf-8",
+   "extra": [],
+   "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Bad Request</pre>\n</body>\n</html>\n"
+  }
+ ],
+ "0868695d1aa4": [
+  {
+   "ask": "GET /two"
+  },
+  {
+   "err": "Error: Cannot set headers after they are sent to the client { code: 'ERR_HTTP_HEADERS_SENT' }"
+  },
+  {
+   "got": 400,
+   "type": "text/html; charset=utf-8",
+   "extra": [],
+   "body": "name is missing"
+  }
+ ],
+ "5006fef47d26": [
+  {
+   "ask": "GET /quiet"
+  },
+  {
+   "log": "I got it, but I say nothing"
+  },
+  {
+   "err": "No answer. The request hangs until somebody gives up."
+  }
+ ],
+ "eca3c4c6576a": [
+  {
+   "ask": "GET /tea/best"
+  },
+  {
+   "got": 200,
+   "type": "text/html; charset=utf-8",
+   "extra": [],
+   "body": "one tea: best"
+  }
+ ],
+ "35af4c2686d5": [
+  {
+   "ask": "GET /teas"
+  },
+  {
+   "got": 200,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "[\"Masala\",\"Green\"]"
+  },
+  {
+   "ask": "GET /teas/2"
+  },
+  {
+   "got": 200,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "{\"id\":\"2\"}"
+  }
+ ],
+ "990ccf74caba": [
+  {
+   "ask": "GET /"
+  },
+  {
+   "log": "1. somebody comes: GET /"
+  },
+  {
+   "log": "2. the goal"
+  },
+  {
+   "got": 200,
+   "type": "text/html; charset=utf-8",
+   "extra": [],
+   "body": "hello Asha"
+  }
+ ],
+ "5d1f1d1e1a9d": [
+  {
+   "ask": "GET /tea"
+  },
+  {
+   "log": "after next(): the answer isn’t there yet"
+  },
+  {
+   "log": "finish: /tea 200"
+  },
+  {
+   "got": 200,
+   "type": "text/html; charset=utf-8",
+   "extra": [],
+   "body": "tea"
+  }
+ ],
+ "cfadde55f0c6": [
+  {
+   "ask": "GET /menu"
+  },
+  {
+   "got": 200,
+   "type": "text/html; charset=utf-8",
+   "extra": [],
+   "body": "for everybody"
+  },
+  {
+   "ask": "GET /safe"
+  },
+  {
+   "got": 403,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "{\"error\":\"staff only\"}"
+  },
+  {
+   "ask": "GET /safe [x-pass: staff]"
+  },
+  {
+   "got": 200,
+   "type": "text/html; charset=utf-8",
+   "extra": [],
+   "body": "gold"
+  }
+ ],
+ "e3780b42c084": [
+  {
+   "ask": "GET /stock [x-role: cook]"
+  },
+  {
+   "got": 200,
+   "type": "text/html; charset=utf-8",
+   "extra": [],
+   "body": "12 cups"
+  },
+  {
+   "ask": "GET /money [x-role: cook]"
+  },
+  {
+   "got": 403,
+   "type": "text/plain; charset=utf-8",
+   "extra": [],
+   "body": "Forbidden"
+  }
+ ],
+ "eac217b514db": [
+  {
+   "ask": "GET /tee"
+  },
+  {
+   "got": 404,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "{\"error\":\"no /tee here\"}"
+  }
+ ],
+ "adb7900d1c5a": [
+  {
+   "ask": "GET /tea/1"
+  },
+  {
+   "got": 200,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "{\"name\":\"Masala\"}"
+  },
+  {
+   "ask": "GET /tea/2"
+  },
+  {
+   "got": 404,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "{\"error\":\"no such tea\"}"
+  },
+  {
+   "ask": "GET /tea/3"
+  },
+  {
+   "log": "for the log: Cannot read properties of null (reading 'name')"
+  },
+  {
+   "got": 500,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "{\"error\":\"something went wrong\"}"
+  }
+ ],
+ "acecba1fcf98": [
+  {
+   "ask": "GET /"
+  },
+  {
+   "err": "Uncaught Error: from the timer"
+  }
+ ],
+ "d282fe707653": [
+  {
+   "log": "last words: nobody caught me"
+  }
+ ],
+ "1fa1d2dd2dc2": [
+  {
+   "log": "please close"
+  },
+  {
+   "log": "answer sent"
+  },
+  {
+   "log": "closed. The client got: done"
+  }
+ ],
+ "c83f633d37bd": [
+  {
+   "ask": "POST /teas {\"name\":\" Masala \",\"price\":120}"
+  },
+  {
+   "got": 201,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "{\"id\":1,\"name\":\"Masala\",\"price\":120}"
+  },
+  {
+   "ask": "POST /teas {\"name\":\"\",\"price\":\"free\"}"
+  },
+  {
+   "got": 400,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "{\"errors\":{\"name\":\"a text, please\",\"price\":\"a whole number from 1 on\"}}"
+  },
+  {
+   "ask": "POST /teas {\"name\":\"Green\",\"price\":80,\"isAdmin\":true}"
+  },
+  {
+   "got": 201,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "{\"id\":1,\"name\":\"Green\",\"price\":80}"
+  }
+ ],
+ "8a1a7040a1b7": [
+  {
+   "ask": "POST /teas/1/order"
+  },
+  {
+   "got": 201,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "{\"ordered\":\"Masala\"}"
+  },
+  {
+   "ask": "POST /teas/1/order"
+  },
+  {
+   "got": 409,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "{\"error\":\"sold out\"}"
+  },
+  {
+   "ask": "POST /teas/9/order"
+  },
+  {
+   "got": 404,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "{\"error\":\"no such tea\"}"
+  }
+ ],
+ "a7fda40bc80f": [
+  {
+   "ask": "GET /bad/2"
+  },
+  {
+   "got": 401,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "{\"error\":\"who are you?\"}"
+  },
+  {
+   "ask": "GET /bad/2 [authorization: token-a]"
+  },
+  {
+   "got": 200,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "{\"owner\":\"ben\",\"sum\":900}"
+  },
+  {
+   "ask": "GET /good/2 [authorization: token-a]"
+  },
+  {
+   "got": 404,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "{\"error\":\"no such bill\"}"
+  }
+ ],
+ "c7a86f0416f8": [
+  {
+   "log": "same password, same result? false"
+  },
+  {
+   "log": "true false"
+  }
+ ],
+ "46886d8fdcad": [
+  {
+   "log": "SELECT * FROM users WHERE name = '' OR '1'='1'"
+  },
+  {
+   "log": "{\n  text: 'SELECT * FROM users WHERE name = $1',\n  values: [ \"' OR '1'='1\" ]\n}"
+  }
+ ],
+ "ca0576ea5db5": [
+  {
+   "log": "/app/uploads/photo.png"
+  },
+  {
+   "log": "null"
+  },
+  {
+   "log": "null"
+  }
+ ],
+ "435c804c3129": [
+  {
+   "ask": "GET /teas [origin: https://shop.example]"
+  },
+  {
+   "got": 200,
+   "type": "application/json; charset=utf-8",
+   "extra": [
+    "access-control-allow-origin: https://shop.example",
+    "vary: Origin",
+    "access-control-allow-headers: content-type"
+   ],
+   "body": "{\"allowed\":\"https://shop.example\"}"
+  },
+  {
+   "ask": "GET /teas [origin: https://evil.example]"
+  },
+  {
+   "got": 200,
+   "type": "application/json; charset=utf-8",
+   "extra": [],
+   "body": "{\"allowed\":\"nobody\"}"
+  }
+ ],
+ "c30f00987b0d": [
+  {
+   "log": "A works"
+  },
+  {
+   "log": "B works"
+  },
+  {
+   "log": "A done"
+  },
+  {
+   "log": "C works"
+  },
+  {
+   "log": "B done"
+  },
+  {
+   "log": "C done"
+  }
+ ],
+ "82bef732fbd2": [
+  {
+   "log": "one by one: 5 queries"
+  },
+  {
+   "log": "together: 2 queries"
+  },
+  {
+   "log": "Tea by Asha, Milk by Ben, Cup by Asha, Pot by Chitra"
+  }
+ ],
+ "a6c6d9096eab": [
+  {
+   "log": "Asha gets the cup"
+  },
+  {
+   "log": "Ben gets the cup"
+  },
+  {
+   "log": "cups left: 0"
+  }
+ ],
+ "ce2d2ee0bc01": [
+  {
+   "log": "three guests, 1 way"
+  }
+ ],
+ "e611adbf650f": [
+  {
+   "log": "missing settings: DATABASE_URL"
+  },
+  {
+   "log": "8081"
+  }
+ ],
+ "da8d34176e5d": [
+  {
+   "log": "{\"level\":\"info\",\"msg\":\"order made\",\"requestId\":\"r-81\",\"orderId\":12,\"ms\":34}"
+  },
+  {
+   "log": "{\"level\":\"error\",\"msg\":\"payment failed\",\"requestId\":\"r-81\",\"code\":\"CARD_DECLINED\"}"
+  }
+ ],
+ "147db5a2fd1c": [
+  {
+   "log": "still held: 5000"
+  }
+ ],
+ "850818c68dc2": [
+  {
+   "log": "more than 5 MB with the list? true"
+  },
+  {
+   "log": "less than 2 MB without it? true"
+  }
+ ],
+ "171a00d83785": [
+  {
+   "log": "average 47.8"
+  },
+  {
+   "log": "p50 20  p95 20  p99 950"
+  }
+ ],
+ "a2b4ee358925": [
+  {
+   "ask": "GET /live"
+  },
+  {
+   "got": 200,
+   "type": "text/html; charset=utf-8",
+   "extra": [],
+   "body": "yes"
+  },
+  {
+   "ask": "GET /ready"
+  },
+  {
+   "got": 503,
+   "type": "text/html; charset=utf-8",
+   "extra": [],
+   "body": "not yet"
+  },
+  {
+   "ask": "POST /connect"
+  },
+  {
+   "got": 200,
+   "type": "text/html; charset=utf-8",
+   "extra": [],
+   "body": "the database is there"
+  },
+  {
+   "ask": "GET /ready"
+  },
+  {
+   "got": 200,
+   "type": "text/html; charset=utf-8",
+   "extra": [],
+   "body": "yes"
+  }
+ ],
+ "033aa374399a": [
+  {
+   "pass": "adds price times cups"
+  },
+  {
+   "pass": "an empty order costs nothing"
+  },
+  {
+   "fail": "this one is wrong on purpose",
+   "why": "Expected values to be strictly equal: 10 !== 11"
+  }
+ ],
+ "70be3022afd5": [
+  {
+   "pass": "sends one mail"
+  },
+  {
+   "pass": "sends nothing without a tea"
+  }
+ ],
+ "79a925c3a459": [
+  {
+   "pass": "gives a tea"
+  },
+  {
+   "pass": "says 404"
+  }
+ ]
+}
