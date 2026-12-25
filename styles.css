@@ -137,6 +137,8 @@ h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; line-height: 1.3; }
 [data-theme="dark"] .tile.full { background: rgba(95, 211, 191, .14); color: #5fd3bf; }
 .tile.sql { background: rgba(33, 80, 208, .12); color: #2150d0; }
 [data-theme="dark"] .tile.sql { background: rgba(143, 176, 255, .15); color: #8fb0ff; }
+.tile.ng { background: rgba(168, 18, 62, .12); color: #a8123e; }
+[data-theme="dark"] .tile.ng { background: rgba(255, 157, 184, .15); color: #ff9db8; }
 .tile.mongo { background: rgba(11, 107, 82, .12); color: #0b6b52; }
 [data-theme="dark"] .tile.mongo { background: rgba(116, 217, 181, .14); color: #74d9b5; }
 .tile.talk { background: rgba(122, 31, 75, .12); color: #7a1f4b; }
@@ -351,6 +353,7 @@ h2 { font-size: clamp(28px, 3.6vw, 40px); }
 .tone-jwt { --tone: rgba(90, 63, 192, .13); }
 .tone-full { --tone: rgba(10, 107, 94, .13); }
 .tone-sql { --tone: rgba(33, 80, 208, .13); }
+.tone-ng { --tone: rgba(168, 18, 62, .12); }
 .tone-mongo { --tone: rgba(11, 107, 82, .13); }
 .tone-talk { --tone: rgba(122, 31, 75, .13); }
 .tone-js { --tone: rgba(247, 223, 30, .2); }

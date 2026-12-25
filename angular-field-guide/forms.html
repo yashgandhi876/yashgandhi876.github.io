@@ -1,0 +1,175 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular signal forms and reactive forms · Angular Field Guide</title>
+<meta name="description" content="Signal Forms, reactive forms and template-driven forms compared, with validation, error messages and submitting.">
+<meta property="og:title" content="Angular signal forms and reactive forms · Angular Field Guide">
+<meta property="og:description" content="Signal Forms, reactive forms and template-driven forms compared, with validation, error messages and submitting.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/angular-field-guide/forms">
+<meta property="og:image" content="https://yashgandhi.app/angular-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Angular Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/angular-field-guide/forms">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Angular signal forms and reactive forms · Angular Field Guide","description":"Signal Forms, reactive forms and template-driven forms compared, with validation, error messages and submitting.","url":"https://yashgandhi.app/angular-field-guide/forms","image":"https://yashgandhi.app/angular-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Angular Field Guide","item":"https://yashgandhi.app/angular-field-guide/"},{"@type":"ListItem","position":3,"name":"Forms","item":"https://yashgandhi.app/angular-field-guide/forms"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23a8123e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Eng%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="forms">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Angular Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Angular is</span></a><a href="templates.html" data-ch="templates"><span class="n">2</span><span>Templates</span></a><a href="signals.html" data-ch="signals"><span class="n">3</span><span>Signals</span></a><a href="talking.html" data-ch="talking"><span class="n">4</span><span>Components that talk</span></a><a href="directives.html" data-ch="directives"><span class="n">5</span><span>Directives and pipes</span></a><p class="part">Services and data</p><a href="di.html" data-ch="di"><span class="n">6</span><span>Services and dependency injection</span></a><a href="rxjs.html" data-ch="rxjs"><span class="n">7</span><span>RxJS</span></a><a href="http.html" data-ch="http"><span class="n">8</span><span>Talking to a server</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><a href="forms.html" aria-current="page" data-ch="forms"><span class="n">10</span><span>Forms</span></a><p class="part">Under the hood</p><a href="detection.html" data-ch="detection"><span class="n">11</span><span>Change detection</span></a><a href="speed.html" data-ch="speed"><span class="n">12</span><span>Speed</span></a><a href="state.html" data-ch="state"><span class="n">13</span><span>State and structure</span></a><a href="testing.html" data-ch="testing"><span class="n">14</span><span>Testing</span></a><p class="part">Get ready</p><a href="older.html" data-ch="older"><span class="n">15</span><span>Reading older Angular</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 10 of 16</p>
+<h1>Forms</h1>
+<p class="lede">Read what people type, check it, and say clearly what is wrong.</p>
+
+<p class="jump">On this page: <a href="#three-ways-one-new-favourite">Three ways, one new favourite</a> <a href="#signal-forms">Signal Forms</a> <a href="#touched-dirty-valid">touched, dirty, valid</a> <a href="#your-own-rule-and-rules-between-fields">Your own rule, and rules between fields</a> <a href="#send-it">Send it</a> <a href="#reactive-forms-to-read-older-code">Reactive forms, to read older code</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A form is a conversation. The person writes something, you say politely what is missing, and only at the end you send it. Being rude means shouting “invalid!” before they have typed the first letter.</p></div><h2 id="three-ways-one-new-favourite">Three ways, one new favourite</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Way</th><th scope="col">Where the form lives</th><th scope="col">Use it</th></tr></thead><tbody><tr><th scope="row"><strong>Signal Forms</strong></th><td data-l="Where the form lives">in a signal, with rules beside it</td><td data-l="Use it">new code; stable since Angular 22</td></tr><tr><th scope="row">Reactive forms</th><td data-l="Where the form lives">in <code>FormGroup</code> and <code>FormControl</code> objects</td><td data-l="Use it">a lot of existing code</td></tr><tr><th scope="row">Template-driven</th><td data-l="Where the form lives">in the template, with <code>ngModel</code></td><td data-l="Use it">very small forms, older code</td></tr></tbody></table></div><p>You will meet all three at work. Start with the first and learn to read the second.</p><h2 id="signal-forms">Signal Forms</h2><p>You begin with a signal that holds the data. <code>form()</code> puts fields and rules around it. <code>[formField]</code> connects a field with an input.</p><div class="box" data-run><div class="lbl"><span>Errors at the right moment</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [FormField],
+  template: `
+    <span class="t">&lt;form</span> <span class="a">(submit)</span>=<span class="s">"$event.preventDefault(); send()"</span><span class="t">&gt;</span>
+      <span class="t">&lt;label</span><span class="t">&gt;</span>Email <span class="t">&lt;input</span> <span class="a">[formField]</span>=<span class="s">"f.email"</span><span class="t">&gt;</span><span class="t">&lt;/label</span><span class="t">&gt;</span>
+      <span class="k">@if</span> (f.email().touched() &amp;&amp; f.email().invalid()) {
+        <span class="t">&lt;p</span> <span class="a">class</span>=<span class="s">"error"</span><span class="t">&gt;</span><span class="v">{{ f.email().errors()[0].message }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+      }
+      <span class="t">&lt;label</span><span class="t">&gt;</span>Guests <span class="t">&lt;input</span> <span class="a">type</span>=<span class="s">"number"</span> <span class="a">[formField]</span>=<span class="s">"f.guests"</span><span class="t">&gt;</span><span class="t">&lt;/label</span><span class="t">&gt;</span>
+      <span class="k">@if</span> (f.guests().touched() &amp;&amp; f.guests().invalid()) {
+        <span class="t">&lt;p</span> <span class="a">class</span>=<span class="s">"error"</span><span class="t">&gt;</span><span class="v">{{ f.guests().errors()[0].message }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+      }
+      <span class="t">&lt;button</span> <span class="a">[disabled]</span>=<span class="s">"f().invalid()"</span><span class="t">&gt;</span>Book<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;/form</span><span class="t">&gt;</span>
+    <span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ sent() }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  booking = signal({ email: <span class="s">''</span>, guests: <span class="n">2</span> });
+  f = form(<span class="k">this</span>.booking, p =&gt; {
+    required(p.email, { message: <span class="s">'We need your email.'</span> });
+    email(p.email, { message: <span class="s">'That is not an email address.'</span> });
+    min(p.guests, <span class="n">1</span>, { message: <span class="s">'At least one guest.'</span> });
+    max(p.guests, <span class="n">8</span>, { message: <span class="s">'We have tables for up to 8.'</span> });
+  });
+  sent = signal(<span class="s">''</span>);
+  send() { <span class="k">this</span>.sent.set(`Booked for ${this.booking().guests}`); }
+}</pre><div class="out"><div class="shot" inert><form><label>Email <input name="ng.form0.email" required=""></label><label>Guests <input type="number" max="8" min="1" name="ng.form0.guests"></label><button disabled="">Book</button></form><p></p></div></div></div><ul><li><code>f.email</code> is the <strong>field</strong>. <code>f.email()</code> is its <strong>state</strong>: <code>value()</code>, <code>valid()</code>, <code>errors()</code>, <code>touched()</code>, <code>dirty()</code>.</li><li><code>f()</code> is the state of the whole form. It is valid when every field is.</li><li>The rules stand in one place, not spread over the template.</li></ul><h2 id="touched-dirty-valid">touched, dirty, valid</h2><section class="demo" data-demo="fields"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">State</th><th scope="col">True when</th></tr></thead><tbody><tr><th scope="row"><code>touched</code></th><td data-l="True when">the person has been in the field and left it</td></tr><tr><th scope="row"><code>dirty</code></th><td data-l="True when">the person has changed the value</td></tr><tr><th scope="row"><code>valid</code> / <code>invalid</code></th><td data-l="True when">all rules are met, or not</td></tr><tr><th scope="row"><code>pending</code></th><td data-l="True when">a check with the server is still running</td></tr></tbody></table></div><div class="note tip"><strong>Remember</strong><p>Show an error when the field is invalid <strong>and</strong> touched. Not before.</p></div><h2 id="your-own-rule-and-rules-between-fields">Your own rule, and rules between fields</h2><p>A rule is a function. It returns an error or nothing. <code>valueOf</code> reads another field.</p><div class="box" data-run><div class="lbl"><span>The second password must be the same</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [FormField],
+  template: `
+    <span class="t">&lt;label</span><span class="t">&gt;</span>Password <span class="t">&lt;input</span> <span class="a">type</span>=<span class="s">"password"</span> <span class="a">[formField]</span>=<span class="s">"f.password"</span><span class="t">&gt;</span><span class="t">&lt;/label</span><span class="t">&gt;</span>
+    <span class="t">&lt;label</span><span class="t">&gt;</span>Again <span class="t">&lt;input</span> <span class="a">type</span>=<span class="s">"password"</span> <span class="a">[formField]</span>=<span class="s">"f.again"</span><span class="t">&gt;</span><span class="t">&lt;/label</span><span class="t">&gt;</span>
+    <span class="k">@for</span> (e of f.again().errors(); track e.kind) { <span class="t">&lt;p</span> <span class="a">class</span>=<span class="s">"error"</span><span class="t">&gt;</span><span class="v">{{ e.message }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span> }
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  f = form(signal({ password: <span class="s">''</span>, again: <span class="s">''</span> }), p =&gt; {
+    minLength(p.password, <span class="n">8</span>);
+    validate(p.again, ({ value, valueOf }) =&gt;
+      value() === valueOf(p.password) ? <span class="k">undefined</span> : { kind: <span class="s">'same'</span>, message: <span class="s">'The two are not the same.'</span> });
+  });
+}</pre><div class="out"><div class="shot" inert><label>Password <input type="password" minlength="8" name="ng.form0.password"></label><label>Again <input type="password" name="ng.form0.again"></label></div></div></div><p><code>validateHttp</code> asks a server, for example “is this name taken?”. It waits until the simple rules are met. <code>disabled</code>, <code>hidden</code> and <code>readonly</code> make a field depend on others.</p><h2 id="send-it">Send it</h2><p><code>submit(form, action)</code> marks all fields as touched, so all messages appear. If everything is fine, it runs your action. The action may return errors from the server, and they show up at the right field. While it runs, a second submit does nothing.</p><div class="box" data-run><div class="lbl"><span>The server says no</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [FormField],
+  template: `
+    <span class="t">&lt;form</span> <span class="a">(submit)</span>=<span class="s">"$event.preventDefault(); save()"</span><span class="t">&gt;</span>
+      <span class="t">&lt;label</span><span class="t">&gt;</span>User name <span class="t">&lt;input</span> <span class="a">[formField]</span>=<span class="s">"f.name"</span><span class="t">&gt;</span><span class="t">&lt;/label</span><span class="t">&gt;</span>
+      <span class="k">@if</span> (f.name().touched()) { <span class="k">@for</span> (e of f.name().errors(); track e.kind) { <span class="t">&lt;p</span> <span class="a">class</span>=<span class="s">"error"</span><span class="t">&gt;</span><span class="v">{{ e.message }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span> } }
+      <span class="t">&lt;button</span><span class="t">&gt;</span>Save<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;/form</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  f = form(signal({ name: <span class="s">''</span> }), p =&gt; { required(p.name, { message: <span class="s">'Choose a name.'</span> }); });
+  save() {
+    submit(<span class="k">this</span>.f, <span class="k">async</span> f =&gt; {
+      <span class="k">await</span> <span class="k">new</span> Promise(r =&gt; setTimeout(r, <span class="n">300</span>));
+      <span class="k">if</span> (f.name().value() === <span class="s">'asha'</span>) <span class="k">return</span> { kind: <span class="s">'taken'</span>, message: <span class="s">'That name is taken.'</span>, fieldTree: f.name };
+      console.log(<span class="s">'saved'</span>, f().value());
+      <span class="k">return</span> <span class="k">undefined</span>;
+    });
+  }
+}</pre><div class="out"><div class="shot" inert><form><label>User name <input name="ng.form0.name" required=""></label><button>Save</button></form></div></div></div><p>Press <strong>Save</strong> with an empty field, then with <code>asha</code>, then with another name.</p><div class="note warn"><strong>Watch out</strong><p>Checks in the browser help the person. They don't protect you: anyone can send a request without your form. The server checks everything again.</p></div><h2 id="reactive-forms-to-read-older-code">Reactive forms, to read older code</h2><div class="box" data-run><div class="lbl"><span>The same idea with FormGroup</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [ReactiveFormsModule],
+  template: `
+    <span class="t">&lt;form</span> <span class="a">[formGroup]</span>=<span class="s">"f"</span> <span class="a">(ngSubmit)</span>=<span class="s">"send()"</span><span class="t">&gt;</span>
+      <span class="t">&lt;label</span><span class="t">&gt;</span>Email <span class="t">&lt;input</span> <span class="a">formControlName</span>=<span class="s">"email"</span><span class="t">&gt;</span><span class="t">&lt;/label</span><span class="t">&gt;</span>
+      <span class="k">@if</span> (f.controls.email.touched &amp;&amp; f.controls.email.hasError('required')) { <span class="t">&lt;p</span> <span class="a">class</span>=<span class="s">"error"</span><span class="t">&gt;</span>We need your email.<span class="t">&lt;/p</span><span class="t">&gt;</span> }
+      <span class="t">&lt;button</span> <span class="a">[disabled]</span>=<span class="s">"f.invalid"</span><span class="t">&gt;</span>Book<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;/form</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  <span class="k">private</span> fb = inject(NonNullableFormBuilder);
+  f = <span class="k">this</span>.fb.group({ email: [<span class="s">''</span>, [Validators.required, Validators.email]] });
+  send() { console.log(<span class="k">this</span>.f.getRawValue()); }
+}</pre><div class="out"><div class="shot" inert><form novalidate="" class="ng-untouched ng-pristine ng-invalid"><label>Email <input formcontrolname="email" class="ng-untouched ng-pristine ng-invalid"></label><button disabled="">Book</button></form></div></div></div><p><code>FormControl</code> is one field, <code>FormGroup</code> a group with names, <code>FormArray</code> a list that can grow. <code>valueChanges</code> is a stream of all changes. <code>f.value</code> leaves out disabled fields, <code>getRawValue()</code> includes them.</p><p>A control of your own, such as a star rating, connects to these forms with the interface <code>ControlValueAccessor</code>: Angular writes a value in, and you report changes out. For Signal Forms it is simpler: your component needs a <code>value = model(…)</code>.</p><div class="task" id="t-f1"><p class="tq"><b>Try it</b> A sign-up form. The name is required (<code>Name is missing</code>). The age must be at least 18 (<code>Too young</code>). Show each error only after the field was touched. The button is disabled while something is wrong.</p><noscript><pre><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [FormField],
+  template: `
+    <span class="t">&lt;label</span><span class="t">&gt;</span>Name <span class="t">&lt;input</span> <span class="a">id</span>=<span class="s">"name"</span> <span class="a">[formField]</span>=<span class="s">"f.name"</span><span class="t">&gt;</span><span class="t">&lt;/label</span><span class="t">&gt;</span>
+    <span class="k">@if</span> (f.name().touched() &amp;&amp; f.name().invalid()) { <span class="t">&lt;p</span> <span class="a">class</span>=<span class="s">"error"</span><span class="t">&gt;</span><span class="v">{{ f.name().errors()[0].message }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span> }
+    <span class="t">&lt;label</span><span class="t">&gt;</span>Age <span class="t">&lt;input</span> <span class="a">id</span>=<span class="s">"age"</span> <span class="a">type</span>=<span class="s">"number"</span> <span class="a">[formField]</span>=<span class="s">"f.age"</span><span class="t">&gt;</span><span class="t">&lt;/label</span><span class="t">&gt;</span>
+    <span class="k">@if</span> (f.age().touched() &amp;&amp; f.age().invalid()) { <span class="t">&lt;p</span> <span class="a">class</span>=<span class="s">"error"</span><span class="t">&gt;</span><span class="v">{{ f.age().errors()[0].message }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span> }
+    <span class="t">&lt;button</span> <span class="a">[disabled]</span>=<span class="s">"f().invalid()"</span><span class="t">&gt;</span>Sign up<span class="t">&lt;/button</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  data = signal({ name: <span class="s">''</span>, age: <span class="n">20</span> });
+  f = form(<span class="k">this</span>.data, p =&gt; {
+    required(p.name, { message: <span class="s">'Name is missing'</span> });
+    min(p.age, <span class="n">18</span>, { message: <span class="s">'Too young'</span> });
+  });
+}</pre></noscript><script type="application/json">{"id":"t-f1","q":"A sign-up form. The name is required (`Name is missing`). The age must be at least 18 (`Too young`). Show each error only after the field was touched. The button is disabled while something is wrong.","sol":"@Component({\n  selector: 'app-root',\n  imports: [FormField],\n  template: `\n    \u003clabel>Name \u003cinput id=\"name\" [formField]=\"f.name\">\u003c/label>\n    @if (f.name().touched() && f.name().invalid()) { \u003cp class=\"error\">{{ f.name().errors()[0].message }}\u003c/p> }\n    \u003clabel>Age \u003cinput id=\"age\" type=\"number\" [formField]=\"f.age\">\u003c/label>\n    @if (f.age().touched() && f.age().invalid()) { \u003cp class=\"error\">{{ f.age().errors()[0].message }}\u003c/p> }\n    \u003cbutton [disabled]=\"f().invalid()\">Sign up\u003c/button>\n  `,\n})\nexport class App {\n  data = signal({ name: '', age: 20 });\n  f = form(this.data, p => {\n    required(p.name, { message: 'Name is missing' });\n    min(p.age, 18, { message: 'Too young' });\n  });\n}","hint":"form(this.data, p => { required(p.name, { message: … }); min(p.age, 18, { message: … }); })","test":["ok($('button').disabled, 'With an empty name the button should be disabled.'); eq($$('.error').length, 0, 'Errors before anybody touched a field')","await blur('#name'); eq(texts('.error'), ['Name is missing'], 'After leaving the empty name'); await type('#age', '15'); await blur('#age'); eq(texts('.error'), ['Name is missing', 'Too young'], 'After entering the age 15')","await type('#name', 'Asha'); await type('#age', '18'); eq($$('.error').length, 0, 'Errors with Asha, 18'); ok(!$('button').disabled, 'With Asha, 18 the button should work.')"],"start":"@Component({\n  selector: 'app-root',\n  imports: [FormField],\n  template: `\n    \u003clabel>Name \u003cinput id=\"name\">\u003c/label>\n    \u003clabel>Age \u003cinput id=\"age\" type=\"number\">\u003c/label>\n    \u003cbutton>Sign up\u003c/button>\n  `,\n})\nexport class App {\n  data = signal({ name: '', age: 20 });\n}"}</script></div><div class="task" id="t-f2"><p class="tq"><b>Try it</b> Add the rule: the end must not be before the start. The error <code>Ends too early</code> belongs to the field <code>to</code>.</p><noscript><pre><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [FormField],
+  template: `
+    <span class="t">&lt;label</span><span class="t">&gt;</span>From <span class="t">&lt;input</span> <span class="a">id</span>=<span class="s">"from"</span> <span class="a">type</span>=<span class="s">"number"</span> <span class="a">[formField]</span>=<span class="s">"f.from"</span><span class="t">&gt;</span><span class="t">&lt;/label</span><span class="t">&gt;</span>
+    <span class="t">&lt;label</span><span class="t">&gt;</span>To <span class="t">&lt;input</span> <span class="a">id</span>=<span class="s">"to"</span> <span class="a">type</span>=<span class="s">"number"</span> <span class="a">[formField]</span>=<span class="s">"f.to"</span><span class="t">&gt;</span><span class="t">&lt;/label</span><span class="t">&gt;</span>
+    <span class="k">@for</span> (e of f.to().errors(); track e.kind) { <span class="t">&lt;p</span> <span class="a">class</span>=<span class="s">"error"</span><span class="t">&gt;</span><span class="v">{{ e.message }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span> }
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  f = form(signal({ <span class="k">from</span>: <span class="n">9</span>, to: <span class="n">17</span> }), p =&gt; {
+    validate(p.to, ({ value, valueOf }) =&gt;
+      value() &lt; valueOf(p.<span class="k">from</span>) ? { kind: <span class="s">'order'</span>, message: <span class="s">'Ends too early'</span> } : <span class="k">undefined</span>);
+  });
+}</pre></noscript><script type="application/json">{"id":"t-f2","q":"Add the rule: the end must not be before the start. The error `Ends too early` belongs to the field `to`.","sol":"@Component({\n  selector: 'app-root',\n  imports: [FormField],\n  template: `\n    \u003clabel>From \u003cinput id=\"from\" type=\"number\" [formField]=\"f.from\">\u003c/label>\n    \u003clabel>To \u003cinput id=\"to\" type=\"number\" [formField]=\"f.to\">\u003c/label>\n    @for (e of f.to().errors(); track e.kind) { \u003cp class=\"error\">{{ e.message }}\u003c/p> }\n  `,\n})\nexport class App {\n  f = form(signal({ from: 9, to: 17 }), p => {\n    validate(p.to, ({ value, valueOf }) =>\n      value() \u003c valueOf(p.from) ? { kind: 'order', message: 'Ends too early' } : undefined);\n  });\n}","hint":"validate(p.to, ({ value, valueOf }) => …) returns undefined when all is well.","test":["eq($$('.error').length, 0, 'Errors for 9 to 17'); await type('#to', '8'); eq(texts('.error'), ['Ends too early'], 'For 9 to 8'); await type('#from', '7'); eq($$('.error').length, 0, 'Errors for 7 to 8'); await type('#from', '8'); eq($$('.error').length, 0, 'Errors for 8 to 8')"],"start":"@Component({\n  selector: 'app-root',\n  imports: [FormField],\n  template: `\n    \u003clabel>From \u003cinput id=\"from\" type=\"number\" [formField]=\"f.from\">\u003c/label>\n    \u003clabel>To \u003cinput id=\"to\" type=\"number\" [formField]=\"f.to\">\u003c/label>\n    @for (e of f.to().errors(); track e.kind) { \u003cp class=\"error\">{{ e.message }}\u003c/p> }\n  `,\n})\nexport class App {\n  f = form(signal({ from: 9, to: 17 }));\n}"}</script></div><div class="quiz" data-quiz="somebody-clicks-into-an-empty-required-field-and-leaves-it-which-states-are-true"><p class="qz">Somebody clicks into an empty required field and leaves it. Which states are true?</p><div class="opts"><button type="button" data-ok="1" data-why="They were there, changed nothing, and the field is still empty.">touched and invalid</button><button type="button" data-ok="0" data-why="Dirty means the value was changed. It wasn't.">dirty and invalid</button><button type="button" data-ok="0" data-why="Leaving the field makes it touched.">only invalid</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between reactive and template-driven forms?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Reactive forms are defined in the class, are typed and easy to test. Template-driven forms are defined in the template with <code>ngModel</code> and suit very small forms. New code can use Signal Forms, which keep the data in a signal.</p></div></details>
+<details class="qa often"><summary><span class="qt">What are Signal Forms?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A forms API built on signals, stable since Angular 22. Your data is a signal, <code>form()</code> adds fields and rules, and <code>[formField]</code> connects the inputs.</p></div></details>
+<details class="qa often"><summary><span class="qt">What do touched, dirty and pristine mean?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Touched: the person visited the field and left it. Dirty: they changed the value. Pristine is the opposite of dirty.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you write a rule that compares two fields?</span></summary><div class="ans"><p>In Signal Forms, <code>validate</code> on one field and <code>valueOf</code> for the other. In reactive forms, a validator on the group.</p></div></details>
+<details class="qa "><summary><span class="qt">What is an async validator?</span></summary><div class="ans"><p>A rule that asks a server. It runs after the simple rules are met, the field is <code>pending</code> meanwhile, and you should wait for a pause in typing.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you show errors from the server at the right field?</span></summary><div class="ans"><p>Return them from the action in <code>submit</code> with the field they belong to. In reactive forms, <code>control.setErrors({ taken: true })</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a <code>ControlValueAccessor</code>?</span></summary><div class="ans"><p>The bridge between a custom control and reactive or template-driven forms: <code>writeValue</code>, <code>registerOnChange</code>, <code>registerOnTouched</code> and <code>setDisabledState</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">How would you build a form where people can add rows?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>In Signal Forms, an array in the data signal: add with <code>update</code>, and rules for each row with <code>applyEach</code>. In reactive forms, a <code>FormArray</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">Should the submit button be disabled while the form is invalid?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>It is common, but it leaves people guessing. Many teams keep the button active, show all errors on submit and jump to the first one. That is also better for screen readers.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="forms">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="routing.html"><small>Previous</small>Routing</a><a rel="next" href="detection.html"><small>Next</small>Change detection</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="angular-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

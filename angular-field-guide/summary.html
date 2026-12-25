@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular cheat sheet for interviews · Angular Field Guide</title>
+<meta name="description" content="Angular on one page: the main ideas, one-line answers and the code to know by heart. Read it before an interview.">
+<meta property="og:title" content="Angular cheat sheet for interviews · Angular Field Guide">
+<meta property="og:description" content="Angular on one page: the main ideas, one-line answers and the code to know by heart. Read it before an interview.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/angular-field-guide/summary">
+<meta property="og:image" content="https://yashgandhi.app/angular-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Angular Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/angular-field-guide/summary">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Angular cheat sheet for interviews · Angular Field Guide","description":"Angular on one page: the main ideas, one-line answers and the code to know by heart. Read it before an interview.","url":"https://yashgandhi.app/angular-field-guide/summary","image":"https://yashgandhi.app/angular-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Angular Field Guide","item":"https://yashgandhi.app/angular-field-guide/"},{"@type":"ListItem","position":3,"name":"One-page summary","item":"https://yashgandhi.app/angular-field-guide/summary"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23a8123e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Eng%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="summary">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Angular Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Angular is</span></a><a href="templates.html" data-ch="templates"><span class="n">2</span><span>Templates</span></a><a href="signals.html" data-ch="signals"><span class="n">3</span><span>Signals</span></a><a href="talking.html" data-ch="talking"><span class="n">4</span><span>Components that talk</span></a><a href="directives.html" data-ch="directives"><span class="n">5</span><span>Directives and pipes</span></a><p class="part">Services and data</p><a href="di.html" data-ch="di"><span class="n">6</span><span>Services and dependency injection</span></a><a href="rxjs.html" data-ch="rxjs"><span class="n">7</span><span>RxJS</span></a><a href="http.html" data-ch="http"><span class="n">8</span><span>Talking to a server</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><a href="forms.html" data-ch="forms"><span class="n">10</span><span>Forms</span></a><p class="part">Under the hood</p><a href="detection.html" data-ch="detection"><span class="n">11</span><span>Change detection</span></a><a href="speed.html" data-ch="speed"><span class="n">12</span><span>Speed</span></a><a href="state.html" data-ch="state"><span class="n">13</span><span>State and structure</span></a><a href="testing.html" data-ch="testing"><span class="n">14</span><span>Testing</span></a><p class="part">Get ready</p><a href="older.html" data-ch="older"><span class="n">15</span><span>Reading older Angular</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html" aria-current="page"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p>Read this the evening before.</p><h2 id="the-big-picture">The big picture</h2><ul><li>An app is a <strong>tree of components</strong>. Class for data, template for the page.</li><li>Data goes <strong>down</strong> with inputs, events go <strong>up</strong> with outputs.</li><li>Shared state and logic live in <strong>services</strong>. <code>inject</code> gets them.</li><li><strong>Signals</strong> say what changed. Angular updates only the components that read them.</li><li>The compiler turns templates into JavaScript while you build (AOT).</li></ul><h2 id="words-you-must-be-able-to-explain">Words you must be able to explain</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Word</th><th scope="col">In one line</th></tr></thead><tbody><tr><th scope="row">signal</th><td data-l="In one line">a value that knows its readers</td></tr><tr><th scope="row"><code>computed</code></th><td data-l="In one line">follows from signals, lazy and remembered</td></tr><tr><th scope="row"><code>effect</code></th><td data-l="In one line">runs after a change, for the world outside</td></tr><tr><th scope="row"><code>linkedSignal</code></th><td data-l="In one line">follows another signal, but can be set</td></tr><tr><th scope="row">injector</th><td data-l="In one line">cupboard with objects; the search goes from the component up</td></tr><tr><th scope="row">OnPush</th><td data-l="In one line">check only with a reason; the default since 22</td></tr><tr><th scope="row">zoneless</th><td data-l="In one line">no Zone.js; the default for new apps since 21</td></tr><tr><th scope="row">hydration</th><td data-l="In one line">HTML from the server becomes a living app</td></tr><tr><th scope="row">guard, resolver, interceptor</th><td data-l="In one line">before a page opens, data before a page, around every request</td></tr><tr><th scope="row">pure pipe</th><td data-l="In one line">runs again only for a different value</td></tr></tbody></table></div><h2 id="the-four-maps">The four maps</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Operator</th><th scope="col">A new value while the old work runs</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row"><code>switchMap</code></th><td data-l="A new value while the old work runs">drops the old</td><td data-l="Example">search</td></tr><tr><th scope="row"><code>mergeMap</code></th><td data-l="A new value while the old work runs">both run</td><td data-l="Example">uploads</td></tr><tr><th scope="row"><code>concatMap</code></th><td data-l="A new value while the old work runs">waits in line</td><td data-l="Example">saves in order</td></tr><tr><th scope="row"><code>exhaustMap</code></th><td data-l="A new value while the old work runs">is ignored</td><td data-l="Example">pay button</td></tr></tbody></table></div><h2 id="one-line-answers">One-line answers</h2><ul><li><strong>Constructor or ngOnInit?</strong> Inputs are only ready in <code>ngOnInit</code>.</li><li>**<code>@if</code> or <code>[hidden]</code>?** <code>@if</code> removes and forgets, <code>[hidden]</code> hides and keeps.</li><li>**Why <code>track</code>?** To recognise the same row again.</li><li><strong>Subject or BehaviorSubject?</strong> The second one has a current value for newcomers.</li><li><strong>Two instances of a service?</strong> Somebody provided it again, in a component or a lazy route.</li><li><strong>Why doesn't the page change?</strong> You changed an object in place. Make a new one.</li><li><strong>No request is sent?</strong> Nobody subscribed.</li><li><strong>ExpressionChanged…?</strong> Something changes data while Angular draws it.</li><li><strong>Memory leak?</strong> <code>toSignal</code>, the <code>async</code> pipe or <code>takeUntilDestroyed()</code>.</li><li><strong>Slow start?</strong> Lazy routes, <code>@defer</code>, SSR. <strong>Slow afterwards?</strong> Signals, <code>computed</code>, <code>track</code>, shorter lists.</li></ul><h2 id="code-to-know-by-heart">Code to know by heart</h2><div class="box"><div class="lbl"><span>Input, output, service, computed</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-line'</span>,
+  template: `<span class="v">{{ name() }}</span> <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"bought.emit()"</span><span class="t">&gt;</span>Buy<span class="t">&lt;/button</span><span class="t">&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> Line {
+  name = input.required&lt;string&gt;();
+  bought = output&lt;void&gt;();
+}
+
+<span class="d">@Service</span>()
+<span class="k">export</span> <span class="k">class</span> Cart {
+  <span class="k">private</span> <span class="k">readonly</span> _items = signal&lt;Item[]&gt;([]);
+  <span class="k">readonly</span> items = <span class="k">this</span>._items.asReadonly();
+  <span class="k">readonly</span> total = computed(() =&gt; <span class="k">this</span>._items().reduce((s, i) =&gt; s + i.price, <span class="n">0</span>));
+  add(i: Item) { <span class="k">this</span>._items.update(l =&gt; [...l, i]); }
+}</pre><div class="out"></div></div><div class="box"><div class="lbl"><span>The search box</span></div><pre tabindex="0">results = toSignal(<span class="k">this</span>.term$.pipe(
+  debounceTime(<span class="n">300</span>),
+  distinctUntilChanged(),
+  switchMap(q =&gt; <span class="k">this</span>.api.search(q).pipe(catchError(() =&gt; <span class="k">of</span>([])))),
+), { initialValue: [] });</pre><div class="out"></div></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="questions.html"><small>Previous</small>All interview questions</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="angular-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular HttpClient, httpResource, interceptors · Angular Field Guide</title>
+<meta name="description" content="Loading data in Angular: HttpClient, httpResource, loading and error states, retries and interceptors.">
+<meta property="og:title" content="Angular HttpClient, httpResource, interceptors · Angular Field Guide">
+<meta property="og:description" content="Loading data in Angular: HttpClient, httpResource, loading and error states, retries and interceptors.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/angular-field-guide/http">
+<meta property="og:image" content="https://yashgandhi.app/angular-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Angular Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/angular-field-guide/http">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Angular HttpClient, httpResource, interceptors · Angular Field Guide","description":"Loading data in Angular: HttpClient, httpResource, loading and error states, retries and interceptors.","url":"https://yashgandhi.app/angular-field-guide/http","image":"https://yashgandhi.app/angular-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Angular Field Guide","item":"https://yashgandhi.app/angular-field-guide/"},{"@type":"ListItem","position":3,"name":"Talking to a server","item":"https://yashgandhi.app/angular-field-guide/http"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23a8123e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Eng%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="http">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Angular Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Angular is</span></a><a href="templates.html" data-ch="templates"><span class="n">2</span><span>Templates</span></a><a href="signals.html" data-ch="signals"><span class="n">3</span><span>Signals</span></a><a href="talking.html" data-ch="talking"><span class="n">4</span><span>Components that talk</span></a><a href="directives.html" data-ch="directives"><span class="n">5</span><span>Directives and pipes</span></a><p class="part">Services and data</p><a href="di.html" data-ch="di"><span class="n">6</span><span>Services and dependency injection</span></a><a href="rxjs.html" data-ch="rxjs"><span class="n">7</span><span>RxJS</span></a><a href="http.html" aria-current="page" data-ch="http"><span class="n">8</span><span>Talking to a server</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><a href="forms.html" data-ch="forms"><span class="n">10</span><span>Forms</span></a><p class="part">Under the hood</p><a href="detection.html" data-ch="detection"><span class="n">11</span><span>Change detection</span></a><a href="speed.html" data-ch="speed"><span class="n">12</span><span>Speed</span></a><a href="state.html" data-ch="state"><span class="n">13</span><span>State and structure</span></a><a href="testing.html" data-ch="testing"><span class="n">14</span><span>Testing</span></a><p class="part">Get ready</p><a href="older.html" data-ch="older"><span class="n">15</span><span>Reading older Angular</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 8 of 16</p>
+<h1>Talking to a server</h1>
+<p class="lede">Loading, error, success: three states you always have to show.</p>
+
+<p class="jump">On this page: <a href="#httpresource-ask-and-get-signals-back">httpResource: ask, and get signals back</a> <a href="#httpclient">HttpClient</a> <a href="#when-it-fails">When it fails</a> <a href="#interceptors">Interceptors</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>When you order food, three things can happen: it is on the way, it is there, or something went wrong. A good app shows all three. Most bad ones only think of the second.</p></div><h2 id="httpresource-ask-and-get-signals-back">httpResource: ask, and get signals back</h2><p><code>httpResource</code> loads data and gives you signals for everything you need to show: the value, whether it is loading, and the error. When a signal in the address changes, it loads again and drops the old request.</p><div class="box" data-run><div class="lbl"><span>Loading, error and data</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"path.set('products')"</span><span class="t">&gt;</span>Products<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"path.set('users')"</span><span class="t">&gt;</span>People<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"path.set('broken')"</span><span class="t">&gt;</span>Broken<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="k">@if</span> (list.isLoading()) {
+      <span class="t">&lt;p</span><span class="t">&gt;</span>Loading…<span class="t">&lt;/p</span><span class="t">&gt;</span>
+    } <span class="k">@else</span> if (list.error()) {
+      <span class="t">&lt;p</span> <span class="a">class</span>=<span class="s">"error"</span><span class="t">&gt;</span>That didn't work.<span class="t">&lt;/p</span><span class="t">&gt;</span> <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"list.reload()"</span><span class="t">&gt;</span>Try again<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    } <span class="k">@else</span> {
+      <span class="k">@for</span> (x of list.value(); track x.id) { <span class="t">&lt;li</span><span class="t">&gt;</span><span class="v">{{ x.name }}</span><span class="t">&lt;/li</span><span class="t">&gt;</span> } <span class="k">@empty</span> { <span class="t">&lt;p</span><span class="t">&gt;</span>Nothing found.<span class="t">&lt;/p</span><span class="t">&gt;</span> }
+    }
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  path = signal(<span class="s">'products'</span>);
+  list = httpResource&lt;{ id: number; name: string }[]&gt;(() =&gt; `/api/${this.path()}`, { defaultValue: [] });
+}</pre><div class="out"><div class="shot" inert><button>Products</button><button>People</button><button>Broken</button><li>Masala Tea</li><li>Filter Coffee</li><li>Green Tea</li><li>Clay Cup</li></div></div></div><p>The practice pages have a small pretend server with <code>/api/products</code> and <code>/api/users</code>. It takes a moment to answer, like a real one.</p><section class="demo" data-demo="remote"></section><div class="note warn"><strong>Watch out</strong><p>When the resource has an error, reading <code>value()</code> <strong>throws</strong>. So ask for <code>error()</code> first, or use <code>hasValue()</code>.</p></div><p><code>resource</code> is the general form for anything that gives a promise. <code>httpResource</code> is for <strong>reading</strong>. To create, change or delete, use <code>HttpClient</code>: a write should happen because somebody pressed a button, not because a signal changed.</p><h2 id="httpclient">HttpClient</h2><div class="box" data-run><div class="lbl"><span>Add something on the server</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"add()"</span> <span class="a">[disabled]</span>=<span class="s">"busy()"</span><span class="t">&gt;</span>Add Lemon Tea<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="k">@for</span> (p of list.value(); track p.id) { <span class="t">&lt;li</span><span class="t">&gt;</span><span class="v">{{ p.name }}</span><span class="t">&lt;/li</span><span class="t">&gt;</span> }
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  <span class="k">private</span> http = inject(HttpClient);
+  list = httpResource&lt;{ id: number; name: string }[]&gt;(() =&gt; <span class="s">'/api/products'</span>, { defaultValue: [] });
+  busy = signal(<span class="k">false</span>);
+
+  add() {
+    <span class="k">this</span>.busy.set(<span class="k">true</span>);
+    <span class="k">this</span>.http.post(<span class="s">'/api/products'</span>, { name: <span class="s">'Lemon Tea'</span>, price: <span class="n">150</span> })
+      .pipe(finalize(() =&gt; <span class="k">this</span>.busy.set(<span class="k">false</span>)))
+      .subscribe({ next: () =&gt; <span class="k">this</span>.list.reload(), error: () =&gt; console.log(<span class="s">'Could not save'</span>) });
+  }
+}</pre><div class="out"><div class="shot" inert><button>Add Lemon Tea</button><li>Masala Tea</li><li>Filter Coffee</li><li>Green Tea</li><li>Clay Cup</li></div></div></div><p><code>HttpClient</code> returns an observable. It is cold: **without <code>subscribe</code>, no request is sent**. This is the most common beginner's bug.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Method</th><th scope="col">For</th><th scope="col">Safe to repeat?</th></tr></thead><tbody><tr><th scope="row"><code>get</code></th><td data-l="For">read</td><td data-l="Safe to repeat?">yes</td></tr><tr><th scope="row"><code>post</code></th><td data-l="For">create</td><td data-l="Safe to repeat?">no, you may create two</td></tr><tr><th scope="row"><code>put</code></th><td data-l="For">replace completely</td><td data-l="Safe to repeat?">yes</td></tr><tr><th scope="row"><code>patch</code></th><td data-l="For">change some fields</td><td data-l="Safe to repeat?">depends on the change</td></tr><tr><th scope="row"><code>delete</code></th><td data-l="For">remove</td><td data-l="Safe to repeat?">yes</td></tr></tbody></table></div><p>The type in <code>get&lt;Product[]&gt;</code> is a promise that <strong>you</strong> make to TypeScript. Nobody checks it when the data arrives. If the server is not under your control, check the shape yourself.</p><h2 id="when-it-fails">When it fails</h2><p>An <code>HttpErrorResponse</code> with status <code>0</code> means that the server was not reached: no network, or blocked by the browser (CORS). A status from 400 means a mistake in the request, from 500 a problem on the server. Trying again makes sense for 0 and 503, not for 400 or 404.</p><div class="box" data-run><div class="lbl"><span>Try three times, then give up kindly</span></div><pre tabindex="0"><span class="d">@Component</span>({ selector: <span class="s">'app-root'</span>, template: `<span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ text() }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> App {
+  <span class="k">private</span> http = inject(HttpClient);
+  text = toSignal(<span class="k">this</span>.http.get(<span class="s">'/api/broken'</span>).pipe(
+    tap({ error: e =&gt; console.log(<span class="s">'failed with'</span>, e.status) }),
+    retry({ count: <span class="n">2</span>, delay: <span class="n">200</span> }),
+    map(() =&gt; <span class="s">'Here it is'</span>),
+    catchError(() =&gt; <span class="k">of</span>(<span class="s">'Please try later.'</span>)),
+  ), { initialValue: <span class="s">'Loading…'</span> });
+}</pre><div class="out"><div class="shot" inert><p>Please try later.</p></div><div class="slog"><p>failed with 500</p><p>failed with 500</p><p>failed with 500</p></div></div></div><h2 id="interceptors">Interceptors</h2><p>An <strong>interceptor</strong> stands between your app and the network. Every request goes through it on the way out, and every answer on the way back. So things that concern all requests are written once: a login token, logging, a loading bar, one place for errors.</p><figure class="fig flow" role="img" aria-label="A request goes from the app through the token interceptor and the logging interceptor to the server. The answer comes back in the opposite order.">
+<div><b>App</b><span>http.get(…)</span></div><i>⇄</i><div class="hot"><b>Interceptor 1</b><span>adds the token</span></div><i>⇄</i><div class="hot"><b>Interceptor 2</b><span>writes a log</span></div><i>⇄</i><div class="ok"><b>Server</b><span>answers</span></div>
+<figcaption>The request goes from left to right, the answer from right to left, through the same people.</figcaption></figure>
+<div class="box" data-run><div class="lbl"><span>Add a token to every request</span></div><pre tabindex="0"><span class="k">export</span> <span class="k">const</span> auth: HttpInterceptorFn = (req, next) =&gt; {
+  console.log(<span class="s">'→'</span>, req.method, req.url);
+  <span class="k">return</span> next(req.clone({ setHeaders: { Authorization: <span class="s">'Bearer abc123'</span> } })).pipe(
+    tap(e =&gt; { <span class="k">if</span> (e instanceof HttpResponse) console.log(<span class="s">'←'</span>, e.status); }),
+  );
+};
+
+<span class="d">@Component</span>({ selector: <span class="s">'app-root'</span>, template: `<span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ who.value()?.name }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> App { who = httpResource&lt;{ name: string }&gt;(() =&gt; <span class="s">'/api/users/1'</span>); }
+
+<span class="k">export</span> <span class="k">const</span> appConfig: ApplicationConfig = {
+  providers: [provideHttpClient(withInterceptors([auth]))],
+};</pre><div class="out"><div class="shot" inert><p>Asha</p></div><div class="slog"><p>→ GET /api/users/1</p><p>← 200</p></div></div></div><p>A request can't be changed, so you <code>clone</code> it. Several interceptors run in the order of the list, and in the opposite order for the answer.</p><div class="note warn"><strong>Watch out</strong><p>Send your token only to your own server. An interceptor sees requests to other addresses too. Compare the URL first.</p></div><div class="task" id="t-h1"><p class="tq"><b>Try it</b> Show the names of the people. While loading, show <code>Loading…</code>. If it fails, show <code>Sorry</code> in an element with the class <code>error</code>.</p><noscript><pre><span class="k">interface</span> Person { id: number; name: string }
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"people.reload()"</span><span class="t">&gt;</span>Reload<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="k">@if</span> (people.isLoading()) {
+      <span class="t">&lt;p</span><span class="t">&gt;</span>Loading…<span class="t">&lt;/p</span><span class="t">&gt;</span>
+    } <span class="k">@else</span> if (people.error()) {
+      <span class="t">&lt;p</span> <span class="a">class</span>=<span class="s">"error"</span><span class="t">&gt;</span>Sorry<span class="t">&lt;/p</span><span class="t">&gt;</span>
+    } <span class="k">@else</span> {
+      <span class="k">@for</span> (p of people.value(); track p.id) { <span class="t">&lt;li</span><span class="t">&gt;</span><span class="v">{{ p.name }}</span><span class="t">&lt;/li</span><span class="t">&gt;</span> }
+    }
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  people = httpResource&lt;Person[]&gt;(() =&gt; <span class="s">'/api/users'</span>);
+}</pre></noscript><script type="application/json">{"id":"t-h1","q":"Show the names of the people. While loading, show `Loading…`. If it fails, show `Sorry` in an element with the class `error`.","sol":"interface Person { id: number; name: string }\n\n@Component({\n  selector: 'app-root',\n  template: `\n    \u003cbutton (click)=\"people.reload()\">Reload\u003c/button>\n    @if (people.isLoading()) {\n      \u003cp>Loading…\u003c/p>\n    } @else if (people.error()) {\n      \u003cp class=\"error\">Sorry\u003c/p>\n    } @else {\n      @for (p of people.value(); track p.id) { \u003cli>{{ p.name }}\u003c/li> }\n    }\n  `,\n})\nexport class App {\n  people = httpResource\u003cPerson[]>(() => '/api/users');\n}","hint":"httpResource with isLoading(), error() and value(). Ask for the error before you read the value.","test":["eq(text('p'), 'Loading…', 'Right after the start'); await sleep(300); eq(texts('li'), ['Asha', 'Bilal', 'Chitra'], 'After loading'); ok(!/Loading/.test(text()), '“Loading…” should go away.')","failNext(1); await click('Reload'); await sleep(300); eq(text('.error'), 'Sorry', 'When the server fails'); await click('Reload'); await sleep(300); eq(texts('li').length, 3, 'Names after another reload')"],"start":"interface Person { id: number; name: string }\n\n@Component({\n  selector: 'app-root',\n  template: `\n    \u003cbutton (click)=\"people.reload()\">Reload\u003c/button>\n  `,\n})\nexport class App {\n  people = httpResource\u003cPerson[]>(() => '/api/users');\n}"}</script></div><div class="task" id="t-h2"><p class="tq"><b>Try it</b> Write the interceptor <code>lang</code>. It adds the header <code>Accept-Language</code> with the value <code>hi</code> to every request to <code>/api/</code>, and leaves other addresses alone.</p><noscript><pre><span class="k">export</span> <span class="k">const</span> lang: HttpInterceptorFn = (req, next) =&gt; {
+  <span class="k">if</span> (!req.url.startsWith(<span class="s">'/api/'</span>)) <span class="k">return</span> next(req);
+  <span class="k">return</span> next(req.clone({ setHeaders: { <span class="s">'Accept-Language'</span>: <span class="s">'hi'</span> } }));
+};
+
+<span class="d">@Component</span>({ selector: <span class="s">'app-root'</span>, template: `<span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ a.value()?.length }}</span> people<span class="t">&lt;/p</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> App {
+  a = httpResource&lt;unknown[]&gt;(() =&gt; <span class="s">'/api/users'</span>);
+  b = httpResource&lt;unknown[]&gt;(() =&gt; <span class="s">'/other/products'</span>);
+}
+
+<span class="k">export</span> <span class="k">const</span> appConfig: ApplicationConfig = {
+  providers: [provideHttpClient(withInterceptors([lang]))],
+};</pre></noscript><script type="application/json">{"id":"t-h2","q":"Write the interceptor `lang`. It adds the header `Accept-Language` with the value `hi` to every request to `/api/`, and leaves other addresses alone.","sol":"export const lang: HttpInterceptorFn = (req, next) => {\n  if (!req.url.startsWith('/api/')) return next(req);\n  return next(req.clone({ setHeaders: { 'Accept-Language': 'hi' } }));\n};\n\n@Component({ selector: 'app-root', template: `\u003cp>{{ a.value()?.length }} people\u003c/p>` })\nexport class App {\n  a = httpResource\u003cunknown[]>(() => '/api/users');\n  b = httpResource\u003cunknown[]>(() => '/other/products');\n}\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideHttpClient(withInterceptors([lang]))],\n};","hint":"if (!req.url.startsWith('/api/')) return next(req);","test":["await sleep(400); const a = asked.find(x => x.url.startsWith('/api')), b = asked.find(x => !x.url.startsWith('/api')); ok(a && b, 'Both requests should still be sent.')","const a = asked.find(x => x.url.startsWith('/api')), b = asked.find(x => !x.url.startsWith('/api')); eq(a.headers['Accept-Language'], 'hi', 'The header for /api/users'); ok(!b.headers['Accept-Language'], 'The request to the other address should have no such header.')"],"start":"export const lang: HttpInterceptorFn = (req, next) => {\n  return next(req);\n};\n\n@Component({ selector: 'app-root', template: `\u003cp>{{ a.value()?.length }} people\u003c/p>` })\nexport class App {\n  a = httpResource\u003cunknown[]>(() => '/api/users');\n  b = httpResource\u003cunknown[]>(() => '/other/products');\n}\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideHttpClient(withInterceptors([lang]))],\n};"}</script></div><div class="quiz" data-quiz="you-call-http-post-in-a-click-handler-but-nothing-shows-up-in-the-network-tab-why"><p class="qz">You call http.post(…) in a click handler, but nothing shows up in the network tab. Why?</p><div class="opts"><button type="button" data-ok="1" data-why="The observable is cold. Without &lt;code&gt;subscribe&lt;/code&gt; there is no request.">Nobody subscribed</button><button type="button" data-ok="0" data-why="An empty body would still be sent.">The body is empty</button><button type="button" data-ok="0" data-why="Interceptors are optional.">post needs an interceptor</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is an HTTP interceptor?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A function that every request and answer passes through. Typical uses are tokens, logging, a loading indicator, retries and one place for errors.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>httpResource</code> and <code>HttpClient</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>httpResource</code> is for reading: it loads by itself when its signals change and gives signals for value, loading and error. <code>HttpClient</code> returns observables and is the right tool for writes and for streams with operators.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you handle errors from the server?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Close to the screen: show a message and a way to try again. For all requests: an interceptor, for example to go to the login page at 401. Retry only what is safe to repeat.</p></div></details>
+<details class="qa "><summary><span class="qt">Why do you have to clone a request?</span></summary><div class="ans"><p>Requests can't be changed. So a retry starts from the same request, and one interceptor can't secretly change what another one saw.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you make two requests at the same time?</span></summary><div class="ans"><p><code>forkJoin([a$, b$])</code>, which waits for both. With <code>httpResource</code>, two resources load side by side on their own. If the second needs the result of the first, <code>switchMap</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">Does Angular check that the answer has the right type?</span></summary><div class="ans"><p>No. <code>get&lt;User&gt;</code> is only for TypeScript. <code>httpResource</code> has a <code>parse</code> option, where you can check the data with a schema library.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a token refresh, and what is tricky about it?</span></summary><div class="ans"><p>At 401, an interceptor gets a new token and repeats the request. If ten requests fail together, only one refresh may run, and the others wait for it.</p></div></details>
+<details class="qa next"><summary><span class="qt">What does status 0 mean?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The browser got no usable answer: offline, wrong address, or CORS. The server's log may even show a success.</p></div></details>
+<details class="qa next"><summary><span class="qt">What changed in the HTTP client in version 22?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>It uses the browser's <code>fetch</code> by default. <code>withXhr()</code> switches back to the older way, for example to show the progress of an upload.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="http">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="rxjs.html"><small>Previous</small>RxJS</a><a rel="next" href="routing.html"><small>Next</small>Routing</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="angular-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

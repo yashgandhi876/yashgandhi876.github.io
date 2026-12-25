@@ -40,11 +40,12 @@ export function parse(text, file = '') {
 
 export const question = (b, from = '') => `<details class="qa ${b.kind}"><summary><span class="qt">${inline(b.q)}</span>${b.kind === 'often' ? '<span class="tag star">Asked often</span>' : b.kind === 'next' ? '<span class="tag">Follow-up</span>' : ''}</summary><div class="ans">${b.a.map(x => `<p>${inline(x)}</p>`).join('')}${from}</div></details>`;
 
-/* ```task id | question, then hint: order: state: after: lines, then sol: and the solution */
+/* ```task id | question, then hint: order: state: after: lines, then sol: and the solution. For longer code: several test: lines, and start: with the code to begin with, before sol: */
 export function readTask(b, file) {
   const m = b.label.match(/^(\w+) \| (.+)$/); if (!m) throw new Error(`${file}: task needs "id | question"`);
-  const [headText, sol] = b.text.split(/^sol:\n/m), t = { id: `t-${m[1]}`, q: m[2], sol }; if (!sol) throw new Error(`${file}: no sol in ${m[1]}`);
-  for (const l of headText.split('\n').filter(Boolean)) { const [, k, v] = l.match(/^(hint|order|state|after): (.+)$/) || (() => { throw new Error(`${file}: ${l}`); })(); t[k] = v; }
+  const [first, sol] = b.text.split(/^sol:\n/m), [headText, start] = first.split(/^start:\n/m), t = { id: `t-${m[1]}`, q: m[2], sol }; if (!sol) throw new Error(`${file}: no sol in ${m[1]}`);
+  for (const l of headText.split('\n').filter(Boolean)) { const [, k, v] = l.match(/^(hint|order|state|after|test): (.+)$/) || (() => { throw new Error(`${file}: ${l}`); })(); if (k === 'test') (t.test ||= []).push(v); else t[k] = v; }
+  if (start) t.start = start.trimEnd();
   return t;
 }
 export const taskHtml = (t, tint) => `<div class="task" id="${t.id}"><p class="tq"><b>Try it</b> ${inline(t.q)}</p><noscript><pre>${tint(t.sol)}</pre></noscript><script type="application/json">${JSON.stringify(t).replace(/</g, '\\u003c')}</script></div>`;

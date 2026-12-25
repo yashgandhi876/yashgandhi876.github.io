@@ -1,0 +1,143 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular dependency injection explained · Angular Field Guide</title>
+<meta name="description" content="Services, inject, providers and the tree of injectors in Angular: why you sometimes get two instances of one service.">
+<meta property="og:title" content="Angular dependency injection explained · Angular Field Guide">
+<meta property="og:description" content="Services, inject, providers and the tree of injectors in Angular: why you sometimes get two instances of one service.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/angular-field-guide/di">
+<meta property="og:image" content="https://yashgandhi.app/angular-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Angular Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/angular-field-guide/di">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Angular dependency injection explained · Angular Field Guide","description":"Services, inject, providers and the tree of injectors in Angular: why you sometimes get two instances of one service.","url":"https://yashgandhi.app/angular-field-guide/di","image":"https://yashgandhi.app/angular-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Angular Field Guide","item":"https://yashgandhi.app/angular-field-guide/"},{"@type":"ListItem","position":3,"name":"Services and dependency injection","item":"https://yashgandhi.app/angular-field-guide/di"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23a8123e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Eng%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="di">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Angular Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Angular is</span></a><a href="templates.html" data-ch="templates"><span class="n">2</span><span>Templates</span></a><a href="signals.html" data-ch="signals"><span class="n">3</span><span>Signals</span></a><a href="talking.html" data-ch="talking"><span class="n">4</span><span>Components that talk</span></a><a href="directives.html" data-ch="directives"><span class="n">5</span><span>Directives and pipes</span></a><p class="part">Services and data</p><a href="di.html" aria-current="page" data-ch="di"><span class="n">6</span><span>Services and dependency injection</span></a><a href="rxjs.html" data-ch="rxjs"><span class="n">7</span><span>RxJS</span></a><a href="http.html" data-ch="http"><span class="n">8</span><span>Talking to a server</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><a href="forms.html" data-ch="forms"><span class="n">10</span><span>Forms</span></a><p class="part">Under the hood</p><a href="detection.html" data-ch="detection"><span class="n">11</span><span>Change detection</span></a><a href="speed.html" data-ch="speed"><span class="n">12</span><span>Speed</span></a><a href="state.html" data-ch="state"><span class="n">13</span><span>State and structure</span></a><a href="testing.html" data-ch="testing"><span class="n">14</span><span>Testing</span></a><p class="part">Get ready</p><a href="older.html" data-ch="older"><span class="n">15</span><span>Reading older Angular</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 6 of 16</p>
+<h1>Services and dependency injection</h1>
+<p class="lede">Who creates your objects, and who shares them.</p>
+
+<p class="jump">On this page: <a href="#a-service">A service</a> <a href="#why-not-just-new-cart">Why not just <code>new Cart()</code>?</a> <a href="#who-has-it-the-search-goes-up">Who has it? The search goes up</a> <a href="#four-ways-to-provide-something">Four ways to provide something</a> <a href="#where-inject-works">Where inject works</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>In a restaurant you don't build a stove at your table. You say “tea, please”, and the kitchen brings it. You don't care which pot was used. <strong>Dependency injection</strong> is that kitchen: your class says what it needs, and Angular brings it.</p></div><h2 id="a-service">A service</h2><p>Logic that isn't about one piece of the screen belongs in a <strong>service</strong>: the cart, the logged-in user, the calls to a server. A service is a normal class with <code>@Service()</code> on it. Components ask for it with <code>inject</code>.</p><div class="box" data-run><div class="lbl"><span>Two components, one cart</span></div><pre tabindex="0"><span class="d">@Service</span>()
+<span class="k">export</span> <span class="k">class</span> Cart {
+  items = signal&lt;string[]&gt;([]);
+  add(name: string) { <span class="k">this</span>.items.update(l =&gt; [...l, name]); }
+}
+
+<span class="d">@Component</span>({ selector: <span class="s">'app-badge'</span>, template: `<span class="t">&lt;b</span><span class="t">&gt;</span>Cart: <span class="v">{{ cart.items().length }}</span><span class="t">&lt;/b</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> Badge { cart = inject(Cart); }
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [Badge],
+  template: `
+    <span class="t">&lt;app-badge</span> <span class="t">/&gt;</span>
+    <span class="k">@for</span> (p of ['Tea', 'Coffee']; track p) { <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"cart.add(p)"</span><span class="t">&gt;</span>Add <span class="v">{{ p }}</span><span class="t">&lt;/button</span><span class="t">&gt;</span> }
+    <span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ cart.items().join(', ') || 'Empty' }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App { cart = inject(Cart); }</pre><div class="out"><div class="shot" inert><app-badge><b>Cart: 0</b></app-badge><button>Add Tea</button><button>Add Coffee</button><p>Empty</p></div></div></div><p>Both components got the <strong>same</strong> object. Nobody wrote <code>new Cart()</code>. Angular made it once, at the moment when the first one asked.</p><p><code>@Service()</code> is new in Angular 22. In all code before that, and still correct today, you see <code>@Injectable({ providedIn: 'root' })</code>. Both mean: one object for the whole app.</p><h2 id="why-not-just-new-cart">Why not just <code>new Cart()</code>?</h2><ul><li><strong>Sharing.</strong> With <code>new</code>, each component would have its own cart.</li><li><strong>Testing.</strong> A test can say “give them a fake one”, and the component doesn't notice.</li><li><strong>Chains.</strong> The cart needs an HTTP client, which needs settings. With <code>new</code>, you would build all of that by hand, everywhere.</li></ul><p>Your class doesn't create its helpers and doesn't know where they come from. This idea is called <strong>inversion of control</strong>.</p><h2 id="who-has-it-the-search-goes-up">Who has it? The search goes up</h2><p>An <strong>injector</strong> is a cupboard with objects. There is one for the whole app. A component can have its own, if you write <code>providers</code> in it. When a class asks, Angular looks in the nearest cupboard first, then in the parent's, and so on, up to the app.</p><section class="demo" data-demo="injector"></section><div class="box" data-run><div class="lbl"><span>Each counter with its own service</span></div><pre tabindex="0"><span class="d">@Injectable</span>()
+<span class="k">export</span> <span class="k">class</span> Counter { n = signal(<span class="n">0</span>); }
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-count'</span>,
+  providers: [Counter],
+  template: `<span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"c.n.set(c.n() + 1)"</span><span class="t">&gt;</span><span class="v">{{ c.n() }}</span><span class="t">&lt;/button</span><span class="t">&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> Count { c = inject(Counter); }
+
+<span class="d">@Component</span>({ selector: <span class="s">'app-root'</span>, imports: [Count], template: `<span class="t">&lt;app-count</span> <span class="t">/&gt;</span> <span class="t">&lt;app-count</span> <span class="t">/&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> App {}</pre><div class="out"><div class="shot" inert><app-count><button>0</button></app-count><app-count><button>0</button></app-count></div></div></div><p>Each <code>Count</code> has its own <code>Counter</code>, because <code>providers</code> makes a new cupboard for each component. It lives and dies with that component. Move <code>providers: [Counter]</code> from <code>Count</code> to <code>App</code>, and both buttons share one number. Try it with <strong>Edit</strong>.</p><div class="note warn"><strong>Watch out</strong><p>“My service has lost its data!” Often there are two objects: somewhere a component lists a service in <code>providers</code> that was meant to be shared.</p></div><h2 id="four-ways-to-provide-something">Four ways to provide something</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Written as</th><th scope="col">Means</th></tr></thead><tbody><tr><th scope="row"><code>Cart</code></th><td data-l="Means">make an object of this class</td></tr><tr><th scope="row"><code>{ provide: Cart, useClass: FakeCart }</code></th><td data-l="Means">when somebody asks for <code>Cart</code>, give a <code>FakeCart</code></td></tr><tr><th scope="row"><code>{ provide: API_URL, useValue: '/api' }</code></th><td data-l="Means">give exactly this value</td></tr><tr><th scope="row"><code>{ provide: Cart, useFactory: () =&gt; … }</code></th><td data-l="Means">call this function to make it</td></tr><tr><th scope="row"><code>{ provide: Old, useExisting: New }</code></th><td data-l="Means">two names for the same object</td></tr></tbody></table></div><p>A class can be its own name. A text or a settings object can't, so you make a name for it with an <code>InjectionToken</code>:</p><div class="box" data-run><div class="lbl"><span>A setting that can be replaced</span></div><pre tabindex="0"><span class="k">export</span> <span class="k">const</span> GREETING = <span class="k">new</span> InjectionToken&lt;string&gt;(<span class="s">'greeting'</span>, { factory: () =&gt; <span class="s">'Hello'</span> });
+
+<span class="d">@Component</span>({ selector: <span class="s">'app-hi'</span>, template: `<span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ text }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> Hi { text = inject(GREETING); }
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-hindi'</span>,
+  imports: [Hi],
+  providers: [{ provide: GREETING, useValue: <span class="s">'Namaste'</span> }],
+  template: `<span class="t">&lt;app-hi</span> <span class="t">/&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> Hindi {}
+
+<span class="d">@Component</span>({ selector: <span class="s">'app-root'</span>, imports: [Hi, Hindi], template: `<span class="t">&lt;app-hi</span> <span class="t">/&gt;</span><span class="t">&lt;app-hindi</span> <span class="t">/&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> App {}</pre><div class="out"><div class="shot" inert><app-hi><p>Hello</p></app-hi><app-hindi><app-hi><p>Namaste</p></app-hi></app-hindi></div></div></div><h2 id="where-inject-works">Where inject works</h2><p><code>inject()</code> works while Angular is creating something: in fields and the constructor of a component, directive, pipe or service, in factories, and in guards and interceptors. This is the <strong>injection context</strong>. In a click handler it is too late:</p><div class="box" data-run><div class="lbl"><span>Too late to ask</span></div><pre tabindex="0"><span class="d">@Service</span>()
+<span class="k">export</span> <span class="k">class</span> Cart {}
+
+<span class="d">@Component</span>({ selector: <span class="s">'app-root'</span>, template: `<span class="t">&lt;p</span><span class="t">&gt;</span>…<span class="t">&lt;/p</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> App {
+  constructor() { Promise.resolve().then(() =&gt; inject(Cart)); }
+}</pre><div class="out"><p class="msg bad">NG0203: The `Cart` token injection failed. `inject()` function must be called from an injection context such as a constructor, a factory function, a field initializer, or a function used with `runInInjectionContext`.</p></div></div><p>Ask early, keep it in a field, use it later. The constructor form <code>constructor(private cart: Cart) {}</code> is older and does the same.</p><div class="note say"><strong>Say it in an interview</strong><p>“Angular creates and shares my objects. I ask with <code>inject</code>, and Angular searches from the component up to the root. That gives me shared state, and I can swap a real service for a fake one in tests.”</p></div><div class="task" id="t-i1"><p class="tq"><b>Try it</b> Move the likes into a service, so that both components show and change the same number.</p><noscript><pre><span class="d">@Service</span>()
+<span class="k">export</span> <span class="k">class</span> Likes { count = signal(<span class="n">0</span>); }
+
+<span class="d">@Component</span>({ selector: <span class="s">'app-top'</span>, template: `Likes: <span class="t">&lt;b</span><span class="t">&gt;</span><span class="v">{{ likes() }}</span><span class="t">&lt;/b</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> Top { likes = inject(Likes).count; }
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [Top],
+  template: `<span class="t">&lt;app-top</span> <span class="t">/&gt;</span><span class="t">&lt;p</span><span class="t">&gt;</span><span class="t">&lt;b</span><span class="t">&gt;</span><span class="v">{{ likes() }}</span><span class="t">&lt;/b</span><span class="t">&gt;</span> <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"likes.set(likes() + 1)"</span><span class="t">&gt;</span>Like<span class="t">&lt;/button</span><span class="t">&gt;</span><span class="t">&lt;/p</span><span class="t">&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> App { likes = inject(Likes).count; }</pre></noscript><script type="application/json">{"id":"t-i1","q":"Move the likes into a service, so that both components show and change the same number.","sol":"@Service()\nexport class Likes { count = signal(0); }\n\n@Component({ selector: 'app-top', template: `Likes: \u003cb>{{ likes() }}\u003c/b>` })\nexport class Top { likes = inject(Likes).count; }\n\n@Component({\n  selector: 'app-root',\n  imports: [Top],\n  template: `\u003capp-top />\u003cp>\u003cb>{{ likes() }}\u003c/b> \u003cbutton (click)=\"likes.set(likes() + 1)\">Like\u003c/button>\u003c/p>`,\n})\nexport class App { likes = inject(Likes).count; }","hint":"A class with @Service() and a signal. Both components inject it.","test":["eq(texts('b'), ['0', '0'], 'At the start'); await click('Like', 2); eq(texts('b'), ['2', '2'], 'After two likes'); uses(/inject\\s*\\(/, 'Get the service with inject().')"],"start":"@Component({ selector: 'app-top', template: `Likes: \u003cb>{{ likes() }}\u003c/b>` })\nexport class Top { likes = signal(0); }\n\n@Component({\n  selector: 'app-root',\n  imports: [Top],\n  template: `\u003capp-top />\u003cp>\u003cb>{{ likes() }}\u003c/b> \u003cbutton (click)=\"likes.set(likes() + 1)\">Like\u003c/button>\u003c/p>`,\n})\nexport class App { likes = signal(0); }"}</script></div><div class="task" id="t-i2"><p class="tq"><b>Try it</b> The shop should use <code>CardPayment</code>, without changing the class <code>Shop</code>. Do it in <code>appConfig</code>.</p><noscript><pre><span class="d">@Service</span>()
+<span class="k">export</span> <span class="k">class</span> Payment { pay() { <span class="k">return</span> <span class="s">'Paid in cash'</span>; } }
+
+<span class="d">@Injectable</span>()
+<span class="k">export</span> <span class="k">class</span> CardPayment <span class="k">extends</span> Payment { override pay() { <span class="k">return</span> <span class="s">'Paid by card'</span>; } }
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `<span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"text.set(payment.pay())"</span><span class="t">&gt;</span>Pay<span class="t">&lt;/button</span><span class="t">&gt;</span><span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ text() }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> Shop {
+  payment = inject(Payment);
+  text = signal(<span class="s">''</span>);
+}
+
+<span class="k">export</span> <span class="k">const</span> appConfig: ApplicationConfig = {
+  providers: [{ provide: Payment, useClass: CardPayment }],
+};</pre></noscript><script type="application/json">{"id":"t-i2","q":"The shop should use `CardPayment`, without changing the class `Shop`. Do it in `appConfig`.","sol":"@Service()\nexport class Payment { pay() { return 'Paid in cash'; } }\n\n@Injectable()\nexport class CardPayment extends Payment { override pay() { return 'Paid by card'; } }\n\n@Component({\n  selector: 'app-root',\n  template: `\u003cbutton (click)=\"text.set(payment.pay())\">Pay\u003c/button>\u003cp>{{ text() }}\u003c/p>`,\n})\nexport class Shop {\n  payment = inject(Payment);\n  text = signal('');\n}\n\nexport const appConfig: ApplicationConfig = {\n  providers: [{ provide: Payment, useClass: CardPayment }],\n};","hint":"When somebody asks for Payment, give a CardPayment.","test":["await click('Pay'); eq(text('p'), 'Paid by card', 'After pressing Pay'); uses(/inject\\(Payment\\)/, 'Leave inject(Payment) in Shop as it is.'); uses(/provide\\s*:\\s*Payment/, 'Add a provider for Payment.')"],"start":"@Service()\nexport class Payment { pay() { return 'Paid in cash'; } }\n\n@Injectable()\nexport class CardPayment extends Payment { override pay() { return 'Paid by card'; } }\n\n@Component({\n  selector: 'app-root',\n  template: `\u003cbutton (click)=\"text.set(payment.pay())\">Pay\u003c/button>\u003cp>{{ text() }}\u003c/p>`,\n})\nexport class Shop {\n  payment = inject(Payment);\n  text = signal('');\n}\n\nexport const appConfig: ApplicationConfig = {\n  providers: [],\n};"}</script></div><div class="quiz" data-quiz="a-service-is-providedin-root-one-component-also-lists-it-in-its-providers-how-many-objects-can-there-be"><p class="qz">A service is providedIn root. One component also lists it in its providers. How many objects can there be?</p><div class="opts"><button type="button" data-ok="1" data-why="One for the app, and a new one for each instance of that component.">Two or more</button><button type="button" data-ok="0" data-why="&lt;code&gt;providers&lt;/code&gt; in a component always makes a new object for that component.">Exactly one</button><button type="button" data-ok="0" data-why="It is allowed, and sometimes it is what you want.">None, that is an error</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is dependency injection, and why does Angular use it?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A class asks for what it needs and doesn't create it. Angular creates, shares and cleans up. That gives shared objects, easy testing and loosely connected parts.</p></div></details>
+<details class="qa often"><summary><span class="qt">What does <code>providedIn: 'root'</code> mean?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>One object for the whole app, created when first needed. If nobody uses the service, the build tool can remove it from the bundle.</p></div></details>
+<details class="qa often"><summary><span class="qt">Explain hierarchical injectors.</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Injectors form a tree beside the component tree. A request goes from the component's own injector up through its parents to the root, and the first match wins.</p></div></details>
+<details class="qa often"><summary><span class="qt">You expected one instance of a service but there are two. Why?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Somebody provided it a second time: in a component's <code>providers</code>, or in the providers of a lazy route. Remove that provider if you want to share.</p></div></details>
+<details class="qa "><summary><span class="qt">When do you provide a service in a component on purpose?</span></summary><div class="ans"><p>When each instance needs its own state: a form wizard, one row being edited, a chart. It is destroyed together with the component.</p></div></details>
+<details class="qa "><summary><span class="qt">What is an <code>InjectionToken</code>?</span></summary><div class="ans"><p>A name for something that isn't a class, such as a URL or a settings object. It carries the type, and can have a default.</p></div></details>
+<details class="qa "><summary><span class="qt"><code>inject()</code> or constructor?</span></summary><div class="ans"><p>Both work. <code>inject</code> is the recommended style: it works in functions such as guards, has better types, and makes inheritance simpler.</p></div></details>
+<details class="qa next"><summary><span class="qt">What does <code>{ optional: true }</code> do?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Without a provider, <code>inject</code> throws an error. With this option it returns <code>null</code>. Other options limit the search: <code>self</code>, <code>skipSelf</code>, <code>host</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">What does <code>multi: true</code> mean?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Several providers for one token are collected in a list instead of replacing each other. Startup functions and class-based interceptors work like that.</p></div></details>
+<details class="qa next"><summary><span class="qt">Two services need each other. What now?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>That is a circular dependency, and Angular reports it. Usually a third service is missing that holds what both need.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="di">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="directives.html"><small>Previous</small>Directives and pipes</a><a rel="next" href="rxjs.html"><small>Next</small>RxJS</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="angular-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

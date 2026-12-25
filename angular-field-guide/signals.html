@@ -1,0 +1,173 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular signals, computed and effect · Angular Field Guide</title>
+<meta name="description" content="Angular signals in plain words: signal, computed, effect and linkedSignal, when each one runs, and the traps interviewers ask about.">
+<meta property="og:title" content="Angular signals, computed and effect · Angular Field Guide">
+<meta property="og:description" content="Angular signals in plain words: signal, computed, effect and linkedSignal, when each one runs, and the traps interviewers ask about.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/angular-field-guide/signals">
+<meta property="og:image" content="https://yashgandhi.app/angular-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Angular Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/angular-field-guide/signals">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Angular signals, computed and effect · Angular Field Guide","description":"Angular signals in plain words: signal, computed, effect and linkedSignal, when each one runs, and the traps interviewers ask about.","url":"https://yashgandhi.app/angular-field-guide/signals","image":"https://yashgandhi.app/angular-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Angular Field Guide","item":"https://yashgandhi.app/angular-field-guide/"},{"@type":"ListItem","position":3,"name":"Signals","item":"https://yashgandhi.app/angular-field-guide/signals"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23a8123e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Eng%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="signals">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Angular Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Angular is</span></a><a href="templates.html" data-ch="templates"><span class="n">2</span><span>Templates</span></a><a href="signals.html" aria-current="page" data-ch="signals"><span class="n">3</span><span>Signals</span></a><a href="talking.html" data-ch="talking"><span class="n">4</span><span>Components that talk</span></a><a href="directives.html" data-ch="directives"><span class="n">5</span><span>Directives and pipes</span></a><p class="part">Services and data</p><a href="di.html" data-ch="di"><span class="n">6</span><span>Services and dependency injection</span></a><a href="rxjs.html" data-ch="rxjs"><span class="n">7</span><span>RxJS</span></a><a href="http.html" data-ch="http"><span class="n">8</span><span>Talking to a server</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><a href="forms.html" data-ch="forms"><span class="n">10</span><span>Forms</span></a><p class="part">Under the hood</p><a href="detection.html" data-ch="detection"><span class="n">11</span><span>Change detection</span></a><a href="speed.html" data-ch="speed"><span class="n">12</span><span>Speed</span></a><a href="state.html" data-ch="state"><span class="n">13</span><span>State and structure</span></a><a href="testing.html" data-ch="testing"><span class="n">14</span><span>Testing</span></a><p class="part">Get ready</p><a href="older.html" data-ch="older"><span class="n">15</span><span>Reading older Angular</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 3 of 16</p>
+<h1>Signals</h1>
+<p class="lede">Values that tell Angular when they change.</p>
+
+<p class="jump">On this page: <a href="#read-set-update">Read, set, update</a> <a href="#lazy-and-remembered">Lazy, and remembered</a> <a href="#change-the-object-or-make-a-new-one">Change the object, or make a new one?</a> <a href="#effects-for-the-world-outside">Effects: for the world outside</a> <a href="#linkedsignal-a-formula-you-can-overrule">linkedSignal: a formula you can overrule</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Think of a cell in a spreadsheet. Change A1, and the sum in A3 is right again at once. A signal is such a cell, and <code>computed</code> is a cell with a formula.</p></div><h2 id="read-set-update">Read, set, update</h2><div class="box" data-run><div class="lbl"><span>A signal and a formula</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"qty.update(n =&gt; n + 1)"</span><span class="t">&gt;</span>One more<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"qty.set(1)"</span><span class="t">&gt;</span>Reset<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ qty() }}</span> × ₹120 = ₹<span class="v">{{ total() }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  qty = signal(<span class="n">1</span>);
+  total = computed(() =&gt; <span class="k">this</span>.qty() * <span class="n">120</span>);
+}</pre><div class="out"><div class="shot" inert><button>One more</button><button>Reset</button><p>1 × ₹120 = ₹120</p></div></div></div><ul><li><code>qty()</code> <strong>reads</strong> the value. A signal is a function, so you need the round brackets.</li><li><code>qty.set(5)</code> writes a value. <code>qty.update(n =&gt; n + 1)</code> makes a new one from the old one.</li><li><code>computed</code> can't be set. It follows from other signals.</li></ul><p>The clever part: while a <code>computed</code> or a template runs, Angular notes which signals were read. So it knows exactly who needs to hear about a change. You never list the dependencies yourself.</p><h2 id="lazy-and-remembered">Lazy, and remembered</h2><p>A <code>computed</code> runs only when somebody asks for its value, and only if something it read has changed. Otherwise it gives the saved result.</p><section class="demo" data-demo="graph"></section><div class="box" data-run><div class="lbl"><span>Count how often the formula really runs</span></div><pre tabindex="0"><span class="d">@Component</span>({ selector: <span class="s">'app-root'</span>, template: `<span class="t">&lt;p</span><span class="t">&gt;</span>Look at the messages below.<span class="t">&lt;/p</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> App {
+  price = signal(<span class="n">100</span>);
+  total = computed(() =&gt; { console.log(<span class="s">'calculating'</span>); <span class="k">return</span> <span class="k">this</span>.price() * <span class="n">2</span>; });
+
+  constructor() {
+    console.log(<span class="s">'nothing asked yet'</span>);
+    <span class="k">this</span>.total(); <span class="k">this</span>.total(); <span class="k">this</span>.total();
+    <span class="k">this</span>.price.set(<span class="n">150</span>);
+    <span class="k">this</span>.price.set(<span class="n">200</span>);
+    console.log(<span class="s">'total is'</span>, <span class="k">this</span>.total());
+  }
+}</pre><div class="out"><div class="shot" inert><p>Look at the messages below.</p></div><div class="slog"><p>nothing asked yet</p><p>calculating</p><p>calculating</p><p>total is 400</p></div></div></div><p>It calculated twice: once for the first three questions, once after the price changed. The value 150 was never used, because nobody asked in between.</p><h2 id="change-the-object-or-make-a-new-one">Change the object, or make a new one?</h2><p>A signal says “I changed” when it gets a <strong>different</strong> value. For arrays and objects, “different” means another object, not another content.</p><div class="box" data-run><div class="lbl"><span>Only one of these buttons works</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"wrong()"</span><span class="t">&gt;</span>push<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"right()"</span><span class="t">&gt;</span>new array<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ list() }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  items = signal([<span class="s">'tea'</span>]);
+  list = computed(() =&gt; <span class="k">this</span>.items().join(<span class="s">', '</span>));
+  wrong() { <span class="k">this</span>.items().push(<span class="s">'sugar'</span>); }
+  right() { <span class="k">this</span>.items.update(list =&gt; [...list, <span class="s">'milk'</span>]); }
+}</pre><div class="out"><div class="shot" inert><button>push</button><button>new array</button><p>tea</p></div></div></div><p>Press <strong>push</strong> first: nothing happens. Press <strong>new array</strong>, and both show up. The sugar was in the array all the time, but nobody told <code>list</code> to calculate again.</p><div class="note warn"><strong>Watch out</strong><p>Without the <code>computed</code>, <code>push</code> would seem to work here: the click makes Angular redraw this one template, and it finds the sugar by luck. A <code>computed</code>, a child component or an <code>effect</code> would miss it. Bugs like that are hard to find.</p></div><div class="note tip"><strong>Remember</strong><p>Never change what is inside a signal. Make a copy with the change: <code>[...list, x]</code>, <code>list.filter(…)</code>, <code>list.map(…)</code>, <code>{ ...user, name }</code>.</p></div><h2 id="effects-for-the-world-outside">Effects: for the world outside</h2><p><code>effect</code> runs a function when the signals inside it change. Use it to reach something Angular doesn't manage: browser storage, a chart library, logging.</p><div class="box" data-run><div class="lbl"><span>Write to the log when the theme changes</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `<span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"dark.set(!dark())"</span><span class="t">&gt;</span>Theme: <span class="v">{{ dark() ? 'dark' : 'light' }}</span><span class="t">&lt;/button</span><span class="t">&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  dark = signal(<span class="k">false</span>);
+  constructor() {
+    effect(() =&gt; console.log(<span class="s">'saving theme:'</span>, <span class="k">this</span>.dark() ? <span class="s">'dark'</span> : <span class="s">'light'</span>));
+  }
+}</pre><div class="out"><div class="shot" inert><button>Theme: light</button></div><div class="slog"><p>saving theme: light</p></div></div></div><p>It runs once at the start, and then after changes. If a signal changes three times in a row, the effect runs once, with the last value.</p><div class="note warn"><strong>Watch out</strong><p>Don't use an effect to copy one signal into another. That is what <code>computed</code> is for. Effects that set signals are hard to follow and can go round in circles.</p></div><p><code>untracked(() =&gt; this.user())</code> reads a signal without following it. <code>effect(onCleanup =&gt; …)</code> lets you tidy up before the next run, for example clear a timer.</p><h2 id="linkedsignal-a-formula-you-can-overrule">linkedSignal: a formula you can overrule</h2><p>Sometimes a value follows from another one, but the user may change it. A shop chooses the first size for every product. The user can pick another. With a new product, the choice starts again.</p><div class="box" data-run><div class="lbl"><span>The choice resets when the product changes</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"sizes.set(['S', 'M', 'L'])"</span><span class="t">&gt;</span>Shirt<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"sizes.set(['40', '41', '42'])"</span><span class="t">&gt;</span>Shoes<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="k">@for</span> (s of sizes(); track s) {
+      <span class="t">&lt;button</span> <span class="a">[class.on]</span>=<span class="s">"s === size()"</span> <span class="a">(click)</span>=<span class="s">"size.set(s)"</span><span class="t">&gt;</span><span class="v">{{ s }}</span><span class="t">&lt;/button</span><span class="t">&gt;</span>
+    }
+    <span class="t">&lt;p</span><span class="t">&gt;</span>Chosen: <span class="v">{{ size() }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  sizes = signal([<span class="s">'S'</span>, <span class="s">'M'</span>, <span class="s">'L'</span>]);
+  size = linkedSignal(() =&gt; <span class="k">this</span>.sizes()[<span class="n">0</span>]);
+}</pre><div class="out"><div class="shot" inert><button>Shirt</button><button>Shoes</button><button class="on">S</button><button>M</button><button>L</button><p>Chosen: S</p></div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Question</th><th scope="col">Tool</th></tr></thead><tbody><tr><th scope="row">A value that changes on its own</th><td data-l="Tool"><code>signal</code></td></tr><tr><th scope="row">It always follows from other signals</th><td data-l="Tool"><code>computed</code></td></tr><tr><th scope="row">It follows, but the user may change it</th><td data-l="Tool"><code>linkedSignal</code></td></tr><tr><th scope="row">Something outside Angular must happen</th><td data-l="Tool"><code>effect</code></td></tr><tr><th scope="row">It has to be loaded</th><td data-l="Tool"><code>resource</code>, <code>httpResource</code></td></tr></tbody></table></div><div class="note say"><strong>Say it in an interview</strong><p>“State that can be calculated should be calculated. I use <code>signal</code> for the source, <code>computed</code> for everything that follows, and <code>effect</code> only for the outside world.”</p></div><div class="task" id="t-s1"><p class="tq"><b>Try it</b> A cart. Show <code>Items: 3</code> and <code>Total: ₹490</code> with two <code>computed</code> signals. The button adds one more of the first product. Don't change the old array.</p><noscript><pre><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"more()"</span><span class="t">&gt;</span>One more tea<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;p</span><span class="t">&gt;</span>Items: <span class="v">{{ items() }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+    <span class="t">&lt;p</span><span class="t">&gt;</span>Total: ₹<span class="v">{{ total() }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  lines = signal([
+    { name: <span class="s">'Masala Tea'</span>, price: <span class="n">120</span>, qty: <span class="n">2</span> },
+    { name: <span class="s">'Filter Coffee'</span>, price: <span class="n">250</span>, qty: <span class="n">1</span> },
+  ]);
+  items = computed(() =&gt; <span class="k">this</span>.lines().reduce((n, l) =&gt; n + l.qty, <span class="n">0</span>));
+  total = computed(() =&gt; <span class="k">this</span>.lines().reduce((n, l) =&gt; n + l.qty * l.price, <span class="n">0</span>));
+
+  more() {
+    <span class="k">this</span>.lines.update(ls =&gt; ls.map((l, i) =&gt; i === <span class="n">0</span> ? { ...l, qty: l.qty + <span class="n">1</span> } : l));
+  }
+}</pre></noscript><script type="application/json">{"id":"t-s1","q":"A cart. Show `Items: 3` and `Total: ₹490` with two `computed` signals. The button adds one more of the first product. Don't change the old array.","sol":"@Component({\n  selector: 'app-root',\n  template: `\n    \u003cbutton (click)=\"more()\">One more tea\u003c/button>\n    \u003cp>Items: {{ items() }}\u003c/p>\n    \u003cp>Total: ₹{{ total() }}\u003c/p>\n  `,\n})\nexport class App {\n  lines = signal([\n    { name: 'Masala Tea', price: 120, qty: 2 },\n    { name: 'Filter Coffee', price: 250, qty: 1 },\n  ]);\n  items = computed(() => this.lines().reduce((n, l) => n + l.qty, 0));\n  total = computed(() => this.lines().reduce((n, l) => n + l.qty * l.price, 0));\n\n  more() {\n    this.lines.update(ls => ls.map((l, i) => i === 0 ? { ...l, qty: l.qty + 1 } : l));\n  }\n}","hint":"reduce over the lines. For the button: update with map, and copy the first line with a new qty.","test":["eq(texts('p'), ['Items: 3', 'Total: ₹490'], 'At the start')","await click('One more tea', 2); eq(texts('p'), ['Items: 5', 'Total: ₹730'], 'After pressing twice')","uses(/computed\\s*(\u003c[^>]*>)?\\(/, 'Use computed for the two numbers.'); not(/\\.push\\(|\\.qty\\s*(\\+\\+|\\+=|=[^=>])/, 'Make a new array and a new object instead of changing the old ones.')"],"start":"@Component({\n  selector: 'app-root',\n  template: `\n    \u003cbutton>One more tea\u003c/button>\n    \u003cp>Items: 3\u003c/p>\n    \u003cp>Total: ₹490\u003c/p>\n  `,\n})\nexport class App {\n  lines = signal([\n    { name: 'Masala Tea', price: 120, qty: 2 },\n    { name: 'Filter Coffee', price: 250, qty: 1 },\n  ]);\n}"}</script></div><div class="task" id="t-s2"><p class="tq"><b>Try it</b> The number under the list stays wrong when you press Remove. Repair <code>remove</code> without changing the template.</p><noscript><pre><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="k">@for</span> (n of names(); track n) {
+      <span class="t">&lt;li</span><span class="t">&gt;</span><span class="t">&lt;span</span><span class="t">&gt;</span><span class="v">{{ n }}</span><span class="t">&lt;/span</span><span class="t">&gt;</span> <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"remove(n)"</span> <span class="a">[attr.aria-label]</span>=<span class="s">"'Remove ' + n"</span><span class="t">&gt;</span>×<span class="t">&lt;/button</span><span class="t">&gt;</span><span class="t">&lt;/li</span><span class="t">&gt;</span>
+    }
+    <span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ count() }}</span> people<span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  names = signal([<span class="s">'Asha'</span>, <span class="s">'Bilal'</span>, <span class="s">'Chitra'</span>]);
+  count = computed(() =&gt; <span class="k">this</span>.names().length);
+
+  remove(name: string) {
+    <span class="k">this</span>.names.update(list =&gt; list.filter(n =&gt; n !== name));
+  }
+}</pre></noscript><script type="application/json">{"id":"t-s2","q":"The number under the list stays wrong when you press Remove. Repair `remove` without changing the template.","sol":"@Component({\n  selector: 'app-root',\n  template: `\n    @for (n of names(); track n) {\n      \u003cli>\u003cspan>{{ n }}\u003c/span> \u003cbutton (click)=\"remove(n)\" [attr.aria-label]=\"'Remove ' + n\">×\u003c/button>\u003c/li>\n    }\n    \u003cp>{{ count() }} people\u003c/p>\n  `,\n})\nexport class App {\n  names = signal(['Asha', 'Bilal', 'Chitra']);\n  count = computed(() => this.names().length);\n\n  remove(name: string) {\n    this.names.update(list => list.filter(n => n !== name));\n  }\n}","hint":"splice changes the old array. Which method gives a new one?","test":["await click('Remove Bilal'); eq(texts('li span'), ['Asha', 'Chitra'], 'After removing Bilal'); eq(text('p'), '2 people', 'The line under the list'); await click('Remove Asha'); eq(texts('li span'), ['Chitra'], 'After removing Asha too')"],"start":"@Component({\n  selector: 'app-root',\n  template: `\n    @for (n of names(); track n) {\n      \u003cli>\u003cspan>{{ n }}\u003c/span> \u003cbutton (click)=\"remove(n)\" [attr.aria-label]=\"'Remove ' + n\">×\u003c/button>\u003c/li>\n    }\n    \u003cp>{{ count() }} people\u003c/p>\n  `,\n})\nexport class App {\n  names = signal(['Asha', 'Bilal', 'Chitra']);\n  count = computed(() => this.names().length);\n\n  remove(name: string) {\n    this.names().splice(this.names().indexOf(name), 1);\n  }\n}"}</script></div><div class="task" id="t-s3"><p class="tq"><b>Try it</b> Changing the country must choose its first city again. But the user may pick another city, and that choice stays until the country changes.</p><noscript><pre><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="k">@for</span> (c of ['India', 'Japan']; track c) { <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"country.set(c)"</span><span class="t">&gt;</span><span class="v">{{ c }}</span><span class="t">&lt;/button</span><span class="t">&gt;</span> }
+    <span class="t">&lt;br</span><span class="t">&gt;</span>
+    <span class="k">@for</span> (c of cities(); track c) { <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"city.set(c)"</span><span class="t">&gt;</span><span class="v">{{ c }}</span><span class="t">&lt;/button</span><span class="t">&gt;</span> }
+    <span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ city() }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  country = signal(<span class="s">'India'</span>);
+  cities = computed(() =&gt; <span class="k">this</span>.country() === <span class="s">'India'</span> ? [<span class="s">'Pune'</span>, <span class="s">'Delhi'</span>] : [<span class="s">'Tokyo'</span>, <span class="s">'Osaka'</span>]);
+  city = linkedSignal(() =&gt; <span class="k">this</span>.cities()[<span class="n">0</span>]);
+}</pre></noscript><script type="application/json">{"id":"t-s3","q":"Changing the country must choose its first city again. But the user may pick another city, and that choice stays until the country changes.","sol":"@Component({\n  selector: 'app-root',\n  template: `\n    @for (c of ['India', 'Japan']; track c) { \u003cbutton (click)=\"country.set(c)\">{{ c }}\u003c/button> }\n    \u003cbr>\n    @for (c of cities(); track c) { \u003cbutton (click)=\"city.set(c)\">{{ c }}\u003c/button> }\n    \u003cp>{{ city() }}\u003c/p>\n  `,\n})\nexport class App {\n  country = signal('India');\n  cities = computed(() => this.country() === 'India' ? ['Pune', 'Delhi'] : ['Tokyo', 'Osaka']);\n  city = linkedSignal(() => this.cities()[0]);\n}","hint":"A signal that follows from another one, but can be set.","test":["eq(text('p'), 'Pune', 'At the start'); await click('Delhi'); eq(text('p'), 'Delhi', 'After choosing Delhi')","await click('Japan'); eq(text('p'), 'Tokyo', 'After switching to Japan'); await click('Osaka'); eq(text('p'), 'Osaka', 'After choosing Osaka'); await click('India'); eq(text('p'), 'Pune', 'Back in India')"],"start":"@Component({\n  selector: 'app-root',\n  template: `\n    @for (c of ['India', 'Japan']; track c) { \u003cbutton (click)=\"country.set(c)\">{{ c }}\u003c/button> }\n    \u003cbr>\n    @for (c of cities(); track c) { \u003cbutton (click)=\"city.set(c)\">{{ c }}\u003c/button> }\n    \u003cp>{{ city() }}\u003c/p>\n  `,\n})\nexport class App {\n  country = signal('India');\n  cities = computed(() => this.country() === 'India' ? ['Pune', 'Delhi'] : ['Tokyo', 'Osaka']);\n  city = signal('Pune');\n}"}</script></div><div class="quiz" data-quiz="a-computed-reads-two-signals-but-one-of-them-only-inside-an-if-that-is-false-right-now-the-one-inside-the-if-changes-what-happens"><p class="qz">A computed reads two signals, but one of them only inside an if that is false right now. The one inside the if changes. What happens?</p><div class="opts"><button type="button" data-ok="1" data-why="Angular follows only what was really read in the last run.">Nothing</button><button type="button" data-ok="0" data-why="It didn't read that signal in its last run, so it isn't connected to it.">It calculates again</button><button type="button" data-ok="0" data-why="Conditional reads are allowed.">An error</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is a signal?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A value with a notice board. You read it by calling it, and Angular remembers who read it. When it changes, exactly those readers are updated.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>computed</code> and <code>effect</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>computed</code> returns a value, is lazy and must have no side effects. <code>effect</code> returns nothing and runs by itself, for things outside Angular such as storage or a chart.</p></div></details>
+<details class="qa often"><summary><span class="qt">Signals or RxJS?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Signals hold a value that exists <strong>now</strong>, which suits state on the screen. Observables describe values <strong>over time</strong>, which suits typing, sockets and cancelling. <code>toSignal</code> and <code>toObservable</code> connect the two.</p></div></details>
+<details class="qa "><summary><span class="qt">Why doesn't a <code>computed</code> change after <code>items().push(x)</code>?</span></summary><div class="ans"><p>The signal still holds the same array, so it doesn't report a change. Use <code>update</code> and return a new array.</p></div></details>
+<details class="qa "><summary><span class="qt">When does a <code>computed</code> run?</span></summary><div class="ans"><p>When someone reads it for the first time, and later only if a signal it read has changed. The result is saved in between.</p></div></details>
+<details class="qa "><summary><span class="qt">What is <code>linkedSignal</code> for?</span></summary><div class="ans"><p>Writable state that follows from another signal, such as a selection that resets when the list changes.</p></div></details>
+<details class="qa "><summary><span class="qt">What does <code>untracked</code> do?</span></summary><div class="ans"><p>It reads a signal inside a <code>computed</code> or <code>effect</code> without making it a dependency.</p></div></details>
+<details class="qa next"><summary><span class="qt">What does “glitch-free” mean?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>You never see a half-updated state. If A changes and both B and C follow from it, a reader of B and C gets both new values, never one old and one new.</p></div></details>
+<details class="qa next"><summary><span class="qt">Can you decide yourself what counts as a change?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Yes, with the option <code>equal</code>: <code>signal(x, { equal: (a, b) =&gt; a.id === b.id })</code>. By default it is <code>Object.is</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">Where may you call <code>effect</code>?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>In an injection context: a constructor or a field of a component, directive or service. Elsewhere you have to pass an <code>injector</code>. It stops by itself when its owner is destroyed.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="signals">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="templates.html"><small>Previous</small>Templates</a><a rel="next" href="talking.html"><small>Next</small>Components that talk</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="angular-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

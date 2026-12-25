@@ -1,0 +1,151 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular data binding, @if and @for · Angular Field Guide</title>
+<meta name="description" content="The four kinds of binding in Angular templates, @if, @for with track, @switch and @let, with examples you can run.">
+<meta property="og:title" content="Angular data binding, @if and @for · Angular Field Guide">
+<meta property="og:description" content="The four kinds of binding in Angular templates, @if, @for with track, @switch and @let, with examples you can run.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/angular-field-guide/templates">
+<meta property="og:image" content="https://yashgandhi.app/angular-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Angular Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/angular-field-guide/templates">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Angular data binding, @if and @for · Angular Field Guide","description":"The four kinds of binding in Angular templates, @if, @for with track, @switch and @let, with examples you can run.","url":"https://yashgandhi.app/angular-field-guide/templates","image":"https://yashgandhi.app/angular-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Angular Field Guide","item":"https://yashgandhi.app/angular-field-guide/"},{"@type":"ListItem","position":3,"name":"Templates","item":"https://yashgandhi.app/angular-field-guide/templates"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23a8123e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Eng%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="templates">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Angular Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Angular is</span></a><a href="templates.html" aria-current="page" data-ch="templates"><span class="n">2</span><span>Templates</span></a><a href="signals.html" data-ch="signals"><span class="n">3</span><span>Signals</span></a><a href="talking.html" data-ch="talking"><span class="n">4</span><span>Components that talk</span></a><a href="directives.html" data-ch="directives"><span class="n">5</span><span>Directives and pipes</span></a><p class="part">Services and data</p><a href="di.html" data-ch="di"><span class="n">6</span><span>Services and dependency injection</span></a><a href="rxjs.html" data-ch="rxjs"><span class="n">7</span><span>RxJS</span></a><a href="http.html" data-ch="http"><span class="n">8</span><span>Talking to a server</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><a href="forms.html" data-ch="forms"><span class="n">10</span><span>Forms</span></a><p class="part">Under the hood</p><a href="detection.html" data-ch="detection"><span class="n">11</span><span>Change detection</span></a><a href="speed.html" data-ch="speed"><span class="n">12</span><span>Speed</span></a><a href="state.html" data-ch="state"><span class="n">13</span><span>State and structure</span></a><a href="testing.html" data-ch="testing"><span class="n">14</span><span>Testing</span></a><p class="part">Get ready</p><a href="older.html" data-ch="older"><span class="n">15</span><span>Reading older Angular</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 2 of 16</p>
+<h1>Templates</h1>
+<p class="lede">Show data, react to clicks, repeat and choose.</p>
+
+<p class="jump">On this page: <a href="#four-ways-to-connect">Four ways to connect</a> <a href="#classes-and-styles">Classes and styles</a> <a href="#choose-with-if-and-switch">Choose with @if and @switch</a> <a href="#repeat-with-for">Repeat with @for</a> <a href="#naming-an-element">Naming an element</a> <a href="#dangerous-text-is-made-harmless">Dangerous text is made harmless</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A template is a form letter. The text stays the same, and the gaps are filled with your data. Angular's templates can do a little more: they can also repeat a part, leave a part out, and call you when somebody clicks.</p></div><h2 id="four-ways-to-connect">Four ways to connect</h2><p>Class and template talk in two directions. Data goes <strong>out</strong> to the page. Events come <strong>back</strong>.</p><section class="demo" data-demo="binding"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">You write</th><th scope="col">Name</th><th scope="col">Direction</th></tr></thead><tbody><tr><th scope="row"><code>{{ price }}</code></th><td data-l="Name">interpolation</td><td data-l="Direction">class to page, as text</td></tr><tr><th scope="row"><code>[disabled]=&quot;busy()&quot;</code></th><td data-l="Name">property binding</td><td data-l="Direction">class to page, a property of the element</td></tr><tr><th scope="row"><code>(click)=&quot;buy()&quot;</code></th><td data-l="Name">event binding</td><td data-l="Direction">page to class</td></tr><tr><th scope="row"><code>[(ngModel)]=&quot;name&quot;</code></th><td data-l="Name">two-way binding</td><td data-l="Direction">both</td></tr></tbody></table></div><p>Square brackets bring something in, round brackets let something out. Both together is called “banana in a box”.</p><div class="box" data-run><div class="lbl"><span>All of them in one place</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [FormsModule],
+  template: `
+    <span class="t">&lt;input</span> <span class="a">[(ngModel)]</span>=<span class="s">"name"</span> <span class="a">aria-label</span>=<span class="s">"Your name"</span><span class="t">&gt;</span>
+    <span class="t">&lt;button</span> <span class="a">[disabled]</span>=<span class="s">"!name()"</span> <span class="a">(click)</span>=<span class="s">"greet()"</span><span class="t">&gt;</span>Greet<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;p</span> <span class="a">[class.on]</span>=<span class="s">"message()"</span><span class="t">&gt;</span><span class="v">{{ message() || 'Nobody yet' }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  name = signal(<span class="s">'Asha'</span>);
+  message = signal(<span class="s">''</span>);
+
+  greet() { <span class="k">this</span>.message.set(`Hello, ${this.name()}!`); }
+}</pre><div class="out"><div class="shot" inert><input aria-label="Your name" class="ng-untouched ng-pristine ng-valid"><button>Greet</button><p>Nobody yet</p></div></div></div><p>Empty the field, and the button switches itself off. Nobody wrote code for that moment. The template says “disabled when there is no name”, and that stays true.</p><div class="note warn"><strong>Watch out</strong><p>Without brackets you pass <strong>text</strong>. <code>disabled=&quot;false&quot;</code> still disables the button, because the attribute is there. <code>[disabled]=&quot;false&quot;</code> passes the real value <code>false</code>.</p></div><h2 id="classes-and-styles">Classes and styles</h2><p><code>[class.on]=&quot;isOpen()&quot;</code> adds or removes one class. <code>[style.width.px]=&quot;size()&quot;</code> sets one style with its unit. You also see <code>ngClass</code> and <code>ngStyle</code> in older code. The official advice today is to use the two bindings above.</p><h2 id="choose-with-if-and-switch">Choose with @if and @switch</h2><div class="box" data-run><div class="lbl"><span>Show one thing or the other</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"stock.update(n =&gt; n - 1)"</span><span class="t">&gt;</span>Sell one<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="k">@if</span> (stock() <span class="t">&gt;</span> 2) {
+      <span class="t">&lt;p</span><span class="t">&gt;</span>In stock<span class="t">&lt;/p</span><span class="t">&gt;</span>
+    } <span class="k">@else</span> if (stock() <span class="t">&gt;</span> 0) {
+      <span class="t">&lt;p</span><span class="t">&gt;</span>Only <span class="v">{{ stock() }}</span> left<span class="t">&lt;/p</span><span class="t">&gt;</span>
+    } <span class="k">@else</span> {
+      <span class="t">&lt;p</span> <span class="a">class</span>=<span class="s">"bad"</span><span class="t">&gt;</span>Sold out<span class="t">&lt;/p</span><span class="t">&gt;</span>
+    }
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App { stock = signal(<span class="n">4</span>); }</pre><div class="out"><div class="shot" inert><button>Sell one</button><p>In stock</p></div></div></div><p><code>@if</code> really removes the element, it doesn't just hide it. When it comes back, it is a new one: its component is created again and has forgotten what it knew. If you only want to hide something and keep its state, use <code>[hidden]</code> or a class.</p><p><code>@switch</code> chooses between several values. <code>@let total = price() * qty();</code> gives a name to a value inside the template.</p><h2 id="repeat-with-for">Repeat with @for</h2><div class="box" data-run><div class="lbl"><span>A list, and what to show when it is empty</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"names.set([])"</span><span class="t">&gt;</span>Clear<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;ul</span><span class="t">&gt;</span>
+      <span class="k">@for</span> (n of names(); track n; let i = $index, last = $last) {
+        <span class="t">&lt;li</span><span class="t">&gt;</span><span class="v">{{ i + 1 }}</span>. <span class="v">{{ n }}</span><span class="v">{{ last ? ' (the last one)' : '' }}</span><span class="t">&lt;/li</span><span class="t">&gt;</span>
+      } <span class="k">@empty</span> {
+        <span class="t">&lt;li</span><span class="t">&gt;</span>Nobody is here.<span class="t">&lt;/li</span><span class="t">&gt;</span>
+      }
+    <span class="t">&lt;/ul</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App { names = signal([<span class="s">'Asha'</span>, <span class="s">'Bilal'</span>, <span class="s">'Chitra'</span>]); }</pre><div class="out"><div class="shot" inert><button>Clear</button><ul><li>1. Asha</li><li>2. Bilal</li><li>3. Chitra (the last one)</li></ul></div></div></div><p><code>track</code> is required. It answers one question: <strong>how do I recognise the same item again</strong> when the list changes? With a good key such as <code>track item.id</code>, Angular moves the existing rows. With a bad one it changes or recreates more than it has to, and things like focus or half-typed text end up in the wrong row.</p><section class="demo" data-demo="track"></section><div class="note tip"><strong>Remember</strong><p>Use a unique id: <code>track user.id</code>. <code>track $index</code> is fine only for lists that never change order. Tracking the object itself fails when a server sends the same data as new objects.</p></div><h2 id="naming-an-element">Naming an element</h2><p><code>#box</code> gives an element a name, and you can use it in the same template: <code>&lt;input #box&gt; &lt;button (click)=&quot;add(box.value)&quot;&gt;Add&lt;/button&gt;</code>.</p><h2 id="dangerous-text-is-made-harmless">Dangerous text is made harmless</h2><p>What if a user types <code>&lt;img src=x onerror=&quot;steal()&quot;&gt;</code> as their name? <code>{{ name }}</code> shows it as plain text. Even with <code>[innerHTML]</code>, Angular removes scripts and event handlers first. This protects against <strong>XSS</strong>, where an attacker's script runs in your page.</p><div class="box" data-run><div class="lbl"><span>Angular cleans HTML before it shows it</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ bio }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+    <span class="t">&lt;div</span> <span class="a">[innerHTML]</span>=<span class="s">"bio"</span><span class="t">&gt;</span><span class="t">&lt;/div</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  bio = <span class="s">'I &lt;b&gt;love&lt;/b&gt; tea &lt;img src="x" onerror="alert(1)"&gt;'</span>;
+}</pre><div class="out"><div class="shot" inert><p>I &lt;b&gt;love&lt;/b&gt; tea &lt;img onerror="alert(1)"&gt;</p><div>I <b>love</b> tea <img></div></div></div></div><div class="note warn"><strong>Watch out</strong><p><code>bypassSecurityTrustHtml</code> switches this protection off. Never use it with something a user wrote.</p></div><div class="task" id="t-t1"><p class="tq"><b>Try it</b> Show the list of <code>todos</code>. Each one is an <code>&lt;li&gt;</code>. Done ones get the class <code>on</code>. Under the list, show <code>2 of 3 done</code>, calculated from the data.</p><noscript><pre><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="t">&lt;ul</span><span class="t">&gt;</span>
+      <span class="k">@for</span> (t of todos(); track t.id) {
+        <span class="t">&lt;li</span> <span class="a">[class.on]</span>=<span class="s">"t.done"</span><span class="t">&gt;</span><span class="v">{{ t.text }}</span><span class="t">&lt;/li</span><span class="t">&gt;</span>
+      }
+    <span class="t">&lt;/ul</span><span class="t">&gt;</span>
+    <span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ done() }}</span> of <span class="v">{{ todos().length }}</span> done<span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  todos = signal([
+    { id: <span class="n">1</span>, text: <span class="s">'Buy tea'</span>, done: <span class="k">true</span> },
+    { id: <span class="n">2</span>, text: <span class="s">'Boil water'</span>, done: <span class="k">true</span> },
+    { id: <span class="n">3</span>, text: <span class="s">'Drink'</span>, done: <span class="k">false</span> },
+  ]);
+  done = computed(() =&gt; <span class="k">this</span>.todos().filter(t =&gt; t.done).length);
+}</pre></noscript><script type="application/json">{"id":"t-t1","q":"Show the list of `todos`. Each one is an `\u003cli>`. Done ones get the class `on`. Under the list, show `2 of 3 done`, calculated from the data.","sol":"@Component({\n  selector: 'app-root',\n  template: `\n    \u003cul>\n      @for (t of todos(); track t.id) {\n        \u003cli [class.on]=\"t.done\">{{ t.text }}\u003c/li>\n      }\n    \u003c/ul>\n    \u003cp>{{ done() }} of {{ todos().length }} done\u003c/p>\n  `,\n})\nexport class App {\n  todos = signal([\n    { id: 1, text: 'Buy tea', done: true },\n    { id: 2, text: 'Boil water', done: true },\n    { id: 3, text: 'Drink', done: false },\n  ]);\n  done = computed(() => this.todos().filter(t => t.done).length);\n}","hint":"[class.on]=\"t.done\" on the li. For the count, filter the list.","test":["eq(texts('li'), ['Buy tea', 'Boil water', 'Drink'], 'The list')","eq($$('li.on').length, 2, 'Items with the class “on”'); ok(!$$('li')[2].classList.contains('on'), '“Drink” is not done, so it should not have the class.')","eq(text('p'), '2 of 3 done', 'The line under the list'); not(/2 of 3|2 of \\{\\{/, 'Calculate the numbers, so the text stays right when the data changes.')"],"start":"@Component({\n  selector: 'app-root',\n  template: `\n    \u003cul>\n    \u003c/ul>\n    \u003cp>\u003c/p>\n  `,\n})\nexport class App {\n  todos = signal([\n    { id: 1, text: 'Buy tea', done: true },\n    { id: 2, text: 'Boil water', done: true },\n    { id: 3, text: 'Drink', done: false },\n  ]);\n}"}</script></div><div class="task" id="t-t2"><p class="tq"><b>Try it</b> A button that shows and hides the answer. Its text is <code>Show</code> when the answer is hidden, and <code>Hide</code> when it is visible.</p><noscript><pre><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"open.set(!open())"</span><span class="t">&gt;</span><span class="v">{{ open() ? 'Hide' : 'Show' }}</span><span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="k">@if</span> (open()) {
+      <span class="t">&lt;p</span><span class="t">&gt;</span>Forty-two<span class="t">&lt;/p</span><span class="t">&gt;</span>
+    }
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  open = signal(<span class="k">false</span>);
+}</pre></noscript><script type="application/json">{"id":"t-t2","q":"A button that shows and hides the answer. Its text is `Show` when the answer is hidden, and `Hide` when it is visible.","sol":"@Component({\n  selector: 'app-root',\n  template: `\n    \u003cbutton (click)=\"open.set(!open())\">{{ open() ? 'Hide' : 'Show' }}\u003c/button>\n    @if (open()) {\n      \u003cp>Forty-two\u003c/p>\n    }\n  `,\n})\nexport class App {\n  open = signal(false);\n}","hint":"One signal with true or false. The button turns it around.","test":["ok(!$('p'), 'At first the answer should not be on the page.'); await click('Show'); eq(text('p'), 'Forty-two', 'After pressing Show')","await click('Hide'); ok(!$('p'), 'After pressing Hide, the answer should be gone.'); btn('Show')"],"start":"@Component({\n  selector: 'app-root',\n  template: `\n    \u003cbutton>Show\u003c/button>\n    \u003cp>Forty-two\u003c/p>\n  `,\n})\nexport class App {\n}"}</script></div><div class="task" id="t-t3"><p class="tq"><b>Try it</b> A character counter. While somebody types, show <code>5 of 20</code>. With more than 20 characters, the text gets the class <code>error</code>.</p><noscript><pre><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="t">&lt;input</span> #box <span class="a">(input)</span>=<span class="s">"text.set(box.value)"</span> <span class="a">aria-label</span>=<span class="s">"Message"</span><span class="t">&gt;</span>
+    <span class="t">&lt;p</span> <span class="a">[class.error]</span>=<span class="s">"text().length &gt; 20"</span><span class="t">&gt;</span><span class="v">{{ text().length }}</span> of 20<span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  text = signal(<span class="s">''</span>);
+}</pre></noscript><script type="application/json">{"id":"t-t3","q":"A character counter. While somebody types, show `5 of 20`. With more than 20 characters, the text gets the class `error`.","sol":"@Component({\n  selector: 'app-root',\n  template: `\n    \u003cinput #box (input)=\"text.set(box.value)\" aria-label=\"Message\">\n    \u003cp [class.error]=\"text().length > 20\">{{ text().length }} of 20\u003c/p>\n  `,\n})\nexport class App {\n  text = signal('');\n}","hint":"(input)=\"text.set(box.value)\" on an input that is named #box.","test":["eq(text('p'), '0 of 20', 'At the start'); await type('input', 'Hello'); eq(text('p'), '5 of 20', 'After typing Hello'); ok(!$('p.error'), 'Five characters are fine: no error yet.')","await type('input', 'x'.repeat(20)); ok(!$('p.error'), 'Exactly 20 is still allowed.'); await type('input', 'x'.repeat(21)); eq(text('p'), '21 of 20', 'After 21 characters'); ok($('p.error'), 'With 21 characters the text needs the class “error”.')"],"start":"@Component({\n  selector: 'app-root',\n  template: `\n    \u003cinput aria-label=\"Message\">\n    \u003cp>0 of 20\u003c/p>\n  `,\n})\nexport class App {\n}"}</script></div><div class="quiz" data-quiz="a-component-inside-if-is-hidden-and-then-shown-again-what-does-it-remember"><p class="qz">A component inside @if is hidden and then shown again. What does it remember?</p><div class="opts"><button type="button" data-ok="1" data-why="&lt;code&gt;@if&lt;/code&gt; destroys it and later creates a new one.">Nothing, it is a new component</button><button type="button" data-ok="0" data-why="That would be true with &lt;code&gt;[hidden]&lt;/code&gt;, which only hides the element.">Everything</button><button type="button" data-ok="0" data-why="The signals belong to the object, and the object is gone.">Only its signals</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What kinds of data binding are there?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Interpolation <code>{{ }}</code>, property binding <code>[ ]</code>, event binding <code>( )</code>, and two-way binding <code>[( )]</code>. The first two go from class to page, the third comes back, the last does both.</p></div></details>
+<details class="qa often"><summary><span class="qt">Why does <code>@for</code> need <code>track</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>So Angular can match old and new items. With a stable id it moves existing rows and keeps focus and state. Without a good key it does extra work and can mix up rows.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between an attribute and a property?</span></summary><div class="ans"><p>Attributes are in the HTML text and set the first value. Properties belong to the element object and are live. <code>[value]</code> sets the property. For something that only exists as an attribute, use <code>[attr.colspan]</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt"><code>@if</code> or <code>[hidden]</code>: what is the difference?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>@if</code> creates and destroys the element. <code>[hidden]</code> keeps it and only hides it. Use <code>@if</code> for heavy or secret parts, <code>[hidden]</code> when it is toggled often and should keep its state.</p></div></details>
+<details class="qa "><summary><span class="qt">What does two-way binding really mean?</span></summary><div class="ans"><p><code>[(x)]=&quot;y&quot;</code> is short for <code>[x]=&quot;y&quot;</code> together with <code>(xChange)=&quot;y = $event&quot;</code>. With a signal, Angular calls <code>set</code> for you.</p></div></details>
+<details class="qa "><summary><span class="qt">How does Angular protect against XSS?</span></summary><div class="ans"><p>It treats every value as unsafe. Text is escaped, and HTML, styles and URLs are cleaned before they get into the page. You can bypass that, so such code needs a careful review.</p></div></details>
+<details class="qa next"><summary><span class="qt">Is it bad to call a function in a template?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Reading a signal is fine and is the normal way. An expensive function runs again on every check of that template, so put it into a <code>computed</code> or a pure pipe.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is <code>@let</code> for?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>It names a value inside the template, so you don't repeat an expression. It is read-only and only exists in its part of the template.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="templates">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="basics.html"><small>Previous</small>What Angular is</a><a rel="next" href="signals.html"><small>Next</small>Signals</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="angular-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

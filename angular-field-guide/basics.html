@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is Angular? Components explained · Angular Field Guide</title>
+<meta name="description" content="What Angular is, what a component is, and how an app is built as a tree of components, with real Angular you can run in the browser.">
+<meta property="og:title" content="What is Angular? Components explained · Angular Field Guide">
+<meta property="og:description" content="What Angular is, what a component is, and how an app is built as a tree of components, with real Angular you can run in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/angular-field-guide/basics">
+<meta property="og:image" content="https://yashgandhi.app/angular-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Angular Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/angular-field-guide/basics">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"What is Angular? Components explained · Angular Field Guide","description":"What Angular is, what a component is, and how an app is built as a tree of components, with real Angular you can run in the browser.","url":"https://yashgandhi.app/angular-field-guide/basics","image":"https://yashgandhi.app/angular-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Angular Field Guide","item":"https://yashgandhi.app/angular-field-guide/"},{"@type":"ListItem","position":3,"name":"What Angular is","item":"https://yashgandhi.app/angular-field-guide/basics"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23a8123e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Eng%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="basics">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Angular Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" aria-current="page" data-ch="basics"><span class="n">1</span><span>What Angular is</span></a><a href="templates.html" data-ch="templates"><span class="n">2</span><span>Templates</span></a><a href="signals.html" data-ch="signals"><span class="n">3</span><span>Signals</span></a><a href="talking.html" data-ch="talking"><span class="n">4</span><span>Components that talk</span></a><a href="directives.html" data-ch="directives"><span class="n">5</span><span>Directives and pipes</span></a><p class="part">Services and data</p><a href="di.html" data-ch="di"><span class="n">6</span><span>Services and dependency injection</span></a><a href="rxjs.html" data-ch="rxjs"><span class="n">7</span><span>RxJS</span></a><a href="http.html" data-ch="http"><span class="n">8</span><span>Talking to a server</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><a href="forms.html" data-ch="forms"><span class="n">10</span><span>Forms</span></a><p class="part">Under the hood</p><a href="detection.html" data-ch="detection"><span class="n">11</span><span>Change detection</span></a><a href="speed.html" data-ch="speed"><span class="n">12</span><span>Speed</span></a><a href="state.html" data-ch="state"><span class="n">13</span><span>State and structure</span></a><a href="testing.html" data-ch="testing"><span class="n">14</span><span>Testing</span></a><p class="part">Get ready</p><a href="older.html" data-ch="older"><span class="n">15</span><span>Reading older Angular</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 1 of 16</p>
+<h1>What Angular is</h1>
+<p class="lede">Components: the building blocks of every Angular app.</p>
+
+<p class="jump">On this page: <a href="#a-framework-not-a-library">A framework, not a library</a> <a href="#your-first-component">Your first component</a> <a href="#components-inside-components">Components inside components</a> <a href="#styles-stay-at-home">Styles stay at home</a> <a href="#from-your-code-to-the-screen">From your code to the screen</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Think of a page as something built from bricks. A header is a brick, a product card is a brick, a cart is a brick. In Angular a brick is called a <strong>component</strong>. You build small ones and put them together until you have an app.</p></div><h2 id="a-framework-not-a-library">A framework, not a library</h2><p><strong>Angular</strong> is a framework by Google for building web apps with TypeScript. It brings the parts most apps need: components, a router for pages, forms, a way to talk to servers, and tools to build and test.</p><p>React is a library for the screen, and you choose the rest yourself. With Angular the big choices are made. So one Angular project looks much like the next, which is why large companies like it.</p><p>This guide uses <strong>Angular 22</strong>. Every example runs real Angular inside this page. Press <strong>Run</strong>, then <strong>Edit</strong>, and change something.</p><h2 id="your-first-component">Your first component</h2><p>A component is a class with a note on top. The note is called a <strong>decorator</strong>: <code>@Component</code>. It tells Angular which tag to use (<code>selector</code>) and what to show (<code>template</code>).</p><div class="box" data-run><div class="lbl"><span>A component with a button</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="t">&lt;h2</span><span class="t">&gt;</span>Hello, <span class="v">{{ name }}</span><span class="t">&lt;/h2</span><span class="t">&gt;</span>
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"add()"</span><span class="t">&gt;</span>Clicked <span class="v">{{ count() }}</span> times<span class="t">&lt;/button</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  name = <span class="s">'Asha'</span>;
+  count = signal(<span class="n">0</span>);
+
+  add() {
+    <span class="k">this</span>.count.update(n =&gt; n + <span class="n">1</span>);
+  }
+}</pre><div class="out"><div class="shot" inert><h2>Hello, Asha</h2><button>Clicked 0 times</button></div></div></div><p>Read it in three parts:</p><ul><li>The <strong>class</strong> holds the data and says what can happen: <code>count</code>, <code>add()</code>.</li><li>The <strong>template</strong> is HTML with a few extra signs. <code>{{ }}</code> shows a value, <code>(click)</code> listens.</li><li><code>signal(0)</code> is a value that Angular watches. When it changes, the page changes. Chapter 3 is about signals.</li></ul><p>You never write “find the button and change its text”. You describe what the page should look like for the data you have. Angular does the changing. This is called <strong>declarative</strong>.</p><div class="note tip"><strong>Remember</strong><p>On this page the <code>import</code> lines are left out, because they are always the same: <code>import { Component, signal } from '@angular/core'</code>. In your own project your editor adds them.</p></div><h2 id="components-inside-components">Components inside components</h2><p>A component can use other components. It has to name them in <code>imports</code>. Then their tag works in the template.</p><div class="box" data-run><div class="lbl"><span>Two small bricks in a bigger one</span></div><pre tabindex="0"><span class="d">@Component</span>({ selector: <span class="s">'app-header'</span>, template: `<span class="t">&lt;h2</span><span class="t">&gt;</span>Tea shop<span class="t">&lt;/h2</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> Header {}
+
+<span class="d">@Component</span>({ selector: <span class="s">'app-product'</span>, template: `<span class="t">&lt;p</span> <span class="a">class</span>=<span class="s">"card"</span><span class="t">&gt;</span>Masala Tea, ₹120<span class="t">&lt;/p</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> Product {}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [Header, Product],
+  template: `
+    <span class="t">&lt;app-header</span> <span class="t">/&gt;</span>
+    <span class="t">&lt;app-product</span> <span class="t">/&gt;</span>
+    <span class="t">&lt;app-product</span> <span class="t">/&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {}</pre><div class="out"><div class="shot" inert><app-header><h2>Tea shop</h2></app-header><app-product><p class="card">Masala Tea, ₹120</p></app-product><app-product><p class="card">Masala Tea, ₹120</p></app-product></div></div></div><p><code>&lt;app-product /&gt;</code> appears twice, so Angular makes two separate objects from the class. Each has its own data. Together the components form a <strong>tree</strong>.</p><section class="demo" data-demo="tree"></section><div class="note warn"><strong>Watch out</strong><p>Forgot to add a component to <code>imports</code>? Then its tag means nothing to Angular, and you get this:</p></div><div class="box" data-run><div class="lbl"><span>The tag is not known</span></div><pre tabindex="0"><span class="d">@Component</span>({ selector: <span class="s">'app-header'</span>, template: `<span class="t">&lt;h2</span><span class="t">&gt;</span>Tea shop<span class="t">&lt;/h2</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> Header {}
+
+<span class="d">@Component</span>({ selector: <span class="s">'app-root'</span>, template: `<span class="t">&lt;app-header</span> <span class="t">/&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> App {}</pre><div class="out"><p class="msg bad">NG0304: 'app-header' is not a known element (used in the 'App' component template):
+1. If 'app-header' is an Angular component, then verify that it is included in the '@Component.imports' of this component.
+2. If 'app-header' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message.</p></div></div><h2 id="styles-stay-at-home">Styles stay at home</h2><p>CSS that you write in a component only touches that component. A red <code>h2</code> here doesn't turn all other <code>h2</code> red. This is <strong>view encapsulation</strong>: Angular adds a small attribute to the elements and to your CSS, so the two only match each other.</p><div class="box" data-run><div class="lbl"><span>Only one title is red</span></div><pre tabindex="0"><span class="d">@Component</span>({ selector: <span class="s">'app-note'</span>, template: `<span class="t">&lt;h3</span><span class="t">&gt;</span>I am red<span class="t">&lt;/h3</span><span class="t">&gt;</span>`, styles: `h3 { color: crimson; }` })
+<span class="k">export</span> <span class="k">class</span> Note {}
+
+<span class="d">@Component</span>({ selector: <span class="s">'app-root'</span>, imports: [Note], template: `<span class="t">&lt;h3</span><span class="t">&gt;</span>I am not<span class="t">&lt;/h3</span><span class="t">&gt;</span><span class="t">&lt;app-note</span> <span class="t">/&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> App {}</pre><div class="out"><div class="shot" inert><h3>I am not</h3><app-note><h3>I am red</h3></app-note></div></div></div><h2 id="from-your-code-to-the-screen">From your code to the screen</h2><ol><li>You write TypeScript and templates.</li><li>The <strong>Angular compiler</strong> turns every template into plain JavaScript instructions: “make a button”, “update this text”. It also finds mistakes in templates.</li><li>The browser loads the page. <code>bootstrapApplication(App)</code> starts the first component, and the rest of the tree follows.</li></ol><p>Doing step 2 while you build is called <strong>AOT</strong>, ahead of time. Doing it in the browser is <strong>JIT</strong>, just in time. Real apps use AOT: smaller, faster, and template mistakes are found before users see them. The practice boxes here use JIT, because you change the code in the browser.</p><figure class="fig flow" role="img" aria-label="Your TypeScript and templates go through the Angular compiler, become JavaScript, and the browser shows the page.">
+<div><b>You write</b><span>TypeScript and templates</span></div><i>→</i><div class="hot"><b>Angular compiler</b><span>checks and translates</span></div><i>→</i><div><b>JavaScript</b><span>“make a button, update this text”</span></div><i>→</i><div class="ok"><b>Browser</b><span>shows the page</span></div>
+<figcaption>With AOT, everything up to “JavaScript” happens on your computer. With JIT, it happens in the browser.</figcaption></figure>
+<div class="note say"><strong>Say it in an interview</strong><p>“Angular is a full framework in TypeScript. An app is a tree of components. Each one has a class for the data and a template for the screen, and Angular keeps the two in step.”</p></div><div class="task" id="t-b1"><p class="tq"><b>Try it</b> Make the card show the price: <code>Masala Tea costs ₹120</code>. Use the two fields of the class, don't type the values into the template.</p><noscript><pre><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `<span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ name }}</span> costs ₹<span class="v">{{ price }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  name = <span class="s">'Masala Tea'</span>;
+  price = <span class="n">120</span>;
+}</pre></noscript><script type="application/json">{"id":"t-b1","q":"Make the card show the price: `Masala Tea costs ₹120`. Use the two fields of the class, don't type the values into the template.","sol":"@Component({\n  selector: 'app-root',\n  template: `\u003cp>{{ name }} costs ₹{{ price }}\u003c/p>`,\n})\nexport class App {\n  name = 'Masala Tea';\n  price = 120;\n}","hint":"Two pairs of curly brackets, one for each field.","test":["eq(text('p'), 'Masala Tea costs ₹120', 'The text')","uses(/\\{\\{\\s*name\\s*\\}\\}/, 'Show the field name with {{ name }}.'); uses(/\\{\\{\\s*price\\s*\\}\\}/, 'Show the field price with {{ price }}.')"],"start":"@Component({\n  selector: 'app-root',\n  template: `\u003cp>…\u003c/p>`,\n})\nexport class App {\n  name = 'Masala Tea';\n  price = 120;\n}"}</script></div><div class="task" id="t-b2"><p class="tq"><b>Try it</b> Put the footer under the title. The class <code>Footer</code> is ready, but <code>App</code> doesn't use it yet.</p><noscript><pre><span class="d">@Component</span>({ selector: <span class="s">'app-footer'</span>, template: `<span class="t">&lt;footer</span><span class="t">&gt;</span>Open from 9 to 6<span class="t">&lt;/footer</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> Footer {}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [Footer],
+  template: `<span class="t">&lt;h2</span><span class="t">&gt;</span>Tea shop<span class="t">&lt;/h2</span><span class="t">&gt;</span><span class="t">&lt;app-footer</span> <span class="t">/&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> App {}</pre></noscript><script type="application/json">{"id":"t-b2","q":"Put the footer under the title. The class `Footer` is ready, but `App` doesn't use it yet.","sol":"@Component({ selector: 'app-footer', template: `\u003cfooter>Open from 9 to 6\u003c/footer>` })\nexport class Footer {}\n\n@Component({\n  selector: 'app-root',\n  imports: [Footer],\n  template: `\u003ch2>Tea shop\u003c/h2>\u003capp-footer />`,\n})\nexport class App {}","hint":"Two steps: name it in imports, then write its tag.","test":["ok($('app-footer'), 'There is no \u003capp-footer> on the page yet.'); eq(text('footer'), 'Open from 9 to 6', 'The footer')","ok($('h2').compareDocumentPosition($('app-footer')) & 4, 'The footer should come after the title.')"],"start":"@Component({ selector: 'app-footer', template: `\u003cfooter>Open from 9 to 6\u003c/footer>` })\nexport class Footer {}\n\n@Component({\n  selector: 'app-root',\n  template: `\u003ch2>Tea shop\u003c/h2>`,\n})\nexport class App {}"}</script></div><div class="quiz" data-quiz="you-use-app-card-three-times-how-many-card-objects-exist"><p class="qz">You use &lt;app-card /&gt; three times. How many Card objects exist?</p><div class="opts"><button type="button" data-ok="1" data-why="Each tag gets its own object with its own data.">Three</button><button type="button" data-ok="0" data-why="Then all three would always show the same data. A shared object is a job for a service.">One, and it is shown three times</button><button type="button" data-ok="0" data-why="The compiler turns the template into code, and that code creates the objects.">None, a template is only text</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is Angular?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A framework by Google for building web apps with TypeScript. It includes components, routing, forms, HTTP, dependency injection, and tools to build and test.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a component?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A class with <code>@Component</code>. The class holds data and behaviour, the template says what to show. Components form a tree, and that tree is the app.</p></div></details>
+<details class="qa often"><summary><span class="qt">How is Angular different from React?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Angular is a full framework with one official way for routing, forms and HTTP, and with dependency injection. React is a library for the user interface, and you choose the rest.</p><p>Angular templates are HTML that is compiled ahead of time. React uses JSX. Angular updates exactly the parts that depend on changed data, React renders components again and compares the result.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a decorator?</span></summary><div class="ans"><p>A function with <code>@</code> in front of a class. It attaches information that Angular uses, such as the selector and the template.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between AOT and JIT?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>AOT compiles templates while you build, JIT compiles them in the browser. AOT gives smaller files and a faster start, and finds template mistakes early. It is the standard.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a standalone component?</span></summary><div class="ans"><p>A component that names what it needs in its own <code>imports</code>, without an NgModule. Since Angular 19 every component is standalone unless you say otherwise.</p></div></details>
+<details class="qa "><summary><span class="qt">What is view encapsulation?</span></summary><div class="ans"><p>The styles of a component only apply to its own template. By default Angular does it with extra attributes (<code>Emulated</code>). <code>ShadowDom</code> uses the browser's own feature, and <code>None</code> makes the styles global.</p></div></details>
+<details class="qa next"><summary><span class="qt">What does <code>bootstrapApplication</code> do?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>It creates the root injector with your providers, creates the first component and attaches it to its tag in <code>index.html</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">When would you not choose Angular?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>For a small, mostly static site: a lighter tool sends less JavaScript. Or when the team knows another framework well and there is no strong reason to change.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="basics">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="index.html"><small>Back to</small>Start page</a><a rel="next" href="templates.html"><small>Next</small>Templates</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="angular-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RxJS in Angular: switchMap, mergeMap, concatMap · Angular Field Guide</title>
+<meta name="description" content="Observables in plain words, switchMap, mergeMap, concatMap and exhaustMap compared, Subjects, and how to stop memory leaks.">
+<meta property="og:title" content="RxJS in Angular: switchMap, mergeMap, concatMap · Angular Field Guide">
+<meta property="og:description" content="Observables in plain words, switchMap, mergeMap, concatMap and exhaustMap compared, Subjects, and how to stop memory leaks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/angular-field-guide/rxjs">
+<meta property="og:image" content="https://yashgandhi.app/angular-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Angular Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/angular-field-guide/rxjs">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"RxJS in Angular: switchMap, mergeMap, concatMap · Angular Field Guide","description":"Observables in plain words, switchMap, mergeMap, concatMap and exhaustMap compared, Subjects, and how to stop memory leaks.","url":"https://yashgandhi.app/angular-field-guide/rxjs","image":"https://yashgandhi.app/angular-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Angular Field Guide","item":"https://yashgandhi.app/angular-field-guide/"},{"@type":"ListItem","position":3,"name":"RxJS","item":"https://yashgandhi.app/angular-field-guide/rxjs"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23a8123e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Eng%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="rxjs">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Angular Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Angular is</span></a><a href="templates.html" data-ch="templates"><span class="n">2</span><span>Templates</span></a><a href="signals.html" data-ch="signals"><span class="n">3</span><span>Signals</span></a><a href="talking.html" data-ch="talking"><span class="n">4</span><span>Components that talk</span></a><a href="directives.html" data-ch="directives"><span class="n">5</span><span>Directives and pipes</span></a><p class="part">Services and data</p><a href="di.html" data-ch="di"><span class="n">6</span><span>Services and dependency injection</span></a><a href="rxjs.html" aria-current="page" data-ch="rxjs"><span class="n">7</span><span>RxJS</span></a><a href="http.html" data-ch="http"><span class="n">8</span><span>Talking to a server</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><a href="forms.html" data-ch="forms"><span class="n">10</span><span>Forms</span></a><p class="part">Under the hood</p><a href="detection.html" data-ch="detection"><span class="n">11</span><span>Change detection</span></a><a href="speed.html" data-ch="speed"><span class="n">12</span><span>Speed</span></a><a href="state.html" data-ch="state"><span class="n">13</span><span>State and structure</span></a><a href="testing.html" data-ch="testing"><span class="n">14</span><span>Testing</span></a><p class="part">Get ready</p><a href="older.html" data-ch="older"><span class="n">15</span><span>Reading older Angular</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 7 of 16</p>
+<h1>RxJS</h1>
+<p class="lede">Values that arrive over time: typing, clicks, answers from a server.</p>
+
+<p class="jump">On this page: <a href="#subscribe-receive-stop">Subscribe, receive, stop</a> <a href="#operators-a-line-of-small-machines">Operators: a line of small machines</a> <a href="#the-four-maps">The four maps</a> <a href="#the-classic-search-while-typing">The classic: search while typing</a> <a href="#subjects">Subjects</a> <a href="#don-t-leave-the-tap-running">Don't leave the tap running</a> <a href="#signals-and-streams-together">Signals and streams together</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A promise is a parcel: it arrives once. An <strong>observable</strong> is a newspaper subscription: something can arrive today, tomorrow and next week, until you cancel it. <strong>RxJS</strong> is the library with the tools for such streams.</p></div><h2 id="subscribe-receive-stop">Subscribe, receive, stop</h2><div class="box" data-run><div class="lbl"><span>Nothing happens until somebody subscribes</span></div><pre tabindex="0"><span class="d">@Component</span>({ selector: <span class="s">'app-root'</span>, template: `<span class="t">&lt;p</span><span class="t">&gt;</span>Look at the messages.<span class="t">&lt;/p</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> App {
+  constructor() {
+    <span class="k">const</span> three = <span class="k">new</span> Observable&lt;number&gt;(o =&gt; {
+      console.log(<span class="s">'start'</span>);
+      o.next(<span class="n">1</span>); o.next(<span class="n">2</span>);
+      o.complete();
+    });
+    console.log(<span class="s">'made, but nobody listens'</span>);
+    three.subscribe({ next: v =&gt; console.log(<span class="s">'got'</span>, v), complete: () =&gt; console.log(<span class="s">'done'</span>) });
+  }
+}</pre><div class="out"><div class="shot" inert><p>Look at the messages.</p></div><div class="slog"><p>made, but nobody listens</p><p>start</p><p>got 1</p><p>got 2</p><p>done</p></div></div></div><p>Three things can arrive: a value (<code>next</code>), as many as you like, and then either <code>error</code> or <code>complete</code>. After those two, nothing more comes. A <code>$</code> at the end of a name, as in <code>clicks$</code>, is a habit that says “this is a stream”.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Promise</th><th scope="col">Observable</th></tr></thead><tbody><tr><th scope="row">Values</th><td data-l="Promise">one</td><td data-l="Observable">none, one or many</td></tr><tr><th scope="row">Starts</th><td data-l="Promise">at once</td><td data-l="Observable">when somebody subscribes</td></tr><tr><th scope="row">Can be cancelled</th><td data-l="Promise">no</td><td data-l="Observable">yes, by unsubscribing</td></tr></tbody></table></div><h2 id="operators-a-line-of-small-machines">Operators: a line of small machines</h2><p>With <code>pipe</code> you put operators one after the other. Each takes a stream and gives a new one.</p><div class="box" data-run><div class="lbl"><span>Only even numbers, doubled</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [AsyncPipe],
+  template: `<span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ n$ | async }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  n$ = interval(<span class="n">300</span>).pipe(
+    filter(n =&gt; n % <span class="n">2</span> === <span class="n">0</span>),
+    map(n =&gt; n * <span class="n">2</span>),
+    take(<span class="n">5</span>),
+    tap(n =&gt; console.log(n)),
+  );
+}</pre><div class="out"><div class="shot" inert><p></p></div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Operator</th><th scope="col">Does</th></tr></thead><tbody><tr><th scope="row"><code>map</code>, <code>filter</code></th><td data-l="Does">change each value, keep some values</td></tr><tr><th scope="row"><code>tap</code></th><td data-l="Does">look at a value without changing it</td></tr><tr><th scope="row"><code>debounceTime(300)</code></th><td data-l="Does">wait until it was quiet for 300 ms</td></tr><tr><th scope="row"><code>distinctUntilChanged</code></th><td data-l="Does">skip a value that equals the one before</td></tr><tr><th scope="row"><code>startWith</code>, <code>scan</code></th><td data-l="Does">begin with a value, keep a running result</td></tr><tr><th scope="row"><code>combineLatest</code>, <code>forkJoin</code></th><td data-l="Does">the latest of several, or all of them when finished</td></tr><tr><th scope="row"><code>catchError</code>, <code>retry</code></th><td data-l="Does">deal with an error, try again</td></tr><tr><th scope="row"><code>shareReplay(1)</code></th><td data-l="Does">many listeners, one source, and the last value for latecomers</td></tr></tbody></table></div><h2 id="the-four-maps">The four maps</h2><p>This is the most asked RxJS question. A value comes in, and for each one you start a <strong>new</strong> stream, usually a request. What happens if the next value comes before the request is finished?</p><section class="demo" data-demo="marbles"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">Operator</th><th scope="col">The rule</th><th scope="col">Use it for</th></tr></thead><tbody><tr><th scope="row"><code>switchMap</code></th><td data-l="The rule">drop the old one, take the new one</td><td data-l="Use it for">search while typing, changing the page</td></tr><tr><th scope="row"><code>mergeMap</code></th><td data-l="The rule">all at the same time</td><td data-l="Use it for">independent things: upload ten files</td></tr><tr><th scope="row"><code>concatMap</code></th><td data-l="The rule">one after the other, in order</td><td data-l="Use it for">saves that must not overtake each other</td></tr><tr><th scope="row"><code>exhaustMap</code></th><td data-l="The rule">ignore new ones until this one is finished</td><td data-l="Use it for">a login or pay button</td></tr></tbody></table></div><div class="note warn"><strong>Watch out</strong><p><code>switchMap</code> for saving is a mistake: a second click drops the answer of the first save. The server may have saved it or not, and you don't know.</p></div><h2 id="the-classic-search-while-typing">The classic: search while typing</h2><div class="box" data-run><div class="lbl"><span>Watch which requests are cancelled</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="t">&lt;input</span> <span class="a">(input)</span>=<span class="s">"term$.next($any($event.target).value)"</span> <span class="a">aria-label</span>=<span class="s">"Search"</span> <span class="a">placeholder</span>=<span class="s">"try: tea"</span><span class="t">&gt;</span>
+    <span class="k">@for</span> (p of found(); track p.id) { <span class="t">&lt;li</span><span class="t">&gt;</span><span class="v">{{ p.name }}</span><span class="t">&lt;/li</span><span class="t">&gt;</span> }
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  <span class="k">private</span> http = inject(HttpClient);
+  term$ = <span class="k">new</span> Subject&lt;string&gt;();
+  found = toSignal(<span class="k">this</span>.term$.pipe(
+    debounceTime(<span class="n">300</span>),
+    distinctUntilChanged(),
+    switchMap(q =&gt; q ? <span class="k">this</span>.http.get&lt;{ id: number; name: string }[]&gt;(<span class="s">'/api/products'</span>, { params: { q } }).pipe(catchError(() =&gt; <span class="k">of</span>([]))) : <span class="k">of</span>([])),
+  ), { initialValue: [] });
+}</pre><div class="out"><div class="shot" inert><input aria-label="Search" placeholder="try: tea"></div></div></div><p>Say it line by line in an interview:</p><ol><li><code>debounceTime</code>: don't ask at every key, wait for a pause.</li><li><code>distinctUntilChanged</code>: don't ask twice for the same word.</li><li><code>switchMap</code>: only the answer to the last word counts. A slow old answer can't overwrite a new one.</li><li><code>catchError</code> <strong>inside</strong> the <code>switchMap</code>: one failed request doesn't end the search. Outside, the first error would stop the whole stream.</li></ol><h2 id="subjects">Subjects</h2><p>A <strong>Subject</strong> is a stream that you feed yourself with <code>next</code>. It has many listeners, like a radio station.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Kind</th><th scope="col">A new listener gets</th></tr></thead><tbody><tr><th scope="row"><code>Subject</code></th><td data-l="A new listener gets">only what comes from now on</td></tr><tr><th scope="row"><code>BehaviorSubject</code></th><td data-l="A new listener gets">the current value at once; it needs a start value</td></tr><tr><th scope="row"><code>ReplaySubject(n)</code></th><td data-l="A new listener gets">the last n values</td></tr></tbody></table></div><div class="box" data-run><div class="lbl"><span>Who hears what?</span></div><pre tabindex="0"><span class="d">@Component</span>({ selector: <span class="s">'app-root'</span>, template: `<span class="t">&lt;p</span><span class="t">&gt;</span>Look at the messages.<span class="t">&lt;/p</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> App {
+  constructor() {
+    <span class="k">const</span> plain = <span class="k">new</span> Subject&lt;string&gt;(), current = <span class="k">new</span> BehaviorSubject(<span class="s">'first'</span>);
+    plain.next(<span class="s">'A'</span>); current.next(<span class="s">'A'</span>);
+    plain.subscribe(v =&gt; console.log(<span class="s">'Subject:'</span>, v));
+    current.subscribe(v =&gt; console.log(<span class="s">'BehaviorSubject:'</span>, v));
+    plain.next(<span class="s">'B'</span>); current.next(<span class="s">'B'</span>);
+  }
+}</pre><div class="out"><div class="shot" inert><p>Look at the messages.</p></div><div class="slog"><p>BehaviorSubject: A</p><p>Subject: B</p><p>BehaviorSubject: B</p></div></div></div><p><strong>Cold and hot.</strong> An HTTP call is <strong>cold</strong>: every subscriber starts its own request. A Subject is <strong>hot</strong>: it sends, no matter who listens. Two <code>async</code> pipes on the same HTTP stream mean two requests. <code>shareReplay(1)</code> makes it one.</p><h2 id="don-t-leave-the-tap-running">Don't leave the tap running</h2><p>If you subscribe to an endless stream and the component goes away, the stream continues. It holds the component in memory and does its work for nobody.</p><div class="box" data-run><div class="lbl"><span>Stop together with the component</span></div><pre tabindex="0"><span class="d">@Component</span>({ selector: <span class="s">'app-live'</span>, template: `<span class="t">&lt;p</span><span class="t">&gt;</span>Live<span class="t">&lt;/p</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> Live {
+  constructor() {
+    interval(<span class="n">400</span>).pipe(takeUntilDestroyed(), finalize(() =&gt; console.log(<span class="s">'stopped'</span>)))
+      .subscribe(n =&gt; console.log(<span class="s">'tick'</span>, n));
+  }
+}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [Live],
+  template: `<span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"on.set(!on())"</span><span class="t">&gt;</span>Show or hide<span class="t">&lt;/button</span><span class="t">&gt;</span> <span class="k">@if</span> (on()) { <span class="t">&lt;app-live</span> <span class="t">/&gt;</span> }`,
+})
+<span class="k">export</span> <span class="k">class</span> App { on = signal(<span class="k">true</span>); }</pre><div class="out"><div class="shot" inert><button>Show or hide</button><app-live><p>Live</p></app-live></div></div></div><div class="note tip"><strong>Remember</strong><p>Best: don't subscribe yourself. <code>toSignal(stream$)</code> and the <code>async</code> pipe stop on their own. If you must subscribe, add <code>takeUntilDestroyed()</code>.</p></div><h2 id="signals-and-streams-together">Signals and streams together</h2><p><code>toSignal(stream$)</code> turns a stream into a signal for the template. <code>toObservable(signal)</code> goes the other way, when you want <code>debounceTime</code> or <code>switchMap</code>. A simple rule: <strong>time</strong> questions with RxJS, <strong>state</strong> with signals.</p><div class="task" id="t-r1"><p class="tq"><b>Try it</b> A stream sends temperatures. Show only those above 30, as <code>31°</code>, and skip a value that is the same as the last one shown.</p><noscript><pre><span class="d">@Component</span>({ selector: <span class="s">'app-root'</span>, template: `<span class="t">&lt;p</span><span class="t">&gt;</span>Look at the messages.<span class="t">&lt;/p</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> App {
+  constructor() {
+    <span class="k">const</span> temps$ = <span class="k">from</span>([<span class="n">28</span>, <span class="n">31</span>, <span class="n">31</span>, <span class="n">29</span>, <span class="n">31</span>, <span class="n">35</span>, <span class="n">30</span>, <span class="n">31</span>]);
+    temps$.pipe(
+      filter(t =&gt; t &gt; <span class="n">30</span>),
+      distinctUntilChanged(),
+      map(t =&gt; `${t}°`),
+    ).subscribe(t =&gt; console.log(t));
+  }
+}</pre></noscript><script type="application/json">{"id":"t-r1","q":"A stream sends temperatures. Show only those above 30, as `31°`, and skip a value that is the same as the last one shown.","sol":"@Component({ selector: 'app-root', template: `\u003cp>Look at the messages.\u003c/p>` })\nexport class App {\n  constructor() {\n    const temps$ = from([28, 31, 31, 29, 31, 35, 30, 31]);\n    temps$.pipe(\n      filter(t => t > 30),\n      distinctUntilChanged(),\n      map(t => `${t}°`),\n    ).subscribe(t => console.log(t));\n  }\n}","hint":"filter, then distinctUntilChanged, then map.","test":["await sleep(400); eq(logs, ['31°', '35°', '31°'], 'The messages')"],"start":"@Component({ selector: 'app-root', template: `\u003cp>Look at the messages.\u003c/p>` })\nexport class App {\n  constructor() {\n    const temps$ = from([28, 31, 31, 29, 31, 35, 30, 31]);\n    temps$.pipe(\n    ).subscribe(t => console.log(t));\n  }\n}"}</script></div><div class="task" id="t-r2"><p class="tq"><b>Try it</b> Two quick clicks pay twice. Choose the operator that ignores clicks while a payment is running. After it is finished, a new click works again.</p><noscript><pre><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `<span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"pay$.next()"</span><span class="t">&gt;</span>Pay<span class="t">&lt;/button</span><span class="t">&gt;</span><span class="t">&lt;p</span><span class="t">&gt;</span>Payments: <span class="v">{{ count() }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  <span class="k">private</span> http = inject(HttpClient);
+  pay$ = <span class="k">new</span> Subject&lt;void&gt;();
+  count = signal(<span class="n">0</span>);
+
+  constructor() {
+    <span class="k">this</span>.pay$.pipe(
+      exhaustMap(() =&gt; <span class="k">this</span>.http.post(<span class="s">'/api/products'</span>, { name: <span class="s">'Payment'</span> })),
+    ).subscribe(() =&gt; <span class="k">this</span>.count.update(n =&gt; n + <span class="n">1</span>));
+  }
+}</pre></noscript><script type="application/json">{"id":"t-r2","q":"Two quick clicks pay twice. Choose the operator that ignores clicks while a payment is running. After it is finished, a new click works again.","sol":"@Component({\n  selector: 'app-root',\n  template: `\u003cbutton (click)=\"pay$.next()\">Pay\u003c/button>\u003cp>Payments: {{ count() }}\u003c/p>`,\n})\nexport class App {\n  private http = inject(HttpClient);\n  pay$ = new Subject\u003cvoid>();\n  count = signal(0);\n\n  constructor() {\n    this.pay$.pipe(\n      exhaustMap(() => this.http.post('/api/products', { name: 'Payment' })),\n    ).subscribe(() => this.count.update(n => n + 1));\n  }\n}","hint":"Which of the four maps ignores new values?","test":["await click('Pay', 3); await sleep(250); eq(asked.length, 1, 'Requests after three quick clicks'); eq(text('p'), 'Payments: 1', 'After three quick clicks')","await click('Pay'); await sleep(250); eq(text('p'), 'Payments: 2', 'After a later click')"],"start":"@Component({\n  selector: 'app-root',\n  template: `\u003cbutton (click)=\"pay$.next()\">Pay\u003c/button>\u003cp>Payments: {{ count() }}\u003c/p>`,\n})\nexport class App {\n  private http = inject(HttpClient);\n  pay$ = new Subject\u003cvoid>();\n  count = signal(0);\n\n  constructor() {\n    this.pay$.pipe(\n      mergeMap(() => this.http.post('/api/products', { name: 'Payment' })),\n    ).subscribe(() => this.count.update(n => n + 1));\n  }\n}"}</script></div><div class="task" id="t-r3"><p class="tq"><b>Try it</b> The search shows old answers: the answer to <code>t</code> comes after the answer to <code>tea</code>. Repair it, so that only the last word counts.</p><noscript><pre><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="t">&lt;input</span> <span class="a">(input)</span>=<span class="s">"term$.next($any($event.target).value)"</span> <span class="a">aria-label</span>=<span class="s">"Search"</span><span class="t">&gt;</span>
+    <span class="k">@for</span> (p of found(); track p.id) { <span class="t">&lt;li</span><span class="t">&gt;</span><span class="v">{{ p.name }}</span><span class="t">&lt;/li</span><span class="t">&gt;</span> }
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  <span class="k">private</span> http = inject(HttpClient);
+  term$ = <span class="k">new</span> Subject&lt;string&gt;();
+  found = toSignal(<span class="k">this</span>.term$.pipe(
+    switchMap(q =&gt; <span class="k">this</span>.http.get&lt;{ id: number; name: string }[]&gt;(<span class="s">'/api/products'</span>, { params: { q } })),
+  ), { initialValue: [] });
+}</pre></noscript><script type="application/json">{"id":"t-r3","q":"The search shows old answers: the answer to `t` comes after the answer to `tea`. Repair it, so that only the last word counts.","sol":"@Component({\n  selector: 'app-root',\n  template: `\n    \u003cinput (input)=\"term$.next($any($event.target).value)\" aria-label=\"Search\">\n    @for (p of found(); track p.id) { \u003cli>{{ p.name }}\u003c/li> }\n  `,\n})\nexport class App {\n  private http = inject(HttpClient);\n  term$ = new Subject\u003cstring>();\n  found = toSignal(this.term$.pipe(\n    switchMap(q => this.http.get\u003c{ id: number; name: string }[]>('/api/products', { params: { q } })),\n  ), { initialValue: [] });\n}","hint":"One operator has the wrong name.","test":["await type('input', 't'); await type('input', 'tea'); await sleep(700); eq(texts('li'), ['Masala Tea', 'Green Tea'], 'After typing t and quickly tea'); ok(asked.some(a => a.cancelled), 'The request for “t” should be cancelled.')"],"start":"@Component({\n  selector: 'app-root',\n  template: `\n    \u003cinput (input)=\"term$.next($any($event.target).value)\" aria-label=\"Search\">\n    @for (p of found(); track p.id) { \u003cli>{{ p.name }}\u003c/li> }\n  `,\n})\nexport class App {\n  private http = inject(HttpClient);\n  term$ = new Subject\u003cstring>();\n  found = toSignal(this.term$.pipe(\n    mergeMap(q => this.http.get\u003c{ id: number; name: string }[]>('/api/products', { params: { q } })),\n  ), { initialValue: [] });\n}"}</script></div><div class="quiz" data-quiz="three-saves-must-arrive-at-the-server-in-the-order-of-the-clicks-which-operator"><p class="qz">Three saves must arrive at the server in the order of the clicks. Which operator?</p><div class="opts"><button type="button" data-ok="1" data-why="The next one starts when the one before is finished.">concatMap</button><button type="button" data-ok="0" data-why="It would drop the first two.">switchMap</button><button type="button" data-ok="0" data-why="All at once, and the order of arrival is luck.">mergeMap</button><button type="button" data-ok="0" data-why="It would ignore the second and third click.">exhaustMap</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between a promise and an observable?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A promise gives one value and starts at once. An observable can give many, starts when you subscribe, and can be cancelled.</p></div></details>
+<details class="qa often"><summary><span class="qt">Explain <code>switchMap</code>, <code>mergeMap</code>, <code>concatMap</code> and <code>exhaustMap</code>.</span><span class="tag star">Asked often</span></summary><div class="ans"><p>They differ in what they do when a new value comes while the old work is still running. <code>switchMap</code> drops the old one, <code>mergeMap</code> runs all, <code>concatMap</code> queues, <code>exhaustMap</code> ignores the new one.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you prevent memory leaks with observables?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Use <code>toSignal</code> or the <code>async</code> pipe, which stop on their own. For a manual subscription, <code>takeUntilDestroyed()</code>. A single HTTP request ends by itself, but its answer may still arrive after the component is gone.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between Subject and BehaviorSubject?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A BehaviorSubject has a current value and gives it to every new subscriber. A Subject only sends what comes after you subscribed.</p></div></details>
+<details class="qa often"><summary><span class="qt">Build a search box. What do you think of?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>debounceTime</code>, <code>distinctUntilChanged</code>, <code>switchMap</code>, error handling inside the <code>switchMap</code>, and showing loading, empty and error states.</p></div></details>
+<details class="qa "><summary><span class="qt">What are cold and hot observables?</span></summary><div class="ans"><p>Cold: each subscriber starts its own run, like an HTTP request. Hot: one source for everybody, like mouse moves or a Subject.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>forkJoin</code> and <code>combineLatest</code>?</span></summary><div class="ans"><p><code>forkJoin</code> waits until all are complete and gives the last values once. <code>combineLatest</code> gives a new result whenever one of them changes, after each has sent at least one value.</p></div></details>
+<details class="qa "><summary><span class="qt">Where do you put <code>catchError</code>?</span></summary><div class="ans"><p>Inside the inner stream, if the outer one should go on. After an error a stream is finished, so on the outside it would end everything.</p></div></details>
+<details class="qa "><summary><span class="qt">Is RxJS still needed when you have signals?</span></summary><div class="ans"><p>For state on the screen, signals are simpler. For time, cancelling, retries and several events together, RxJS is stronger. The router and HttpClient still use it.</p></div></details>
+<details class="qa next"><summary><span class="qt">Why doesn't <code>forkJoin</code> ever send anything?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>One of the streams doesn't complete, for example a BehaviorSubject. Add <code>take(1)</code> to it. If one completes without a value, <code>forkJoin</code> completes without a value too.</p></div></details>
+<details class="qa next"><summary><span class="qt">What does <code>shareReplay</code> do, and what is the danger?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>It shares one source among many subscribers and repeats the last values. With an endless source and without <code>refCount: true</code>, the source keeps running even when nobody listens.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="rxjs">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="di.html"><small>Previous</small>Services and dependency injection</a><a rel="next" href="http.html"><small>Next</small>Talking to a server</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="angular-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

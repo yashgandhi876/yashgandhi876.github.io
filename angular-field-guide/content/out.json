@@ -1,0 +1,221 @@
+{
+ "0bdec50f953f": {
+  "html": "<h2>Hello, Asha</h2><button>Clicked 0 times</button>",
+  "logs": []
+ },
+ "2226bb465d1b": {
+  "err": "NG0304: 'app-header' is not a known element (used in the 'App' component template):\n1. If 'app-header' is an Angular component, then verify that it is included in the '@Component.imports' of this component.\n2. If 'app-header' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message."
+ },
+ "eabad76e4e53": {
+  "html": "<app-header><h2>Tea shop</h2></app-header><app-product><p class=\"card\">Masala Tea, ₹120</p></app-product><app-product><p class=\"card\">Masala Tea, ₹120</p></app-product>",
+  "logs": []
+ },
+ "046202535226": {
+  "html": "<h3>I am not</h3><app-note><h3>I am red</h3></app-note>",
+  "logs": []
+ },
+ "7368cba08c8a": {
+  "html": "<input aria-label=\"Your name\" class=\"ng-untouched ng-pristine ng-valid\"><button>Greet</button><p>Nobody yet</p>",
+  "logs": []
+ },
+ "d2b14865a5d7": {
+  "html": "<button>Sell one</button><p>In stock</p>",
+  "logs": []
+ },
+ "1d705bf58308": {
+  "html": "<button>Clear</button><ul><li>1. Asha</li><li>2. Bilal</li><li>3. Chitra (the last one)</li></ul>",
+  "logs": []
+ },
+ "da76bbdb73db": {
+  "html": "<p>I &lt;b&gt;love&lt;/b&gt; tea &lt;img onerror=\"alert(1)\"&gt;</p><div>I <b>love</b> tea <img></div>",
+  "logs": []
+ },
+ "ea45ad88a8b4": {
+  "html": "<button>One more</button><button>Reset</button><p>1 × ₹120 = ₹120</p>",
+  "logs": []
+ },
+ "1ce3f2be392c": {
+  "html": "<p>Look at the messages below.</p>",
+  "logs": [
+   "nothing asked yet",
+   "calculating",
+   "calculating",
+   "total is 400"
+  ]
+ },
+ "8ddea9de7cff": {
+  "html": "<button>push</button><button>new array</button><p>tea</p>",
+  "logs": []
+ },
+ "73d6c3e75a61": {
+  "html": "<button>Theme: light</button>",
+  "logs": [
+   "saving theme: light"
+  ]
+ },
+ "382989b7e606": {
+  "html": "<button>Shirt</button><button>Shoes</button><button class=\"on\">S</button><button>M</button><button>L</button><p>Chosen: S</p>",
+  "logs": []
+ },
+ "0ab75d547aa1": {
+  "html": "<app-line name=\"Masala Tea\"><div class=\"card\">Masala Tea, ₹120 <button>Buy</button></div></app-line><app-line name=\"Filter Coffee\"><div class=\"card\">Filter Coffee, ₹250 <button>Buy</button></div></app-line><p>Total: ₹0</p>",
+  "logs": []
+ },
+ "ae9012ffd29b": {
+  "html": "<app-panel><div class=\"card\"><h3>Offer</h3> Two for one, today only.</div></app-panel><app-panel><div class=\"card\"><h3>News</h3>Nothing here yet.</div></app-panel>",
+  "logs": []
+ },
+ "a994f48c71b9": {
+  "html": "Light: <app-switch><button>Off</button></app-switch><p>The room is dark.</p>",
+  "logs": []
+ },
+ "c5650eb257a8": {
+  "html": "<input aria-label=\"Search\"><button>Go to the field</button>",
+  "logs": []
+ },
+ "af3d3a91590d": {
+  "html": "<button>Show or hide</button><app-clock><p>0 ticks</p></app-clock>",
+  "logs": []
+ },
+ "4215088d3ce9": {
+  "html": "<li>just now</li><li>12 min ago</li><li>2 h ago</li>",
+  "logs": []
+ },
+ "fa7aeff6a99f": {
+  "html": "<p>₹1,250</p><p>25 December 2026</p><p>TEA, 18%</p><p>{ \"id\": 1 }</p>",
+  "logs": []
+ },
+ "2a55fa6e8a44": {
+  "html": "<button>push</button><button>new array</button><p>1 items, 0 clicks</p>",
+  "logs": [
+   "pipe runs"
+  ]
+ },
+ "e30d2fb41ac1": {
+  "html": "<button appglow=\"orange\" style=\"outline: none;\">Move over me</button><button appglow=\"teal\" style=\"outline: none;\">And me</button>",
+  "logs": []
+ },
+ "c09562a87056": {
+  "html": "<button>I am: guest</button>",
+  "logs": []
+ },
+ "321fe81876e4": {
+  "html": "<app-badge><b>Cart: 0</b></app-badge><button>Add Tea</button><button>Add Coffee</button><p>Empty</p>",
+  "logs": []
+ },
+ "aa320c04fff2": {
+  "html": "<app-count><button>0</button></app-count><app-count><button>0</button></app-count>",
+  "logs": []
+ },
+ "6ec794e669a1": {
+  "html": "<app-hi><p>Hello</p></app-hi><app-hindi><app-hi><p>Namaste</p></app-hi></app-hindi>",
+  "logs": []
+ },
+ "778514167e4f": {
+  "err": "NG0203: The `Cart` token injection failed. `inject()` function must be called from an injection context such as a constructor, a factory function, a field initializer, or a function used with `runInInjectionContext`."
+ },
+ "1a470f015c20": {
+  "html": "<p>Look at the messages.</p>",
+  "logs": [
+   "made, but nobody listens",
+   "start",
+   "got 1",
+   "got 2",
+   "done"
+  ]
+ },
+ "6a85f94654d8": {
+  "html": "<p></p>",
+  "logs": []
+ },
+ "21c2fd472193": {
+  "html": "<p>Look at the messages.</p>",
+  "logs": [
+   "BehaviorSubject: A",
+   "Subject: B",
+   "BehaviorSubject: B"
+  ]
+ },
+ "5f9c4d1f2d8b": {
+  "html": "<button>Show or hide</button><app-live><p>Live</p></app-live>",
+  "logs": []
+ },
+ "310fefd8c114": {
+  "html": "<input aria-label=\"Search\" placeholder=\"try: tea\">",
+  "logs": []
+ },
+ "6e8a92a20171": {
+  "html": "<button>Products</button><button>People</button><button>Broken</button><li>Masala Tea</li><li>Filter Coffee</li><li>Green Tea</li><li>Clay Cup</li>",
+  "logs": []
+ },
+ "7698b01bfbe3": {
+  "html": "<button>Add Lemon Tea</button><li>Masala Tea</li><li>Filter Coffee</li><li>Green Tea</li><li>Clay Cup</li>",
+  "logs": []
+ },
+ "d21d1f2c4028": {
+  "html": "<nav><a routerlink=\"/\" routerlinkactive=\"on\" href=\"/\" class=\"on\">Home</a><a routerlinkactive=\"on\" href=\"/product/7\">Product 7</a><a routerlink=\"/hello\" routerlinkactive=\"on\" href=\"/hello\">Somewhere</a></nav><router-outlet></router-outlet><ng-component><h3>Welcome</h3></ng-component>",
+  "logs": []
+ },
+ "cba14323ec1e": {
+  "html": "<nav><a routerlink=\"/orders\" href=\"/orders\">My orders</a></nav><router-outlet></router-outlet>",
+  "logs": []
+ },
+ "22eeb43225f7": {
+  "html": "<form><label>Email <input name=\"ng.form0.email\" required=\"\"></label><label>Guests <input type=\"number\" max=\"8\" min=\"1\" name=\"ng.form0.guests\"></label><button disabled=\"\">Book</button></form><p></p>",
+  "logs": []
+ },
+ "d1c270b2857b": {
+  "html": "<p>Asha</p>",
+  "logs": [
+   "→ GET /api/users/1",
+   "← 200"
+  ]
+ },
+ "8e8b2ef09499": {
+  "html": "<label>Password <input type=\"password\" minlength=\"8\" name=\"ng.form0.password\"></label><label>Again <input type=\"password\" name=\"ng.form0.again\"></label>",
+  "logs": []
+ },
+ "7e2eaa9e7ebb": {
+  "html": "<form><label>User name <input name=\"ng.form0.name\" required=\"\"></label><button>Save</button></form>",
+  "logs": []
+ },
+ "a6aea3701d91": {
+  "html": "<form novalidate=\"\" class=\"ng-untouched ng-pristine ng-invalid\"><label>Email <input formcontrolname=\"email\" class=\"ng-untouched ng-pristine ng-invalid\"></label><button disabled=\"\">Book</button></form>",
+  "logs": []
+ },
+ "5ccf094f8e50": {
+  "html": "<p>Plain: 0</p><p>Signal: 0</p>",
+  "logs": []
+ },
+ "ce30770b24ff": {
+  "html": "<button>Change the object</button><button>New object</button><app-user><p>Asha</p></app-user>",
+  "logs": []
+ },
+ "62b64bd9c21a": {
+  "err": "NG0100: ExpressionChangedAfterItHasBeenCheckedError: Expression has changed after it was checked. Previous value: '1'. Current value: '2'. Expression location: App component."
+ },
+ "4213db91f6b6": {
+  "html": "<p>Please try later.</p>",
+  "logs": [
+   "failed with 500",
+   "failed with 500",
+   "failed with 500"
+  ]
+ },
+ "abd2b58e1c7a": {
+  "html": "<button>Show reviews</button><p>12 reviews</p>",
+  "logs": []
+ },
+ "3cfad5def3a3": {
+  "html": "<button>+ Tea</button><button>+ Coffee</button><p>Total: ₹0</p>",
+  "logs": []
+ },
+ "1f05bf42e1e0": {
+  "html": "<p>✓ one cup costs 2</p><p>✓ three cups cost 6</p><p>✓ no cups cost nothing</p>",
+  "logs": []
+ },
+ "a501d7d78f69": {
+  "html": "<app-line><div class=\"card\"> Tea everyday<button>Buy</button></div></app-line><app-line><div class=\"card\"> Coffee <b>special</b><button>Buy</button></div></app-line><p>Last: nothing</p>",
+  "logs": []
+ }
+}
