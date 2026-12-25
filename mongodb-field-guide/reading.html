@@ -1,0 +1,226 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding documents · MongoDB Field Guide</title>
+<meta name="description" content="Filter, choose fields, sort and page.">
+<meta property="og:title" content="Finding documents · MongoDB Field Guide">
+<meta property="og:description" content="Filter, choose fields, sort and page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/mongodb-field-guide/reading">
+<meta property="og:image" content="https://yashgandhi.app/mongodb-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MongoDB Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/mongodb-field-guide/reading">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5140%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%7B%20%7D%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="reading">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">MongoDB Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Asking questions</p><a href="documents.html" data-ch="documents"><span class="n">1</span><span>Documents and collections</span></a><a href="reading.html" aria-current="page" data-ch="reading"><span class="n">2</span><span>Finding documents</span></a><a href="nested.html" data-ch="nested"><span class="n">3</span><span>Inside objects and arrays</span></a><a href="changing.html" data-ch="changing"><span class="n">4</span><span>Changing data</span></a><p class="part">Pipelines</p><a href="pipeline.html" data-ch="pipeline"><span class="n">5</span><span>The aggregation pipeline</span></a><a href="grouping.html" data-ch="grouping"><span class="n">6</span><span>Grouping and unwinding</span></a><a href="lookup.html" data-ch="lookup"><span class="n">7</span><span>Joining collections</span></a><a href="expressions.html" data-ch="expressions"><span class="n">8</span><span>Calculating and ranking</span></a><p class="part">Designing data</p><a href="modelling.html" data-ch="modelling"><span class="n">9</span><span>Embed or reference</span></a><a href="shapes.html" data-ch="shapes"><span class="n">10</span><span>Schema patterns</span></a><p class="part">Under the hood</p><a href="indexes.html" data-ch="indexes"><span class="n">11</span><span>Indexes and slow queries</span></a><a href="replication.html" data-ch="replication"><span class="n">12</span><span>Replica sets</span></a><a href="sharding.html" data-ch="sharding"><span class="n">13</span><span>Sharding</span></a><a href="safety.html" data-ch="safety"><span class="n">14</span><span>Transactions and safety</span></a><p class="part">Get ready</p><a href="patterns.html" data-ch="patterns"><span class="n">15</span><span>Classic interview problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 2 of 15</p>
+<h1>Finding documents</h1>
+<p class="lede">Filter, choose fields, sort and page.</p>
+<p class="tablebar"><button type="button" data-tables>See all collections</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">The practice collections</h2><form method="dialog"><button>Close</button></form></div><h3>customers</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Rhea'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2025-11-02'</span>),
+  tags: [ <span class="s">'vip'</span>, <span class="s">'tea'</span> ],
+  address: { street: <span class="s">'Lake Road'</span>, pin: <span class="s">'411001'</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Amit'</span>,
+  city: <span class="s">'Delhi'</span>,
+  joined: ISODate(<span class="s">'2025-11-20'</span>),
+  tags: [ <span class="s">'tea'</span> ]
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Zoya'</span>,
+  city: <span class="s">'Mumbai'</span>,
+  joined: ISODate(<span class="s">'2025-12-05'</span>),
+  tags: []
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Karan'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2026-01-15'</span>),
+  tags: [ <span class="s">'coffee'</span>, <span class="s">'vip'</span> ],
+  address: { street: <span class="s">'Hill Road'</span>, pin: <span class="s">'411038'</span> }
+}
+{ _id: <span class="d">5</span>, name: <span class="s">'Neha'</span>, city: <span class="k">null</span>, joined: ISODate(<span class="s">'2026-02-08'</span>) }</pre><p class="cnt">5 documents</p><h3>products</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Masala Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">120</span>,
+  specs: { grams: <span class="d">250</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Green Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">180</span>,
+  specs: { grams: <span class="d">100</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Filter Coffee'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">250</span>,
+  specs: { grams: <span class="d">500</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Cold Brew'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">320</span>,
+  specs: { ml: <span class="d">300</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">5</span>,
+  name: <span class="s">'Clay Cup'</span>,
+  category: <span class="s">'cup'</span>,
+  price: <span class="d">90</span>,
+  specs: { ml: <span class="d">180</span>, colours: [ <span class="s">'brown'</span>, <span class="s">'white'</span> ] }
+}</pre><p class="cnt">5 documents</p><h3>orders</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">101</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-05'</span>),
+  total: <span class="d">490</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">1</span>, price: <span class="d">250</span> }
+  ]
+}
+{
+  _id: <span class="d">102</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-12'</span>),
+  total: <span class="d">180</span>,
+  items: [ { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> } ]
+}
+{
+  _id: <span class="d">103</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'cancelled'</span>,
+  placed: ISODate(<span class="s">'2026-01-20'</span>),
+  total: <span class="d">320</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">104</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-03'</span>),
+  total: <span class="d">540</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">3</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> }
+  ]
+}
+{
+  _id: <span class="d">105</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-14'</span>),
+  total: <span class="d">500</span>,
+  items: [ { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">2</span>, price: <span class="d">250</span> } ]
+}
+{
+  _id: <span class="d">106</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'pending'</span>,
+  placed: ISODate(<span class="s">'2026-02-21'</span>),
+  total: <span class="d">640</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">2</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">107</span>,
+  customerId: <span class="d">5</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-02'</span>),
+  total: <span class="d">120</span>,
+  items: [ { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">120</span> } ]
+}
+{
+  _id: <span class="d">108</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-09'</span>),
+  total: <span class="d">680</span>,
+  items: [
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">180</span> },
+    { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> }
+  ]
+}</pre><p class="cnt">8 documents</p><h3>employees</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Anita'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">150</span>, managerId: <span class="k">null</span> }
+{ _id: <span class="d">2</span>, name: <span class="s">'Rohan'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">3</span>, name: <span class="s">'Meera'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">160</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">4</span>, name: <span class="s">'Farah'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">60</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">5</span>, name: <span class="s">'Neel'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">65</span>, managerId: <span class="d">4</span> }
+{ _id: <span class="d">6</span>, name: <span class="s">'Kabir'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }</pre><p class="cnt">6 documents</p><h3>newsletter</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">2</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">3</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">4</span>, email: <span class="s">'zoya@example.com'</span> }
+{ _id: <span class="d">5</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">6</span>, email: <span class="s">'rhea@example.com'</span> }</pre><p class="cnt">6 documents</p></dialog>
+<p class="jump">On this page: <a href="#filter-with-find">Filter with find</a> <a href="#two-conditions-on-one-field">Two conditions on one field</a> <a href="#choose-the-fields">Choose the fields</a> <a href="#sort-skip-limit">Sort, skip, limit</a> <a href="#dates-and-text">Dates and text</a> <a href="#count-and-list-the-different-values">Count, and list the different values</a> <a href="#missing-or-null">Missing or null</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You describe the document you are looking for, and MongoDB brings every one that matches the description. An empty description, <code>{}</code>, matches everything.</p></div><h2 id="filter-with-find">Filter with find</h2><div class="box" data-run><div class="lbl"><span>All paid orders above 500</span></div><pre tabindex="0"><span class="k">db</span>.orders.find({ status: <span class="s">'paid'</span>, total: { <span class="k">$gt</span>: <span class="d">500</span> } }, { status: <span class="d">1</span>, total: <span class="d">1</span> });</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">104</span>, status: <span class="s">'paid'</span>, total: <span class="d">540</span> }
+{ _id: <span class="d">108</span>, status: <span class="s">'paid'</span>, total: <span class="d">680</span> }</pre><p class="cnt">2 documents</p></div></div><p>The first object is the <strong>filter</strong>. Fields next to each other mean <strong>and</strong>. The second object is the <strong>projection</strong>: which fields you want back.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Operator</th><th scope="col">Means</th></tr></thead><tbody><tr><th scope="row"><code>{ total: 180 }</code></th><td data-l="Means">equal to 180</td></tr><tr><th scope="row"><code>$ne</code></th><td data-l="Means">not equal</td></tr><tr><th scope="row"><code>$gt</code>, <code>$gte</code>, <code>$lt</code>, <code>$lte</code></th><td data-l="Means">greater, greater or equal, less, less or equal</td></tr><tr><th scope="row"><code>$in: [a, b]</code>, <code>$nin: [a, b]</code></th><td data-l="Means">one of the list, none of the list</td></tr><tr><th scope="row"><code>$and: [ … ]</code>, <code>$or: [ … ]</code>, <code>$nor: [ … ]</code></th><td data-l="Means">all, at least one, or none of the filters</td></tr><tr><th scope="row"><code>$not</code></th><td data-l="Means">turns a condition around</td></tr></tbody></table></div><p>Click the conditions on and off, and watch which orders stay.</p><section class="demo" data-demo="filter"></section><div class="box" data-run><div class="lbl"><span>Cancelled, or more than 600</span></div><pre tabindex="0"><span class="k">db</span>.orders.find({ <span class="k">$or</span>: [ { status: <span class="s">'cancelled'</span> }, { total: { <span class="k">$gt</span>: <span class="d">600</span> } } ] }, { status: <span class="d">1</span>, total: <span class="d">1</span> });</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">103</span>, status: <span class="s">'cancelled'</span>, total: <span class="d">320</span> }
+{ _id: <span class="d">106</span>, status: <span class="s">'pending'</span>, total: <span class="d">640</span> }
+{ _id: <span class="d">108</span>, status: <span class="s">'paid'</span>, total: <span class="d">680</span> }</pre><p class="cnt">3 documents</p></div></div><h2 id="two-conditions-on-one-field">Two conditions on one field</h2><p>Put both in the same object. If you write the field name twice, the second one silently wins, because an object can't have the same name twice.</p><div class="box" data-run><div class="lbl"><span>Between 180 and 500</span></div><pre tabindex="0"><span class="k">db</span>.orders.find({ total: { <span class="k">$gte</span>: <span class="d">180</span>, <span class="k">$lte</span>: <span class="d">500</span> } }, { total: <span class="d">1</span> });</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">101</span>, total: <span class="d">490</span> }
+{ _id: <span class="d">102</span>, total: <span class="d">180</span> }
+{ _id: <span class="d">103</span>, total: <span class="d">320</span> }
+{ _id: <span class="d">105</span>, total: <span class="d">500</span> }</pre><p class="cnt">4 documents</p></div></div><div class="note warn"><strong>Watch out</strong><p><code>{ total: { $gte: 180 }, total: { $lte: 500 } }</code> looks fine and is wrong. Only <code>$lte</code> survives. JavaScript does this before MongoDB even sees the filter.</p></div><h2 id="choose-the-fields">Choose the fields</h2><p><code>1</code> means “give me this”, <code>0</code> means “leave this out”. You can't mix them, with one exception: <code>_id</code> comes along until you say <code>_id: 0</code>.</p><div class="box" data-run><div class="lbl"><span>Only names and prices</span></div><pre tabindex="0"><span class="k">db</span>.products.find({ category: <span class="s">'tea'</span> }, { _id: <span class="d">0</span>, name: <span class="d">1</span>, price: <span class="d">1</span> });</pre><div class="out"><pre class="docs" tabindex="0">{ name: <span class="s">'Masala Tea'</span>, price: <span class="d">120</span> }
+{ name: <span class="s">'Green Tea'</span>, price: <span class="d">180</span> }</pre><p class="cnt">2 documents</p></div></div><div class="note tip"><strong>Remember</strong><p>Ask only for the fields you need. Less data travels, and sometimes an index alone can answer the question. See <a href="indexes.html#an-index-that-knows-everything">covered queries</a>.</p></div><h2 id="sort-skip-limit">Sort, skip, limit</h2><p><code>1</code> sorts upwards, <code>-1</code> downwards.</p><div class="box" data-run><div class="lbl"><span>The two largest orders</span></div><pre tabindex="0"><span class="k">db</span>.orders.find({}, { total: <span class="d">1</span> }).sort({ total: <span class="d">-1</span>, _id: <span class="d">1</span> }).limit(<span class="d">2</span>);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">108</span>, total: <span class="d">680</span> }
+{ _id: <span class="d">106</span>, total: <span class="d">640</span> }</pre><p class="cnt">2 documents</p></div></div><p><code>skip</code> leaves out the first ones, so <code>skip(20).limit(10)</code> is page 3. MongoDB still has to walk past everything it skips. Page 1000 is slow. A better way is to remember the last value and ask for what comes after it:</p><div class="box" data-run><div class="lbl"><span>The next page: orders after number 104</span></div><pre tabindex="0"><span class="k">db</span>.orders.find({ _id: { <span class="k">$gt</span>: <span class="d">104</span> } }, { total: <span class="d">1</span> }).sort({ _id: <span class="d">1</span> }).limit(<span class="d">2</span>);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">105</span>, total: <span class="d">500</span> }
+{ _id: <span class="d">106</span>, total: <span class="d">640</span> }</pre><p class="cnt">2 documents</p></div></div><div class="note warn"><strong>Watch out</strong><p>Without <code>sort</code>, the order is not promised. Add a unique field such as <code>_id</code> at the end of the sort. If not, documents with equal values can jump from one page to another.</p></div><h2 id="dates-and-text">Dates and text</h2><div class="box" data-run><div class="lbl"><span>Orders placed in February 2026</span></div><pre tabindex="0"><span class="k">db</span>.orders.find({ placed: { <span class="k">$gte</span>: ISODate(<span class="s">'2026-02-01'</span>), <span class="k">$lt</span>: ISODate(<span class="s">'2026-03-01'</span>) } }, { placed: <span class="d">1</span> });</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">104</span>, placed: ISODate(<span class="s">'2026-02-03'</span>) }
+{ _id: <span class="d">105</span>, placed: ISODate(<span class="s">'2026-02-14'</span>) }
+{ _id: <span class="d">106</span>, placed: ISODate(<span class="s">'2026-02-21'</span>) }</pre><p class="cnt">3 documents</p></div></div><p>To save space, this page prints a date at midnight as <code>ISODate('2026-02-03')</code>. The real shell adds the time.</p><div class="box" data-run><div class="lbl"><span>Names that start with “Cold” or contain “tea”</span></div><pre tabindex="0"><span class="k">db</span>.products.find({ name: <span class="s">/^Cold/</span> }, { name: <span class="d">1</span> });
+<span class="k">db</span>.products.find({ name: <span class="s">/tea/i</span> }, { name: <span class="d">1</span> });</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">4</span>, name: <span class="s">'Cold Brew'</span> }</pre><p class="cnt">1 document</p><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Masala Tea'</span> }
+{ _id: <span class="d">2</span>, name: <span class="s">'Green Tea'</span> }</pre><p class="cnt">2 documents</p></div></div><p>A regular expression that is tied to the start, <code>/^Cold/</code>, can use an index well. <code>/tea/i</code> has to look at every name.</p><h2 id="count-and-list-the-different-values">Count, and list the different values</h2><div class="box" data-run><div class="lbl"><span>How many, and which ones</span></div><pre tabindex="0"><span class="k">db</span>.orders.countDocuments({ status: <span class="s">'paid'</span> });
+<span class="k">db</span>.orders.distinct(<span class="s">'status'</span>);</pre><div class="out"><pre class="docs" tabindex="0"><span class="d">6</span></pre><pre class="docs" tabindex="0">[ <span class="s">'cancelled'</span>, <span class="s">'paid'</span>, <span class="s">'pending'</span> ]</pre></div></div><h2 id="missing-or-null">Missing or null</h2><p>Neha's city is <code>null</code>: the field exists, with no value. Nobody in this data has a field <code>phone</code>: it is missing. A filter for <code>null</code> finds both.</p><div class="box" data-run><div class="lbl"><span>null also finds missing fields</span></div><pre tabindex="0"><span class="k">db</span>.customers.countDocuments({ city: <span class="k">null</span> });
+<span class="k">db</span>.customers.countDocuments({ phone: <span class="k">null</span> });
+<span class="k">db</span>.customers.countDocuments({ phone: { <span class="k">$exists</span>: <span class="k">true</span> } });</pre><div class="out"><pre class="docs" tabindex="0"><span class="d">1</span></pre><pre class="docs" tabindex="0"><span class="d">5</span></pre><pre class="docs" tabindex="0"><span class="d">0</span></pre></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Filter</th><th scope="col">Finds</th></tr></thead><tbody><tr><th scope="row"><code>{ city: null }</code></th><td data-l="Finds"><code>null</code> or missing</td></tr><tr><th scope="row"><code>{ city: { $exists: true } }</code></th><td data-l="Finds">the field is there, even if it is <code>null</code></td></tr><tr><th scope="row"><code>{ city: { $type: 'null' } }</code></th><td data-l="Finds">really <code>null</code>, not missing</td></tr><tr><th scope="row"><code>{ city: { $ne: null } }</code></th><td data-l="Finds">has a real value</td></tr></tbody></table></div><div class="task" id="t-r1"><p class="tq"><b>Try it</b> Show <code>name</code> and <code>price</code>, without <code>_id</code>, of all products that cost at most 180.</p><noscript><pre><span class="k">db</span>.products.find({ price: { <span class="k">$lte</span>: <span class="d">180</span> } }, { _id: <span class="d">0</span>, name: <span class="d">1</span>, price: <span class="d">1</span> });</pre></noscript><script type="application/json">{"id":"t-r1","q":"Show `name` and `price`, without `_id`, of all products that cost at most 180.","sol":"db.products.find({ price: { $lte: 180 } }, { _id: 0, name: 1, price: 1 });","hint":"Two objects: the filter with $lte, and the projection with _id: 0."}</script></div><div class="task" id="t-r2"><p class="tq"><b>Try it</b> Show the whole documents of the three cheapest products, cheapest first.</p><noscript><pre><span class="k">db</span>.products.find().sort({ price: <span class="d">1</span> }).limit(<span class="d">3</span>);</pre></noscript><script type="application/json">{"id":"t-r2","q":"Show the whole documents of the three cheapest products, cheapest first.","sol":"db.products.find().sort({ price: 1 }).limit(3);","hint":"Sort by price upwards, then limit.","order":"price"}</script></div><div class="task" id="t-r3"><p class="tq"><b>Try it</b> How many orders are pending or cancelled? Give one number.</p><noscript><pre><span class="k">db</span>.orders.countDocuments({ status: { <span class="k">$in</span>: [<span class="s">'pending'</span>, <span class="s">'cancelled'</span>] } });</pre></noscript><script type="application/json">{"id":"t-r3","q":"How many orders are pending or cancelled? Give one number.","sol":"db.orders.countDocuments({ status: { $in: ['pending', 'cancelled'] } });","hint":"countDocuments with $in."}</script></div><div class="task" id="t-r4"><p class="tq"><b>Try it</b> Show the customers who have a real city, so not <code>null</code> and not missing.</p><noscript><pre><span class="k">db</span>.customers.find({ city: { <span class="k">$ne</span>: <span class="k">null</span> } });</pre></noscript><script type="application/json">{"id":"t-r4","q":"Show the customers who have a real city, so not `null` and not missing.","sol":"db.customers.find({ city: { $ne: null } });","hint":"null matches missing fields too. You want the opposite.","after":"$ne: null removes both cases at once."}</script></div><div class="quiz" data-quiz="what-does-total-gt-100-status-paid-mean"><p class="qz">What does <code>{ total: { $gt: 100 }, status: 'paid' }</code> mean?</p><div class="opts"><button type="button" data-ok="1" data-why="Fields side by side are joined with “and”.">Above 100 <strong>and</strong> paid</button><button type="button" data-ok="0" data-why="For that you need &lt;code&gt;$or&lt;/code&gt;.">Above 100 <strong>or</strong> paid</button><button type="button" data-ok="0" data-why="&lt;code&gt;$and&lt;/code&gt; is only needed for special cases, such as two &lt;code&gt;$or&lt;/code&gt; blocks.">It is an error without <code>$and</code></button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>find</code> and <code>findOne</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>find</code> returns a cursor over all matching documents. <code>findOne</code> returns the first matching document, or <code>null</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a cursor?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A pointer to the result on the server. The driver fetches documents in batches while you walk through it, so a million documents don't have to be in memory at once.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a projection?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The list of fields you want back, or want to leave out. It saves network traffic and may allow a covered query.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you do pagination in MongoDB?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>sort</code>, <code>skip</code> and <code>limit</code> for small lists. For deep pages, remember the last sort value and <code>_id</code> and ask for documents after them, because <code>skip</code> walks over everything it leaves out.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you find documents where a field does not exist?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>{ field: { $exists: false } }</code>. Note that <code>{ field: null }</code> finds missing fields and fields that are <code>null</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">When do you need <code>$and</code>?</span></summary><div class="ans"><p>When the same operator is needed twice, for example two separate <code>$or</code> conditions. Otherwise put the conditions side by side.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>$in</code> and <code>$or</code>?</span></summary><div class="ans"><p><code>$in</code> compares one field with a list of values. <code>$or</code> combines complete conditions, also on different fields. For one field, <code>$in</code> is shorter and easier for the database.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you search text without caring about capital letters?</span></summary><div class="ans"><p><code>/tea/i</code> for small data. For large data, a collation or a text index, because a free regular expression reads everything.</p></div></details>
+<details class="qa next"><summary><span class="qt">Does <code>{ status: { $ne: 'paid' } }</code> also return documents without a status?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Yes. A missing field is not equal to <code>'paid'</code>, so it matches.</p></div></details>
+<details class="qa next"><summary><span class="qt"><code>countDocuments</code> or <code>estimatedDocumentCount</code>?</span><span class="tag">Follow-up</span></summary><div class="ans"><p><code>countDocuments</code> really counts what matches your filter. <code>estimatedDocumentCount</code> takes the number from the collection's metadata. It is very fast, has no filter, and can be wrong after a crash.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="reading">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="documents.html"><small>Previous</small>Documents and collections</a><a rel="next" href="nested.html"><small>Next</small>Inside objects and arrays</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="mongodb-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="db.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

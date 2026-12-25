@@ -1,0 +1,22 @@
+export const guide = {
+  slug: 'mongodb-field-guide', title: 'MongoDB Field Guide', short: 'MongoDB', tagline: 'learn MongoDB by asking a database in your browser', v: '1', color: '#0b5140', icon: '{ }', updated: 'December 2026',
+  description: 'MongoDB in plain words: {{chapters}} chapters, {{demos}} visual demos, {{tasks}} tasks you solve in the page and {{q}} interview questions with answers.',
+  scripts: ['@practice.js', 'db.js', 'practice.js', 'demos.js'],
+  chapters: [
+    { id: 'documents', part: 'Asking questions', title: 'Documents and collections', sub: 'What MongoDB stores, and how that differs from a table.' },
+    { id: 'reading', title: 'Finding documents', sub: 'Filter, choose fields, sort and page.' },
+    { id: 'nested', title: 'Inside objects and arrays', sub: 'Reach into a document, and avoid the array trap that interviewers love.' },
+    { id: 'changing', title: 'Changing data', sub: 'Insert, update and delete, one field at a time.' },
+    { id: 'pipeline', part: 'Pipelines', title: 'The aggregation pipeline', sub: 'Solve a big question as a line of small steps.' },
+    { id: 'grouping', title: 'Grouping and unwinding', sub: 'Totals, averages and counts, also over the items inside arrays.' },
+    { id: 'lookup', title: 'Joining collections', sub: '`$lookup`: when the answer is spread over two collections.' },
+    { id: 'expressions', title: 'Calculating and ranking', sub: 'Conditions, dates, arrays and windows inside a pipeline.' },
+    { id: 'modelling', part: 'Designing data', title: 'Embed or reference', sub: 'The most important decision in MongoDB, and how to defend it.' },
+    { id: 'shapes', title: 'Schema patterns', sub: 'Known shapes for known problems, and how to keep the data tidy.' },
+    { id: 'indexes', part: 'Under the hood', title: 'Indexes and slow queries', sub: 'Order of fields, `explain`, and measured numbers.' },
+    { id: 'replication', title: 'Replica sets', sub: 'Copies of the data, elections, and what “saved” really means.' },
+    { id: 'sharding', title: 'Sharding', sub: 'One collection on many servers, and the key that decides everything.' },
+    { id: 'safety', title: 'Transactions and safety', sub: 'Two people at once, halfway failures and dangerous input.' },
+    { id: 'patterns', part: 'Get ready', title: 'Classic interview problems', sub: 'The pipelines that keep coming back, and the idea behind each one.' },
+  ],
+};

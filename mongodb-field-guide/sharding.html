@@ -1,0 +1,211 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharding · MongoDB Field Guide</title>
+<meta name="description" content="One collection on many servers, and the key that decides everything.">
+<meta property="og:title" content="Sharding · MongoDB Field Guide">
+<meta property="og:description" content="One collection on many servers, and the key that decides everything.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/mongodb-field-guide/sharding">
+<meta property="og:image" content="https://yashgandhi.app/mongodb-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MongoDB Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/mongodb-field-guide/sharding">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5140%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%7B%20%7D%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="sharding">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">MongoDB Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Asking questions</p><a href="documents.html" data-ch="documents"><span class="n">1</span><span>Documents and collections</span></a><a href="reading.html" data-ch="reading"><span class="n">2</span><span>Finding documents</span></a><a href="nested.html" data-ch="nested"><span class="n">3</span><span>Inside objects and arrays</span></a><a href="changing.html" data-ch="changing"><span class="n">4</span><span>Changing data</span></a><p class="part">Pipelines</p><a href="pipeline.html" data-ch="pipeline"><span class="n">5</span><span>The aggregation pipeline</span></a><a href="grouping.html" data-ch="grouping"><span class="n">6</span><span>Grouping and unwinding</span></a><a href="lookup.html" data-ch="lookup"><span class="n">7</span><span>Joining collections</span></a><a href="expressions.html" data-ch="expressions"><span class="n">8</span><span>Calculating and ranking</span></a><p class="part">Designing data</p><a href="modelling.html" data-ch="modelling"><span class="n">9</span><span>Embed or reference</span></a><a href="shapes.html" data-ch="shapes"><span class="n">10</span><span>Schema patterns</span></a><p class="part">Under the hood</p><a href="indexes.html" data-ch="indexes"><span class="n">11</span><span>Indexes and slow queries</span></a><a href="replication.html" data-ch="replication"><span class="n">12</span><span>Replica sets</span></a><a href="sharding.html" aria-current="page" data-ch="sharding"><span class="n">13</span><span>Sharding</span></a><a href="safety.html" data-ch="safety"><span class="n">14</span><span>Transactions and safety</span></a><p class="part">Get ready</p><a href="patterns.html" data-ch="patterns"><span class="n">15</span><span>Classic interview problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 13 of 15</p>
+<h1>Sharding</h1>
+<p class="lede">One collection on many servers, and the key that decides everything.</p>
+<p class="tablebar"><button type="button" data-tables>See all collections</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">The practice collections</h2><form method="dialog"><button>Close</button></form></div><h3>customers</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Rhea'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2025-11-02'</span>),
+  tags: [ <span class="s">'vip'</span>, <span class="s">'tea'</span> ],
+  address: { street: <span class="s">'Lake Road'</span>, pin: <span class="s">'411001'</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Amit'</span>,
+  city: <span class="s">'Delhi'</span>,
+  joined: ISODate(<span class="s">'2025-11-20'</span>),
+  tags: [ <span class="s">'tea'</span> ]
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Zoya'</span>,
+  city: <span class="s">'Mumbai'</span>,
+  joined: ISODate(<span class="s">'2025-12-05'</span>),
+  tags: []
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Karan'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2026-01-15'</span>),
+  tags: [ <span class="s">'coffee'</span>, <span class="s">'vip'</span> ],
+  address: { street: <span class="s">'Hill Road'</span>, pin: <span class="s">'411038'</span> }
+}
+{ _id: <span class="d">5</span>, name: <span class="s">'Neha'</span>, city: <span class="k">null</span>, joined: ISODate(<span class="s">'2026-02-08'</span>) }</pre><p class="cnt">5 documents</p><h3>products</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Masala Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">120</span>,
+  specs: { grams: <span class="d">250</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Green Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">180</span>,
+  specs: { grams: <span class="d">100</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Filter Coffee'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">250</span>,
+  specs: { grams: <span class="d">500</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Cold Brew'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">320</span>,
+  specs: { ml: <span class="d">300</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">5</span>,
+  name: <span class="s">'Clay Cup'</span>,
+  category: <span class="s">'cup'</span>,
+  price: <span class="d">90</span>,
+  specs: { ml: <span class="d">180</span>, colours: [ <span class="s">'brown'</span>, <span class="s">'white'</span> ] }
+}</pre><p class="cnt">5 documents</p><h3>orders</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">101</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-05'</span>),
+  total: <span class="d">490</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">1</span>, price: <span class="d">250</span> }
+  ]
+}
+{
+  _id: <span class="d">102</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-12'</span>),
+  total: <span class="d">180</span>,
+  items: [ { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> } ]
+}
+{
+  _id: <span class="d">103</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'cancelled'</span>,
+  placed: ISODate(<span class="s">'2026-01-20'</span>),
+  total: <span class="d">320</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">104</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-03'</span>),
+  total: <span class="d">540</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">3</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> }
+  ]
+}
+{
+  _id: <span class="d">105</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-14'</span>),
+  total: <span class="d">500</span>,
+  items: [ { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">2</span>, price: <span class="d">250</span> } ]
+}
+{
+  _id: <span class="d">106</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'pending'</span>,
+  placed: ISODate(<span class="s">'2026-02-21'</span>),
+  total: <span class="d">640</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">2</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">107</span>,
+  customerId: <span class="d">5</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-02'</span>),
+  total: <span class="d">120</span>,
+  items: [ { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">120</span> } ]
+}
+{
+  _id: <span class="d">108</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-09'</span>),
+  total: <span class="d">680</span>,
+  items: [
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">180</span> },
+    { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> }
+  ]
+}</pre><p class="cnt">8 documents</p><h3>employees</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Anita'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">150</span>, managerId: <span class="k">null</span> }
+{ _id: <span class="d">2</span>, name: <span class="s">'Rohan'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">3</span>, name: <span class="s">'Meera'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">160</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">4</span>, name: <span class="s">'Farah'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">60</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">5</span>, name: <span class="s">'Neel'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">65</span>, managerId: <span class="d">4</span> }
+{ _id: <span class="d">6</span>, name: <span class="s">'Kabir'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }</pre><p class="cnt">6 documents</p><h3>newsletter</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">2</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">3</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">4</span>, email: <span class="s">'zoya@example.com'</span> }
+{ _id: <span class="d">5</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">6</span>, email: <span class="s">'rhea@example.com'</span> }</pre><p class="cnt">6 documents</p></dialog>
+<p class="jump">On this page: <a href="#different-data-on-each-server">Different data on each server</a> <a href="#the-key-decides-everything">The key decides everything</a> <a href="#ranged-or-hashed">Ranged or hashed</a> <a href="#targeted-or-ask-everybody">Targeted, or ask everybody</a> <a href="#can-i-change-my-mind">Can I change my mind?</a> <a href="#do-you-need-it-at-all">Do you need it at all?</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>The phone book got too thick for one shelf. You split it over several shelves. Now one question decides whether that was a good idea: by <strong>what</strong> do you split?</p></div><h2 id="different-data-on-each-server">Different data on each server</h2><p>A <strong>shard</strong> holds a part of a collection. Each shard is a replica set of its own, so each part also has its copies. Applications talk to <strong>mongos</strong>, a router. It asks the <strong>config servers</strong> which shard has what.</p><figure class="fig"><div class="clu"><div class="app">Application</div><i aria-hidden="true">↓</i><div class="app k0"><b>mongos</b><span>the router</span></div><div class="app k2"><b>config servers</b><span>the map: who has what</span></div><i aria-hidden="true">↓</i><div class="shs"><div class="k3"><b>Shard A</b><span>customers 1 to 999</span><em>3 copies</em></div><div class="k3"><b>Shard B</b><span>customers 1000 to 4999</span><em>3 copies</em></div><div class="k3"><b>Shard C</b><span>customers from 5000</span><em>3 copies</em></div></div></div></figure>
+<p>The <strong>shard key</strong> is the field, or fields, by which the documents are split. MongoDB cuts the values into ranges, called <strong>chunks</strong>, and the <strong>balancer</strong> moves data in the background until every shard has a similar amount.</p><h2 id="the-key-decides-everything">The key decides everything</h2><p>Send 60 orders to three shards, with three different keys. Then ask for the orders of one customer.</p><section class="demo" data-demo="shard"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">A good shard key</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">has many different values</th><td data-l="Why">few values can't be split further. <code>status</code> has three values, so at most three pieces</td></tr><tr><th scope="row">spreads the documents evenly</th><td data-l="Why">if one value covers half of the data, it stays on one shard</td></tr><tr><th scope="row">doesn't only grow</th><td data-l="Why">new dates and new <code>ObjectId</code>s are always the largest, so all inserts go to one shard</td></tr><tr><th scope="row">is in your most important queries</th><td data-l="Why">then the router asks one shard instead of all</td></tr></tbody></table></div><h2 id="ranged-or-hashed">Ranged or hashed</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Ranged</th><th scope="col">Hashed</th></tr></thead><tbody><tr><th scope="row">Neighbours, such as two days in a row</th><td data-l="Ranged">stay together</td><td data-l="Hashed">are spread</td></tr><tr><th scope="row">Range queries</th><td data-l="Ranged">ask few shards</td><td data-l="Hashed">ask all shards</td></tr><tr><th scope="row">A key that only grows</th><td data-l="Ranged">hot spot at the end</td><td data-l="Hashed">spread evenly</td></tr></tbody></table></div><p>Both can be combined: <code>{ customerId: 1, placed: 1 }</code>. A customer's orders stay together, and a very big customer can still be split by date.</p><h2 id="targeted-or-ask-everybody">Targeted, or ask everybody</h2><p>If the filter contains the shard key, or its first fields, the router goes straight to the right shard. This is a <strong>targeted</strong> query. Without it, the router asks all shards and waits for the slowest one. This is <strong>scatter-gather</strong>. It works, but it doesn't get faster with more servers.</p><h2 id="can-i-change-my-mind">Can I change my mind?</h2><p>Changing the key used to be impossible. Since version 5.0 you can <strong>reshard</strong> a collection: MongoDB copies it with the new key in the background. With a lot of data this is heavy work, so choose well at the start.</p><div class="note warn"><strong>Watch out</strong><p>A unique index on a sharded collection must start with the shard key. Without it, no shard could know whether another one already has the value.</p></div><h2 id="do-you-need-it-at-all">Do you need it at all?</h2><p>Usually not at the beginning. A single replica set handles more than most applications ever need. First look at indexes, the design of the documents, and a bigger machine. Shard when the data or the writes really no longer fit on one server. It adds servers, work and new ways to fail.</p><div class="note say"><strong>Say it in an interview</strong><p>“I would delay sharding until one replica set can't hold the data or the writes. Then I choose a key with many values that appears in our main query. For orders that could be customer id plus date.”</p></div><div class="quiz" data-quiz="a-collection-of-events-is-sharded-by-its-creation-date-what-goes-wrong-with-many-inserts"><p class="qz">A collection of events is sharded by its creation date. What goes wrong with many inserts?</p><div class="opts"><button type="button" data-ok="1" data-why="“Now” is always the largest value, so one shard does all the work.">All new events go to one shard</button><button type="button" data-ok="0" data-why="Nothing is lost. The balancer only moves them.">Old events are lost</button><button type="button" data-ok="0" data-why="They are even good: few shards have to answer.">Queries for one day become impossible</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is sharding, and when do you need it?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Splitting a collection over several servers by a shard key. You need it when the data, the memory for indexes or the writes no longer fit on one replica set.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you choose a shard key?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Many different values, evenly used, not only growing, and part of the most frequent queries. Often a combination of two fields fits best.</p></div></details>
+<details class="qa often"><summary><span class="qt">What are the parts of a sharded cluster?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The shards, which are replica sets with the data; <code>mongos</code>, the router that applications talk to; and the config servers, which store where each range lives.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between ranged and hashed sharding?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Ranged keeps neighbouring values together, which is good for range queries, but a growing key makes a hot spot. Hashed spreads values evenly, but range queries go to all shards.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a hot shard?</span></summary><div class="ans"><p>A shard that gets most of the traffic, usually because of a key that only grows or because one value is much more frequent.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a scatter-gather query?</span></summary><div class="ans"><p>A query without the shard key. The router has to ask every shard and put the answers together.</p></div></details>
+<details class="qa "><summary><span class="qt">What are chunks and the balancer?</span></summary><div class="ans"><p>A chunk is a range of shard key values. The balancer moves ranges between shards until the amounts of data are similar.</p></div></details>
+<details class="qa "><summary><span class="qt">Can you change the shard key?</span></summary><div class="ans"><p>Yes. Since version 5.0 you can reshard the collection. Since 4.4 you can also add fields to the end of the existing key.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is a jumbo chunk?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>A chunk that is too big but can't be split, because all its documents have the same key value. Adding a second field to the key helps.</p></div></details>
+<details class="qa next"><summary><span class="qt">Is a transaction possible across shards?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Yes, since version 4.2. It needs more messages between the shards, so it is slower. A key that keeps related documents on one shard avoids it.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="sharding">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="replication.html"><small>Previous</small>Replica sets</a><a rel="next" href="safety.html"><small>Next</small>Transactions and safety</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="mongodb-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="db.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

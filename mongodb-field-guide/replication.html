@@ -1,0 +1,213 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replica sets · MongoDB Field Guide</title>
+<meta name="description" content="Copies of the data, elections, and what “saved” really means.">
+<meta property="og:title" content="Replica sets · MongoDB Field Guide">
+<meta property="og:description" content="Copies of the data, elections, and what “saved” really means.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/mongodb-field-guide/replication">
+<meta property="og:image" content="https://yashgandhi.app/mongodb-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MongoDB Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/mongodb-field-guide/replication">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5140%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%7B%20%7D%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="replication">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">MongoDB Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Asking questions</p><a href="documents.html" data-ch="documents"><span class="n">1</span><span>Documents and collections</span></a><a href="reading.html" data-ch="reading"><span class="n">2</span><span>Finding documents</span></a><a href="nested.html" data-ch="nested"><span class="n">3</span><span>Inside objects and arrays</span></a><a href="changing.html" data-ch="changing"><span class="n">4</span><span>Changing data</span></a><p class="part">Pipelines</p><a href="pipeline.html" data-ch="pipeline"><span class="n">5</span><span>The aggregation pipeline</span></a><a href="grouping.html" data-ch="grouping"><span class="n">6</span><span>Grouping and unwinding</span></a><a href="lookup.html" data-ch="lookup"><span class="n">7</span><span>Joining collections</span></a><a href="expressions.html" data-ch="expressions"><span class="n">8</span><span>Calculating and ranking</span></a><p class="part">Designing data</p><a href="modelling.html" data-ch="modelling"><span class="n">9</span><span>Embed or reference</span></a><a href="shapes.html" data-ch="shapes"><span class="n">10</span><span>Schema patterns</span></a><p class="part">Under the hood</p><a href="indexes.html" data-ch="indexes"><span class="n">11</span><span>Indexes and slow queries</span></a><a href="replication.html" aria-current="page" data-ch="replication"><span class="n">12</span><span>Replica sets</span></a><a href="sharding.html" data-ch="sharding"><span class="n">13</span><span>Sharding</span></a><a href="safety.html" data-ch="safety"><span class="n">14</span><span>Transactions and safety</span></a><p class="part">Get ready</p><a href="patterns.html" data-ch="patterns"><span class="n">15</span><span>Classic interview problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 12 of 15</p>
+<h1>Replica sets</h1>
+<p class="lede">Copies of the data, elections, and what “saved” really means.</p>
+<p class="tablebar"><button type="button" data-tables>See all collections</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">The practice collections</h2><form method="dialog"><button>Close</button></form></div><h3>customers</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Rhea'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2025-11-02'</span>),
+  tags: [ <span class="s">'vip'</span>, <span class="s">'tea'</span> ],
+  address: { street: <span class="s">'Lake Road'</span>, pin: <span class="s">'411001'</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Amit'</span>,
+  city: <span class="s">'Delhi'</span>,
+  joined: ISODate(<span class="s">'2025-11-20'</span>),
+  tags: [ <span class="s">'tea'</span> ]
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Zoya'</span>,
+  city: <span class="s">'Mumbai'</span>,
+  joined: ISODate(<span class="s">'2025-12-05'</span>),
+  tags: []
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Karan'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2026-01-15'</span>),
+  tags: [ <span class="s">'coffee'</span>, <span class="s">'vip'</span> ],
+  address: { street: <span class="s">'Hill Road'</span>, pin: <span class="s">'411038'</span> }
+}
+{ _id: <span class="d">5</span>, name: <span class="s">'Neha'</span>, city: <span class="k">null</span>, joined: ISODate(<span class="s">'2026-02-08'</span>) }</pre><p class="cnt">5 documents</p><h3>products</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Masala Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">120</span>,
+  specs: { grams: <span class="d">250</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Green Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">180</span>,
+  specs: { grams: <span class="d">100</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Filter Coffee'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">250</span>,
+  specs: { grams: <span class="d">500</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Cold Brew'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">320</span>,
+  specs: { ml: <span class="d">300</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">5</span>,
+  name: <span class="s">'Clay Cup'</span>,
+  category: <span class="s">'cup'</span>,
+  price: <span class="d">90</span>,
+  specs: { ml: <span class="d">180</span>, colours: [ <span class="s">'brown'</span>, <span class="s">'white'</span> ] }
+}</pre><p class="cnt">5 documents</p><h3>orders</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">101</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-05'</span>),
+  total: <span class="d">490</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">1</span>, price: <span class="d">250</span> }
+  ]
+}
+{
+  _id: <span class="d">102</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-12'</span>),
+  total: <span class="d">180</span>,
+  items: [ { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> } ]
+}
+{
+  _id: <span class="d">103</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'cancelled'</span>,
+  placed: ISODate(<span class="s">'2026-01-20'</span>),
+  total: <span class="d">320</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">104</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-03'</span>),
+  total: <span class="d">540</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">3</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> }
+  ]
+}
+{
+  _id: <span class="d">105</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-14'</span>),
+  total: <span class="d">500</span>,
+  items: [ { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">2</span>, price: <span class="d">250</span> } ]
+}
+{
+  _id: <span class="d">106</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'pending'</span>,
+  placed: ISODate(<span class="s">'2026-02-21'</span>),
+  total: <span class="d">640</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">2</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">107</span>,
+  customerId: <span class="d">5</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-02'</span>),
+  total: <span class="d">120</span>,
+  items: [ { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">120</span> } ]
+}
+{
+  _id: <span class="d">108</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-09'</span>),
+  total: <span class="d">680</span>,
+  items: [
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">180</span> },
+    { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> }
+  ]
+}</pre><p class="cnt">8 documents</p><h3>employees</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Anita'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">150</span>, managerId: <span class="k">null</span> }
+{ _id: <span class="d">2</span>, name: <span class="s">'Rohan'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">3</span>, name: <span class="s">'Meera'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">160</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">4</span>, name: <span class="s">'Farah'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">60</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">5</span>, name: <span class="s">'Neel'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">65</span>, managerId: <span class="d">4</span> }
+{ _id: <span class="d">6</span>, name: <span class="s">'Kabir'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }</pre><p class="cnt">6 documents</p><h3>newsletter</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">2</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">3</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">4</span>, email: <span class="s">'zoya@example.com'</span> }
+{ _id: <span class="d">5</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">6</span>, email: <span class="s">'rhea@example.com'</span> }</pre><p class="cnt">6 documents</p></dialog>
+<p class="jump">On this page: <a href="#three-copies-one-writer">Three copies, one writer</a> <a href="#an-election">An election</a> <a href="#when-is-it-really-saved">When is it really saved?</a> <a href="#which-copy-do-i-read">Which copy do I read?</a> <a href="#read-concern">Read concern</a> <a href="#the-cap-question">The CAP question</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>One notebook can get lost. So three people keep the same notebook. One of them writes, the others copy. If the writer falls ill, the others vote, and one of them becomes the new writer.</p></div><h2 id="three-copies-one-writer">Three copies, one writer</h2><p>A <strong>replica set</strong> is a group of servers with the same data, usually three. The <strong>primary</strong> takes all writes. The <strong>secondaries</strong> copy each change from the primary's list of changes, the <strong>oplog</strong>. In between, everybody asks “are you still there?” every 2 seconds.</p><p>Turn servers off and on, and see who takes over.</p><section class="demo" data-demo="election"></section><div class="note tip"><strong>Remember</strong><p>A server can only become primary with the votes of <strong>more than half</strong> of all members. With three members, two are enough. With two members, both are needed, so losing one stops all writes. That is why the number is odd.</p></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Members</th><th scope="col">Votes needed</th><th scope="col">Can lose</th></tr></thead><tbody><tr><th scope="row">2</th><td data-l="Votes needed">2</td><td data-l="Can lose">0</td></tr><tr><th scope="row">3</th><td data-l="Votes needed">2</td><td data-l="Can lose">1</td></tr><tr><th scope="row">5</th><td data-l="Votes needed">3</td><td data-l="Can lose">2</td></tr><tr><th scope="row">7</th><td data-l="Votes needed">4</td><td data-l="Can lose">3</td></tr></tbody></table></div><p>The majority also prevents two writers at once. If the network splits, only the side with more than half can have a primary. The old primary on the small side steps down.</p><h2 id="an-election">An election</h2><p>When the secondaries have heard nothing from the primary for 10 seconds, one of them asks for votes. With default settings, a new primary is usually there after about 12 seconds. Until then, writes wait. Drivers try a failed write again once by themselves. This is called a <strong>retryable write</strong>.</p><h2 id="when-is-it-really-saved">When is it really saved?</h2><p>The <strong>write concern</strong> says how many members must have the change before you hear “done”.</p><section class="demo" data-demo="concern"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">Write concern</th><th scope="col">You hear “done” when</th><th scope="col">Risk</th></tr></thead><tbody><tr><th scope="row"><code>w: 0</code></th><td data-l="You hear “done” when">the message was sent</td><td data-l="Risk">you don't even learn about errors</td></tr><tr><th scope="row"><code>w: 1</code></th><td data-l="You hear “done” when">the primary has it</td><td data-l="Risk">lost if the primary fails before anybody copied it</td></tr><tr><th scope="row"><code>w: 'majority'</code></th><td data-l="You hear “done” when">more than half have it, safely</td><td data-l="Risk">slower by the way to one more server</td></tr></tbody></table></div><p>Since version 5.0, <code>majority</code> is the default for normal replica sets.</p><p>What happens to a write that only the old primary had? When it comes back, it must follow the new primary. Its extra write is taken out again. This is a <strong>rollback</strong>. A write that a majority has can't be rolled back.</p><h2 id="which-copy-do-i-read">Which copy do I read?</h2><p>By default you read from the primary, so you see the newest data. A <strong>read preference</strong> can send reads to secondaries.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Read preference</th><th scope="col">Reads from</th></tr></thead><tbody><tr><th scope="row"><code>primary</code></th><td data-l="Reads from">only the primary, the default</td></tr><tr><th scope="row"><code>primaryPreferred</code></th><td data-l="Reads from">the primary, or a secondary if there is none</td></tr><tr><th scope="row"><code>secondary</code></th><td data-l="Reads from">only secondaries</td></tr><tr><th scope="row"><code>secondaryPreferred</code></th><td data-l="Reads from">a secondary, or the primary if there is none</td></tr><tr><th scope="row"><code>nearest</code></th><td data-l="Reads from">the one that answers fastest</td></tr></tbody></table></div><div class="note warn"><strong>Watch out</strong><p>Secondaries are a little behind. This is the <strong>replication lag</strong>. You change your name, reload the page, and see the old name, because the read went to a secondary. For things a user has just changed, read from the primary, or use a causally consistent session with majority reads and writes.</p></div><p>Reading from secondaries is fine for reports. It is not a way to grow without limit: every secondary has to carry out all the writes too.</p><h2 id="read-concern">Read concern</h2><p>Read preference asks <strong>which server</strong>. <strong>Read concern</strong> asks <strong>how sure</strong> the data must be.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Read concern</th><th scope="col">Gives you</th></tr></thead><tbody><tr><th scope="row"><code>local</code></th><td data-l="Gives you">what this server has now; it may be rolled back. The default</td></tr><tr><th scope="row"><code>majority</code></th><td data-l="Gives you">only data that a majority has</td></tr><tr><th scope="row"><code>linearizable</code></th><td data-l="Gives you">also every write finished before your read began; slow, one document</td></tr><tr><th scope="row"><code>snapshot</code></th><td data-l="Gives you">one moment for everything, for transactions</td></tr></tbody></table></div><h2 id="the-cap-question">The CAP question</h2><p>Interviewers like it: if the network breaks, do you keep answering, or do you stay correct? With its default settings, MongoDB prefers to be <strong>correct</strong>. The side without a majority stops accepting writes. It is usually called a CP system. If you read from secondaries, you choose speed and accept older data.</p><div class="note say"><strong>Say it in an interview</strong><p>“I run three members in three places. Important writes use <code>majority</code>, so a failover can't lose them. Reports may read from secondaries, because a few seconds of delay don't matter there.”</p></div><div class="quiz" data-quiz="a-replica-set-has-5-members-two-of-them-can-t-reach-the-other-three-who-can-take-writes"><p class="qz">A replica set has 5 members. Two of them can't reach the other three. Who can take writes?</p><div class="opts"><button type="button" data-ok="1" data-why="It has a majority of five, so it can keep or elect a primary.">The side with three</button><button type="button" data-ok="0" data-why="Then the data would drift apart. The majority rule prevents it.">Both sides</button><button type="button" data-ok="0" data-why="That would happen only if no side had three members.">Nobody</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is a replica set?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A group of MongoDB servers with the same data. One primary takes the writes, the secondaries copy it, and if the primary fails, they elect a new one.</p></div></details>
+<details class="qa often"><summary><span class="qt">How does an election work?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Members check each other every 2 seconds. After 10 seconds without the primary, a secondary with recent data asks for votes. With more than half of the votes it becomes the primary.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is write concern?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>How many members must confirm a write before the client gets its answer. <code>w: 1</code> is only the primary, <code>majority</code> is more than half and survives a failover.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the oplog?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A special collection of fixed size with every change, in order. The secondaries read it and repeat the changes. Each entry can be repeated without harm.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between replication and sharding?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Replication keeps the same data on several servers, for safety. Sharding puts different data on each server, for size and speed.</p></div></details>
+<details class="qa "><summary><span class="qt">Why should the number of members be odd?</span></summary><div class="ans"><p>For the majority. A fourth member doesn't allow you to lose more than three do: you still need three votes, so you can lose only one.</p></div></details>
+<details class="qa "><summary><span class="qt">What is an arbiter?</span></summary><div class="ans"><p>A member that votes but has no data. It helps to get a majority with less hardware. A real third copy is better, because an arbiter can't take over and can't confirm a <code>majority</code> write.</p></div></details>
+<details class="qa "><summary><span class="qt">What is replication lag, and why does it matter?</span></summary><div class="ans"><p>The delay until a secondary has a change. Reads from there can be old. If the lag gets longer than the oplog, the secondary has to copy everything again.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a rollback?</span></summary><div class="ans"><p>When an old primary returns with writes that nobody else had, these writes are undone to match the new primary. Majority writes are safe from this.</p></div></details>
+<details class="qa "><summary><span class="qt">What is read preference?</span></summary><div class="ans"><p>A setting that says which member answers reads: <code>primary</code> by default, or secondaries for reports and nearby copies, if older data is acceptable.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you guarantee that users see their own changes?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Read from the primary, or use a causally consistent session with <code>majority</code> for reads and writes, so a secondary answers only when it has that change.</p></div></details>
+<details class="qa next"><summary><span class="qt">Can a write with <code>majority</code> still time out although it was done?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Yes. With <code>wtimeout</code>, you get an error when not enough members confirmed in time, but the write isn't undone. So make writes safe to repeat.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you take one server out for maintenance?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>One after the other: first the secondaries, then ask the primary to step down, and update it as the last one. The application only notices one short election.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="replication">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="indexes.html"><small>Previous</small>Indexes and slow queries</a><a rel="next" href="sharding.html"><small>Next</small>Sharding</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="mongodb-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="db.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

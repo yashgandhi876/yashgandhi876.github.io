@@ -65,7 +65,7 @@
       { _id: 202, customerId: 1, status: 'paid', placed: D('2026-01-02'), total: 600, items: [{ name: 'Mocha', qty: 2, price: 300 }] },
       { _id: 203, customerId: 2, status: 'cancelled', placed: D('2026-01-09'), total: 300, items: [{ name: 'Latte', qty: 1, price: 300 }] },
       { _id: 204, customerId: 3, status: 'paid', placed: D('2026-01-31'), total: 300, items: [{ name: 'Black Tea', qty: 3, price: 100 }] },
-      { _id: 205, customerId: 3, status: 'pending', placed: D('2026-02-01'), total: 400, items: [{ name: 'Lemon Tea', qty: 2, price: 200 }] },
+      { _id: 205, customerId: 3, status: 'pending', placed: D('2026-02-01'), total: 200, items: [{ name: 'Lemon Tea', qty: 1, price: 200 }] },
       { _id: 206, customerId: 4, status: 'paid', placed: D('2026-02-15'), total: 900, items: [{ name: 'Latte', qty: 2, price: 300 }, { name: 'Mocha', qty: 1, price: 300 }] },
       { _id: 207, customerId: 4, status: 'paid', placed: D('2026-02-15'), total: 150, items: [{ name: 'Steel Cup', qty: 1, price: 150 }] },
       { _id: 208, customerId: 5, status: 'cancelled', placed: D('2026-02-20'), total: 200, items: [{ name: 'Black Tea', qty: 2, price: 100 }] },
@@ -110,6 +110,19 @@
   const open = (M, set = 0) => ({ M, c: DATA()[set], uniq: {}, n: 0 });
   const boot = load => boot.p ||= load();
   const run = (d, src) => parse(src).map(s => exec(d, s));
+  /* fields in the order of the last $project or $group, _id first */
+  const tidy = (x, order) => { const o = {}; if ('_id' in x) o._id = x._id; for (const k of order) if (k in x) o[k] = x[k]; return { ...o, ...x }; };
+  /* where mingo differs from the server: $bucket puts an edge value into the wrong group, and windows come in the order of their partition */
+  const field = f => typeof f === 'string' && /^\$[^$]/.test(f) ? f.slice(1) : null;
+  const like = st => { if (st.$bucket) { const { groupBy, boundaries: b, output = { count: { $sum: 1 } }, ...rest } = st.$bucket; if (!Array.isArray(b) || b.length < 2) throw new Error('$bucket needs a list of boundaries.'); return [{ $group: { _id: { $switch: { branches: b.slice(1).map((hi, i) => ({ case: { $and: [{ $gte: [groupBy, b[i]] }, { $lt: [groupBy, hi] }] }, then: b[i] })), ...rest } }, ...output } }, { $sort: { _id: 1 } }]; }
+    const w = st.$setWindowFields, f = w && field(w.partitionBy); return f ? [st, { $sort: { [f]: 1, ...w.sortBy } }] : [st]; };
+  /* mingo ignores localField when a $lookup also has a pipeline, so that case is done here */
+  const aggregate = (M, docs, stages, opt, all) => {
+    const at = stages.findIndex(s => s.$lookup?.pipeline && s.$lookup.localField), last = stages.findLast(s => s.$project || s.$group), order = last ? Object.keys(last.$project || last.$group) : [];
+    if (at < 0) return M.aggregate(docs, stages, opt).map(x => last ? tidy(x, order) : x);
+    const { pipeline, ...plain } = stages[at].$lookup, mid = M.aggregate(docs, [...stages.slice(0, at), { $lookup: plain }], opt).map(x => ({ ...x, [plain.as]: aggregate(M, copy(x[plain.as]), pipeline, opt, all) }));
+    return aggregate(M, mid, stages.slice(at + 1), opt, all).map(x => last ? tidy(x, order) : x);
+  };
   const exec = (d, { coll, calls }) => {
     const M = d.M, docs = d.c[coll] || [], [[m, a], ...chain] = calls;
     if (!GOOD[m]) throw new Error(`This page doesn’t know ${m}(). It knows ${Object.keys(GOOD).join(', ')}.`);
@@ -118,8 +131,8 @@
     const newId = () => new Oid('6960b1f0a1b2c3d4e5' + (++d.n).toString(16).padStart(6, '0'));
     const check = (list = d.c[coll]) => { for (const f of ['_id', ...(d.uniq[coll] || [])]) { const seen = new Set(); for (const x of list) { const v = f.split('.').reduce((o, k) => o?.[k], x), k = key(v ?? null); if (seen.has(k)) throw new Error(`E11000 duplicate key error: ${f} ${line(v ?? null)} exists already`); seen.add(k); } } };
     const test = q => { const Q = new M.Query(q || {}, opt); return x => Q.test(x); };
-    if (m === 'find' || m === 'findOne') { let cur = M.find(copy(docs), a[0] || {}, noId(a[1]), opt), count = false; for (const [n, x] of chain) { if (['sort', 'skip', 'limit'].includes(n)) cur = cur[n](x[0]); else if (n === 'count') count = true; else if (n !== 'toArray') throw new Error(`This page doesn’t know .${n}() after find(). It knows sort, skip, limit and count.`); } const r = cur.all().map(x => '_id' in x ? { _id: x._id, ...x } : x); return count ? { value: r.length } : m === 'findOne' ? { value: r[0] ?? null } : { docs: r }; }
-    if (m === 'aggregate') { if (!Array.isArray(a[0])) throw new Error('aggregate() takes a list of stages in square brackets.'); for (const st of a[0]) { const k = isObj(st) ? Object.keys(st) : []; if (k.length !== 1 || k[0][0] !== '$') throw new Error(`Each stage is an object with one name that starts with $. This one has ${k.length ? k.join(', ') : 'none'}.`); } return { docs: M.aggregate(copy(docs), a[0], opt) }; }
+    if (m === 'find' || m === 'findOne') { let cur = M.find(copy(docs), a[0] || {}, noId(a[1]), opt), count = false; for (const [n, x] of chain) { if (['sort', 'skip', 'limit'].includes(n)) cur = cur[n](x[0]); else if (n === 'count') count = true; else if (n !== 'toArray') throw new Error(`This page doesn’t know .${n}() after find(). It knows sort, skip, limit and count.`); } const r = cur.all().map(x => tidy(x, a[1] ? Object.keys(a[1]) : [])); return count ? { value: r.length } : m === 'findOne' ? { value: r[0] ?? null } : { docs: r }; }
+    if (m === 'aggregate') { if (!Array.isArray(a[0])) throw new Error('aggregate() takes a list of stages in square brackets.'); for (const st of a[0]) { const k = isObj(st) ? Object.keys(st) : []; if (k.length !== 1 || k[0][0] !== '$') throw new Error(`Each stage is an object with one name that starts with $. This one has ${k.length ? k.join(', ') : 'none'}.`); } return { docs: aggregate(M, copy(docs), a[0].flatMap(like), opt, d.c) }; }
     if (m === 'countDocuments') return { value: docs.filter(test(a[0])).length };
     if (m === 'distinct') { const seen = new Map(); for (const x of docs.filter(test(a[1]))) { let v = [x]; for (const k of a[0].split('.')) v = v.flat().map(o => o?.[k]).filter(o => o !== undefined); for (const y of v.flat()) seen.set(key(y), y); } const r = [...seen.values()]; return { value: r.sort((x, y) => x === null ? -1 : y === null ? 1 : x < y ? -1 : x > y ? 1 : 0) }; }
     d.c[coll] ||= docs;
@@ -134,7 +147,7 @@
       const u = isObj(up) ? Object.fromEntries(Object.entries(up).filter(([k]) => k !== '$setOnInsert')) : up; const list = [x]; if (!isObj(u) || Object.keys(u).length) M.updateOne(list, {}, positional(u, a[0], x), { arrayFilters: o.arrayFilters || [], ...(o.arrayFilters ? {} : {}) }, opt); return [list[0], key(list[0]) !== before]; };
     const old = hit.length ? copy(next[hit[0]]) : null;
     for (const i of hit) { const [r, c] = apply(next[i]); next[i] = r; if (c) changed++; newDoc = r; }
-    let upId; if (!hit.length && o.upsert) { const base = {}; for (const [k, v] of Object.entries(a[0])) if (k[0] !== '$' && !(isObj(v) && Object.keys(v)[0]?.[0] === '$')) M.updateOne([base], {}, { $set: { [k]: v } }); const seed = { _id: base._id ?? newId(), ...base }; if (up.$setOnInsert) M.updateOne([seed], {}, { $set: up.$setOnInsert }); const [r] = apply(seed); upId = r._id; next.push(r); newDoc = r; }
+    let upId; if (!hit.length && o.upsert) { const base = {}; for (const [k, v] of Object.entries(a[0])) if (k[0] !== '$' && !(isObj(v) && Object.keys(v)[0]?.[0] === '$')) { if (k.includes('.')) M.updateOne([base], {}, { $set: { [k]: v } }); else base[k] = copy(v); } const seed = { _id: base._id ?? newId(), ...base }; if (up.$setOnInsert) M.updateOne([seed], {}, { $set: up.$setOnInsert }); const [r] = apply(seed); upId = r._id; next.push(r); newDoc = r; }
     check(next); d.c[coll] = next;
     if (m === 'findOneAndUpdate') return { value: o.returnDocument === 'after' || o.returnNewDocument ? newDoc : old };
     return { value: { acknowledged: true, insertedId: upId ?? null, matchedCount: hit.length, modifiedCount: changed, upsertedCount: upId === undefined ? 0 : 1 } };
@@ -151,7 +164,7 @@
   const show = (v, pad = '', W = 72) => { const one = line(v); if (one.length + pad.length <= W || !(Array.isArray(v) || isObj(v))) return one; const p = pad + '  '; return Array.isArray(v) ? `[\n${v.map(x => p + show(x, p, W)).join(',\n')}\n${pad}]` : `{\n${Object.entries(v).map(([k, x]) => `${p}${name(k)}: ${show(x, p, W)}`).join(',\n')}\n${pad}}`; };
   const TINT = /(\/\/[^\n]*)|('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|\/(?:[^/\\\n ]|\\.)+\/[a-z]*)|(\$[a-zA-Z]+(?=\s*:))|\b(true|false|null|new|db)\b|(?<![\w$])(-?\d+(?:\.\d+)?)\b/g;
   const tint = s => { let o = '', at = 0; for (const m of s.matchAll(TINT)) { o += esc(s.slice(at, m.index)) + `<span class="${m[1] ? 'c' : m[2] ? 's' : m[3] || m[4] ? 'k' : 'd'}">${esc(m[0])}</span>`; at = m.index + m[0].length; } return o + esc(s.slice(at)); };
-  const html = r => r.map(x => x.docs ? `${x.docs.length ? `<pre class="docs" tabindex="0">${tint(x.docs.slice(0, 50).map(v => show(v)).join('\n'))}</pre>` : ''}<p class="cnt">${x.docs.length} document${x.docs.length === 1 ? '' : 's'}${x.docs.length > 50 ? ', first 50 shown' : ''}</p>` : `<pre class="docs" tabindex="0">${tint(show(x.value))}</pre>`).join('');
+  const html = r => r.map(x => x.docs ? `${x.docs.length ? `<pre class="docs" tabindex="0">${tint(x.docs.slice(0, 50).map(v => show(v)).join('\n'))}</pre>` : ''}<p class="cnt">${x.docs.length} document${x.docs.length === 1 ? '' : 's'}${x.docs.length > 50 ? ', first 50 shown' : ''}</p>` : x.value?.acknowledged ? `<pre class="docs w" tabindex="0">${tint(line(x.value))}</pre>` : `<pre class="docs" tabindex="0">${tint(show(x.value))}</pre>`).join('');
 
   /* ---- checking an answer ---- */
   const round = v => typeof v === 'number' ? Math.round(v * 100) / 100 : v === undefined ? null : Array.isArray(v) ? v.map(round) : isObj(v) ? Object.fromEntries(Object.entries(v).sort(([x], [y]) => x < y ? -1 : 1).map(([k, x]) => [k, round(x)])) : v;

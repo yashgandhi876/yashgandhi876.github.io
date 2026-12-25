@@ -22,3 +22,9 @@ A guide is a folder beside this one with `guide.mjs` (title, colours, chapters),
 Other blocks are handled by the guide's own `build.mjs`.
 
 After a change here, rebuild and test every guide that uses the kit.
+
+## Practice and demos
+
+- `practice.js` gives Run buttons and tasks that check themselves. Put `@practice.js` first in the guide's `scripts` (`@` means this folder), and call `KIT.practice({ label, tint, html, run, grade, placeholder })`. `kit.mjs` has `readTask`, `taskHtml` and `boxHtml` for the build.
+- `kit.js` gives demos `KIT.head`, `KIT.pick` and `KIT.stepper`.
+- `node guide-kit/test/browser.cjs <guide folder> [folder for screenshots]` tests a guide in a real browser.

@@ -21,4 +21,4 @@ The database is SQLite 3.49.1, from sql.js (`sql-asm.js`, licence in `sql-js-LIC
 ## Tests
 
 - `node test/run.mjs`: checks the pages, every query and every solution. Add `MYSQL="mysql ..."` or `PG="psql ..."` to compare the results with a real server.
-- `node ../guide-kit/test/browser.cjs sql-field-guide [folder for screenshots]`: runs every query, solves every task, plays every demo and checks phone and desktop widths. Needs Playwright.
+- `node guide-kit/test/browser.cjs sql-field-guide [folder for screenshots]` (from the main folder of the repository): runs every query, solves every task, plays every demo and checks phone and desktop widths. Needs Playwright.

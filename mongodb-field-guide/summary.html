@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-page summary · MongoDB Field Guide</title>
+<meta name="description" content="MongoDB on one page, to read before an interview.">
+<meta property="og:title" content="One-page summary · MongoDB Field Guide">
+<meta property="og:description" content="MongoDB on one page, to read before an interview.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/mongodb-field-guide/summary">
+<meta property="og:image" content="https://yashgandhi.app/mongodb-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MongoDB Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/mongodb-field-guide/summary">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5140%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%7B%20%7D%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="summary">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">MongoDB Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Asking questions</p><a href="documents.html" data-ch="documents"><span class="n">1</span><span>Documents and collections</span></a><a href="reading.html" data-ch="reading"><span class="n">2</span><span>Finding documents</span></a><a href="nested.html" data-ch="nested"><span class="n">3</span><span>Inside objects and arrays</span></a><a href="changing.html" data-ch="changing"><span class="n">4</span><span>Changing data</span></a><p class="part">Pipelines</p><a href="pipeline.html" data-ch="pipeline"><span class="n">5</span><span>The aggregation pipeline</span></a><a href="grouping.html" data-ch="grouping"><span class="n">6</span><span>Grouping and unwinding</span></a><a href="lookup.html" data-ch="lookup"><span class="n">7</span><span>Joining collections</span></a><a href="expressions.html" data-ch="expressions"><span class="n">8</span><span>Calculating and ranking</span></a><p class="part">Designing data</p><a href="modelling.html" data-ch="modelling"><span class="n">9</span><span>Embed or reference</span></a><a href="shapes.html" data-ch="shapes"><span class="n">10</span><span>Schema patterns</span></a><p class="part">Under the hood</p><a href="indexes.html" data-ch="indexes"><span class="n">11</span><span>Indexes and slow queries</span></a><a href="replication.html" data-ch="replication"><span class="n">12</span><span>Replica sets</span></a><a href="sharding.html" data-ch="sharding"><span class="n">13</span><span>Sharding</span></a><a href="safety.html" data-ch="safety"><span class="n">14</span><span>Transactions and safety</span></a><p class="part">Get ready</p><a href="patterns.html" data-ch="patterns"><span class="n">15</span><span>Classic interview problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html" aria-current="page"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<h2 id="say-it-in-one-line">Say it in one line</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Topic</th><th scope="col">One line</th></tr></thead><tbody><tr><th scope="row">Document, collection</th><td data-l="One line">one record as BSON; a group of them without fixed columns</td></tr><tr><th scope="row">Size limit</th><td data-l="One line">16 MB per document</td></tr><tr><th scope="row"><code>_id</code></th><td data-l="One line">unique, never changes; <code>ObjectId</code> is 12 bytes and starts with the time</td></tr><tr><th scope="row"><code>{ x: null }</code></th><td data-l="One line">finds null <strong>and</strong> missing; <code>$exists</code> tells them apart</td></tr><tr><th scope="row">Two conditions on one array element</th><td data-l="One line"><code>$elemMatch</code></td></tr><tr><th scope="row"><code>$push</code> or <code>$addToSet</code></th><td data-l="One line">always add, or only if it isn't there</td></tr><tr><th scope="row">Upsert</th><td data-l="One line">update it, or create it</td></tr><tr><th scope="row">Atomic</th><td data-l="One line">always for one document; for several, use a transaction</td></tr><tr><th scope="row"><code>$match</code></th><td data-l="One line">first in the pipeline, and again after <code>$group</code> as <code>HAVING</code></td></tr><tr><th scope="row"><code>$unwind</code></th><td data-l="One line">one document per element; drops empty arrays by default</td></tr><tr><th scope="row"><code>$lookup</code></th><td data-l="One line">a left join; the result is always an array</td></tr><tr><th scope="row"><code>'$x'</code> or <code>'$$x'</code></th><td data-l="One line">a field, or a variable</td></tr><tr><th scope="row">Embed</th><td data-l="One line">read together, one owner, limited in number</td></tr><tr><th scope="row">Reference</th><td data-l="One line">shared, large, unlimited, or used alone</td></tr><tr><th scope="row">ESR</th><td data-l="One line">equality, sort, range: the order of fields in an index</td></tr><tr><th scope="row"><code>COLLSCAN</code> or <code>IXSCAN</code></th><td data-l="One line">reads everything, or uses an index</td></tr><tr><th scope="row">Covered query</th><td data-l="One line">the index has all the fields; leave out <code>_id</code></td></tr><tr><th scope="row">Replica set</th><td data-l="One line">same data, for safety; a majority elects the primary</td></tr><tr><th scope="row">Sharding</th><td data-l="One line">different data on each server, for size</td></tr><tr><th scope="row"><code>w: 'majority'</code></th><td data-l="One line">the write survives a failover</td></tr><tr><th scope="row">Good shard key</th><td data-l="One line">many values, evenly used, not only growing, in your queries</td></tr><tr><th scope="row">Injection</th><td data-l="One line">an object where you expected a text; check types</td></tr></tbody></table></div><h2 id="four-pipelines-to-know-by-heart">Four pipelines to know by heart</h2><div class="box" data-run><div class="lbl"><span>Total per group, filtered before and after</span></div><pre tabindex="0"><span class="k">db</span>.orders.aggregate([
+  { <span class="k">$match</span>: { status: <span class="s">'paid'</span> } },
+  { <span class="k">$group</span>: { _id: <span class="s">'$customerId'</span>, spent: { <span class="k">$sum</span>: <span class="s">'$total'</span> } } },
+  { <span class="k">$match</span>: { spent: { <span class="k">$gt</span>: <span class="d">500</span> } } },
+  { <span class="k">$sort</span>: { spent: <span class="d">-1</span> } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">4</span>, spent: <span class="d">1220</span> }
+{ _id: <span class="d">1</span>, spent: <span class="d">990</span> }</pre><p class="cnt">2 documents</p></div></div><div class="box" data-run><div class="lbl"><span>Sold per product, from inside the arrays</span></div><pre tabindex="0"><span class="k">db</span>.orders.aggregate([
+  { <span class="k">$unwind</span>: <span class="s">'$items'</span> },
+  { <span class="k">$group</span>: { _id: <span class="s">'$items.name'</span>, packs: { <span class="k">$sum</span>: <span class="s">'$items.qty'</span> } } },
+  { <span class="k">$sort</span>: { packs: <span class="d">-1</span>, _id: <span class="d">1</span> } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="s">'Masala Tea'</span>, packs: <span class="d">6</span> }
+{ _id: <span class="s">'Cold Brew'</span>, packs: <span class="d">4</span> }
+{ _id: <span class="s">'Green Tea'</span>, packs: <span class="d">4</span> }
+{ _id: <span class="s">'Filter Coffee'</span>, packs: <span class="d">3</span> }</pre><p class="cnt">4 documents</p></div></div><div class="box" data-run><div class="lbl"><span>Customers without orders</span></div><pre tabindex="0"><span class="k">db</span>.customers.aggregate([
+  { <span class="k">$lookup</span>: { from: <span class="s">'orders'</span>, localField: <span class="s">'_id'</span>, foreignField: <span class="s">'customerId'</span>, as: <span class="s">'orders'</span> } },
+  { <span class="k">$match</span>: { orders: { <span class="k">$size</span>: <span class="d">0</span> } } },
+  { <span class="k">$project</span>: { name: <span class="d">1</span> } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">3</span>, name: <span class="s">'Zoya'</span> }</pre><p class="cnt">1 document</p></div></div><div class="box" data-run><div class="lbl"><span>The best of each group</span></div><pre tabindex="0"><span class="k">db</span>.employees.aggregate([
+  { <span class="k">$setWindowFields</span>: { partitionBy: <span class="s">'$dept'</span>, sortBy: { salary: <span class="d">-1</span> }, output: { place: { <span class="k">$rank</span>: {} } } } },
+  { <span class="k">$match</span>: { place: <span class="d">1</span> } },
+  { <span class="k">$project</span>: { _id: <span class="d">0</span>, dept: <span class="d">1</span>, name: <span class="d">1</span>, salary: <span class="d">1</span> } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ dept: <span class="s">'HR'</span>, name: <span class="s">'Neel'</span>, salary: <span class="d">65</span> }
+{ dept: <span class="s">'IT'</span>, name: <span class="s">'Meera'</span>, salary: <span class="d">160</span> }</pre><p class="cnt">2 documents</p></div></div><h2 id="five-minutes-before-the-interview">Five minutes before the interview</h2><ul><li>For design questions, start with: which queries, how many, how often?</li><li>Say why you embed or reference. The reason counts more than the choice.</li><li>Ask about ties, missing fields and empty arrays.</li><li>Name the index that your query needs.</li><li>If you copied a field, say who keeps it up to date.</li></ul>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="questions.html"><small>Previous</small>All interview questions</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="mongodb-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="db.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

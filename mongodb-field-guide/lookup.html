@@ -1,0 +1,273 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joining collections · MongoDB Field Guide</title>
+<meta name="description" content="$lookup: when the answer is spread over two collections.">
+<meta property="og:title" content="Joining collections · MongoDB Field Guide">
+<meta property="og:description" content="$lookup: when the answer is spread over two collections.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/mongodb-field-guide/lookup">
+<meta property="og:image" content="https://yashgandhi.app/mongodb-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MongoDB Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/mongodb-field-guide/lookup">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5140%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%7B%20%7D%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="lookup">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">MongoDB Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Asking questions</p><a href="documents.html" data-ch="documents"><span class="n">1</span><span>Documents and collections</span></a><a href="reading.html" data-ch="reading"><span class="n">2</span><span>Finding documents</span></a><a href="nested.html" data-ch="nested"><span class="n">3</span><span>Inside objects and arrays</span></a><a href="changing.html" data-ch="changing"><span class="n">4</span><span>Changing data</span></a><p class="part">Pipelines</p><a href="pipeline.html" data-ch="pipeline"><span class="n">5</span><span>The aggregation pipeline</span></a><a href="grouping.html" data-ch="grouping"><span class="n">6</span><span>Grouping and unwinding</span></a><a href="lookup.html" aria-current="page" data-ch="lookup"><span class="n">7</span><span>Joining collections</span></a><a href="expressions.html" data-ch="expressions"><span class="n">8</span><span>Calculating and ranking</span></a><p class="part">Designing data</p><a href="modelling.html" data-ch="modelling"><span class="n">9</span><span>Embed or reference</span></a><a href="shapes.html" data-ch="shapes"><span class="n">10</span><span>Schema patterns</span></a><p class="part">Under the hood</p><a href="indexes.html" data-ch="indexes"><span class="n">11</span><span>Indexes and slow queries</span></a><a href="replication.html" data-ch="replication"><span class="n">12</span><span>Replica sets</span></a><a href="sharding.html" data-ch="sharding"><span class="n">13</span><span>Sharding</span></a><a href="safety.html" data-ch="safety"><span class="n">14</span><span>Transactions and safety</span></a><p class="part">Get ready</p><a href="patterns.html" data-ch="patterns"><span class="n">15</span><span>Classic interview problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 7 of 15</p>
+<h1>Joining collections</h1>
+<p class="lede"><code>$lookup</code>: when the answer is spread over two collections.</p>
+<p class="tablebar"><button type="button" data-tables>See all collections</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">The practice collections</h2><form method="dialog"><button>Close</button></form></div><h3>customers</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Rhea'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2025-11-02'</span>),
+  tags: [ <span class="s">'vip'</span>, <span class="s">'tea'</span> ],
+  address: { street: <span class="s">'Lake Road'</span>, pin: <span class="s">'411001'</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Amit'</span>,
+  city: <span class="s">'Delhi'</span>,
+  joined: ISODate(<span class="s">'2025-11-20'</span>),
+  tags: [ <span class="s">'tea'</span> ]
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Zoya'</span>,
+  city: <span class="s">'Mumbai'</span>,
+  joined: ISODate(<span class="s">'2025-12-05'</span>),
+  tags: []
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Karan'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2026-01-15'</span>),
+  tags: [ <span class="s">'coffee'</span>, <span class="s">'vip'</span> ],
+  address: { street: <span class="s">'Hill Road'</span>, pin: <span class="s">'411038'</span> }
+}
+{ _id: <span class="d">5</span>, name: <span class="s">'Neha'</span>, city: <span class="k">null</span>, joined: ISODate(<span class="s">'2026-02-08'</span>) }</pre><p class="cnt">5 documents</p><h3>products</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Masala Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">120</span>,
+  specs: { grams: <span class="d">250</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Green Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">180</span>,
+  specs: { grams: <span class="d">100</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Filter Coffee'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">250</span>,
+  specs: { grams: <span class="d">500</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Cold Brew'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">320</span>,
+  specs: { ml: <span class="d">300</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">5</span>,
+  name: <span class="s">'Clay Cup'</span>,
+  category: <span class="s">'cup'</span>,
+  price: <span class="d">90</span>,
+  specs: { ml: <span class="d">180</span>, colours: [ <span class="s">'brown'</span>, <span class="s">'white'</span> ] }
+}</pre><p class="cnt">5 documents</p><h3>orders</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">101</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-05'</span>),
+  total: <span class="d">490</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">1</span>, price: <span class="d">250</span> }
+  ]
+}
+{
+  _id: <span class="d">102</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-12'</span>),
+  total: <span class="d">180</span>,
+  items: [ { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> } ]
+}
+{
+  _id: <span class="d">103</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'cancelled'</span>,
+  placed: ISODate(<span class="s">'2026-01-20'</span>),
+  total: <span class="d">320</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">104</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-03'</span>),
+  total: <span class="d">540</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">3</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> }
+  ]
+}
+{
+  _id: <span class="d">105</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-14'</span>),
+  total: <span class="d">500</span>,
+  items: [ { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">2</span>, price: <span class="d">250</span> } ]
+}
+{
+  _id: <span class="d">106</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'pending'</span>,
+  placed: ISODate(<span class="s">'2026-02-21'</span>),
+  total: <span class="d">640</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">2</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">107</span>,
+  customerId: <span class="d">5</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-02'</span>),
+  total: <span class="d">120</span>,
+  items: [ { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">120</span> } ]
+}
+{
+  _id: <span class="d">108</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-09'</span>),
+  total: <span class="d">680</span>,
+  items: [
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">180</span> },
+    { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> }
+  ]
+}</pre><p class="cnt">8 documents</p><h3>employees</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Anita'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">150</span>, managerId: <span class="k">null</span> }
+{ _id: <span class="d">2</span>, name: <span class="s">'Rohan'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">3</span>, name: <span class="s">'Meera'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">160</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">4</span>, name: <span class="s">'Farah'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">60</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">5</span>, name: <span class="s">'Neel'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">65</span>, managerId: <span class="d">4</span> }
+{ _id: <span class="d">6</span>, name: <span class="s">'Kabir'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }</pre><p class="cnt">6 documents</p><h3>newsletter</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">2</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">3</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">4</span>, email: <span class="s">'zoya@example.com'</span> }
+{ _id: <span class="d">5</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">6</span>, email: <span class="s">'rhea@example.com'</span> }</pre><p class="cnt">6 documents</p></dialog>
+<p class="jump">On this page: <a href="#bring-the-customer-to-the-order">Bring the customer to the order</a> <a href="#from-a-list-of-one-to-one-object">From a list of one to one object</a> <a href="#who-has-nothing">Who has nothing?</a> <a href="#look-up-only-what-you-need">Look up only what you need</a> <a href="#a-chain-inside-one-collection">A chain inside one collection</a> <a href="#what-it-costs">What it costs</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>The order says “customer number 1”. The name is in another drawer. <code>$lookup</code> walks to that drawer for each order and puts what it finds into the order, always as a list.</p></div><h2 id="bring-the-customer-to-the-order">Bring the customer to the order</h2><div class="box" data-run><div class="lbl"><span>Orders of 640 or more, each with its customer</span></div><pre tabindex="0"><span class="k">db</span>.orders.aggregate([
+  { <span class="k">$match</span>: { total: { <span class="k">$gte</span>: <span class="d">640</span> } } },
+  { <span class="k">$lookup</span>: { from: <span class="s">'customers'</span>, localField: <span class="s">'customerId'</span>, foreignField: <span class="s">'_id'</span>, as: <span class="s">'customer'</span> } },
+  { <span class="k">$project</span>: { total: <span class="d">1</span>, customer: <span class="d">1</span> } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{
+  _id: <span class="d">106</span>,
+  total: <span class="d">640</span>,
+  customer: [
+    {
+      _id: <span class="d">2</span>,
+      name: <span class="s">'Amit'</span>,
+      city: <span class="s">'Delhi'</span>,
+      joined: ISODate(<span class="s">'2025-11-20'</span>),
+      tags: [ <span class="s">'tea'</span> ]
+    }
+  ]
+}
+{
+  _id: <span class="d">108</span>,
+  total: <span class="d">680</span>,
+  customer: [
+    {
+      _id: <span class="d">4</span>,
+      name: <span class="s">'Karan'</span>,
+      city: <span class="s">'Pune'</span>,
+      joined: ISODate(<span class="s">'2026-01-15'</span>),
+      tags: [ <span class="s">'coffee'</span>, <span class="s">'vip'</span> ],
+      address: { street: <span class="s">'Hill Road'</span>, pin: <span class="s">'411038'</span> }
+    }
+  ]
+}</pre><p class="cnt">2 documents</p></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Part</th><th scope="col">Means</th></tr></thead><tbody><tr><th scope="row"><code>from</code></th><td data-l="Means">the other collection</td></tr><tr><th scope="row"><code>localField</code></th><td data-l="Means">the field in <strong>my</strong> documents</td></tr><tr><th scope="row"><code>foreignField</code></th><td data-l="Means">the field in the <strong>other</strong> collection</td></tr><tr><th scope="row"><code>as</code></th><td data-l="Means">the name of the new array</td></tr></tbody></table></div><p>The result is <strong>always an array</strong>, even if there can only be one customer. If nothing fits, it is empty, and the order stays. So <code>$lookup</code> is a left join. Try both directions:</p><section class="demo" data-demo="lookup"></section><h2 id="from-a-list-of-one-to-one-object">From a list of one to one object</h2><div class="box" data-run><div class="lbl"><span>Order with the customer's name</span></div><pre tabindex="0"><span class="k">db</span>.orders.aggregate([
+  { <span class="k">$match</span>: { status: <span class="s">'paid'</span>, total: { <span class="k">$gte</span>: <span class="d">500</span> } } },
+  { <span class="k">$lookup</span>: { from: <span class="s">'customers'</span>, localField: <span class="s">'customerId'</span>, foreignField: <span class="s">'_id'</span>, as: <span class="s">'customer'</span> } },
+  { <span class="k">$unwind</span>: <span class="s">'$customer'</span> },
+  { <span class="k">$project</span>: { total: <span class="d">1</span>, name: <span class="s">'$customer.name'</span> } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">104</span>, total: <span class="d">540</span>, name: <span class="s">'Karan'</span> }
+{ _id: <span class="d">105</span>, total: <span class="d">500</span>, name: <span class="s">'Rhea'</span> }
+{ _id: <span class="d">108</span>, total: <span class="d">680</span>, name: <span class="s">'Karan'</span> }</pre><p class="cnt">3 documents</p></div></div><p><code>$unwind</code> opens the list. And because it drops empty lists, the left join has become an inner join. Another way keeps every order: <code>{ $first: '$customer.name' }</code>.</p><h2 id="who-has-nothing">Who has nothing?</h2><p>A classic question. Look up the orders, then keep the customers whose list is empty.</p><div class="box" data-run><div class="lbl"><span>Customers without any order</span></div><pre tabindex="0"><span class="k">db</span>.customers.aggregate([
+  { <span class="k">$lookup</span>: { from: <span class="s">'orders'</span>, localField: <span class="s">'_id'</span>, foreignField: <span class="s">'customerId'</span>, as: <span class="s">'orders'</span> } },
+  { <span class="k">$match</span>: { orders: { <span class="k">$size</span>: <span class="d">0</span> } } },
+  { <span class="k">$project</span>: { name: <span class="d">1</span> } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">3</span>, name: <span class="s">'Zoya'</span> }</pre><p class="cnt">1 document</p></div></div><h2 id="look-up-only-what-you-need">Look up only what you need</h2><p>Rhea may have thousands of orders. With a <code>pipeline</code> inside, the lookup filters and shortens before it hands anything over.</p><div class="box" data-run><div class="lbl"><span>Each customer with the latest paid order</span></div><pre tabindex="0"><span class="k">db</span>.customers.aggregate([
+  { <span class="k">$match</span>: { city: <span class="s">'Pune'</span> } },
+  { <span class="k">$lookup</span>: {
+      from: <span class="s">'orders'</span>, localField: <span class="s">'_id'</span>, foreignField: <span class="s">'customerId'</span>, as: <span class="s">'latest'</span>,
+      pipeline: [ { <span class="k">$match</span>: { status: <span class="s">'paid'</span> } }, { <span class="k">$sort</span>: { placed: <span class="d">-1</span> } }, { <span class="k">$limit</span>: <span class="d">1</span> }, { <span class="k">$project</span>: { total: <span class="d">1</span> } } ]
+  } },
+  { <span class="k">$project</span>: { name: <span class="d">1</span>, latest: <span class="d">1</span> } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Rhea'</span>, latest: [ { _id: <span class="d">105</span>, total: <span class="d">500</span> } ] }
+{ _id: <span class="d">4</span>, name: <span class="s">'Karan'</span>, latest: [ { _id: <span class="d">108</span>, total: <span class="d">680</span> } ] }</pre><p class="cnt">2 documents</p></div></div><h2 id="a-chain-inside-one-collection">A chain inside one collection</h2><p>Every employee has a <code>managerId</code> that points to another employee. <code>$graphLookup</code> follows such a chain as far as it goes.</p><div class="box" data-run><div class="lbl"><span>Everybody below Anita, at any level</span></div><pre tabindex="0"><span class="k">db</span>.employees.aggregate([
+  { <span class="k">$match</span>: { name: <span class="s">'Anita'</span> } },
+  { <span class="k">$graphLookup</span>: { from: <span class="s">'employees'</span>, startWith: <span class="s">'$_id'</span>, connectFromField: <span class="s">'_id'</span>, connectToField: <span class="s">'managerId'</span>, as: <span class="s">'team'</span> } },
+  { <span class="k">$project</span>: { name: <span class="d">1</span>, people: { <span class="k">$size</span>: <span class="s">'$team'</span> } } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Anita'</span>, people: <span class="d">5</span> }</pre><p class="cnt">1 document</p></div></div><h2 id="what-it-costs">What it costs</h2><p>For each document that arrives, the database searches the other collection. With an index on <code>foreignField</code>, that is a quick jump. Without one, it may read the whole other collection again and again.</p><div class="note tip"><strong>Remember</strong><p>Reduce first, look up later. And create an index on the <code>foreignField</code>.</p></div><div class="note warn"><strong>Watch out</strong><p>If you need the same <code>$lookup</code> on every page of your application, the data probably belongs together. Copy the name into the order, or embed. The next part of the guide is about this decision.</p></div><div class="task" id="t-l1"><p class="tq"><b>Try it</b> Show every order with <code>_id</code> and the customer's <code>name</code>. Use a <code>$lookup</code>.</p><noscript><pre><span class="k">db</span>.orders.aggregate([
+  { <span class="k">$lookup</span>: { from: <span class="s">'customers'</span>, localField: <span class="s">'customerId'</span>, foreignField: <span class="s">'_id'</span>, as: <span class="s">'customer'</span> } },
+  { <span class="k">$unwind</span>: <span class="s">'$customer'</span> },
+  { <span class="k">$project</span>: { name: <span class="s">'$customer.name'</span> } }
+]);</pre></noscript><script type="application/json">{"id":"t-l1","q":"Show every order with `_id` and the customer's `name`. Use a `$lookup`.","sol":"db.orders.aggregate([\n  { $lookup: { from: 'customers', localField: 'customerId', foreignField: '_id', as: 'customer' } },\n  { $unwind: '$customer' },\n  { $project: { name: '$customer.name' } }\n]);","hint":"Look up, unwind, project name: '$customer.name'."}</script></div><div class="task" id="t-l2"><p class="tq"><b>Try it</b> Show each customer's <code>name</code> and the number of their orders as <code>orders</code>, also those with 0. No <code>_id</code>.</p><noscript><pre><span class="k">db</span>.customers.aggregate([
+  { <span class="k">$lookup</span>: { from: <span class="s">'orders'</span>, localField: <span class="s">'_id'</span>, foreignField: <span class="s">'customerId'</span>, as: <span class="s">'o'</span> } },
+  { <span class="k">$project</span>: { _id: <span class="d">0</span>, name: <span class="d">1</span>, orders: { <span class="k">$size</span>: <span class="s">'$o'</span> } } }
+]);</pre></noscript><script type="application/json">{"id":"t-l2","q":"Show each customer's `name` and the number of their orders as `orders`, also those with 0. No `_id`.","sol":"db.customers.aggregate([\n  { $lookup: { from: 'orders', localField: '_id', foreignField: 'customerId', as: 'o' } },\n  { $project: { _id: 0, name: 1, orders: { $size: '$o' } } }\n]);","hint":"$size gives the length of the looked-up list."}</script></div><div class="task" id="t-l3"><p class="tq"><b>Try it</b> Show the <code>name</code> of every product that is in no order at all. The items hold the product's name. No <code>_id</code>.</p><noscript><pre><span class="k">db</span>.products.aggregate([
+  { <span class="k">$lookup</span>: { from: <span class="s">'orders'</span>, localField: <span class="s">'name'</span>, foreignField: <span class="s">'items.name'</span>, as: <span class="s">'o'</span> } },
+  { <span class="k">$match</span>: { o: { <span class="k">$size</span>: <span class="d">0</span> } } },
+  { <span class="k">$project</span>: { _id: <span class="d">0</span>, name: <span class="d">1</span> } }
+]);</pre></noscript><script type="application/json">{"id":"t-l3","q":"Show the `name` of every product that is in no order at all. The items hold the product's name. No `_id`.","sol":"db.products.aggregate([\n  { $lookup: { from: 'orders', localField: 'name', foreignField: 'items.name', as: 'o' } },\n  { $match: { o: { $size: 0 } } },\n  { $project: { _id: 0, name: 1 } }\n]);","hint":"Start with products. The foreignField can be 'items.name'.","after":"foreignField can look into arrays, as a filter does."}</script></div><div class="quiz" data-quiz="a-lookup-finds-no-partner-for-an-order-what-happens-to-the-order"><p class="qz">A <code>$lookup</code> finds no partner for an order. What happens to the order?</p><div class="opts"><button type="button" data-ok="1" data-why="&lt;code&gt;$lookup&lt;/code&gt; works like a left join.">It stays, with an empty array</button><button type="button" data-ok="0" data-why="Only a following &lt;code&gt;$unwind&lt;/code&gt; does that.">It is removed</button><button type="button" data-ok="0" data-why="It is always an array.">The new field is <code>null</code></button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do you join two collections in MongoDB?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>With <code>$lookup</code> in an aggregation: <code>from</code>, <code>localField</code>, <code>foreignField</code> and <code>as</code>. The matches arrive as an array in each document.</p></div></details>
+<details class="qa often"><summary><span class="qt">Is <code>$lookup</code> a left join or an inner join?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A left join: documents without a match stay, with an empty array. With <code>$unwind</code> after it, it behaves like an inner join.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you make a <code>$lookup</code> fast?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Filter before it, index the <code>foreignField</code>, and use an inner pipeline that returns only the fields and documents you need.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>$lookup</code> and Mongoose's <code>populate</code>?</span></summary><div class="ans"><p><code>$lookup</code> joins on the server in one query. <code>populate</code> sends extra queries from the application and puts the results together there. It is easier to write but makes more trips.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you find documents without a partner in another collection?</span></summary><div class="ans"><p><code>$lookup</code>, then <code>$match</code> with <code>{ list: { $size: 0 } }</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What is <code>$graphLookup</code>?</span></summary><div class="ans"><p>A lookup that repeats itself: it follows a link from document to document, for example for managers, categories or friends of friends.</p></div></details>
+<details class="qa "><summary><span class="qt">What does <code>$unionWith</code> do?</span></summary><div class="ans"><p>It puts the documents of another collection under the ones you have, like <code>UNION ALL</code> in SQL.</p></div></details>
+<details class="qa next"><summary><span class="qt">Many of our queries need <code>$lookup</code>. What does that tell you?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The design may be too close to SQL tables. Data that is read together should be stored together, or the few fields you show should be copied. If the data really is that connected, SQL may fit better.</p></div></details>
+<details class="qa next"><summary><span class="qt">Can <code>$lookup</code> be used on a sharded collection?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Yes, since version 5.1 also as the <code>from</code> side. It can be slow if the join has to ask many shards for each document.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="lookup">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="grouping.html"><small>Previous</small>Grouping and unwinding</a><a rel="next" href="expressions.html"><small>Next</small>Calculating and ranking</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="mongodb-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="db.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
