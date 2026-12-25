@@ -1,0 +1,3 @@
+<figure class="fig flow" role="img" aria-label="The app asks Redis with a time limit of 50 milliseconds. If there is no answer, it goes to the database.">
+<div><b>App</b><span>one shared connection</span></div><i>→</i><div class="hot"><b>Redis</b><span>at most 50 ms, then go on without it</span></div><i>→</i><div class="ok"><b>Database</b><span>the truth; protected by a limit on requests</span></div>
+<figcaption>A cache should help. It must never be the reason why nothing works.</figcaption></figure>

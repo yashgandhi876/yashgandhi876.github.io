@@ -44,7 +44,7 @@ export const question = (b, from = '') => `<details class="qa ${b.kind}"><summar
 export function readTask(b, file) {
   const m = b.label.match(/^(\w+) \| (.+)$/); if (!m) throw new Error(`${file}: task needs "id | question"`);
   const [first, sol] = b.text.split(/^sol:\n/m), [headText, start] = first.split(/^start:\n/m), t = { id: `t-${m[1]}`, q: m[2], sol }; if (!sol) throw new Error(`${file}: no sol in ${m[1]}`);
-  for (const l of headText.split('\n').filter(Boolean)) { const [, k, v] = l.match(/^(hint|order|state|after|test): (.+)$/) || (() => { throw new Error(`${file}: ${l}`); })(); if (k === 'test') (t.test ||= []).push(v); else t[k] = v; }
+  for (const l of headText.split('\n').filter(Boolean)) { const [, k, v] = l.match(/^(hint|order|state|after|test|given|other|then): (.+)$/) || (() => { throw new Error(`${file}: ${l}`); })(); if (k === 'test') (t.test ||= []).push(v); else t[k] = v; }
   if (start) t.start = start.trimEnd();
   return t;
 }

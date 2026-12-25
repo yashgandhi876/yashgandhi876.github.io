@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redis Streams vs Pub/Sub, consumer groups · Redis Field Guide</title>
+<meta name="description" content="Pub/Sub, streams, consumer groups, XACK, XPENDING and XAUTOCLAIM, and when to take Kafka instead.">
+<meta property="og:title" content="Redis Streams vs Pub/Sub, consumer groups · Redis Field Guide">
+<meta property="og:description" content="Pub/Sub, streams, consumer groups, XACK, XPENDING and XAUTOCLAIM, and when to take Kafka instead.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/redis-field-guide/streams">
+<meta property="og:image" content="https://yashgandhi.app/redis-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Redis Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/redis-field-guide/streams">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Redis Streams vs Pub/Sub, consumer groups · Redis Field Guide","description":"Pub/Sub, streams, consumer groups, XACK, XPENDING and XAUTOCLAIM, and when to take Kafka instead.","url":"https://yashgandhi.app/redis-field-guide/streams","image":"https://yashgandhi.app/redis-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Redis Field Guide","item":"https://yashgandhi.app/redis-field-guide/"},{"@type":"ListItem","position":3,"name":"Pub/Sub and streams","item":"https://yashgandhi.app/redis-field-guide/streams"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23a3271c%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Erd%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="streams">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Redis Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The structures</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Redis is</span></a><a href="strings.html" data-ch="strings"><span class="n">2</span><span>Strings and counters</span></a><a href="expiry.html" data-ch="expiry"><span class="n">3</span><span>Expiry and full memory</span></a><a href="hashes.html" data-ch="hashes"><span class="n">4</span><span>Hashes and lists</span></a><a href="sets.html" data-ch="sets"><span class="n">5</span><span>Sets and sorted sets</span></a><a href="streams.html" aria-current="page" data-ch="streams"><span class="n">6</span><span>Pub/Sub and streams</span></a><a href="special.html" data-ch="special"><span class="n">7</span><span>Clever small structures</span></a><p class="part">Using it well</p><a href="atomic.html" data-ch="atomic"><span class="n">8</span><span>Several steps as one</span></a><a href="patterns.html" data-ch="patterns"><span class="n">9</span><span>Locks, limits and sessions</span></a><a href="caching.html" data-ch="caching"><span class="n">10</span><span>Caching</span></a><p class="part">In real life</p><a href="persistence.html" data-ch="persistence"><span class="n">11</span><span>Keeping the data</span></a><a href="scaling.html" data-ch="scaling"><span class="n">12</span><span>More than one server</span></a><a href="speed.html" data-ch="speed"><span class="n">13</span><span>Speed and what is inside</span></a><a href="running.html" data-ch="running"><span class="n">14</span><span>Running it every day</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">15</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 6 of 15</p>
+<h1>Pub/Sub and streams</h1>
+<p class="lede">The loudspeaker and the notice board.</p>
+
+<p class="jump">On this page: <a href="#pub-sub-say-it-now">Pub/Sub: say it now</a> <a href="#stream-a-list-that-remembers">Stream: a list that remembers</a> <a href="#consumer-groups-share-the-work">Consumer groups: share the work</a> <a href="#if-a-worker-dies">If a worker dies</a> <a href="#which-one-for-what">Which one for what?</a> <a href="#and-kafka">And Kafka?</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p><strong>Pub/Sub</strong> is a loudspeaker: who is in the hall hears it, who just went out doesn't. A <strong>stream</strong> is a notice board with numbered notes: who comes later can read everything from where they stopped.</p></div><h2 id="pub-sub-say-it-now">Pub/Sub: say it now</h2><div class="box" data-run><div class="lbl"><span>Two listeners and a loudspeaker</span></div><pre tabindex="0"><span class="d">A&gt;</span> <span class="k">SUBSCRIBE</span> news
+<span class="d">B&gt;</span> <span class="k">PSUBSCRIBE</span> n*
+<span class="d">C&gt;</span> <span class="k">PUBLISH</span> news <span class="s">"tea is ready"</span>
+<span class="d">C&gt;</span> <span class="k">PUBLISH</span> sport <span class="s">"nobody hears this"</span></pre><div class="out"><div class="term"><p class="in"><b>A</b>&gt; SUBSCRIBE news</p><p class="">1) "subscribe"
+2) "news"
+3) (integer) 1</p><p class="in"><b>B</b>&gt; PSUBSCRIBE n*</p><p class="">1) "psubscribe"
+2) "n*"
+3) (integer) 1</p><p class="in"><b>C</b>&gt; PUBLISH news "tea is ready"</p><p class="">(integer) 2</p><p class=" late"><b>A</b> gets: 1) "message"
+2) "news"
+3) "tea is ready"</p><p class=" late"><b>B</b> gets: 1) "pmessage"
+2) "n*"
+3) "news"
+4) "tea is ready"</p><p class="in"><b>C</b>&gt; PUBLISH sport "nobody hears this"</p><p class="">(integer) 0</p></div></div></div><p><code>PUBLISH</code> tells how many heard it. Nothing is stored. If a listener is away for one second, this second is lost for it.</p><p>Good for “the cache key changed” or “someone is typing”. Not for orders.</p><h2 id="stream-a-list-that-remembers">Stream: a list that remembers</h2><p>Each entry gets a number, made of the time in milliseconds and a counter, and has fields like a small hash. With <code>*</code> Redis makes the number. In these examples we give simple numbers ourselves.</p><div class="box" data-run><div class="lbl"><span>Write and read</span></div><pre tabindex="0"><span class="k">XADD</span> orders <span class="n">1</span>-<span class="n">0</span> tea masala cups <span class="n">2</span>
+<span class="k">XADD</span> orders <span class="n">2</span>-<span class="n">0</span> tea green cups <span class="n">1</span>
+<span class="k">XLEN</span> orders
+<span class="k">XRANGE</span> orders - +
+<span class="k">XREAD</span> COUNT <span class="n">10</span> STREAMS orders <span class="n">1</span>-<span class="n">0</span></pre><div class="out"><div class="term"><p class="in">&gt; XADD orders 1-0 tea masala cups 2</p><p class="">"1-0"</p><p class="in">&gt; XADD orders 2-0 tea green cups 1</p><p class="">"2-0"</p><p class="in">&gt; XLEN orders</p><p class="">(integer) 2</p><p class="in">&gt; XRANGE orders - +</p><p class="">1) 1) "1-0"
+   2) 1) "tea"
+      2) "masala"
+      3) "cups"
+      4) "2"
+2) 1) "2-0"
+   2) 1) "tea"
+      2) "green"
+      3) "cups"
+      4) "1"</p><p class="in">&gt; XREAD COUNT 10 STREAMS orders 1-0</p><p class="">1) 1) "orders"
+   2) 1) 1) "2-0"
+         2) 1) "tea"
+            2) "green"
+            3) "cups"
+            4) "1"</p></div></div></div><p><code>XREAD … 1-0</code> means: everything <strong>after</strong> 1-0. So each reader remembers how far it has come. Reading doesn't remove anything.</p><h2 id="consumer-groups-share-the-work">Consumer groups: share the work</h2><p>Several workers form a <strong>group</strong>. Each entry goes to only one of them. Redis remembers who has which, until the worker says <code>XACK</code>: done.</p><div class="box" data-run><div class="lbl"><span>Two workers, one group</span></div><pre tabindex="0"><span class="k">XADD</span> orders <span class="n">1</span>-<span class="n">0</span> tea masala
+<span class="k">XADD</span> orders <span class="n">2</span>-<span class="n">0</span> tea green
+<span class="k">XGROUP</span> CREATE orders kitchen <span class="n">0</span>
+<span class="k">XREADGROUP</span> GROUP kitchen asha COUNT <span class="n">1</span> STREAMS orders &gt;
+<span class="k">XREADGROUP</span> GROUP kitchen ben COUNT <span class="n">1</span> STREAMS orders &gt;
+<span class="k">XACK</span> orders kitchen <span class="n">1</span>-<span class="n">0</span>
+<span class="k">XPENDING</span> orders kitchen</pre><div class="out"><div class="term"><p class="in">&gt; XADD orders 1-0 tea masala</p><p class="">"1-0"</p><p class="in">&gt; XADD orders 2-0 tea green</p><p class="">"2-0"</p><p class="in">&gt; XGROUP CREATE orders kitchen 0</p><p class="">OK</p><p class="in">&gt; XREADGROUP GROUP kitchen asha COUNT 1 STREAMS orders &gt;</p><p class="">1) 1) "orders"
+   2) 1) 1) "1-0"
+         2) 1) "tea"
+            2) "masala"</p><p class="in">&gt; XREADGROUP GROUP kitchen ben COUNT 1 STREAMS orders &gt;</p><p class="">1) 1) "orders"
+   2) 1) 1) "2-0"
+         2) 1) "tea"
+            2) "green"</p><p class="in">&gt; XACK orders kitchen 1-0</p><p class="">(integer) 1</p><p class="in">&gt; XPENDING orders kitchen</p><p class="">1) (integer) 1
+2) "2-0"
+3) "2-0"
+4) 1) 1) "ben"
+      2) "1"</p></div></div></div><p><code>&gt;</code> means “only what nobody has got yet”. <code>XPENDING</code> shows what was handed out, but is not done.</p><section class="demo" data-demo="group"></section><h2 id="if-a-worker-dies">If a worker dies</h2><p>Its entries stay in the list of open work (<strong>PEL</strong>, pending entries list). Another worker takes them over when they have been lying there too long.</p><div class="box" data-run><div class="lbl"><span>Ben is gone, Asha takes over</span></div><pre tabindex="0"><span class="k">XADD</span> orders <span class="n">1</span>-<span class="n">0</span> tea masala
+<span class="k">XGROUP</span> CREATE orders kitchen <span class="n">0</span>
+<span class="k">XREADGROUP</span> GROUP kitchen ben STREAMS orders &gt;
+<span class="c">sleep</span> <span class="n">60</span>
+<span class="k">XAUTOCLAIM</span> orders kitchen asha <span class="n">30000</span> <span class="n">0</span>
+<span class="k">XPENDING</span> orders kitchen</pre><div class="out"><div class="term"><p class="in">&gt; XADD orders 1-0 tea masala</p><p class="">"1-0"</p><p class="in">&gt; XGROUP CREATE orders kitchen 0</p><p class="">OK</p><p class="in">&gt; XREADGROUP GROUP kitchen ben STREAMS orders &gt;</p><p class="">1) 1) "orders"
+   2) 1) 1) "1-0"
+         2) 1) "tea"
+            2) "masala"</p><p class="nap">… 60 seconds later …</p><p class="in">&gt; XAUTOCLAIM orders kitchen asha 30000 0</p><p class="">1) "0-0"
+2) 1) 1) "1-0"
+      2) 1) "tea"
+         2) "masala"
+3) (empty array)</p><p class="in">&gt; XPENDING orders kitchen</p><p class="">1) (integer) 1
+2) "1-0"
+3) "1-0"
+4) 1) 1) "asha"
+      2) "1"</p></div></div></div><p>So each entry is worked on <strong>at least once</strong>. It can happen twice: Ben had finished, but died just before <code>XACK</code>. That is why the work must be safe to repeat (<strong>idempotent</strong>).</p><h2 id="which-one-for-what">Which one for what?</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">List</th><th scope="col">Pub/Sub</th><th scope="col">Stream</th></tr></thead><tbody><tr><th scope="row">Stored?</th><td data-l="List">until it is taken</td><td data-l="Pub/Sub">no</td><td data-l="Stream">until you cut it</td></tr><tr><th scope="row">Several readers get the same</th><td data-l="List">no</td><td data-l="Pub/Sub">yes</td><td data-l="Stream">yes, one group each</td></tr><tr><th scope="row">Share the work</th><td data-l="List">yes</td><td data-l="Pub/Sub">no</td><td data-l="Stream">yes, within a group</td></tr><tr><th scope="row">Confirm</th><td data-l="List">build it yourself</td><td data-l="Pub/Sub">no</td><td data-l="Stream"><code>XACK</code></td></tr><tr><th scope="row">Read again from the start</th><td data-l="List">no</td><td data-l="Pub/Sub">no</td><td data-l="Stream">yes</td></tr></tbody></table></div><p>A stream grows forever. Cut it when you write: <code>XADD orders MAXLEN ~ 100000 * …</code>. The <code>~</code> means “about”, and is much cheaper.</p><h2 id="and-kafka">And Kafka?</h2><p>A stream has the same ideas as Kafka: a log, groups, a position. But it lies in memory and on <strong>one</strong> server. For millions of events per second, for weeks of history or for many partitions, take <a href="/kafka-field-guide/">Kafka</a>. If you already have Redis and the amounts are moderate, a stream saves you a whole system.</p><div class="task" id="t-q1"><p class="tq"><b>Try it</b> Make the group <code>mail</code> for the stream <code>signups</code>. It should get <strong>all</strong> entries, also the old ones. Then let the worker <code>w1</code> fetch up to 10 new ones.</p><noscript><pre><span class="k">XGROUP</span> CREATE signups mail <span class="n">0</span>
+<span class="k">XREADGROUP</span> GROUP mail w1 COUNT <span class="n">10</span> STREAMS signups &gt;</pre></noscript><script type="application/json">{"id":"t-q1","q":"Make the group `mail` for the stream `signups`. It should get **all** entries, also the old ones. Then let the worker `w1` fetch up to 10 new ones.","sol":"XGROUP CREATE signups mail 0\nXREADGROUP GROUP mail w1 COUNT 10 STREAMS signups >","hint":"0 is the beginning. > means: not handed out yet.","given":"XADD signups 1-0 user asha ; XADD signups 2-0 user ben","other":"XADD signups 5-0 user dev","state":"both","then":"XPENDING signups mail"}</script></div><div class="task" id="t-q2"><p class="tq"><b>Try it</b> The worker has finished the entries <code>1-0</code> and <code>2-0</code> of the stream <code>signups</code>. Tell the group <code>mail</code>.</p><noscript><pre><span class="k">XACK</span> signups mail <span class="n">1</span>-<span class="n">0</span> <span class="n">2</span>-<span class="n">0</span></pre></noscript><script type="application/json">{"id":"t-q2","q":"The worker has finished the entries `1-0` and `2-0` of the stream `signups`. Tell the group `mail`.","sol":"XACK signups mail 1-0 2-0","hint":"ACK stands for acknowledge.","given":"XADD signups 1-0 user a ; XADD signups 2-0 user b ; XADD signups 3-0 user c ; XGROUP CREATE signups mail 0 ; XREADGROUP GROUP mail w1 STREAMS signups >","then":"XPENDING signups mail"}</script></div><div class="quiz" data-quiz="an-order-service-sends-order-made-with-publish-the-mail-service-is-just-being-restarted-what-happens-to-the-message"><p class="qz">An order service sends “order made” with PUBLISH. The mail service is just being restarted. What happens to the message?</p><div class="opts"><button type="button" data-ok="1" data-why="Pub/Sub stores nothing. Use a stream with a group.">It is lost for the mail service</button><button type="button" data-ok="0" data-why="That is what a stream does.">It waits until the service is back</button><button type="button" data-ok="0" data-why="It says 0: nobody was listening. That is not an error.">PUBLISH gives an error</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between Pub/Sub and Streams?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Pub/Sub sends to those who listen right now, and stores nothing. A stream keeps the entries, has groups that share the work, and confirms.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a consumer group?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Some workers that share a stream. Each entry goes to one of them, stays open until <code>XACK</code>, and can be taken over if a worker dies.</p></div></details>
+<details class="qa often"><summary><span class="qt">Does a stream deliver exactly once?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>No, at least once. The receiver must be able to bear a repeat, for example with a set of numbers it has already done.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the PEL?</span></summary><div class="ans"><p>The list of entries that were handed out but not confirmed. <code>XPENDING</code> shows it, <code>XAUTOCLAIM</code> takes old ones over.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you stop a stream from growing forever?</span></summary><div class="ans"><p><code>MAXLEN</code> or <code>MINID</code> when adding, or <code>XTRIM</code>. The <code>~</code> allows a little more and is faster.</p></div></details>
+<details class="qa "><summary><span class="qt">When do you take Kafka instead?</span></summary><div class="ans"><p>With very high amounts, long storage, many partitions, or many teams that read the same events.</p></div></details>
+<details class="qa "><summary><span class="qt">What does <code>$</code> mean when you make a group?</span></summary><div class="ans"><p>Only entries that come from now on. <code>0</code> means from the beginning.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is sharded Pub/Sub?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>In a cluster, a normal <code>PUBLISH</code> goes to all servers. <code>SPUBLISH</code> (since Redis 7) stays in the part of the cluster that owns the channel. That saves traffic.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="streams">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="sets.html"><small>Previous</small>Sets and sorted sets</a><a rel="next" href="special.html"><small>Next</small>Clever small structures</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="redis-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="redis.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

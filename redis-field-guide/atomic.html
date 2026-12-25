@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redis transactions, WATCH, pipelining and Lua · Redis Field Guide</title>
+<meta name="description" content="MULTI and EXEC without rollback, optimistic locking with WATCH, pipelines and Lua scripts, all runnable in the page.">
+<meta property="og:title" content="Redis transactions, WATCH, pipelining and Lua · Redis Field Guide">
+<meta property="og:description" content="MULTI and EXEC without rollback, optimistic locking with WATCH, pipelines and Lua scripts, all runnable in the page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/redis-field-guide/atomic">
+<meta property="og:image" content="https://yashgandhi.app/redis-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Redis Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/redis-field-guide/atomic">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Redis transactions, WATCH, pipelining and Lua · Redis Field Guide","description":"MULTI and EXEC without rollback, optimistic locking with WATCH, pipelines and Lua scripts, all runnable in the page.","url":"https://yashgandhi.app/redis-field-guide/atomic","image":"https://yashgandhi.app/redis-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Redis Field Guide","item":"https://yashgandhi.app/redis-field-guide/"},{"@type":"ListItem","position":3,"name":"Several steps as one","item":"https://yashgandhi.app/redis-field-guide/atomic"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23a3271c%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Erd%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="atomic">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Redis Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The structures</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Redis is</span></a><a href="strings.html" data-ch="strings"><span class="n">2</span><span>Strings and counters</span></a><a href="expiry.html" data-ch="expiry"><span class="n">3</span><span>Expiry and full memory</span></a><a href="hashes.html" data-ch="hashes"><span class="n">4</span><span>Hashes and lists</span></a><a href="sets.html" data-ch="sets"><span class="n">5</span><span>Sets and sorted sets</span></a><a href="streams.html" data-ch="streams"><span class="n">6</span><span>Pub/Sub and streams</span></a><a href="special.html" data-ch="special"><span class="n">7</span><span>Clever small structures</span></a><p class="part">Using it well</p><a href="atomic.html" aria-current="page" data-ch="atomic"><span class="n">8</span><span>Several steps as one</span></a><a href="patterns.html" data-ch="patterns"><span class="n">9</span><span>Locks, limits and sessions</span></a><a href="caching.html" data-ch="caching"><span class="n">10</span><span>Caching</span></a><p class="part">In real life</p><a href="persistence.html" data-ch="persistence"><span class="n">11</span><span>Keeping the data</span></a><a href="scaling.html" data-ch="scaling"><span class="n">12</span><span>More than one server</span></a><a href="speed.html" data-ch="speed"><span class="n">13</span><span>Speed and what is inside</span></a><a href="running.html" data-ch="running"><span class="n">14</span><span>Running it every day</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">15</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 8 of 15</p>
+<h1>Several steps as one</h1>
+<p class="lede">Pipelines, transactions and scripts.</p>
+
+<p class="jump">On this page: <a href="#pipelining-save-trips">Pipelining: save trips</a> <a href="#multi-and-exec">MULTI and EXEC</a> <a href="#watch-only-if-nobody-touched-it">WATCH: only if nobody touched it</a> <a href="#lua-decide-on-the-server">Lua: decide on the server</a> <a href="#which-one">Which one?</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You send a shop a list: “do all of this for me, and let nobody in between”. A <strong>pipeline</strong> is only one envelope with many notes. A <strong>transaction</strong> is a closed door. A <strong>script</strong> is an assistant who can also decide something behind the closed door.</p></div><h2 id="pipelining-save-trips">Pipelining: save trips</h2><p>Each command needs one trip through the network and back, perhaps 0.5 ms. A hundred commands one by one: 50 ms, nearly all of it waiting. A <strong>pipeline</strong> sends all hundred at once and then collects the answers.</p><section class="demo" data-demo="trips"></section><p>A pipeline isn't atomic: other clients can come in between. It only saves time.</p><h2 id="multi-and-exec">MULTI and EXEC</h2><div class="box" data-run><div class="lbl"><span>All together, nobody in between</span></div><pre tabindex="0"><span class="k">MSET</span> money:asha <span class="n">500</span> money:ben <span class="n">100</span>
+<span class="k">MULTI</span>
+<span class="k">DECRBY</span> money:asha <span class="n">200</span>
+<span class="k">INCRBY</span> money:ben <span class="n">200</span>
+<span class="k">EXEC</span>
+<span class="k">MGET</span> money:asha money:ben</pre><div class="out"><div class="term"><p class="in">&gt; MSET money:asha 500 money:ben 100</p><p class="">OK</p><p class="in">&gt; MULTI</p><p class="">OK</p><p class="in">&gt; DECRBY money:asha 200</p><p class="">QUEUED</p><p class="in">&gt; INCRBY money:ben 200</p><p class="">QUEUED</p><p class="in">&gt; EXEC</p><p class="">1) (integer) 300
+2) (integer) 300</p><p class="in">&gt; MGET money:asha money:ben</p><p class="">1) "300"
+2) "300"</p></div></div></div><p>From <code>MULTI</code> on, the commands are only collected (<code>QUEUED</code>). <code>EXEC</code> runs them in one go.</p><p><strong>There is no rollback.</strong> This surprises people who come from SQL. If one command fails, the others still count:</p><div class="box" data-run><div class="lbl"><span>One fails, the rest goes on</span></div><pre tabindex="0"><span class="k">SET</span> word tea
+<span class="k">MULTI</span>
+<span class="k">INCR</span> hits
+<span class="k">INCR</span> word
+<span class="k">SET</span> done yes
+<span class="k">EXEC</span>
+<span class="k">MGET</span> hits done</pre><div class="out"><div class="term"><p class="in">&gt; SET word tea</p><p class="">OK</p><p class="in">&gt; MULTI</p><p class="">OK</p><p class="in">&gt; INCR hits</p><p class="">QUEUED</p><p class="in">&gt; INCR word</p><p class="">QUEUED</p><p class="in">&gt; SET done yes</p><p class="">QUEUED</p><p class="in">&gt; EXEC</p><p class="">1) (integer) 1
+2) (error) ERR value is not an integer or out of range
+3) OK</p><p class="in">&gt; MGET hits done</p><p class="">1) "1"
+2) "yes"</p></div></div></div><p>Only if a command is already wrong when it is collected, such as an unknown name, does <code>EXEC</code> refuse everything.</p><p>Another catch: within <code>MULTI</code> you can't see results. You can't say “if there is enough money, then …”.</p><h2 id="watch-only-if-nobody-touched-it">WATCH: only if nobody touched it</h2><p><code>WATCH</code> looks at keys. If somebody changes one of them before your <code>EXEC</code>, nothing happens, and you get <code>(nil)</code>. Then you read again and try again. This is <strong>optimistic locking</strong>.</p><div class="box" data-run><div class="lbl"><span>Ben is quicker</span></div><pre tabindex="0"><span class="k">SET</span> cups <span class="n">1</span>
+<span class="d">asha&gt;</span> <span class="k">WATCH</span> cups
+<span class="d">asha&gt;</span> <span class="k">GET</span> cups
+<span class="d">ben&gt;</span> <span class="k">DECR</span> cups
+<span class="d">asha&gt;</span> <span class="k">MULTI</span>
+<span class="d">asha&gt;</span> <span class="k">DECR</span> cups
+<span class="d">asha&gt;</span> <span class="k">EXEC</span>
+<span class="k">GET</span> cups</pre><div class="out"><div class="term"><p class="in">&gt; SET cups 1</p><p class="">OK</p><p class="in"><b>asha</b>&gt; WATCH cups</p><p class="">OK</p><p class="in"><b>asha</b>&gt; GET cups</p><p class="">"1"</p><p class="in"><b>ben</b>&gt; DECR cups</p><p class="">(integer) 0</p><p class="in"><b>asha</b>&gt; MULTI</p><p class="">OK</p><p class="in"><b>asha</b>&gt; DECR cups</p><p class="">QUEUED</p><p class="in"><b>asha</b>&gt; EXEC</p><p class="">(nil)</p><p class="in">&gt; GET cups</p><p class="">"0"</p></div></div></div><p>Without <code>WATCH</code>, <code>cups</code> would now be -1.</p><h2 id="lua-decide-on-the-server">Lua: decide on the server</h2><p>A <strong>script</strong> runs completely inside Redis. It can read, decide and write, and nobody comes in between.</p><div class="box" data-run><div class="lbl"><span>Only sell if there is something left</span></div><pre tabindex="0"><span class="k">SET</span> cups <span class="n">1</span>
+<span class="k">EVAL</span> <span class="s">"
+  local left = tonumber(redis.call('GET', KEYS[1]) or '0')
+  if left &lt; tonumber(ARGV[1]) then return 'sold out' end
+  redis.call('DECRBY', KEYS[1], ARGV[1])
+  return 'sold'
+"</span> <span class="n">1</span> cups <span class="n">1</span>
+<span class="k">EVAL</span> <span class="s">"if tonumber(redis.call('GET', KEYS[1])) &lt; 1 then return 'sold out' end"</span> <span class="n">1</span> cups
+<span class="k">GET</span> cups</pre><div class="out"><div class="term"><p class="in">&gt; SET cups 1</p><p class="">OK</p><p class="in">&gt; EVAL "
+  local left = tonumber(redis.call('GET', KEYS[1]) or '0')
+  if left &lt; tonumber(ARGV[1]) then return 'sold out' end
+  redis.call('DECRBY', KEYS[1], ARGV[1])
+  return 'sold'
+" 1 cups 1</p><p class="">"sold"</p><p class="in">&gt; EVAL "if tonumber(redis.call('GET', KEYS[1])) &lt; 1 then return 'sold out' end" 1 cups</p><p class="">"sold out"</p><p class="in">&gt; GET cups</p><p class="">"0"</p></div></div></div><p>After the script comes the <strong>number of keys</strong>, then the keys (<code>KEYS</code>), then other values (<code>ARGV</code>). Name all keys there. A cluster needs this to find the right server.</p><div class="note warn"><strong>Watch out</strong><p>While a script runs, everybody else waits. Keep it short. No loops over a million keys.</p></div><p><code>SCRIPT LOAD</code> stores a script, and <code>EVALSHA</code> calls it by its fingerprint, so you don't have to send the text each time. Since Redis 7 there are also <strong>functions</strong>, which are stored with a name (<code>FUNCTION LOAD</code>, <code>FCALL</code>).</p><h2 id="which-one">Which one?</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">You want</th><th scope="col">Take</th></tr></thead><tbody><tr><th scope="row">Many commands, fast</th><td data-l="Take">Pipeline</td></tr><tr><th scope="row">Some commands without anybody in between</th><td data-l="Take"><code>MULTI</code></td></tr><tr><th scope="row">Read, decide in the app, write</th><td data-l="Take"><code>WATCH</code> and <code>MULTI</code></td></tr><tr><th scope="row">Read, decide, write, with many competitors</th><td data-l="Take">Lua script</td></tr></tbody></table></div><div class="note say"><strong>Say it in an interview</strong><p>“A Redis transaction is isolated, but has no rollback. If the decision depends on a value, I use <code>WATCH</code>, and with much competition a Lua script, because it needs no second try.”</p></div><div class="task" id="t-a1"><p class="tq"><b>Try it</b> In one transaction: remove 1 from <code>stock</code>, and add the order <code>asha</code> on the right of the list <code>orders</code>.</p><noscript><pre><span class="k">MULTI</span>
+<span class="k">DECR</span> stock
+<span class="k">RPUSH</span> orders asha
+<span class="k">EXEC</span></pre></noscript><script type="application/json">{"id":"t-a1","q":"In one transaction: remove 1 from `stock`, and add the order `asha` on the right of the list `orders`.","sol":"MULTI\nDECR stock\nRPUSH orders asha\nEXEC","hint":"MULTI, two commands, EXEC.","state":"both","given":"SET stock 5","other":"SET stock 2 ; RPUSH orders ben"}</script></div><div class="task" id="t-a2"><p class="tq"><b>Try it</b> Write a script for the key <code>n</code>: count up by 1, but never above 3. It returns the new number, or 0 if the end was reached.</p><noscript><pre><span class="k">EVAL</span> <span class="s">"
+  if tonumber(redis.call('GET', KEYS[1]) or '0') &gt;= 3 then return 0 end
+  return redis.call('INCR', KEYS[1])
+"</span> <span class="n">1</span> n</pre></noscript><script type="application/json">{"id":"t-a2","q":"Write a script for the key `n`: count up by 1, but never above 3. It returns the new number, or 0 if the end was reached.","sol":"EVAL \"\n  if tonumber(redis.call('GET', KEYS[1]) or '0') >= 3 then return 0 end\n  return redis.call('INCR', KEYS[1])\n\" 1 n","hint":"GET with “or '0'”, tonumber, if … then return 0 end, then return redis.call('INCR', KEYS[1]).","state":"both","given":"SET n 2","other":"SET n 3"}</script></div><div class="quiz" data-quiz="in-a-multi-the-second-of-three-commands-fails-with-wrongtype-what-about-the-first-and-third"><p class="qz">In a MULTI, the second of three commands fails with WRONGTYPE. What about the first and third?</p><div class="opts"><button type="button" data-ok="1" data-why="Redis has no rollback. The reply shows which one failed.">Both were done</button><button type="button" data-ok="0" data-why="That's how SQL works. Here only errors while collecting stop everything.">Nothing was done</button><button type="button" data-ok="0" data-why="The third one runs too.">Only the first was done</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">Does Redis have transactions?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Yes: <code>MULTI</code> collects, <code>EXEC</code> runs everything without interruption. But there is no rollback if one command fails.</p></div></details>
+<details class="qa often"><summary><span class="qt">What does <code>WATCH</code> do?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>It watches keys. If one changes before <code>EXEC</code>, the transaction isn't done and gives <code>nil</code>. Then the app tries again: optimistic locking.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is pipelining?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Send many commands without waiting for each answer. It saves trips through the network. It is not atomic.</p></div></details>
+<details class="qa often"><summary><span class="qt">Why use Lua scripts?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>To read, decide and write in one step on the server, without a race and with only one trip.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between a pipeline and a transaction?</span></summary><div class="ans"><p>The pipeline is about the network, the transaction about order and isolation. Both can be combined, and most clients do so.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the danger of scripts?</span></summary><div class="ans"><p>They block everybody else while they run. After 5 seconds Redis answers others with BUSY.</p></div></details>
+<details class="qa "><summary><span class="qt">Why must keys be handed over with <code>KEYS</code>?</span></summary><div class="ans"><p>In a cluster Redis looks at them to know which server is right. All keys must be in the same slot.</p></div></details>
+<details class="qa next"><summary><span class="qt">Why has Redis no rollback?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The mistakes that show up only at <code>EXEC</code> are bugs in the program, such as a wrong type. The makers decided to stay simple and fast instead.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="atomic">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="special.html"><small>Previous</small>Clever small structures</a><a rel="next" href="patterns.html"><small>Next</small>Locks, limits and sessions</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="redis-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="redis.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
