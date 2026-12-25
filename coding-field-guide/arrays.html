@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrays, strings and prefix sums · Coding Problems Field Guide</title>
+<meta name="description" content="What arrays cost, why strings are special, and prefix sums, with problems in Java and JavaScript.">
+<meta property="og:title" content="Arrays, strings and prefix sums · Coding Problems Field Guide">
+<meta property="og:description" content="What arrays cost, why strings are special, and prefix sums, with problems in Java and JavaScript.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/coding-field-guide/arrays">
+<meta property="og:image" content="https://yashgandhi.app/coding-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coding Problems Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/coding-field-guide/arrays">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Arrays, strings and prefix sums · Coding Problems Field Guide","description":"What arrays cost, why strings are special, and prefix sums, with problems in Java and JavaScript.","url":"https://yashgandhi.app/coding-field-guide/arrays","image":"https://yashgandhi.app/coding-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Coding Problems Field Guide","item":"https://yashgandhi.app/coding-field-guide/"},{"@type":"ListItem","position":3,"name":"Arrays and strings","item":"https://yashgandhi.app/coding-field-guide/arrays"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%235b3fb0%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDSA%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="arrays">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Coding Problems Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Before you start</p><a href="method.html" data-ch="method"><span class="n">1</span><span>How to solve a problem</span></a><a href="bigo.html" data-ch="bigo"><span class="n">2</span><span>How fast is it?</span></a><p class="part">Rows and lookups</p><a href="arrays.html" aria-current="page" data-ch="arrays"><span class="n">3</span><span>Arrays and strings</span></a><a href="hash.html" data-ch="hash"><span class="n">4</span><span>Hash maps</span></a><a href="pointers.html" data-ch="pointers"><span class="n">5</span><span>Two pointers</span></a><a href="window.html" data-ch="window"><span class="n">6</span><span>Sliding window</span></a><a href="binary.html" data-ch="binary"><span class="n">7</span><span>Binary search</span></a><a href="sorting.html" data-ch="sorting"><span class="n">8</span><span>Sorting and intervals</span></a><p class="part">Chains and trees</p><a href="stack.html" data-ch="stack"><span class="n">9</span><span>Stacks and queues</span></a><a href="lists.html" data-ch="lists"><span class="n">10</span><span>Linked lists</span></a><a href="trees.html" data-ch="trees"><span class="n">11</span><span>Trees</span></a><a href="bst.html" data-ch="bst"><span class="n">12</span><span>Search trees</span></a><a href="heap.html" data-ch="heap"><span class="n">13</span><span>Heaps</span></a><a href="trie.html" data-ch="trie"><span class="n">14</span><span>Tries</span></a><p class="part">Exploring</p><a href="backtrack.html" data-ch="backtrack"><span class="n">15</span><span>Backtracking</span></a><a href="graphs.html" data-ch="graphs"><span class="n">16</span><span>Graphs</span></a><a href="paths.html" data-ch="paths"><span class="n">17</span><span>Orders, ways, groups</span></a><p class="part">Clever choices</p><a href="greedy.html" data-ch="greedy"><span class="n">18</span><span>Greedy</span></a><a href="dp.html" data-ch="dp"><span class="n">19</span><span>Dynamic programming</span></a><a href="grid.html" data-ch="grid"><span class="n">20</span><span>DP with tables</span></a><a href="bits.html" data-ch="bits"><span class="n">21</span><span>Bits and numbers</span></a><p class="part">Get ready</p><a href="which.html" data-ch="which"><span class="n">22</span><span>Which pattern fits?</span></a><a href="design.html" data-ch="design"><span class="n">23</span><span>Build your own structure</span></a><a href="mock.html" data-ch="mock"><span class="n">24</span><span>Mixed problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 3 of 24</p>
+<h1>Arrays and strings</h1>
+<p class="lede">Numbered seats in a cinema.</p>
+<div class="langbar"><span>Show the code in</span></div>
+<p class="jump">On this page: <a href="#what-things-cost">What things cost</a> <a href="#strings-are-arrays-that-can-t-change">Strings are arrays that can’t change</a> <a href="#two-rows-of-work-a-walk-with-memory">Two rows of work: a walk with memory</a> <a href="#prefix-sums-a-running-total">Prefix sums: a running total</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A cinema with numbered seats. “Seat 17, please” and you walk straight there. That is the strength of an array. But if somebody wants to squeeze in at seat 3, all people behind it have to stand up and move. That is its weakness.</p></div><h2 id="what-things-cost">What things cost</h2><section class="demo" data-demo="shift"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">Do this</th><th scope="col">Cost</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">read or change place i</th><td data-l="Cost">O(1)</td><td data-l="Why">the place can be calculated</td></tr><tr><th scope="row">add at the end</th><td data-l="Cost">O(1) on average</td><td data-l="Why">mostly there is room</td></tr><tr><th scope="row">add or remove at the front</th><td data-l="Cost">O(n)</td><td data-l="Why">all others move</td></tr><tr><th scope="row">find a value</th><td data-l="Cost">O(n)</td><td data-l="Why">you have to look at each one</td></tr><tr><th scope="row">find a value, sorted</th><td data-l="Cost">O(log n)</td><td data-l="Why"><a href="binary.html">binary search</a></td></tr></tbody></table></div><h2 id="strings-are-arrays-that-can-t-change">Strings are arrays that can’t change</h2><p>In Java and JavaScript a string never changes. <code>s = s + &quot;x&quot;</code> makes a <strong>new</strong> string and copies everything. Do that n times in a loop and you have copied O(n²) letters. Collect the parts and join them once.</p><div class="box" data-run><div class="lbl"><span>Build a text the right way</span></div><pre class="java" tabindex="0">String shout(String[] words) {
+  StringBuilder b = <span class="k">new</span> StringBuilder();
+  <span class="k">for</span> (String w : words) b.append(w.toUpperCase()).append(<span class="s">&quot;! &quot;</span>);
+  <span class="k">return</span> b.toString().trim();
+}
+<span class="k">void</span> main() {
+  System.out.println(shout(<span class="k">new</span> String[]{<span class="s">&quot;stop&quot;</span>, <span class="s">&quot;look&quot;</span>, <span class="s">&quot;go&quot;</span>}));
+  <span class="k">char</span> c = <span class="s">'c'</span>;
+  System.out.println(c - <span class="s">'a'</span>);           <span class="c">// letters are numbers: c is the third</span>
+}</pre><pre class="js" tabindex="0"><span class="k">function</span> shout(words) {
+  <span class="k">const</span> parts = [];
+  <span class="k">for</span> (<span class="k">const</span> w <span class="k">of</span> words) parts.push(w.toUpperCase() + <span class="s">'!'</span>);
+  <span class="k">return</span> parts.join(<span class="s">' '</span>);
+}
+console.log(shout([<span class="s">'stop'</span>, <span class="s">'look'</span>, <span class="s">'go'</span>]));
+<span class="k">const</span> c = <span class="s">'c'</span>;
+console.log(c.charCodeAt(0) - <span class="s">'a'</span>.charCodeAt(0));   <span class="c">// letters are numbers</span></pre><div class="out"><div class="o">STOP! LOOK! GO!
+2</div></div></div><div class="note tip"><strong>Remember</strong><p>Modern JavaScript engines are clever with <code>+=</code>, and it is often fast enough. In Java a <code>StringBuilder</code> in loops is expected. In both cases: know why.</p></div><h2 id="two-rows-of-work-a-walk-with-memory">Two rows of work: a walk with memory</h2><p>Many array problems need one walk and one or two remembered values: the best so far, the smallest so far, the sum so far. Best time to buy and sell is the classic one: while you walk through the days, remember the cheapest day.</p><div class="box" data-run><div class="lbl"><span>Best day to buy and sell</span></div><pre class="java" tabindex="0"><span class="k">void</span> main() {
+  <span class="k">int</span>[] price = {7, 1, 5, 3, 6, 4};
+  <span class="k">int</span> cheapest = price[0], best = 0;
+  <span class="k">for</span> (<span class="k">int</span> p : price) {
+    cheapest = Math.min(cheapest, p);       <span class="c">// best day to buy until now</span>
+    best = Math.max(best, p - cheapest);    <span class="c">// if I sell today</span>
+    System.out.println(<span class="s">&quot;price &quot;</span> + p + <span class="s">&quot;, cheapest &quot;</span> + cheapest + <span class="s">&quot;, best win &quot;</span> + best);
+  }
+}</pre><pre class="js" tabindex="0"><span class="k">const</span> price = [7, 1, 5, 3, 6, 4];
+<span class="k">let</span> cheapest = price[0], best = 0;
+<span class="k">for</span> (<span class="k">const</span> p <span class="k">of</span> price) {
+  cheapest = Math.min(cheapest, p);       <span class="c">// best day to buy until now</span>
+  best = Math.max(best, p - cheapest);    <span class="c">// if I sell today</span>
+  console.log(<span class="s">'price '</span> + p + <span class="s">', cheapest '</span> + cheapest + <span class="s">', best win '</span> + best);
+}</pre><div class="out"><div class="o">price 7, cheapest 7, best win 0
+price 1, cheapest 1, best win 0
+price 5, cheapest 1, best win 4
+price 3, cheapest 1, best win 4
+price 6, cheapest 1, best win 5
+price 4, cheapest 1, best win 5</div></div></div><h2 id="prefix-sums-a-running-total">Prefix sums: a running total</h2><p>Your bank shows the balance after every booking. How much came in between Tuesday and Friday? Nobody adds up again: balance on Friday minus balance before Tuesday.</p><section class="demo" data-demo="prefix"></section><p>First build the running total once: O(n). After that every question “sum from i to j” costs one subtraction: O(1).</p><div class="task" id="t-pivot"><p class="tq"><b>Balance point <i class="lv easy">Easy</i></b></p><p>Find the first index where the sum of all numbers on the left equals the sum of all numbers on the right. The number itself counts for neither side. Return -1 if there is none.</p><ul class="exs"><li><code>balance([1, 7, 3, 6, 5, 6])</code> gives <code>3</code></li><li><code>balance([1, 2, 3])</code> gives <code>-1</code></li></ul><noscript><pre><span class="k">int</span> balance(<span class="k">int</span>[] nums) {
+  <span class="k">int</span> total = 0, left = 0;
+  <span class="k">for</span> (<span class="k">int</span> x : nums) total += x;
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; nums.length; i++) {
+    <span class="k">if</span> (left == total - left - nums[i]) <span class="k">return</span> i;
+    left += nums[i];
+  }
+  <span class="k">return</span> -1;
+}</pre></noscript><script type="application/json">{"id":"t-pivot","title":"Balance point","level":"easy","hints":["If you know the total and the left sum, you know the right sum.","right = total - left - nums[i]."],"tests":[[[[1,7,3,6,5,6]],3],[[[1,2,3]],-1],[[[2,1,-1]],0],[[[5]],0],[[[]],-1],[[[-1,-1,0,1,1,0]],5]],"sol":"int balance(int[] nums) {\n  int total = 0, left = 0;\n  for (int x : nums) total += x;\n  for (int i = 0; i \u003c nums.length; i++) {\n    if (left == total - left - nums[i]) return i;\n    left += nums[i];\n  }\n  return -1;\n}","js":"function balance(nums) {\n  let total = 0, left = 0;\n  for (const x of nums) total += x;\n  for (let i = 0; i \u003c nums.length; i++) {\n    if (left === total - left - nums[i]) return i;\n    left += nums[i];\n  }\n  return -1;\n}","fn":"int balance(int[] nums)","after":"O(n) time, O(1) space."}</script></div><div class="task" id="t-maxsub"><p class="tq"><b>Biggest sum in a row <i class="lv medium">Medium</i></b></p><p>Find the part of the list (neighbours, at least one number) with the biggest sum. Return the sum.</p><ul class="exs"><li><code>maxSum([-2, 1, -3, 4, -1, 2, 1, -5, 4])</code> gives <code>6</code></li><li><code>maxSum([1])</code> gives <code>1</code></li></ul><noscript><pre><span class="k">int</span> maxSum(<span class="k">int</span>[] nums) {
+  <span class="k">int</span> here = nums[0], best = nums[0];
+  <span class="k">for</span> (<span class="k">int</span> i = 1; i &lt; nums.length; i++) {
+    here = Math.max(nums[i], here + nums[i]);
+    best = Math.max(best, here);
+  }
+  <span class="k">return</span> best;
+}</pre></noscript><script type="application/json">{"id":"t-maxsub","title":"Biggest sum in a row","level":"medium","hints":["Stand at one number. Is it better to continue the row before it, or to start new here?","here = max(x, here + x). A row with a negative sum only pulls you down.","Start with the first number, not with 0. All numbers could be negative."],"tests":[[[[-2,1,-3,4,-1,2,1,-5,4]],6],[[[1]],1],[[[-3,-1,-2]],-1],[[[5,4,-1,7,8]],23],[[[-2,3,-1,3]],5]],"sol":"int maxSum(int[] nums) {\n  int here = nums[0], best = nums[0];\n  for (int i = 1; i \u003c nums.length; i++) {\n    here = Math.max(nums[i], here + nums[i]);\n    best = Math.max(best, here);\n  }\n  return best;\n}","js":"function maxSum(nums) {\n  let here = nums[0], best = nums[0];\n  for (let i = 1; i \u003c nums.length; i++) {\n    here = Math.max(nums[i], here + nums[i]);\n    best = Math.max(best, here);\n  }\n  return best;\n}","fn":"int maxSum(int[] nums)","after":"This is called Kadane’s algorithm. O(n) time, O(1) space. It is a small piece of dynamic programming."}</script></div><div class="task" id="t-product"><p class="tq"><b>Product of all others <i class="lv medium">Medium</i></b></p><p>Return a list where place i has the product of all numbers except nums[i]. Don’t use division. Aim for O(n).</p><ul class="exs"><li><code>others([1, 2, 3, 4])</code> gives <code>[24, 12, 8, 6]</code></li><li><code>others([-1, 1, 0, -3, 3])</code> gives <code>[0, 0, 9, 0, 0]</code></li></ul><noscript><pre><span class="k">int</span>[] others(<span class="k">int</span>[] nums) {
+  <span class="k">int</span> n = nums.length;
+  <span class="k">int</span>[] out = <span class="k">new</span> <span class="k">int</span>[n];
+  <span class="k">int</span> left = 1, right = 1;
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++) { out[i] = left; left *= nums[i]; }
+  <span class="k">for</span> (<span class="k">int</span> i = n - 1; i &gt;= 0; i--) { out[i] *= right; right *= nums[i]; }
+  <span class="k">return</span> out;
+}</pre></noscript><script type="application/json">{"id":"t-product","title":"Product of all others","level":"medium","hints":["The product of all others = product of everything to the left × product of everything to the right.","Walk from left to right and write down the left product. Then walk back and multiply with the right product."],"tests":[[[[1,2,3,4]],[24,12,8,6]],[[[-1,1,0,-3,3]],[0,0,9,0,0]],[[[5,2]],[2,5]],[[[0,0,3]],[0,0,0]]],"sol":"int[] others(int[] nums) {\n  int n = nums.length;\n  int[] out = new int[n];\n  int left = 1, right = 1;\n  for (int i = 0; i \u003c n; i++) { out[i] = left; left *= nums[i]; }\n  for (int i = n - 1; i >= 0; i--) { out[i] *= right; right *= nums[i]; }\n  return out;\n}","js":"function others(nums) {\n  const out = [];\n  let left = 1, right = 1;\n  for (let i = 0; i \u003c nums.length; i++) { out[i] = left; left *= nums[i]; }\n  for (let i = nums.length - 1; i >= 0; i--) { out[i] *= right; right *= nums[i]; }\n  return out;\n}","fn":"int[] others(int[] nums)","after":"O(n) time. Besides the answer only O(1) extra space."}</script></div><div class="task" id="t-rotate"><p class="tq"><b>Turn the row <i class="lv medium">Medium</i></b></p><p>Move every number k places to the right. What falls out on the right comes in on the left. Change the array itself, with O(1) extra space. k can be bigger than the length.</p><ul class="exs"><li><code>rotate([1, 2, 3, 4, 5, 6, 7], 3)</code> gives <code>[5, 6, 7, 1, 2, 3, 4]</code></li><li><code>rotate([1, 2], 3)</code> gives <code>[2, 1]</code></li></ul><noscript><pre><span class="k">void</span> rotate(<span class="k">int</span>[] nums, <span class="k">int</span> k) {
+  <span class="k">int</span> n = nums.length;
+  k %= n;
+  reverse(nums, 0, n - 1);
+  reverse(nums, 0, k - 1);
+  reverse(nums, k, n - 1);
+}
+<span class="k">void</span> reverse(<span class="k">int</span>[] a, <span class="k">int</span> i, <span class="k">int</span> j) {
+  <span class="k">while</span> (i &lt; j) { <span class="k">int</span> t = a[i]; a[i++] = a[j]; a[j--] = t; }
+}</pre></noscript><script type="application/json">{"id":"t-rotate","title":"Turn the row","level":"medium","hints":["k = k % n. Turning n times changes nothing.","Try it by hand: reverse everything. Then reverse the first k and the rest separately."],"tests":[[[[1,2,3,4,5,6,7],3],[5,6,7,1,2,3,4]],[[[1,2],3],[2,1]],[[[1],0],[1]],[[[-1,-100,3,99],2],[3,99,-1,-100]]],"sol":"void rotate(int[] nums, int k) {\n  int n = nums.length;\n  k %= n;\n  reverse(nums, 0, n - 1);\n  reverse(nums, 0, k - 1);\n  reverse(nums, k, n - 1);\n}\nvoid reverse(int[] a, int i, int j) {\n  while (i \u003c j) { int t = a[i]; a[i++] = a[j]; a[j--] = t; }\n}","js":"function rotate(nums, k) {\n  const n = nums.length;\n  k %= n;\n  const reverse = (i, j) => { while (i \u003c j) { [nums[i], nums[j]] = [nums[j], nums[i]]; i++; j--; } };\n  reverse(0, n - 1);\n  reverse(0, k - 1);\n  reverse(k, n - 1);\n}","fn":"void rotate(int[] nums, int k)","after":"Three times reversing: O(n) time, O(1) space."}</script></div><div class="quiz" data-quiz="you-answer-10-000-questions-sum-from-i-to-j-on-the-same-list-of-100-000-numbers-what-is-best"><p class="qz">You answer 10,000 questions “sum from i to j” on the same list of 100,000 numbers. What is best?</p><div class="opts"><button type="button" data-ok="0" data-why="Up to 100,000 steps each time: a billion steps.">Add up for each question</button><button type="button" data-ok="1" data-why="Right. O(n) once, then O(1) per question.">Build a running total once, then subtract</button><button type="button" data-ok="0" data-why="Sorting destroys the places that i and j talk about.">Sort the list first</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between an array and a linked list?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>An array lies in one piece in memory, so place i can be calculated: O(1). Inserting in the middle moves everything behind it. A linked list has its elements anywhere, each one knows the next. Inserting at a known place is O(1), but finding place i takes O(n). In practice arrays win nearly always, because the processor reads neighbours very quickly.</p></div></details>
+<details class="qa often"><summary><span class="qt">Why are strings immutable in Java?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>They can be shared safely between threads and in the string pool, their hash can be kept, and a file name or password check can’t be changed afterwards. The price: every change makes a new string, so use a StringBuilder for loops.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a prefix sum good for?</span></summary><div class="ans"><p>Many questions about sums of a range. I build the running total once and answer each question with one subtraction. Together with a hash map it finds the number of parts with a given sum in O(n).</p></div></details>
+<details class="qa "><summary><span class="qt">How does an ArrayList grow?</span></summary><div class="ans"><p>If the inner array is full, it makes a bigger one, about one and a half times the size in Java, and copies everything. One add is then O(n), but averaged it is O(1).</p></div></details>
+<details class="qa next"><summary><span class="qt">What does Kadane’s algorithm do if all numbers are negative?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>It returns the biggest single number, if I start with the first element. Starting with 0 would wrongly return 0, which stands for an empty part.</p></div></details>
+<details class="qa next"><summary><span class="qt">Prefix sums, but the numbers change in between?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Then every change would cost O(n). A Fenwick tree or a segment tree does both, change and question, in O(log n).</p></div></details>
+<div class="done"><button type="button" class="go" data-done="arrays">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="bigo.html"><small>Previous</small>How fast is it?</a><a rel="next" href="hash.html"><small>Next</small>Hash maps</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="coding-field-guide"></script>
+<script src="judge.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
