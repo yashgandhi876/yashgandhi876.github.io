@@ -1,0 +1,200 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Boot practice problems and design · Spring Boot Field Guide</title>
+<meta name="description" content="Mixed tasks that the page checks, bugs to find, and design questions as they come in interviews.">
+<meta property="og:title" content="Spring Boot practice problems and design · Spring Boot Field Guide">
+<meta property="og:description" content="Mixed tasks that the page checks, bugs to find, and design questions as they come in interviews.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/problems">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/problems">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Spring Boot practice problems and design · Spring Boot Field Guide","description":"Mixed tasks that the page checks, bugs to find, and design questions as they come in interviews.","url":"https://yashgandhi.app/spring-boot-field-guide/problems","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"Problems and design","item":"https://yashgandhi.app/spring-boot-field-guide/problems"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="problems">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" aria-current="page" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 23 of 23</p>
+<h1>Problems and design</h1>
+<p class="lede">Put the pieces together.</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#how-to-read-a-long-error">How to read a long error</a> <a href="#the-usual-suspects">The usual suspects</a> <a href="#seven-boxes-seven-mistakes">Seven boxes, seven mistakes</a> <a href="#a-plan-for-the-hard-cases">A plan for the hard cases</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A mechanic listens to the engine for a moment and says: &quot;The belt.&quot; That isn't magic. They have heard this sound a hundred times. In this chapter you hear the sounds of Spring: the errors that everybody gets, and what they mean.</p></div><h2 id="how-to-read-a-long-error">How to read a long error</h2><p>Spring errors are long, because one exception wraps the next one. Don't read from the top. Look for the <strong>last</strong> <code>Caused by:</code>. There stands the real reason. Often Boot also writes a short block <code>APPLICATION FAILED TO START</code> with <code>Description</code> and <code>Action</code>. Read that first.</p><h2 id="the-usual-suspects">The usual suspects</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">You see</th><th scope="col">Meaning</th><th scope="col">Usual reason</th></tr></thead><tbody><tr><th scope="row"><code>NoSuchBeanDefinitionException</code></th><td data-l="Meaning">nobody of this type is there</td><td data-l="Usual reason">annotation missing, or the class lies outside of the scanned package</td></tr><tr><th scope="row"><code>NoUniqueBeanDefinitionException</code></th><td data-l="Meaning">too many of this type</td><td data-l="Usual reason"><code>@Primary</code> or <code>@Qualifier</code> is missing</td></tr><tr><th scope="row"><code>BeanCurrentlyInCreationException</code></th><td data-l="Meaning">A needs B, and B needs A</td><td data-l="Usual reason">circular dependency</td></tr><tr><th scope="row"><code>BindException</code>, <code>BindValidationException</code></th><td data-l="Meaning">a setting doesn't fit</td><td data-l="Usual reason">typo, wrong type, broken rule</td></tr><tr><th scope="row"><code>Port 8080 was already in use</code></th><td data-l="Meaning">another app is there</td><td data-l="Usual reason">the old one is still running</td></tr><tr><th scope="row"><code>LazyInitializationException</code></th><td data-l="Meaning">loaded too late</td><td data-l="Usual reason">outside of the transaction</td></tr><tr><th scope="row"><code>TransientPropertyValueException</code></th><td data-l="Meaning">refers to something that was never saved</td><td data-l="Usual reason">save missing, or cascade</td></tr><tr><th scope="row"><code>UnexpectedRollbackException</code></th><td data-l="Meaning">an inner method failed</td><td data-l="Usual reason">exception swallowed</td></tr><tr><th scope="row"><code>DataIntegrityViolationException</code></th><td data-l="Meaning">the database says no</td><td data-l="Usual reason">unique, not null, foreign key</td></tr><tr><th scope="row"><code>405 Method Not Allowed</code></th><td data-l="Meaning">the address is right, the method isn't</td><td data-l="Usual reason">GET instead of POST</td></tr><tr><th scope="row"><code>415 Unsupported Media Type</code></th><td data-l="Meaning">the body isn't JSON</td><td data-l="Usual reason">header <code>Content-Type</code> is missing</td></tr></tbody></table></div><section class="demo" data-demo="doctor"></section><h2 id="seven-boxes-seven-mistakes">Seven boxes, seven mistakes</h2><p>Each of these boxes has a real mistake. Read the code first, guess, and then run it. After that, repair it right there.</p><div class="box" data-run><div class="lbl"><span>1. The app doesn't start</span></div><pre tabindex="0"><span class="k">interface</span> Printer { String print(); }
+<span class="k">class</span> PaperPrinter <span class="k">implements</span> Printer {
+  <span class="k">public</span> String print() { <span class="k">return</span> <span class="s">&quot;paper&quot;</span>; }
+}
+<span class="d">@Service</span> <span class="k">class</span> Office {
+  Office(Printer printer) { System.out.println(printer.print()); }
+}</pre><div class="out"><div class="in">the app starts</div><div class="o"><span class="bad">The app didn’t start: NoSuchBeanDefinitionException: No qualifying bean of type 'app.Printer' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}</span></div></div></div><div class="box" data-run><div class="lbl"><span>2. Hen and egg</span></div><pre tabindex="0"><span class="d">@Service</span> <span class="k">class</span> Hen { Hen(Egg egg) {} }
+<span class="d">@Service</span> <span class="k">class</span> Egg { Egg(Hen hen) {} }</pre><div class="out"><div class="in">the app starts</div><div class="o"><span class="bad">The app didn’t start: BeanCurrentlyInCreationException: Error creating bean with name 'egg': Requested bean is currently in creation: Is there an unresolvable circular reference or an asynchronous initialization dependency?</span></div></div></div><p>The best cure isn't <code>@Lazy</code>. Usually a third thing is hidden in the two, which both of them need. Take it out into its own class.</p><div class="box" data-run><div class="lbl"><span>3. The cache that does nothing</span></div><pre tabindex="0"><span class="d">@Configuration</span> <span class="d">@EnableCaching</span> <span class="k">class</span> Conf {}
+<span class="d">@Service</span> <span class="k">class</span> Weather {
+  String report(String city) { <span class="k">return</span> <span class="s">&quot;In &quot;</span> + city + <span class="s">&quot;: &quot;</span> + load(city); }
+  <span class="d">@Cacheable</span>(<span class="s">&quot;weather&quot;</span>) String load(String city) {
+    System.out.println(<span class="s">&quot;  loading &quot;</span> + city);
+    <span class="k">return</span> <span class="s">&quot;sunny&quot;</span>;
+  }
+}
+<span class="k">void</span> demo(Weather w) { w.report(<span class="s">&quot;Pune&quot;</span>); w.report(<span class="s">&quot;Pune&quot;</span>); }</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">  loading Pune</span><span class="ln">  loading Pune</span></div></div></div><div class="box" data-run><div class="lbl"><span>4. Where is my value?</span></div><pre tabindex="0"><span class="d">@Component</span> <span class="k">class</span> Shop {
+  <span class="d">@Value</span>(<span class="s">&quot;${shop.name}&quot;</span>) String name;
+  Shop() { System.out.println(<span class="s">&quot;in the constructor: &quot;</span> + name); }
+  <span class="d">@PostConstruct</span> <span class="k">void</span> ready() { System.out.println(<span class="s">&quot;in @PostConstruct: &quot;</span> + name); }
+}
+<span class="f">=== application.yaml</span>
+<span class="k">shop:</span>
+<span class="k">  name:</span> Corner Shop</pre><div class="out"><div class="in">the app starts</div><div class="o"><span class="ln">in the constructor: null</span><span class="ln">in @PostConstruct: Corner Shop</span></div></div></div><p>Fields are filled only <strong>after</strong> the constructor. One more reason for constructor injection.</p><div class="box" data-run><div class="lbl"><span>5. The entry that may not be there twice</span></div><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Member {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  <span class="d">@Column</span>(unique = <span class="k">true</span>) String mail;
+  Member() {} Member(String mail) { <span class="k">this</span>.mail = mail; }
+}
+<span class="k">interface</span> Members <span class="k">extends</span> JpaRepository&lt;Member, Long&gt; {}
+<span class="k">void</span> demo(Members members) {
+  members.save(<span class="k">new</span> Member(<span class="s">&quot;a@x.com&quot;</span>));
+  <span class="k">try</span> { members.save(<span class="k">new</span> Member(<span class="s">&quot;a@x.com&quot;</span>)); }
+  <span class="k">catch</span> (DataIntegrityViolationException e) { System.out.println(<span class="s">&quot;this mail is taken&quot;</span>); }
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="sql"><i>SQL</i><b>select</b> <b>next value for</b> member_seq</span><span class="sql"><i>SQL</i><b>insert into</b> member (mail,id) <b>values</b> (?,?)</span><span class="sql"><i>SQL</i><b>select</b> <b>next value for</b> member_seq</span><span class="sql"><i>SQL</i><b>insert into</b> member (mail,id) <b>values</b> (?,?)</span><span class="ln">this mail is taken</span></div></div></div><p>That isn't a mistake but the right way: let the database decide, and catch its answer. In the API it becomes a 409.</p><div class="box" data-run><div class="lbl"><span>6. The counter in the singleton</span></div><pre tabindex="0"><span class="d">@Service</span> <span class="k">class</span> Basket {
+  <span class="k">private</span> <span class="k">final</span> List&lt;String&gt; items = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">void</span> add(String item) { items.add(item); }
+  <span class="k">int</span> size() { <span class="k">return</span> items.size(); }
+}
+<span class="d">@RestController</span> <span class="k">class</span> C {
+  <span class="k">private</span> <span class="k">final</span> Basket basket;
+  C(Basket basket) { <span class="k">this</span>.basket = basket; }
+  <span class="d">@PostMapping</span>(<span class="s">&quot;/add/{item}&quot;</span>) String add(<span class="d">@PathVariable</span> String item) { basket.add(item); <span class="k">return</span> <span class="s">&quot;you have &quot;</span> + basket.size(); }
+}
+<span class="f">=== run</span>
+<span class="k">POST</span> /add/tea-<span class="k">from</span>-Asha
+<span class="k">POST</span> /add/salt-<span class="k">from</span>-Ben</pre><div class="out"><div class="in">→ POST /add/tea-from-Asha</div><div class="o"><span class="st s2">200 OK</span><span class="ln">you have 1</span></div><div class="in">→ POST /add/salt-from-Ben</div><div class="o"><span class="st s2">200 OK</span><span class="ln">you have 2</span></div></div></div><p>Ben has two things in the basket, although only one was added. There is one basket for <strong>all</strong> people. State of a user belongs in the database or in the session.</p><div class="box" data-run><div class="lbl"><span>7. Everything is public, or is it?</span></div><pre tabindex="0"><span class="d">@RestController</span> <span class="k">class</span> C {
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/a&quot;</span>) String a() { <span class="k">return</span> <span class="s">&quot;A&quot;</span>; }
+  <span class="d">@GetMapping</span>(<span class="s">&quot;/a/&quot;</span>) String b() { <span class="k">return</span> <span class="s">&quot;B&quot;</span>; }
+  <span class="d">@PostMapping</span>(<span class="s">&quot;/a&quot;</span>) String c(<span class="d">@RequestBody</span> String body) { <span class="k">return</span> <span class="s">&quot;got &quot;</span> + body; }
+}
+<span class="f">=== run</span>
+<span class="k">GET</span> /a
+<span class="k">GET</span> /a/
+<span class="k">PUT</span> /a
+<span class="k">GET</span> /b</pre><div class="out"><div class="in">→ GET /a</div><div class="o"><span class="st s2">200 OK</span><span class="ln">A</span></div><div class="in">→ GET /a/</div><div class="o"><span class="st s2">200 OK</span><span class="ln">B</span></div><div class="in">→ PUT /a</div><div class="o"><span class="st s4">405 Method Not Allowed</span><span class="ln">{&quot;timestamp&quot;:&quot;2026-12-25T10:00:00.000Z&quot;,&quot;status&quot;:405,&quot;error&quot;:&quot;Method Not Allowed&quot;,&quot;path&quot;:&quot;/a&quot;}</span></div><div class="in">→ GET /b</div><div class="o"><span class="st s4">404 Not Found</span><span class="ln">{&quot;timestamp&quot;:&quot;2026-12-25T10:00:00.000Z&quot;,&quot;status&quot;:404,&quot;error&quot;:&quot;Not Found&quot;,&quot;path&quot;:&quot;/b&quot;}</span></div></div></div><p><code>/a</code> and <code>/a/</code> are two different addresses since Spring 6. Before, they were the same. Many upgrades stumble over this.</p><h2 id="a-plan-for-the-hard-cases">A plan for the hard cases</h2><ol><li><strong>Read</strong> the whole message, and the last <code>Caused by</code>.</li><li><strong>Make it small</strong>: which is the shortest request that shows it?</li><li><strong>Look, don't guess</strong>: the start with <code>--debug</code> shows the <a href="auto.html">auto-configuration</a>, the SQL log shows the queries, a debugger shows proxies.</li><li>Change <strong>one</strong> thing at a time.</li><li>Write a test that fails, then repair.</li></ol><div class="quiz" data-quiz="in-the-log-consider-defining-a-bean-of-type-app-orders-prices-the-class-has-service-what-do-you-check-first"><p class="qz">In the log: <code>Consider defining a bean of type 'app.orders.Prices'</code>. The class has <code>@Service</code>. What do you check first?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. Boot scans only from the main class downwards. A class in a neighbouring package is never seen.">Does it lie below the package of the main class?</button><button type="button" data-ok="0" data-why="That has nothing to do with it. No bean, not a broken one.">Is the database running?</button><button type="button" data-ok="0" data-why="It doesn't have to be.">Is the constructor public?</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-m1"><p class="tq"><b>Try it</b> This app doesn't start. Find the <strong>two</strong> mistakes and repair them. The output should be <code>rate 5</code>.</p><noscript><pre><span class="d">@Component</span> <span class="k">class</span> Rates {
+  <span class="k">private</span> <span class="k">final</span> <span class="k">int</span> rate;
+  Rates(<span class="d">@Value</span>(<span class="s">&quot;${bank.rate}&quot;</span>) <span class="k">int</span> rate) { <span class="k">this</span>.rate = rate; }
+  <span class="k">int</span> rate() { <span class="k">return</span> rate; }
+}
+<span class="d">@Component</span> <span class="k">class</span> Board {
+  <span class="k">private</span> <span class="k">final</span> Rates rates;
+  Board(Rates rates) { <span class="k">this</span>.rates = rates; }
+  <span class="k">void</span> show() { System.out.println(<span class="s">&quot;rate &quot;</span> + rates.rate()); }
+}
+<span class="f">=== application.yaml</span>
+<span class="k">bank:</span>
+<span class="k">  rate:</span> 5
+</pre></noscript><script type="application/json">{"id":"t-m1","q":"This app doesn't start. Find the **two** mistakes and repair them. The output should be `rate 5`.","sol":"@Component class Rates {\n  private final int rate;\n  Rates(@Value(\"${bank.rate}\") int rate) { this.rate = rate; }\n  int rate() { return rate; }\n}\n@Component class Board {\n  private final Rates rates;\n  Board(Rates rates) { this.rates = rates; }\n  void show() { System.out.println(\"rate \" + rates.rate()); }\n}\n=== application.yaml\nbank:\n  rate: 5\n","hint":"Read the message, repair, run again. One class has no annotation. One setting is spelled differently.","start":"class Rates {\n  private final int rate;\n  Rates(@Value(\"${bank.rate}\") int rate) { this.rate = rate; }\n  int rate() { return rate; }\n}\n@Component class Board {\n  private final Rates rates;\n  Board(Rates rates) { this.rates = rates; }\n  void show() { System.out.println(\"rate \" + rates.rate()); }\n}\n=== application.yaml\nbank:\n  rates: 5","check":"void check(Board b) { b.show(); }"}</script></div><div class="task" id="t-m2"><p class="tq"><b>Try it</b> The nightly job should raise the price of each book in its <strong>own</strong> transaction, so that one bad book doesn't spoil the others. At the moment nothing is saved at all. Repair it by using a second bean.</p><noscript><pre><span class="f">=== with books</span>
+<span class="d">@Service</span> <span class="k">class</span> Raiser {
+  <span class="k">private</span> <span class="k">final</span> Books books;
+  Raiser(Books books) { <span class="k">this</span>.books = books; }
+  <span class="d">@Transactional</span>
+  <span class="k">void</span> raiseOne(Long id) {
+    Book b = books.findById(id).orElseThrow();
+    <span class="k">if</span> (b.sold) <span class="k">throw</span> <span class="k">new</span> IllegalStateException(<span class="s">&quot;already sold&quot;</span>);
+    b.price += 1;
+  }
+}
+<span class="d">@Service</span> <span class="k">class</span> Night {
+  <span class="k">private</span> <span class="k">final</span> Raiser raiser;
+  Night(Raiser raiser) { <span class="k">this</span>.raiser = raiser; }
+
+  <span class="k">void</span> run() {
+    <span class="k">for</span> (<span class="k">long</span> id = 1; id &lt;= 5; id++) {
+      <span class="k">try</span> { raiser.raiseOne(id); }
+      <span class="k">catch</span> (IllegalStateException e) { System.out.println(<span class="s">&quot;skipped &quot;</span> + id); }
+    }
+  }
+}
+</pre></noscript><script type="application/json">{"id":"t-m2","q":"The nightly job should raise the price of each book in its **own** transaction, so that one bad book doesn't spoil the others. At the moment nothing is saved at all. Repair it by using a second bean.","sol":"=== with books\n@Service class Raiser {\n  private final Books books;\n  Raiser(Books books) { this.books = books; }\n  @Transactional\n  void raiseOne(Long id) {\n    Book b = books.findById(id).orElseThrow();\n    if (b.sold) throw new IllegalStateException(\"already sold\");\n    b.price += 1;\n  }\n}\n@Service class Night {\n  private final Raiser raiser;\n  Night(Raiser raiser) { this.raiser = raiser; }\n\n  void run() {\n    for (long id = 1; id \u003c= 5; id++) {\n      try { raiser.raiseOne(id); }\n      catch (IllegalStateException e) { System.out.println(\"skipped \" + id); }\n    }\n  }\n}\n","hint":"raiseOne is called from the same class. Move it into its own @Service.","start":"=== with books\n@Service class Night {\n  private final Books books;\n  Night(Books books) { this.books = books; }\n\n  void run() {\n    for (long id = 1; id \u003c= 5; id++) {\n      try { raiseOne(id); }\n      catch (IllegalStateException e) { System.out.println(\"skipped \" + id); }\n    }\n  }\n  @Transactional\n  void raiseOne(Long id) {\n    Book b = books.findById(id).orElseThrow();\n    if (b.sold) throw new IllegalStateException(\"already sold\");\n    b.price += 1;\n  }\n}","check":"void check(Night n, Books books) {\n  n.run();\n  System.out.println(books.findAll(Sort.by(\"id\")).stream().map(b -> b.price).toList());\n}"}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">Your app doesn't start. How do you go about it?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>I read Boot's failure report with description and action, then the last <code>Caused by</code>. Most of the time it is a missing or a double bean, a wrong setting, a port in use, or the database. With <code>--debug</code> I see which auto-configurations took effect.</p></div></details>
+<details class="qa often"><summary><span class="qt">What do you do about a circular dependency?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Since Boot 2.6 it is refused by default. I look for the third responsibility and move it out, or turn a direct call into an event. <code>@Lazy</code> or allowing cycles only hides the problem.</p></div></details>
+<details class="qa often"><summary><span class="qt">A <code>@Transactional</code> method doesn't save. What do you check?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Is it called from inside the same class? Is it public and not final? Is the object a bean or made with <code>new</code>? Was the entity managed, or detached? Is <code>readOnly</code> set? Was an exception swallowed? Does the test roll back?</p></div></details>
+<details class="qa "><summary><span class="qt">The app works on your computer, but not in production. What are common reasons?</span></summary><div class="ans"><p>Other profile or other settings, other data volume, another database than H2, missing rights, time zone, several instances with jobs or caches in memory, network and timeouts.</p></div></details>
+<details class="qa "><summary><span class="qt">You see <code>Connection is not available, request timed out</code>. What now?</span></summary><div class="ans"><p>The pool is empty. Look at who holds connections: slow queries, web calls inside transactions, open session in view, <code>REQUIRES_NEW</code> in many threads. Thread dump and Hikari's leak detection show the place. Making the pool bigger comes last.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you find a memory leak?</span></summary><div class="ans"><p>Compare heap dumps or look at the biggest holders. In Spring apps often: maps in singletons, caches without a limit, <code>ThreadLocal</code>s, and prototype beans held by singletons.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you upgrade a big app from Boot 3 to Boot 4?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>First to the newest 3.5, and remove everything marked as deprecated there. Then 4: Java 17 or newer, Jackson 3 with new package names, Hibernate 7, split starters, Undertow is gone. OpenRewrite does a lot of the typing. Good tests decide how well you sleep.</p></div></details>
+<details class="qa next"><summary><span class="qt">A request takes 2 seconds, but only at midday. How do you find the reason?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Compare the traces of slow and fast requests. Is the time spent in the query, in waiting for a connection, in another service, or in garbage collection? Load at midday points to a queue: pool, threads or locks. The metrics for pending connections and p99 show which one.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="problems">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="prod.html"><small>Previous</small>In production</a><a rel="next" href="questions.html"><small>Next</small>All interview questions</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

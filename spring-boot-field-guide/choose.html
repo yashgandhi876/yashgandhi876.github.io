@@ -1,0 +1,195 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@Qualifier vs @Primary, circular dependency · Spring Boot Field Guide</title>
+<meta name="description" content="What Spring does if no bean or several beans fit: @Primary, @Qualifier, lists of beans, optional ones and circles.">
+<meta property="og:title" content="@Qualifier vs @Primary, circular dependency · Spring Boot Field Guide">
+<meta property="og:description" content="What Spring does if no bean or several beans fit: @Primary, @Qualifier, lists of beans, optional ones and circles.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/spring-boot-field-guide/choose">
+<meta property="og:image" content="https://yashgandhi.app/spring-boot-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spring Boot Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/spring-boot-field-guide/choose">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"@Qualifier vs @Primary, circular dependency · Spring Boot Field Guide","description":"What Spring does if no bean or several beans fit: @Primary, @Qualifier, lists of beans, optional ones and circles.","url":"https://yashgandhi.app/spring-boot-field-guide/choose","image":"https://yashgandhi.app/spring-boot-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Spring Boot Field Guide","item":"https://yashgandhi.app/spring-boot-field-guide/"},{"@type":"ListItem","position":3,"name":"Which bean?","item":"https://yashgandhi.app/spring-boot-field-guide/choose"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%233f6b1f%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="choose">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Spring Boot Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">The container</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Spring Boot does</span></a><a href="beans.html" data-ch="beans"><span class="n">2</span><span>Beans and injection</span></a><a href="choose.html" aria-current="page" data-ch="choose"><span class="n">3</span><span>Which bean?</span></a><a href="life.html" data-ch="life"><span class="n">4</span><span>Life and scopes</span></a><a href="auto.html" data-ch="auto"><span class="n">5</span><span>Auto-configuration</span></a><a href="config.html" data-ch="config"><span class="n">6</span><span>Settings and profiles</span></a><a href="aop.html" data-ch="aop"><span class="n">7</span><span>Proxies and aspects</span></a><p class="part">The web</p><a href="web.html" data-ch="web"><span class="n">8</span><span>Requests and answers</span></a><a href="errors.html" data-ch="errors"><span class="n">9</span><span>Checking and errors</span></a><a href="layers.html" data-ch="layers"><span class="n">10</span><span>Layers, DTOs, filters</span></a><p class="part">The database</p><a href="entities.html" data-ch="entities"><span class="n">11</span><span>Entities and repositories</span></a><a href="context.html" data-ch="context"><span class="n">12</span><span>The persistence context</span></a><a href="relations.html" data-ch="relations"><span class="n">13</span><span>Relations</span></a><a href="loading.html" data-ch="loading"><span class="n">14</span><span>Lazy loading and N+1</span></a><a href="queries.html" data-ch="queries"><span class="n">15</span><span>Asking questions</span></a><a href="tx.html" data-ch="tx"><span class="n">16</span><span>Transactions</span></a><a href="locks.html" data-ch="locks"><span class="n">17</span><span>Two at the same time</span></a><a href="speed.html" data-ch="speed"><span class="n">18</span><span>Fast enough</span></a><p class="part">Ready for real life</p><a href="security.html" data-ch="security"><span class="n">19</span><span>Security</span></a><a href="events.html" data-ch="events"><span class="n">20</span><span>Events and background work</span></a><a href="testing.html" data-ch="testing"><span class="n">21</span><span>Testing</span></a><a href="prod.html" data-ch="prod"><span class="n">22</span><span>In production</span></a><p class="part">Get ready</p><a href="problems.html" data-ch="problems"><span class="n">23</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 3 of 23</p>
+<h1>Which bean?</h1>
+<p class="lede">Three drivers stand up. Which one do you take?</p>
+<p class="tablebar"><button type="button" data-tables>See the shared classes</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">Shared classes</h2><form method="dialog"><button>Close</button></form></div><p>Boxes that begin with <code>=== with books</code> or <code>=== with bank</code> also contain these classes and rows. To save space, the examples leave out imports, and often <code>private</code>.</p><h3>with bank</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Account {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String owner;
+  <span class="k">int</span> money;
+
+  Account() {}
+  Account(String owner, <span class="k">int</span> money) { <span class="k">this</span>.owner = owner; <span class="k">this</span>.money = money; }
+}
+<span class="k">interface</span> Accounts <span class="k">extends</span> JpaRepository&lt;Account, Long&gt; {
+  Account findByOwner(String owner);
+}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> account (id, owner, money) <span class="k">values</span> (1, <span class="s">'Asha'</span>, 100), (2, <span class="s">'Ben'</span>, 50);
+alter sequence account_seq restart with 100;</pre><h3>with books</h3><pre tabindex="0"><span class="d">@Entity</span> <span class="k">class</span> Author {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String name;
+  <span class="d">@OneToMany</span>(mappedBy = <span class="s">&quot;author&quot;</span>) List&lt;Book&gt; books = <span class="k">new</span> ArrayList&lt;&gt;();
+
+  Author() {}
+  Author(String name) { <span class="k">this</span>.name = name; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getName() { <span class="k">return</span> name; }
+  <span class="k">public</span> List&lt;Book&gt; getBooks() { <span class="k">return</span> books; }
+}
+<span class="d">@Entity</span> <span class="k">class</span> Book {
+  <span class="d">@Id</span> <span class="d">@GeneratedValue</span> Long id;
+  String title;
+  <span class="k">int</span> price;
+  <span class="k">boolean</span> sold;
+  <span class="d">@ManyToOne</span>(<span class="k">fetch</span> = FetchType.LAZY) Author author;
+
+  Book() {}
+  Book(String title, <span class="k">int</span> price, Author author) { <span class="k">this</span>.title = title; <span class="k">this</span>.price = price; <span class="k">this</span>.author = author; }
+  <span class="k">public</span> Long getId() { <span class="k">return</span> id; }
+  <span class="k">public</span> String getTitle() { <span class="k">return</span> title; }
+  <span class="k">public</span> <span class="k">int</span> getPrice() { <span class="k">return</span> price; }
+  <span class="k">public</span> Author getAuthor() { <span class="k">return</span> author; }
+}
+<span class="k">interface</span> Authors <span class="k">extends</span> JpaRepository&lt;Author, Long&gt; {}
+<span class="k">interface</span> Books <span class="k">extends</span> JpaRepository&lt;Book, Long&gt; {}
+<span class="f">=== import.sql</span>
+<span class="k">insert into</span> author (id, name) <span class="k">values</span> (1, <span class="s">'Asha'</span>), (2, <span class="s">'Ben'</span>), (3, <span class="s">'Chen'</span>);
+<span class="k">insert into</span> book (id, title, price, sold, author_id) <span class="k">values</span> (1, <span class="s">'Tea'</span>, 12, <span class="k">false</span>, 1), (2, <span class="s">'Rain'</span>, 20, <span class="k">false</span>, 1), (3, <span class="s">'Maps'</span>, 35, <span class="k">true</span>, 2), (4, <span class="s">'Stars'</span>, 8, <span class="k">false</span>, 2), (5, <span class="s">'Salt'</span>, 15, <span class="k">false</span>, 3);
+alter sequence author_seq restart with 100;
+alter sequence book_seq restart with 100;</pre></dialog>
+<p class="jump">On this page: <a href="#nobody-there">Nobody there</a> <a href="#too-many-there">Too many there</a> <a href="#a-list-instead-of-a-long-if">A list instead of a long <code>if</code></a> <a href="#when-it-may-be-missing">When it may be missing</a> <a href="#two-that-wait-for-each-other">Two that wait for each other</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You ask in the office: &quot;Is there a driver?&quot; If exactly one person stands up, fine. If nobody does, you have a problem. If three stand up, you also have a problem: which one? Spring has the same three cases.</p></div><h2 id="nobody-there">Nobody there</h2><div class="box" data-run><div class="lbl"><span>No bean of this type</span></div><pre tabindex="0"><span class="k">interface</span> Payment { <span class="k">void</span> pay(<span class="k">int</span> amount); }
+
+<span class="d">@Service</span>
+<span class="k">class</span> Checkout {
+  Checkout(Payment payment) {}
+}</pre><div class="out"><div class="in">the app starts</div><div class="o"><span class="bad">The app didn’t start: NoSuchBeanDefinitionException: No qualifying bean of type 'app.Payment' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}</span></div></div></div><p>The app doesn't start. Read the message slowly, it says everything: no bean of type <code>app.Payment</code>, one was expected. Either the class that should do it has no annotation, or it sits in a package that Spring doesn't search.</p><h2 id="too-many-there">Too many there</h2><div class="box" data-run><div class="lbl"><span>Two beans fit</span></div><pre tabindex="0"><span class="k">interface</span> Payment { String name(); }
+<span class="d">@Component</span> <span class="k">class</span> Card <span class="k">implements</span> Payment { <span class="k">public</span> String name() { <span class="k">return</span> <span class="s">&quot;card&quot;</span>; } }
+<span class="d">@Component</span> <span class="k">class</span> Cash <span class="k">implements</span> Payment { <span class="k">public</span> String name() { <span class="k">return</span> <span class="s">&quot;cash&quot;</span>; } }
+
+<span class="d">@Service</span>
+<span class="k">class</span> Checkout {
+  Checkout(Payment payment) {}
+}</pre><div class="out"><div class="in">the app starts</div><div class="o"><span class="bad">The app didn’t start: NoUniqueBeanDefinitionException: No qualifying bean of type 'app.Payment' available: expected single matching bean but found 2: card,cash</span></div></div></div><p>Spring doesn't guess. You must help it. Four ways:</p><div class="box" data-run><div class="lbl"><span>Four ways to choose</span></div><pre tabindex="0"><span class="k">interface</span> Payment { String name(); }
+<span class="d">@Component</span> <span class="d">@Primary</span> <span class="k">class</span> Card <span class="k">implements</span> Payment { <span class="k">public</span> String name() { <span class="k">return</span> <span class="s">&quot;card&quot;</span>; } }
+<span class="d">@Component</span> <span class="k">class</span> Cash <span class="k">implements</span> Payment { <span class="k">public</span> String name() { <span class="k">return</span> <span class="s">&quot;cash&quot;</span>; } }
+<span class="d">@Component</span>(<span class="s">&quot;later&quot;</span>) <span class="k">class</span> Invoice <span class="k">implements</span> Payment { <span class="k">public</span> String name() { <span class="k">return</span> <span class="s">&quot;invoice&quot;</span>; } }
+
+<span class="d">@Component</span> <span class="k">class</span> A {
+  A(Payment p) { System.out.println(<span class="s">&quot;A: &quot;</span> + p.name()); }                        <span class="c">// the @Primary one</span>
+}
+<span class="d">@Component</span> <span class="k">class</span> B {
+  B(<span class="d">@Qualifier</span>(<span class="s">&quot;cash&quot;</span>) Payment p) { System.out.println(<span class="s">&quot;B: &quot;</span> + p.name()); }     <span class="c">// by bean name</span>
+}
+<span class="d">@Component</span> <span class="k">class</span> C {
+  C(List&lt;Payment&gt; all) { System.out.println(<span class="s">&quot;C: &quot;</span> + all.size() + <span class="s">&quot; ways&quot;</span>); }    <span class="c">// all of them</span>
+}
+<span class="d">@Component</span> <span class="k">class</span> D {
+  D(Map&lt;String, Payment&gt; all) { System.out.println(<span class="s">&quot;D: &quot;</span> + all.keySet()); }     <span class="c">// all, with their names</span>
+}</pre><div class="out"><div class="in">the app starts</div><div class="o"><span class="ln">A: card</span><span class="ln">B: cash</span><span class="ln">C: 3 ways</span><span class="ln">D: [card, cash, later]</span></div></div></div><ul><li><code>@Primary</code>: &quot;If nobody says more, take me.&quot;</li><li><code>@Qualifier(&quot;cash&quot;)</code>: &quot;I want exactly this one.&quot; It wins over <code>@Primary</code>.</li><li><code>List&lt;Payment&gt;</code>: &quot;Give me all.&quot;</li><li><code>Map&lt;String, Payment&gt;</code>: &quot;Give me all, with names.&quot;</li></ul><p>The name of a bean is the class name with a small first letter: <code>Cash</code> becomes <code>cash</code>. For a <code>@Bean</code> method it is the method name.</p><section class="demo" data-demo="chooser"></section><p>There is also a silent rule: if several beans fit and none is <code>@Primary</code>, Spring looks at the <strong>name of the parameter</strong>. <code>Checkout(Payment cash)</code> would get the bean <code>cash</code>. It is handy, but somebody who renames the parameter changes the program. Better say it with <code>@Qualifier</code>.</p><h2 id="a-list-instead-of-a-long-if">A list instead of a long <code>if</code></h2><p>A very useful trick. Every kind of payment is one class. The checkout asks the list who can do it. A new kind needs only a new class, nothing else changes. In books this is the <strong>strategy pattern</strong>.</p><div class="box" data-run><div class="lbl"><span>New kinds without changing old code</span></div><pre tabindex="0"><span class="k">interface</span> Shipping { <span class="k">boolean</span> fits(<span class="k">int</span> grams); <span class="k">int</span> price(); }
+<span class="d">@Component</span> <span class="d">@Order</span>(1) <span class="k">class</span> Letter <span class="k">implements</span> Shipping {
+  <span class="k">public</span> <span class="k">boolean</span> fits(<span class="k">int</span> grams) { <span class="k">return</span> grams &lt;= 100; }
+  <span class="k">public</span> <span class="k">int</span> price() { <span class="k">return</span> 2; }
+}
+<span class="d">@Component</span> <span class="d">@Order</span>(2) <span class="k">class</span> Parcel <span class="k">implements</span> Shipping {
+  <span class="k">public</span> <span class="k">boolean</span> fits(<span class="k">int</span> grams) { <span class="k">return</span> <span class="k">true</span>; }
+  <span class="k">public</span> <span class="k">int</span> price() { <span class="k">return</span> 7; }
+}
+<span class="d">@Service</span> <span class="k">class</span> ShippingService {
+  <span class="k">private</span> <span class="k">final</span> List&lt;Shipping&gt; ways;
+  ShippingService(List&lt;Shipping&gt; ways) { <span class="k">this</span>.ways = ways; }
+  <span class="k">int</span> price(<span class="k">int</span> grams) {
+    <span class="k">return</span> ways.stream().filter(w -&gt; w.fits(grams)).findFirst().orElseThrow().price();
+  }
+}
+<span class="k">void</span> demo(ShippingService s) {
+  System.out.println(s.price(50) + <span class="s">&quot; &quot;</span> + s.price(900));
+}</pre><div class="out"><div class="in">demo()</div><div class="o"><span class="ln">2 7</span></div></div></div><p><code>@Order</code> decides the order in the list. A small number comes first.</p><h2 id="when-it-may-be-missing">When it may be missing</h2><div class="box" data-run><div class="lbl"><span>Optional helpers</span></div><pre tabindex="0"><span class="k">interface</span> Coupons { <span class="k">int</span> off(); }
+
+<span class="d">@Service</span> <span class="k">class</span> Price {
+  <span class="k">private</span> <span class="k">final</span> ObjectProvider&lt;Coupons&gt; coupons;
+  Price(ObjectProvider&lt;Coupons&gt; coupons) { <span class="k">this</span>.coupons = coupons; }
+  <span class="k">int</span> of(<span class="k">int</span> price) {
+    Coupons c = coupons.getIfAvailable();
+    <span class="k">return</span> c == <span class="k">null</span> ? price : price - c.off();
+  }
+}
+<span class="d">@Service</span> <span class="k">class</span> Stats {
+  Stats(Optional&lt;Coupons&gt; c) { System.out.println(<span class="s">&quot;coupons there? &quot;</span> + c.isPresent()); }
+}
+<span class="k">void</span> demo(Price p) { System.out.println(p.of(100)); }</pre><div class="out"><div class="in">the app starts</div><div class="o"><span class="ln">coupons there? false</span></div><div class="in">demo()</div><div class="o"><span class="ln">100</span></div></div></div><h2 id="two-that-wait-for-each-other">Two that wait for each other</h2><div class="box" data-run><div class="lbl"><span>A circle</span></div><pre tabindex="0"><span class="d">@Service</span> <span class="k">class</span> Orders { Orders(Customers c) {} }
+<span class="d">@Service</span> <span class="k">class</span> Customers { Customers(Orders o) {} }</pre><div class="out"><div class="in">the app starts</div><div class="o"><span class="bad">The app didn’t start: BeanCurrentlyInCreationException: Error creating bean with name 'customers': Requested bean is currently in creation: Is there an unresolvable circular reference or an asynchronous initialization dependency?</span></div></div></div><p>To build <code>Orders</code>, Spring needs <code>Customers</code>. To build <code>Customers</code>, it needs <code>Orders</code>. Nobody can begin. This is a <strong>circular dependency</strong>.</p><div class="note warn"><strong>Watch out</strong><p><code>@Lazy</code> on one of the parameters makes the error go away. Spring then puts in a stand-in that looks for the real bean later. But the circle in your design is still there. Usually a piece of code wants to become a third class that both can use.</p></div><div class="box" data-run><div class="lbl"><span>The clean way: a third class</span></div><pre tabindex="0"><span class="d">@Service</span> <span class="k">class</span> Orders { Orders(Discounts d) {} }
+<span class="d">@Service</span> <span class="k">class</span> Customers { Customers(Discounts d) {} }
+<span class="d">@Service</span> <span class="k">class</span> Discounts { Discounts() { System.out.println(<span class="s">&quot;one place for the shared rule&quot;</span>); } }</pre><div class="out"><div class="in">the app starts</div><div class="o"><span class="ln">one place for the shared rule</span></div></div></div><div class="quiz" data-quiz="there-are-the-beans-card-primary-and-cash-a-constructor-says-shop-qualifier-cash-payment-p-what-comes-in"><p class="qz">There are the beans <code>card</code> (<code>@Primary</code>) and <code>cash</code>. A constructor says <code>Shop(@Qualifier(&quot;cash&quot;) Payment p)</code>. What comes in?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. A qualifier is a clear wish. &lt;code&gt;@Primary&lt;/code&gt; is only for the case that nobody said more."><code>cash</code></button><button type="button" data-ok="0" data-why="&lt;code&gt;@Primary&lt;/code&gt; only decides if there is no qualifier."><code>card</code>, because of <code>@Primary</code></button><button type="button" data-ok="0" data-why="It would, if there were neither &lt;code&gt;@Primary&lt;/code&gt; nor a qualifier nor a fitting name.">The app doesn't start</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-q1"><p class="tq"><b>Try it</b> The app doesn't start. Two senders fit. <code>Alarm</code> should get the <code>sms</code> sender, without changing the two sender classes.</p><noscript><pre><span class="k">interface</span> Sender { String send(); }
+<span class="d">@Component</span> <span class="k">class</span> Mail <span class="k">implements</span> Sender { <span class="k">public</span> String send() { <span class="k">return</span> <span class="s">&quot;mail&quot;</span>; } }
+<span class="d">@Component</span> <span class="k">class</span> Sms <span class="k">implements</span> Sender { <span class="k">public</span> String send() { <span class="k">return</span> <span class="s">&quot;sms&quot;</span>; } }
+
+<span class="d">@Service</span> <span class="k">class</span> Alarm {
+  <span class="k">final</span> Sender sender;
+  Alarm(<span class="d">@Qualifier</span>(<span class="s">&quot;sms&quot;</span>) Sender sender) { <span class="k">this</span>.sender = sender; }
+}
+</pre></noscript><script type="application/json">{"id":"t-q1","q":"The app doesn't start. Two senders fit. `Alarm` should get the `sms` sender, without changing the two sender classes.","sol":"interface Sender { String send(); }\n@Component class Mail implements Sender { public String send() { return \"mail\"; } }\n@Component class Sms implements Sender { public String send() { return \"sms\"; } }\n\n@Service class Alarm {\n  final Sender sender;\n  Alarm(@Qualifier(\"sms\") Sender sender) { this.sender = sender; }\n}\n","hint":"@Qualifier(\"sms\") in front of the parameter.","test":["not @Primary | Leave the two sender classes as they are. Say it in Alarm."],"start":"interface Sender { String send(); }\n@Component class Mail implements Sender { public String send() { return \"mail\"; } }\n@Component class Sms implements Sender { public String send() { return \"sms\"; } }\n\n@Service class Alarm {\n  final Sender sender;\n  Alarm(Sender sender) { this.sender = sender; }\n}","check":"void check(Alarm a) { System.out.println(a.sender.send()); }"}</script></div><div class="task" id="t-q2"><p class="tq"><b>Try it</b> Write <code>Checker</code> with a method <code>boolean ok(String password)</code>. It is <code>true</code> if <strong>all</strong> rules say yes. Use every <code>Rule</code> bean, also ones that are added later.</p><noscript><pre><span class="k">interface</span> Rule { <span class="k">boolean</span> ok(String password); }
+<span class="d">@Component</span> <span class="k">class</span> LongEnough <span class="k">implements</span> Rule {
+  <span class="k">public</span> <span class="k">boolean</span> ok(String p) { <span class="k">return</span> p.length() &gt;= 8; }
+}
+<span class="d">@Component</span> <span class="k">class</span> NotObvious <span class="k">implements</span> Rule {
+  <span class="k">public</span> <span class="k">boolean</span> ok(String p) { <span class="k">return</span> !p.contains(<span class="s">&quot;1234&quot;</span>); }
+}
+
+<span class="d">@Service</span> <span class="k">class</span> Checker {
+  <span class="k">private</span> <span class="k">final</span> List&lt;Rule&gt; rules;
+  Checker(List&lt;Rule&gt; rules) { <span class="k">this</span>.rules = rules; }
+  <span class="k">boolean</span> ok(String password) { <span class="k">return</span> rules.stream().allMatch(r -&gt; r.ok(password)); }
+}
+</pre></noscript><script type="application/json">{"id":"t-q2","q":"Write `Checker` with a method `boolean ok(String password)`. It is `true` if **all** rules say yes. Use every `Rule` bean, also ones that are added later.","sol":"interface Rule { boolean ok(String password); }\n@Component class LongEnough implements Rule {\n  public boolean ok(String p) { return p.length() >= 8; }\n}\n@Component class NotObvious implements Rule {\n  public boolean ok(String p) { return !p.contains(\"1234\"); }\n}\n\n@Service class Checker {\n  private final List\u003cRule> rules;\n  Checker(List\u003cRule> rules) { this.rules = rules; }\n  boolean ok(String password) { return rules.stream().allMatch(r -> r.ok(password)); }\n}\n","hint":"Take a List\u003cRule> in the constructor. Then rules.stream().allMatch(...).","start":"interface Rule { boolean ok(String password); }\n@Component class LongEnough implements Rule {\n  public boolean ok(String p) { return p.length() >= 8; }\n}\n@Component class NotObvious implements Rule {\n  public boolean ok(String p) { return !p.contains(\"1234\"); }\n}\n\n@Service class Checker {\n  boolean ok(String password) { return true; }\n}","check":"@Component class NoSpaces implements Rule { public boolean ok(String p) { return !p.contains(\" \"); } }\nvoid check(Checker c) {\n  System.out.println(c.ok(\"sunshine\"));\n  System.out.println(c.ok(\"sun\"));\n  System.out.println(c.ok(\"sun12345\"));\n  System.out.println(c.ok(\"sun shine\"));\n}"}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">Two beans have the same type. How does Spring choose?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A <code>@Qualifier</code> at the place of injection wins. Without one, the bean with <code>@Primary</code> is taken. Without that, Spring compares the parameter name with the bean names. If nothing helps, the start fails with <code>NoUniqueBeanDefinitionException</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>@Primary</code> and <code>@Qualifier</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>@Primary</code> stands on the bean: &quot;I am the normal choice.&quot; <code>@Qualifier</code> stands where you inject: &quot;I want this one here.&quot; The qualifier wins.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a circular dependency, and what do you do about it?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Bean A needs B, and B needs A. With constructor injection neither can be created. Since Boot 2.6 it is forbidden by default also for field injection. The good answer is to change the design: pull the common part into a third bean, or let one side send an event. <code>@Lazy</code> is a patch.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you inject all implementations of an interface?</span></summary><div class="ans"><p>Ask for a <code>List&lt;X&gt;</code> or a <code>Map&lt;String, X&gt;</code>. In the map the keys are the bean names. <code>@Order</code> sorts the list. It is an elegant way to write the strategy pattern.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you handle a dependency that may be missing?</span></summary><div class="ans"><p><code>ObjectProvider&lt;X&gt;</code> with <code>getIfAvailable()</code>, or an <code>Optional&lt;X&gt;</code> parameter. <code>@Autowired(required = false)</code> works on fields and setters. Often a default bean that does nothing is even simpler.</p></div></details>
+<details class="qa "><summary><span class="qt">Can you write your own qualifier?</span></summary><div class="ans"><p>Yes, an annotation of yours that carries <code>@Qualifier</code>, for example <code>@Fast</code>. You put it on the bean and on the parameter. The compiler then finds typing mistakes, which it can't do with a text.</p></div></details>
+<details class="qa next"><summary><span class="qt">How does <code>@Lazy</code> break the circle?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Spring injects a proxy, an empty stand-in object, instead of the real bean. Only the first call of a method looks for the real bean. At that time both beans exist.</p></div></details>
+<details class="qa next"><summary><span class="qt">Someone wrote <code>context.getBean(Payment.class)</code> in a service. What do you think?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>It works, but it hides what the class needs, and it ties the class to Spring. That is the service locator pattern. Better to name the dependency in the constructor. In framework code or for prototype beans it can be fine, and there <code>ObjectProvider</code> is nicer.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="choose">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="beans.html"><small>Previous</small>Beans and injection</a><a rel="next" href="life.html"><small>Next</small>Life and scopes</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="spring-boot-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="java.js?v=1"></script>
+<script src="javalib.js?v=1"></script>
+<script src="spring.js?v=1"></script>
+<script src="web.js?v=1"></script>
+<script src="jpa.js?v=1"></script>
+<script src="with.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
