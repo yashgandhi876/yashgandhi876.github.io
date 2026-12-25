@@ -1,0 +1,218 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MongoDB indexes, explain and the ESR rule · MongoDB Field Guide</title>
+<meta name="description" content="How MongoDB indexes work, how to read explain, the order equality, sort, range, and measured numbers.">
+<meta property="og:title" content="MongoDB indexes, explain and the ESR rule · MongoDB Field Guide">
+<meta property="og:description" content="How MongoDB indexes work, how to read explain, the order equality, sort, range, and measured numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/mongodb-field-guide/indexes">
+<meta property="og:image" content="https://yashgandhi.app/mongodb-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MongoDB Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/mongodb-field-guide/indexes">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"MongoDB indexes, explain and the ESR rule · MongoDB Field Guide","description":"How MongoDB indexes work, how to read explain, the order equality, sort, range, and measured numbers.","url":"https://yashgandhi.app/mongodb-field-guide/indexes","image":"https://yashgandhi.app/mongodb-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"MongoDB Field Guide","item":"https://yashgandhi.app/mongodb-field-guide/"},{"@type":"ListItem","position":3,"name":"Indexes and slow queries","item":"https://yashgandhi.app/mongodb-field-guide/indexes"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5140%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%7B%20%7D%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=3">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body data-page="indexes">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">MongoDB Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Asking questions</p><a href="documents.html" data-ch="documents"><span class="n">1</span><span>Documents and collections</span></a><a href="reading.html" data-ch="reading"><span class="n">2</span><span>Finding documents</span></a><a href="nested.html" data-ch="nested"><span class="n">3</span><span>Inside objects and arrays</span></a><a href="changing.html" data-ch="changing"><span class="n">4</span><span>Changing data</span></a><p class="part">Pipelines</p><a href="pipeline.html" data-ch="pipeline"><span class="n">5</span><span>The aggregation pipeline</span></a><a href="grouping.html" data-ch="grouping"><span class="n">6</span><span>Grouping and unwinding</span></a><a href="lookup.html" data-ch="lookup"><span class="n">7</span><span>Joining collections</span></a><a href="expressions.html" data-ch="expressions"><span class="n">8</span><span>Calculating and ranking</span></a><p class="part">Designing data</p><a href="modelling.html" data-ch="modelling"><span class="n">9</span><span>Embed or reference</span></a><a href="shapes.html" data-ch="shapes"><span class="n">10</span><span>Schema patterns</span></a><p class="part">Under the hood</p><a href="indexes.html" aria-current="page" data-ch="indexes"><span class="n">11</span><span>Indexes and slow queries</span></a><a href="replication.html" data-ch="replication"><span class="n">12</span><span>Replica sets</span></a><a href="sharding.html" data-ch="sharding"><span class="n">13</span><span>Sharding</span></a><a href="safety.html" data-ch="safety"><span class="n">14</span><span>Transactions and safety</span></a><p class="part">Get ready</p><a href="patterns.html" data-ch="patterns"><span class="n">15</span><span>Classic interview problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 11 of 15</p>
+<h1>Indexes and slow queries</h1>
+<p class="lede">Order of fields, <code>explain</code>, and measured numbers.</p>
+<p class="tablebar"><button type="button" data-tables>See all collections</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">The practice collections</h2><form method="dialog"><button>Close</button></form></div><h3>customers</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Rhea'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2025-11-02'</span>),
+  tags: [ <span class="s">'vip'</span>, <span class="s">'tea'</span> ],
+  address: { street: <span class="s">'Lake Road'</span>, pin: <span class="s">'411001'</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Amit'</span>,
+  city: <span class="s">'Delhi'</span>,
+  joined: ISODate(<span class="s">'2025-11-20'</span>),
+  tags: [ <span class="s">'tea'</span> ]
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Zoya'</span>,
+  city: <span class="s">'Mumbai'</span>,
+  joined: ISODate(<span class="s">'2025-12-05'</span>),
+  tags: []
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Karan'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2026-01-15'</span>),
+  tags: [ <span class="s">'coffee'</span>, <span class="s">'vip'</span> ],
+  address: { street: <span class="s">'Hill Road'</span>, pin: <span class="s">'411038'</span> }
+}
+{ _id: <span class="d">5</span>, name: <span class="s">'Neha'</span>, city: <span class="k">null</span>, joined: ISODate(<span class="s">'2026-02-08'</span>) }</pre><p class="cnt">5 documents</p><h3>products</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Masala Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">120</span>,
+  specs: { grams: <span class="d">250</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Green Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">180</span>,
+  specs: { grams: <span class="d">100</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Filter Coffee'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">250</span>,
+  specs: { grams: <span class="d">500</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Cold Brew'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">320</span>,
+  specs: { ml: <span class="d">300</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">5</span>,
+  name: <span class="s">'Clay Cup'</span>,
+  category: <span class="s">'cup'</span>,
+  price: <span class="d">90</span>,
+  specs: { ml: <span class="d">180</span>, colours: [ <span class="s">'brown'</span>, <span class="s">'white'</span> ] }
+}</pre><p class="cnt">5 documents</p><h3>orders</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">101</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-05'</span>),
+  total: <span class="d">490</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">1</span>, price: <span class="d">250</span> }
+  ]
+}
+{
+  _id: <span class="d">102</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-12'</span>),
+  total: <span class="d">180</span>,
+  items: [ { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> } ]
+}
+{
+  _id: <span class="d">103</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'cancelled'</span>,
+  placed: ISODate(<span class="s">'2026-01-20'</span>),
+  total: <span class="d">320</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">104</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-03'</span>),
+  total: <span class="d">540</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">3</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> }
+  ]
+}
+{
+  _id: <span class="d">105</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-14'</span>),
+  total: <span class="d">500</span>,
+  items: [ { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">2</span>, price: <span class="d">250</span> } ]
+}
+{
+  _id: <span class="d">106</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'pending'</span>,
+  placed: ISODate(<span class="s">'2026-02-21'</span>),
+  total: <span class="d">640</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">2</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">107</span>,
+  customerId: <span class="d">5</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-02'</span>),
+  total: <span class="d">120</span>,
+  items: [ { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">120</span> } ]
+}
+{
+  _id: <span class="d">108</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-09'</span>),
+  total: <span class="d">680</span>,
+  items: [
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">180</span> },
+    { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> }
+  ]
+}</pre><p class="cnt">8 documents</p><h3>employees</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Anita'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">150</span>, managerId: <span class="k">null</span> }
+{ _id: <span class="d">2</span>, name: <span class="s">'Rohan'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">3</span>, name: <span class="s">'Meera'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">160</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">4</span>, name: <span class="s">'Farah'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">60</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">5</span>, name: <span class="s">'Neel'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">65</span>, managerId: <span class="d">4</span> }
+{ _id: <span class="d">6</span>, name: <span class="s">'Kabir'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }</pre><p class="cnt">6 documents</p><h3>newsletter</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">2</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">3</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">4</span>, email: <span class="s">'zoya@example.com'</span> }
+{ _id: <span class="d">5</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">6</span>, email: <span class="s">'rhea@example.com'</span> }</pre><p class="cnt">6 documents</p></dialog>
+<p class="jump">On this page: <a href="#the-difference-measured">The difference, measured</a> <a href="#ask-the-database-what-it-did">Ask the database what it did</a> <a href="#the-order-of-the-fields-e-s-r">The order of the fields: E, S, R</a> <a href="#an-index-on-an-array">An index on an array</a> <a href="#an-index-that-knows-everything">An index that knows everything</a> <a href="#special-kinds">Special kinds</a> <a href="#more-indexes-are-not-better">More indexes are not better</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Without an index, MongoDB opens every folder in the cabinet to find yours. With one, it has a sorted list that says in which drawer to look.</p></div><h2 id="the-difference-measured">The difference, measured</h2><p>We filled a real MongoDB 9.0 server with 100,000 orders and asked for the 20 orders of one customer.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Documents read</th><th scope="col">Time</th></tr></thead><tbody><tr><th scope="row">no index</th><td data-l="Documents read">100,000</td><td data-l="Time">27 ms</td></tr><tr><th scope="row">index on <code>customerId</code></th><td data-l="Documents read">20</td><td data-l="Time">1 ms</td></tr></tbody></table></div><p>Inside, an index is a sorted tree, a B-tree, as in SQL. You can walk through one in the <a href="https://yashgandhi.app/sql-field-guide/indexes.html">SQL guide</a>. Here we look at what is special in MongoDB.</p><div class="box" data-run><div class="lbl"><span>Create one</span></div><pre tabindex="0"><span class="k">db</span>.orders.createIndex({ customerId: <span class="d">1</span> });
+<span class="k">db</span>.orders.createIndex({ status: <span class="d">1</span>, placed: <span class="d">-1</span> });</pre><div class="out"><pre class="docs" tabindex="0"><span class="s">'customerId_1'</span></pre><pre class="docs" tabindex="0"><span class="s">'status_1_placed_-1'</span></pre></div></div><p><code>1</code> sorts upwards, <code>-1</code> downwards. For one field it makes no difference, because an index can be read in both directions.</p><h2 id="ask-the-database-what-it-did">Ask the database what it did</h2><p><code>explain('executionStats')</code> runs the query and shows the work. This is a shortened answer from the same server:</p><div class="box"><div class="lbl"><span>Without an index</span></div><pre tabindex="0"><span class="k">db</span>.orders.find({ customerId: <span class="d">7</span> }).explain(<span class="s">'executionStats'</span>);
+
+{ stage: <span class="s">'COLLSCAN'</span>, nReturned: <span class="d">20</span>, totalKeysExamined: <span class="d">0</span>, totalDocsExamined: <span class="d">100000</span> }</pre><div class="out"></div></div><div class="box"><div class="lbl"><span>With an index</span></div><pre tabindex="0">{ stage: <span class="s">'FETCH'</span>, inputStage: { stage: <span class="s">'IXSCAN'</span>, indexName: <span class="s">'customerId_1'</span> },
+  nReturned: <span class="d">20</span>, totalKeysExamined: <span class="d">20</span>, totalDocsExamined: <span class="d">20</span> }</pre><div class="out"></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Word</th><th scope="col">Means</th></tr></thead><tbody><tr><th scope="row"><code>COLLSCAN</code></th><td data-l="Means">reads the whole collection</td></tr><tr><th scope="row"><code>IXSCAN</code></th><td data-l="Means">reads a part of an index</td></tr><tr><th scope="row"><code>FETCH</code></th><td data-l="Means">gets the documents that the index points to</td></tr><tr><th scope="row"><code>SORT</code></th><td data-l="Means">sorts in memory, because no index gave the order</td></tr></tbody></table></div><div class="note tip"><strong>Remember</strong><p>Compare <code>nReturned</code> with <code>totalDocsExamined</code>. If you read 100,000 to return 20, an index is missing or is the wrong one. The best is close to 1 to 1.</p></div><h2 id="the-order-of-the-fields-e-s-r">The order of the fields: E, S, R</h2><p>An index on several fields is sorted by the first, then the second, like a phone book. It helps queries that use the fields <strong>from the left</strong>. In which order should they stand?</p><p><strong>E</strong>quality first, then <strong>S</strong>ort, then <strong>R</strong>ange. The query: paid orders with a total of at least 500, the newest 10.</p><section class="demo" data-demo="esr"></section><p>Why is the range last? After the equal fields, the index holds the documents in the order you want, and the database can stop after 10. If the range comes before the sort, the dates are mixed up. It must collect all 30,000 matches and sort them.</p><div class="note warn"><strong>Watch out</strong><p>ESR is a good first guess, not a law. If the range leaves only a handful of documents, putting it before the sort can be faster. Test with real data.</p></div><h2 id="an-index-on-an-array">An index on an array</h2><p>If the field is an array, each element gets its own entry. This is a <strong>multikey</strong> index. It makes <code>{ tags: 'vip' }</code> fast. The price: a document with 50 tags has 50 entries, and each write changes them.</p><div class="note warn"><strong>Watch out</strong><p>One index can't contain two array fields. MongoDB refuses to combine every element of one with every element of the other.</p></div><h2 id="an-index-that-knows-everything">An index that knows everything</h2><p>If the index has all the fields that the query needs, the documents aren't read at all. This is a <strong>covered query</strong>.</p><div class="box"><div class="lbl"><span>An index on customerId and total answers this alone</span></div><pre tabindex="0"><span class="k">db</span>.orders.find({ customerId: <span class="d">7</span> }, { _id: <span class="d">0</span>, customerId: <span class="d">1</span>, total: <span class="d">1</span> });
+
+{ stage: <span class="s">'PROJECTION_COVERED'</span>, totalKeysExamined: <span class="d">20</span>, totalDocsExamined: <span class="d">0</span> }</pre><div class="out"></div></div><p>Don't forget <code>_id: 0</code>. Without it, MongoDB has to fetch the documents only for the <code>_id</code>.</p><h2 id="special-kinds">Special kinds</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Kind</th><th scope="col">For</th></tr></thead><tbody><tr><th scope="row">unique</th><td data-l="For">no two documents with the same value</td></tr><tr><th scope="row">partial</th><td data-l="For">only some documents, for example <code>status: 'pending'</code>: small and quick</td></tr><tr><th scope="row">TTL</th><td data-l="For">deletes documents some time after a date: sessions, codes</td></tr><tr><th scope="row">text</th><td data-l="For">words in a text</td></tr><tr><th scope="row">2dsphere</th><td data-l="For">places on a map, “near me”</td></tr><tr><th scope="row">hashed</th><td data-l="For">spreads values evenly, mostly for <a href="sharding.html">sharding</a></td></tr><tr><th scope="row">wildcard</th><td data-l="For">fields whose names you don't know in advance</td></tr></tbody></table></div><div class="box" data-run><div class="lbl"><span>A unique index protects you, also from old mistakes</span></div><pre tabindex="0"><span class="k">db</span>.newsletter.createIndex({ email: <span class="d">1</span> }, { unique: <span class="k">true</span> });</pre><div class="out"><p class="msg bad">E11000 duplicate key error: email 'rhea@example.com' exists already</p></div></div><p>Rhea and Amit signed up more than once, so the index can't be created. Clean up first.</p><div class="note warn"><strong>Watch out</strong><p>In a unique index, a missing field counts as <code>null</code>. So only <strong>one</strong> document may lack the field. If the field is optional, use a partial index.</p></div><p>The TTL cleaner wakes up once a minute. So a document can live a little longer than its time. Don't use it as an exact clock.</p><h2 id="more-indexes-are-not-better">More indexes are not better</h2><p>Each insert must also be written to every index, and indexes want to stay in memory. A collection can have 64 indexes, but if you need more than a few, look for ones that repeat each other. An index on <code>{ a: 1 }</code> is not needed when <code>{ a: 1, b: 1 }</code> exists.</p><p><code>$indexStats</code> shows how often each one is used. Hide an index before you drop it: the planner ignores it, and you can bring it back at once.</p><div class="task" id="t-i1"><p class="tq"><b>Try it</b> Create the best single index for this question: the orders of one customer, the newest first.</p><noscript><pre><span class="k">db</span>.orders.createIndex({ customerId: <span class="d">1</span>, placed: <span class="d">-1</span> });</pre></noscript><script type="application/json">{"id":"t-i1","q":"Create the best single index for this question: the orders of one customer, the newest first.","sol":"db.orders.createIndex({ customerId: 1, placed: -1 });","hint":"Equality first, then sort."}</script></div><div class="quiz" data-quiz="there-is-an-index-on-status-1-placed-1-which-query-gets-little-help-from-it"><p class="qz">There is an index on <code>{ status: 1, placed: -1 }</code>. Which query gets little help from it?</p><div class="opts"><button type="button" data-ok="1" data-why="The first field is missing, so the matching entries are spread over the whole index."><code>find({ placed: { $gt: … } })</code></button><button type="button" data-ok="0" data-why="The first field alone is enough."><code>find({ status: 'paid' })</code></button><button type="button" data-ok="0" data-why="This is what the index was made for."><code>find({ status: 'paid' }).sort({ placed: -1 })</code></button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What types of indexes does MongoDB have?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Single field, compound, multikey for arrays, text, geospatial, hashed and wildcard. Properties such as unique, partial, sparse and TTL can be added.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the ESR rule?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>In a compound index, put fields compared for equality first, then the sort fields, then range fields. The index then gives the right order, and the query can stop early.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you find out why a query is slow?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>explain('executionStats')</code>: look for <code>COLLSCAN</code> and <code>SORT</code>, and compare <code>nReturned</code> with <code>totalDocsExamined</code>. The profiler or the slow query log shows which queries to look at first.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a covered query?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A query answered from the index alone. All fields in the filter and in the projection are in the index, and <code>_id</code> is left out or is part of it.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a TTL index?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>An index on a date field that makes MongoDB delete documents after a number of seconds. It is used for sessions, tokens and logs. The deletion isn't exact to the second.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a multikey index?</span></summary><div class="ans"><p>An index on an array field, with one entry for each element. One index can include only one array field per document.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between a sparse and a partial index?</span></summary><div class="ans"><p>A sparse index leaves out documents without the field. A partial index takes only documents that match a condition, so it can do the same and more. Partial is recommended.</p></div></details>
+<details class="qa "><summary><span class="qt">Can MongoDB use two indexes for one query?</span></summary><div class="ans"><p>Yes, it can combine them, mostly for <code>$or</code>, where each part uses its own index. For normal queries, one good compound index is better.</p></div></details>
+<details class="qa "><summary><span class="qt">What happens during an index build on a busy collection?</span></summary><div class="ans"><p>Since version 4.2, reads and writes go on, with a short lock at the start and at the end. It still costs disk and memory, so do it at a quiet time.</p></div></details>
+<details class="qa next"><summary><span class="qt">You sort by <code>{ a: 1, b: -1 }</code>, and the index is <code>{ a: 1, b: 1 }</code>. Does it help?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Not for the full order. An index can be read forwards or backwards, but not one field each way. <code>{ a: 1, b: -1 }</code> or <code>{ a: -1, b: 1 }</code> would work.</p></div></details>
+<details class="qa next"><summary><span class="qt">Why does the planner choose a bad index, and what can you do?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>It tries candidates for a short time and keeps the winner in a cache. If the data is uneven, the winner for one value is bad for another. Improve the indexes first. As a last step, use <code>hint()</code> or query settings to fix the choice.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="indexes">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="shapes.html"><small>Previous</small>Schema patterns</a><a rel="next" href="replication.html"><small>Next</small>Replica sets</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=3" data-guide="mongodb-field-guide"></script>
+<script src="../guide-kit/practice.js?v=3"></script>
+<script src="db.js?v=3"></script>
+<script src="practice.js?v=3"></script>
+<script src="demos.js?v=3"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

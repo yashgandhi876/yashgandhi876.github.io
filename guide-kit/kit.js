@@ -12,6 +12,12 @@ window.KIT = (() => {
   const say = t => { live.textContent = ''; requestAnimationFrame(() => { live.textContent = t; }); };
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  /* parts that demos share */
+  const head = (t, s) => [el('h3', { textContent: t }), el('p', { className: 'sub', textContent: s })];
+  const pick = (label, options, on, cur = options[0][0]) => { const r = row(); r.setAttribute('role', 'group'); r.setAttribute('aria-label', label); r.append(...options.map(([v, t]) => { const b = btn(t, () => { $$('button', r).forEach(x => x.setAttribute('aria-pressed', x === b)); on(v); }); b.setAttribute('aria-pressed', v === cur); return b; })); return r; };
+  /* Back and Next through n views; draw(i) shows view i and returns the sentence to read out */
+  const stepper = (n, draw, first = 0) => { let i = first; const go = d => { i += d; const t = draw(i); back.disabled = !i; next.disabled = i === n - 1; if (d) say(t || ''); }; const back = btn('Back', () => go(-1)), next = btn('Next step', () => go(1), 'go'); go(0); return row(back, next); };
+
   const paint = () => {
     const links = $$('[data-ch]'); links.forEach(a => a.classList.toggle('read', !!S.read[a.dataset.ch]));
     const all = new Set(links.map(a => a.dataset.ch)), n = [...all].filter(c => S.read[c]).length, bar = document.getElementById('bar');
@@ -45,5 +51,5 @@ window.KIT = (() => {
   } };
   const start = extra => { Object.assign(demos, extra); $$('.demo[data-demo]').forEach(r => { if (r.childNodes.length) return; const f = demos[r.dataset.demo]; if (!f) return; try { f(r); } catch (e) { console.error(e); r.append(el('p', { className: 'msg bad', textContent: 'This demo could not start.' })); } }); };
   start({}); paint();
-  return { el, btn, row, say, start, paint, save, $$, get state() { return S; } };
+  return { el, btn, row, say, head, pick, stepper, start, paint, save, $$, get state() { return S; } };
 })();

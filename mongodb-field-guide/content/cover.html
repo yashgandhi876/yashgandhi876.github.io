@@ -1,0 +1,27 @@
+<header class="cover"><div class="wrap">
+<div>
+<h1>MongoDB Field Guide</h1>
+<p class="lede">Think in documents. Plain words, pictures you can play with, and a small database in the page to practise on.</p>
+<p class="facts">{{chapters}} chapters, {{tasks}} tasks that check your answer, {{demos}} visual demos and {{q}} interview questions.</p>
+<a class="start" href="documents.html">Start with chapter 1</a>
+</div>
+<div class="hero" id="hero"><div class="asks" role="group" aria-label="Look inside the order"><button type="button" aria-pressed="true" data-k="">Whole order</button><button type="button" aria-pressed="false" data-k="status">status</button><button type="button" aria-pressed="false" data-k="pin">customer.address.pin</button><button type="button" aria-pressed="false" data-k="qty">items.qty</button></div>
+<pre id="herod">{
+  <span data-p="id">_id: 101</span>,
+  <span data-p="status">status: 'paid'</span>,
+  customer: {
+    name: 'Rhea',
+    address: { street: 'Lake Road', <span data-p="pin">pin: '411001'</span> }
+  },
+  items: [
+    { name: 'Masala Tea', <span data-p="qty">qty: 2</span>, price: 120 },
+    { name: 'Filter Coffee', <span data-p="qty">qty: 1</span>, price: 250 }
+  ]
+}</pre></div>
+</div></header>
+<main class="wrap" id="chapters">
+<div class="paths"><p><b>New to MongoDB?</b> Go from top to bottom, one chapter a day. Do the tasks, don’t only read them.</p><p><b>You know SQL?</b> Start at <a href="nested.html">objects and arrays</a>, then <a href="pipeline.html">the pipeline</a> and <a href="modelling.html">embed or reference</a>.</p><p><b>Interview this week?</b> Read the <a href="summary.html">one-page summary</a>, solve the <a href="patterns.html">classic problems</a>, and use the <a href="questions.html">questions</a>.</p></div>
+<div class="progress"><div class="bar" aria-hidden="true"><span id="bar"></span></div><span id="ptext"></span><button id="reset" type="button">Clear my progress</button></div>
+<div class="toc">[[toc]]</div>
+<p class="sub" style="margin-top:30px">Then: <a href="questions.html">all interview questions and a mock interview</a>, and the <a href="summary.html">one-page summary</a>.</p>
+</main>

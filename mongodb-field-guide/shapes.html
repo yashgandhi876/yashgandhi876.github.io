@@ -1,0 +1,235 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MongoDB schema design patterns · MongoDB Field Guide</title>
+<meta name="description" content="Bucket, subset, computed and other MongoDB schema patterns, and how validation keeps the data tidy.">
+<meta property="og:title" content="MongoDB schema design patterns · MongoDB Field Guide">
+<meta property="og:description" content="Bucket, subset, computed and other MongoDB schema patterns, and how validation keeps the data tidy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/mongodb-field-guide/shapes">
+<meta property="og:image" content="https://yashgandhi.app/mongodb-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MongoDB Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/mongodb-field-guide/shapes">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"MongoDB schema design patterns · MongoDB Field Guide","description":"Bucket, subset, computed and other MongoDB schema patterns, and how validation keeps the data tidy.","url":"https://yashgandhi.app/mongodb-field-guide/shapes","image":"https://yashgandhi.app/mongodb-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"MongoDB Field Guide","item":"https://yashgandhi.app/mongodb-field-guide/"},{"@type":"ListItem","position":3,"name":"Schema patterns","item":"https://yashgandhi.app/mongodb-field-guide/shapes"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5140%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%7B%20%7D%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=3">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body data-page="shapes">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">MongoDB Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Asking questions</p><a href="documents.html" data-ch="documents"><span class="n">1</span><span>Documents and collections</span></a><a href="reading.html" data-ch="reading"><span class="n">2</span><span>Finding documents</span></a><a href="nested.html" data-ch="nested"><span class="n">3</span><span>Inside objects and arrays</span></a><a href="changing.html" data-ch="changing"><span class="n">4</span><span>Changing data</span></a><p class="part">Pipelines</p><a href="pipeline.html" data-ch="pipeline"><span class="n">5</span><span>The aggregation pipeline</span></a><a href="grouping.html" data-ch="grouping"><span class="n">6</span><span>Grouping and unwinding</span></a><a href="lookup.html" data-ch="lookup"><span class="n">7</span><span>Joining collections</span></a><a href="expressions.html" data-ch="expressions"><span class="n">8</span><span>Calculating and ranking</span></a><p class="part">Designing data</p><a href="modelling.html" data-ch="modelling"><span class="n">9</span><span>Embed or reference</span></a><a href="shapes.html" aria-current="page" data-ch="shapes"><span class="n">10</span><span>Schema patterns</span></a><p class="part">Under the hood</p><a href="indexes.html" data-ch="indexes"><span class="n">11</span><span>Indexes and slow queries</span></a><a href="replication.html" data-ch="replication"><span class="n">12</span><span>Replica sets</span></a><a href="sharding.html" data-ch="sharding"><span class="n">13</span><span>Sharding</span></a><a href="safety.html" data-ch="safety"><span class="n">14</span><span>Transactions and safety</span></a><p class="part">Get ready</p><a href="patterns.html" data-ch="patterns"><span class="n">15</span><span>Classic interview problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 10 of 15</p>
+<h1>Schema patterns</h1>
+<p class="lede">Known shapes for known problems, and how to keep the data tidy.</p>
+<p class="tablebar"><button type="button" data-tables>See all collections</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">The practice collections</h2><form method="dialog"><button>Close</button></form></div><h3>customers</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Rhea'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2025-11-02'</span>),
+  tags: [ <span class="s">'vip'</span>, <span class="s">'tea'</span> ],
+  address: { street: <span class="s">'Lake Road'</span>, pin: <span class="s">'411001'</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Amit'</span>,
+  city: <span class="s">'Delhi'</span>,
+  joined: ISODate(<span class="s">'2025-11-20'</span>),
+  tags: [ <span class="s">'tea'</span> ]
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Zoya'</span>,
+  city: <span class="s">'Mumbai'</span>,
+  joined: ISODate(<span class="s">'2025-12-05'</span>),
+  tags: []
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Karan'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2026-01-15'</span>),
+  tags: [ <span class="s">'coffee'</span>, <span class="s">'vip'</span> ],
+  address: { street: <span class="s">'Hill Road'</span>, pin: <span class="s">'411038'</span> }
+}
+{ _id: <span class="d">5</span>, name: <span class="s">'Neha'</span>, city: <span class="k">null</span>, joined: ISODate(<span class="s">'2026-02-08'</span>) }</pre><p class="cnt">5 documents</p><h3>products</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Masala Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">120</span>,
+  specs: { grams: <span class="d">250</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Green Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">180</span>,
+  specs: { grams: <span class="d">100</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Filter Coffee'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">250</span>,
+  specs: { grams: <span class="d">500</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Cold Brew'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">320</span>,
+  specs: { ml: <span class="d">300</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">5</span>,
+  name: <span class="s">'Clay Cup'</span>,
+  category: <span class="s">'cup'</span>,
+  price: <span class="d">90</span>,
+  specs: { ml: <span class="d">180</span>, colours: [ <span class="s">'brown'</span>, <span class="s">'white'</span> ] }
+}</pre><p class="cnt">5 documents</p><h3>orders</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">101</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-05'</span>),
+  total: <span class="d">490</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">1</span>, price: <span class="d">250</span> }
+  ]
+}
+{
+  _id: <span class="d">102</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-12'</span>),
+  total: <span class="d">180</span>,
+  items: [ { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> } ]
+}
+{
+  _id: <span class="d">103</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'cancelled'</span>,
+  placed: ISODate(<span class="s">'2026-01-20'</span>),
+  total: <span class="d">320</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">104</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-03'</span>),
+  total: <span class="d">540</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">3</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> }
+  ]
+}
+{
+  _id: <span class="d">105</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-14'</span>),
+  total: <span class="d">500</span>,
+  items: [ { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">2</span>, price: <span class="d">250</span> } ]
+}
+{
+  _id: <span class="d">106</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'pending'</span>,
+  placed: ISODate(<span class="s">'2026-02-21'</span>),
+  total: <span class="d">640</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">2</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">107</span>,
+  customerId: <span class="d">5</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-02'</span>),
+  total: <span class="d">120</span>,
+  items: [ { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">120</span> } ]
+}
+{
+  _id: <span class="d">108</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-09'</span>),
+  total: <span class="d">680</span>,
+  items: [
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">180</span> },
+    { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> }
+  ]
+}</pre><p class="cnt">8 documents</p><h3>employees</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Anita'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">150</span>, managerId: <span class="k">null</span> }
+{ _id: <span class="d">2</span>, name: <span class="s">'Rohan'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">3</span>, name: <span class="s">'Meera'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">160</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">4</span>, name: <span class="s">'Farah'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">60</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">5</span>, name: <span class="s">'Neel'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">65</span>, managerId: <span class="d">4</span> }
+{ _id: <span class="d">6</span>, name: <span class="s">'Kabir'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }</pre><p class="cnt">6 documents</p><h3>newsletter</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">2</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">3</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">4</span>, email: <span class="s">'zoya@example.com'</span> }
+{ _id: <span class="d">5</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">6</span>, email: <span class="s">'rhea@example.com'</span> }</pre><p class="cnt">6 documents</p></dialog>
+<p class="jump">On this page: <a href="#five-patterns-worth-knowing">Five patterns worth knowing</a> <a href="#computed-write-a-little-more-read-a-lot-less">Computed: write a little more, read a lot less</a> <a href="#bucket-fill-a-box-before-you-open-a-new-one">Bucket: fill a box before you open a new one</a> <a href="#attribute-one-index-for-many-properties">Attribute: one index for many properties</a> <a href="#different-things-in-one-collection">Different things in one collection</a> <a href="#rules-in-the-database">Rules in the database</a> <a href="#when-the-shape-changes">When the shape changes</a> <a href="#designs-that-hurt-later">Designs that hurt later</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Tailors don't invent a new cut for every shirt. They know a few that work. Schema patterns are the same: shapes for documents that solved a problem many times before.</p></div><h2 id="five-patterns-worth-knowing">Five patterns worth knowing</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Pattern</th><th scope="col">Problem</th><th scope="col">Shape</th></tr></thead><tbody><tr><th scope="row"><strong>Subset</strong></th><td data-l="Problem">the document is heavy, but most screens need little</td><td data-l="Shape">newest or most important part inside, the rest in a second collection</td></tr><tr><th scope="row"><strong>Extended reference</strong></th><td data-l="Problem">the same few fields are looked up again and again</td><td data-l="Shape">the id together with those fields: <code>{ _id: 3, name: 'Rhea' }</code></td></tr><tr><th scope="row"><strong>Computed</strong></th><td data-l="Problem">the same sum is calculated for each reader</td><td data-l="Shape">store the result, and change it when you write</td></tr><tr><th scope="row"><strong>Bucket</strong></th><td data-l="Problem">millions of tiny documents, such as measurements</td><td data-l="Shape">one document per device and hour, with a small array</td></tr><tr><th scope="row"><strong>Attribute</strong></th><td data-l="Problem">many different properties that people search by</td><td data-l="Shape">a list of <code>{ k, v }</code> pairs, and one index for all</td></tr></tbody></table></div><h2 id="computed-write-a-little-more-read-a-lot-less">Computed: write a little more, read a lot less</h2><p>A product page shows “4.3 stars from 812 reviews”. Do you add up 812 reviews for each visitor? Reviews come seldom, visitors come all the time. So keep the sum and the count in the product, and change both with each new review.</p><div class="box" data-run><div class="lbl"><span>Two reviews arrive</span></div><pre tabindex="0"><span class="k">db</span>.products.updateOne({ _id: <span class="d">1</span> }, { <span class="k">$inc</span>: { <span class="s">'stars.sum'</span>: <span class="d">5</span>, <span class="s">'stars.count'</span>: <span class="d">1</span> } });
+<span class="k">db</span>.products.updateOne({ _id: <span class="d">1</span> }, { <span class="k">$inc</span>: { <span class="s">'stars.sum'</span>: <span class="d">4</span>, <span class="s">'stars.count'</span>: <span class="d">1</span> } });
+<span class="k">db</span>.products.aggregate([ { <span class="k">$match</span>: { _id: <span class="d">1</span> } }, { <span class="k">$project</span>: { name: <span class="d">1</span>, average: { <span class="k">$divide</span>: [<span class="s">'$stars.sum'</span>, <span class="s">'$stars.count'</span>] } } } ]);</pre><div class="out"><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedId: <span class="k">null</span>, matchedCount: <span class="d">1</span>, modifiedCount: <span class="d">1</span>, upsertedCount: <span class="d">0</span> }</pre><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedId: <span class="k">null</span>, matchedCount: <span class="d">1</span>, modifiedCount: <span class="d">1</span>, upsertedCount: <span class="d">0</span> }</pre><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Masala Tea'</span>, average: <span class="d">4.5</span> }</pre><p class="cnt">1 document</p></div></div><p><code>$inc</code> is atomic, so two reviews at the same moment are both counted.</p><h2 id="bucket-fill-a-box-before-you-open-a-new-one">Bucket: fill a box before you open a new one</h2><p>A sensor measures once per second. One document for each value means 86,400 documents a day for each sensor, and each one repeats the sensor's name and a date. Fill the buckets and compare.</p><section class="demo" data-demo="bucket"></section><div class="note tip"><strong>Remember</strong><p>Since version 5.0, MongoDB has <strong>time series collections</strong>, which do this for you. You insert single measurements, and it stores them in buckets inside. Know the idea, and use the built-in version.</p></div><h2 id="attribute-one-index-for-many-properties">Attribute: one index for many properties</h2><p>A cup has a volume, a tea has a weight, a shirt has a size and a fabric. An index for each property would be too many. Turn the properties into pairs:</p><div class="box" data-run><div class="lbl"><span>Search any property the same way</span></div><pre tabindex="0"><span class="k">db</span>.things.insertMany([
+  { _id: <span class="d">1</span>, name: <span class="s">'Clay Cup'</span>, props: [ { k: <span class="s">'ml'</span>, v: <span class="d">180</span> }, { k: <span class="s">'colour'</span>, v: <span class="s">'brown'</span> } ] },
+  { _id: <span class="d">2</span>, name: <span class="s">'Green Tea'</span>, props: [ { k: <span class="s">'grams'</span>, v: <span class="d">100</span> } ] }
+]);
+<span class="k">db</span>.things.find({ props: { <span class="k">$elemMatch</span>: { k: <span class="s">'colour'</span>, v: <span class="s">'brown'</span> } } });</pre><div class="out"><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedIds: { <span class="s">'0'</span>: <span class="d">1</span>, <span class="s">'1'</span>: <span class="d">2</span> } }</pre><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Clay Cup'</span>,
+  props: [ { k: <span class="s">'ml'</span>, v: <span class="d">180</span> }, { k: <span class="s">'colour'</span>, v: <span class="s">'brown'</span> } ]
+}</pre><p class="cnt">1 document</p></div></div><p>One index on <code>{ 'props.k': 1, 'props.v': 1 }</code> now helps every such search.</p><h2 id="different-things-in-one-collection">Different things in one collection</h2><p>Tea, coffee and cups are all products with a name and a price, so they can share a collection, with a field that says what each one is. This is the <strong>polymorphic</strong> pattern. You can list all products in one query, and each kind keeps its special fields.</p><h2 id="rules-in-the-database">Rules in the database</h2><p>Flexible doesn't have to mean messy. A collection can have a <strong>validator</strong> that checks each write.</p><div class="box"><div class="lbl"><span>A rule for new products</span></div><pre tabindex="0"><span class="k">db</span>.createCollection(<span class="s">'products'</span>, { validator: { <span class="k">$jsonSchema</span>: {
+  bsonType: <span class="s">'object'</span>,
+  required: [<span class="s">'name'</span>, <span class="s">'price'</span>],
+  properties: {
+    name:  { bsonType: <span class="s">'string'</span> },
+    price: { bsonType: <span class="s">'number'</span>, minimum: <span class="d">0</span> }
+  }
+} } });
+
+<span class="k">db</span>.products.insertOne({ name: <span class="s">'Tea'</span>, price: <span class="d">-5</span> });
+<span class="c">// MongoServerError: Document failed validation</span></pre><div class="out"></div></div><p>Fields that you don't mention stay free. A library such as Mongoose checks in the application. The validator also protects you from scripts and other applications that don't use this library.</p><h2 id="when-the-shape-changes">When the shape changes</h2><p>In SQL you change the table for all rows. In MongoDB, old and new documents can live side by side. Give each document a <code>schemaVersion</code>. The code reads both shapes, and writes the new one whenever it saves. This is called <strong>lazy migration</strong>. If you want to be finished with the old shape, change the rest with a script.</p><div class="box" data-run><div class="lbl"><span>Move an old text field into the new shape</span></div><pre tabindex="0"><span class="k">db</span>.people.insertMany([ { _id: <span class="d">1</span>, name: <span class="s">'Rhea'</span>, phone: <span class="s">'98765'</span> }, { _id: <span class="d">2</span>, name: <span class="s">'Om'</span>, phones: [<span class="s">'12345'</span>], schemaVersion: <span class="d">2</span> } ]);
+<span class="k">db</span>.people.updateMany({ schemaVersion: { <span class="k">$exists</span>: <span class="k">false</span> } }, [
+  { <span class="k">$set</span>: { phones: [<span class="s">'$phone'</span>], schemaVersion: <span class="d">2</span> } },
+  { <span class="k">$unset</span>: <span class="s">'phone'</span> }
+]);
+<span class="k">db</span>.people.find();</pre><div class="out"><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedIds: { <span class="s">'0'</span>: <span class="d">1</span>, <span class="s">'1'</span>: <span class="d">2</span> } }</pre><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedId: <span class="k">null</span>, matchedCount: <span class="d">1</span>, modifiedCount: <span class="d">1</span>, upsertedCount: <span class="d">0</span> }</pre><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Rhea'</span>, phones: [ <span class="s">'98765'</span> ], schemaVersion: <span class="d">2</span> }
+{ _id: <span class="d">2</span>, name: <span class="s">'Om'</span>, phones: [ <span class="s">'12345'</span> ], schemaVersion: <span class="d">2</span> }</pre><p class="cnt">2 documents</p></div></div><p>The square brackets make it an update with a small pipeline, so the new value can come from an old field.</p><h2 id="designs-that-hurt-later">Designs that hurt later</h2><ul><li>Arrays without a limit.</li><li>One collection for each customer or each day. Thousands of collections cost memory. Use a field instead.</li><li>Copying the SQL design one to one, and then a <code>$lookup</code> everywhere.</li><li>Heavy documents, when most screens need three fields.</li><li>An index for every field, just in case.</li></ul><div class="task" id="t-s1"><p class="tq"><b>Try it</b> A review with 3 stars arrives for product 2. Use the computed pattern: add 3 to <code>stars.sum</code> and 1 to <code>stars.count</code>.</p><noscript><pre><span class="k">db</span>.products.updateOne({ _id: <span class="d">2</span> }, { <span class="k">$inc</span>: { <span class="s">'stars.sum'</span>: <span class="d">3</span>, <span class="s">'stars.count'</span>: <span class="d">1</span> } });</pre></noscript><script type="application/json">{"id":"t-s1","q":"A review with 3 stars arrives for product 2. Use the computed pattern: add 3 to `stars.sum` and 1 to `stars.count`.","sol":"db.products.updateOne({ _id: 2 }, { $inc: { 'stars.sum': 3, 'stars.count': 1 } });","hint":"One $inc with two fields. Names with dots need quotes.","state":"db.products.find();"}</script></div><div class="task" id="t-s2"><p class="tq"><b>Try it</b> Extended reference: replace <code>customerId</code> in order 101 by <code>customer: { _id: 1, name: 'Rhea' }</code>. The old field must go.</p><noscript><pre><span class="k">db</span>.orders.updateOne({ _id: <span class="d">101</span> }, { <span class="k">$set</span>: { customer: { _id: <span class="d">1</span>, name: <span class="s">'Rhea'</span> } }, <span class="k">$unset</span>: { customerId: <span class="s">''</span> } });</pre></noscript><script type="application/json">{"id":"t-s2","q":"Extended reference: replace `customerId` in order 101 by `customer: { _id: 1, name: 'Rhea' }`. The old field must go.","sol":"db.orders.updateOne({ _id: 101 }, { $set: { customer: { _id: 1, name: 'Rhea' } }, $unset: { customerId: '' } });","hint":"$set and $unset can stand in one update.","state":"db.orders.find();"}</script></div><div class="quiz" data-quiz="a-page-shows-the-number-of-likes-of-a-post-there-are-far-more-views-than-likes-what-fits"><p class="qz">A page shows the number of likes of a post. There are far more views than likes. What fits?</p><div class="opts"><button type="button" data-ok="1" data-why="The computed pattern: a cheap write saves many expensive reads.">A counter in the post, changed with <code>$inc</code></button><button type="button" data-ok="0" data-why="It gives the right number, and repeats the same work for each visitor.">Count the likes with a pipeline for each view</button><button type="button" data-ok="0" data-why="The array has no limit.">Store all likers in an array and take its length</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">Which schema patterns do you know?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Subset, extended reference, computed, bucket, attribute, polymorphic and schema versioning. Name one you have used, and the problem it solved.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the bucket pattern?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Instead of one tiny document per measurement, one document holds a group, for example all values of one hour. There are fewer documents and a smaller index. Time series collections do this for you.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the computed pattern?</span></summary><div class="ans"><p>Store a result, such as a total or an average, and update it when data is written, instead of calculating it for each read. It fits when reads are far more frequent than writes.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you enforce a schema in MongoDB?</span></summary><div class="ans"><p>With a <code>$jsonSchema</code> validator on the collection, and usually also in the application, for example with Mongoose.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you change the schema of a collection with millions of documents, without downtime?</span></summary><div class="ans"><p>Let the code read both shapes and write the new one, mark documents with a version, and change the old ones in small batches in the background. Remove the old code path at the end.</p></div></details>
+<details class="qa "><summary><span class="qt">What does Mongoose add to MongoDB?</span></summary><div class="ans"><p>Schemas, checks, default values, hooks and helpers such as <code>populate</code> on the application's side. The database itself doesn't know about these rules.</p></div></details>
+<details class="qa next"><summary><span class="qt">What do <code>validationLevel</code> and <code>validationAction</code> do?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The level says whether old invalid documents are checked when they are updated: <code>strict</code> or <code>moderate</code>. The action says what happens: <code>error</code> refuses the write, <code>warn</code> only writes a log entry.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you handle the few documents that are far bigger than the others, such as a star with millions of followers?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The outlier pattern: keep the normal shape for almost everyone, mark the exceptions with a flag, and put their overflow into extra documents. Don't design everything for the rare case.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="shapes">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="modelling.html"><small>Previous</small>Embed or reference</a><a rel="next" href="indexes.html"><small>Next</small>Indexes and slow queries</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=3" data-guide="mongodb-field-guide"></script>
+<script src="../guide-kit/practice.js?v=3"></script>
+<script src="db.js?v=3"></script>
+<script src="practice.js?v=3"></script>
+<script src="demos.js?v=3"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

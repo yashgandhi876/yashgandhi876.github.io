@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MongoDB Field Guide: learn MongoDB by asking a database in your browser</title>
+<meta name="description" content="MongoDB in plain words: 15 chapters, 16 visual demos, 42 tasks you solve in the page and 145 interview questions with answers.">
+<meta property="og:title" content="MongoDB Field Guide: learn MongoDB by asking a database in your browser">
+<meta property="og:description" content="MongoDB in plain words: 15 chapters, 16 visual demos, 42 tasks you solve in the page and 145 interview questions with answers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/mongodb-field-guide/">
+<meta property="og:image" content="https://yashgandhi.app/mongodb-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MongoDB Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/mongodb-field-guide/">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"MongoDB Field Guide: learn MongoDB by asking a database in your browser","description":"MongoDB in plain words: 15 chapters, 16 visual demos, 42 tasks you solve in the page and 145 interview questions with answers.","url":"https://yashgandhi.app/mongodb-field-guide/","image":"https://yashgandhi.app/mongodb-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"MongoDB Field Guide","item":"https://yashgandhi.app/mongodb-field-guide/"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5140%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%7B%20%7D%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=3">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body data-page="index">
+<a class="skip" href="#chapters">Skip to the chapters</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">MongoDB Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<header class="cover"><div class="wrap">
+<div>
+<h1>MongoDB Field Guide</h1>
+<p class="lede">Think in documents. Plain words, pictures you can play with, and a small database in the page to practise on.</p>
+<p class="facts">15 chapters, 42 tasks that check your answer, 16 visual demos and 145 interview questions.</p>
+<a class="start" href="documents.html">Start with chapter 1</a>
+</div>
+<div class="hero" id="hero"><div class="asks" role="group" aria-label="Look inside the order"><button type="button" aria-pressed="true" data-k="">Whole order</button><button type="button" aria-pressed="false" data-k="status">status</button><button type="button" aria-pressed="false" data-k="pin">customer.address.pin</button><button type="button" aria-pressed="false" data-k="qty">items.qty</button></div>
+<pre id="herod">{
+  <span data-p="id">_id: 101</span>,
+  <span data-p="status">status: 'paid'</span>,
+  customer: {
+    name: 'Rhea',
+    address: { street: 'Lake Road', <span data-p="pin">pin: '411001'</span> }
+  },
+  items: [
+    { name: 'Masala Tea', <span data-p="qty">qty: 2</span>, price: 120 },
+    { name: 'Filter Coffee', <span data-p="qty">qty: 1</span>, price: 250 }
+  ]
+}</pre></div>
+</div></header>
+<main class="wrap" id="chapters">
+<div class="paths"><p><b>New to MongoDB?</b> Go from top to bottom, one chapter a day. Do the tasks, don’t only read them.</p><p><b>You know SQL?</b> Start at <a href="nested.html">objects and arrays</a>, then <a href="pipeline.html">the pipeline</a> and <a href="modelling.html">embed or reference</a>.</p><p><b>Interview this week?</b> Read the <a href="summary.html">one-page summary</a>, solve the <a href="patterns.html">classic problems</a>, and use the <a href="questions.html">questions</a>.</p></div>
+<div class="progress"><div class="bar" aria-hidden="true"><span id="bar"></span></div><span id="ptext"></span><button id="reset" type="button">Clear my progress</button></div>
+<div class="toc"><h3>Asking questions</h3><ol start="1"><li data-ch="documents"><a href="documents.html"><b>Documents and collections</b><span>What MongoDB stores, and how that differs from a table.</span></a><small>1 task, 11 questions</small></li><li data-ch="reading"><a href="reading.html"><b>Finding documents</b><span>Filter, choose fields, sort and page.</span></a><small>4 tasks, 10 questions</small></li><li data-ch="nested"><a href="nested.html"><b>Inside objects and arrays</b><span>Reach into a document, and avoid the array trap that interviewers love.</span></a><small>4 tasks, 8 questions</small></li><li data-ch="changing"><a href="changing.html"><b>Changing data</b><span>Insert, update and delete, one field at a time.</span></a><small>5 tasks, 9 questions</small></li></ol><h3>Pipelines</h3><ol start="5"><li data-ch="pipeline"><a href="pipeline.html"><b>The aggregation pipeline</b><span>Solve a big question as a line of small steps.</span></a><small>3 tasks, 10 questions</small></li><li data-ch="grouping"><a href="grouping.html"><b>Grouping and unwinding</b><span>Totals, averages and counts, also over the items inside arrays.</span></a><small>4 tasks, 9 questions</small></li><li data-ch="lookup"><a href="lookup.html"><b>Joining collections</b><span><code>$lookup</code>: when the answer is spread over two collections.</span></a><small>3 tasks, 9 questions</small></li><li data-ch="expressions"><a href="expressions.html"><b>Calculating and ranking</b><span>Conditions, dates, arrays and windows inside a pipeline.</span></a><small>3 tasks, 8 questions</small></li></ol><h3>Designing data</h3><ol start="9"><li data-ch="modelling"><a href="modelling.html"><b>Embed or reference</b><span>The most important decision in MongoDB, and how to defend it.</span></a><small>2 tasks, 10 questions</small></li><li data-ch="shapes"><a href="shapes.html"><b>Schema patterns</b><span>Known shapes for known problems, and how to keep the data tidy.</span></a><small>2 tasks, 8 questions</small></li></ol><h3>Under the hood</h3><ol start="11"><li data-ch="indexes"><a href="indexes.html"><b>Indexes and slow queries</b><span>Order of fields, <code>explain</code>, and measured numbers.</span></a><small>1 task, 11 questions</small></li><li data-ch="replication"><a href="replication.html"><b>Replica sets</b><span>Copies of the data, elections, and what “saved” really means.</span></a><small>13 questions</small></li><li data-ch="sharding"><a href="sharding.html"><b>Sharding</b><span>One collection on many servers, and the key that decides everything.</span></a><small>10 questions</small></li><li data-ch="safety"><a href="safety.html"><b>Transactions and safety</b><span>Two people at once, halfway failures and dangerous input.</span></a><small>2 tasks, 10 questions</small></li></ol><h3>Get ready</h3><ol start="15"><li data-ch="patterns"><a href="patterns.html"><b>Classic interview problems</b><span>The pipelines that keep coming back, and the idea behind each one.</span></a><small>8 tasks, 9 questions</small></li></ol></div>
+<p class="sub" style="margin-top:30px">Then: <a href="questions.html">all interview questions and a mock interview</a>, and the <a href="summary.html">one-page summary</a>.</p>
+</main>
+
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=3" data-guide="mongodb-field-guide"></script>
+<script src="../guide-kit/practice.js?v=3"></script>
+<script src="db.js?v=3"></script>
+<script src="practice.js?v=3"></script>
+<script src="demos.js?v=3"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

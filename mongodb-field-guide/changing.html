@@ -1,0 +1,247 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MongoDB update operators and upsert · MongoDB Field Guide</title>
+<meta name="description" content="Insert, update and delete in MongoDB: $set, $inc, $push, upsert and safe one-step changes, with examples you can run.">
+<meta property="og:title" content="MongoDB update operators and upsert · MongoDB Field Guide">
+<meta property="og:description" content="Insert, update and delete in MongoDB: $set, $inc, $push, upsert and safe one-step changes, with examples you can run.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/mongodb-field-guide/changing">
+<meta property="og:image" content="https://yashgandhi.app/mongodb-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MongoDB Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/mongodb-field-guide/changing">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"MongoDB update operators and upsert · MongoDB Field Guide","description":"Insert, update and delete in MongoDB: $set, $inc, $push, upsert and safe one-step changes, with examples you can run.","url":"https://yashgandhi.app/mongodb-field-guide/changing","image":"https://yashgandhi.app/mongodb-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"MongoDB Field Guide","item":"https://yashgandhi.app/mongodb-field-guide/"},{"@type":"ListItem","position":3,"name":"Changing data","item":"https://yashgandhi.app/mongodb-field-guide/changing"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5140%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%7B%20%7D%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=3">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body data-page="changing">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">MongoDB Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Asking questions</p><a href="documents.html" data-ch="documents"><span class="n">1</span><span>Documents and collections</span></a><a href="reading.html" data-ch="reading"><span class="n">2</span><span>Finding documents</span></a><a href="nested.html" data-ch="nested"><span class="n">3</span><span>Inside objects and arrays</span></a><a href="changing.html" aria-current="page" data-ch="changing"><span class="n">4</span><span>Changing data</span></a><p class="part">Pipelines</p><a href="pipeline.html" data-ch="pipeline"><span class="n">5</span><span>The aggregation pipeline</span></a><a href="grouping.html" data-ch="grouping"><span class="n">6</span><span>Grouping and unwinding</span></a><a href="lookup.html" data-ch="lookup"><span class="n">7</span><span>Joining collections</span></a><a href="expressions.html" data-ch="expressions"><span class="n">8</span><span>Calculating and ranking</span></a><p class="part">Designing data</p><a href="modelling.html" data-ch="modelling"><span class="n">9</span><span>Embed or reference</span></a><a href="shapes.html" data-ch="shapes"><span class="n">10</span><span>Schema patterns</span></a><p class="part">Under the hood</p><a href="indexes.html" data-ch="indexes"><span class="n">11</span><span>Indexes and slow queries</span></a><a href="replication.html" data-ch="replication"><span class="n">12</span><span>Replica sets</span></a><a href="sharding.html" data-ch="sharding"><span class="n">13</span><span>Sharding</span></a><a href="safety.html" data-ch="safety"><span class="n">14</span><span>Transactions and safety</span></a><p class="part">Get ready</p><a href="patterns.html" data-ch="patterns"><span class="n">15</span><span>Classic interview problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 4 of 15</p>
+<h1>Changing data</h1>
+<p class="lede">Insert, update and delete, one field at a time.</p>
+<p class="tablebar"><button type="button" data-tables>See all collections</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">The practice collections</h2><form method="dialog"><button>Close</button></form></div><h3>customers</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Rhea'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2025-11-02'</span>),
+  tags: [ <span class="s">'vip'</span>, <span class="s">'tea'</span> ],
+  address: { street: <span class="s">'Lake Road'</span>, pin: <span class="s">'411001'</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Amit'</span>,
+  city: <span class="s">'Delhi'</span>,
+  joined: ISODate(<span class="s">'2025-11-20'</span>),
+  tags: [ <span class="s">'tea'</span> ]
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Zoya'</span>,
+  city: <span class="s">'Mumbai'</span>,
+  joined: ISODate(<span class="s">'2025-12-05'</span>),
+  tags: []
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Karan'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2026-01-15'</span>),
+  tags: [ <span class="s">'coffee'</span>, <span class="s">'vip'</span> ],
+  address: { street: <span class="s">'Hill Road'</span>, pin: <span class="s">'411038'</span> }
+}
+{ _id: <span class="d">5</span>, name: <span class="s">'Neha'</span>, city: <span class="k">null</span>, joined: ISODate(<span class="s">'2026-02-08'</span>) }</pre><p class="cnt">5 documents</p><h3>products</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Masala Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">120</span>,
+  specs: { grams: <span class="d">250</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Green Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">180</span>,
+  specs: { grams: <span class="d">100</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Filter Coffee'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">250</span>,
+  specs: { grams: <span class="d">500</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Cold Brew'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">320</span>,
+  specs: { ml: <span class="d">300</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">5</span>,
+  name: <span class="s">'Clay Cup'</span>,
+  category: <span class="s">'cup'</span>,
+  price: <span class="d">90</span>,
+  specs: { ml: <span class="d">180</span>, colours: [ <span class="s">'brown'</span>, <span class="s">'white'</span> ] }
+}</pre><p class="cnt">5 documents</p><h3>orders</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">101</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-05'</span>),
+  total: <span class="d">490</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">1</span>, price: <span class="d">250</span> }
+  ]
+}
+{
+  _id: <span class="d">102</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-12'</span>),
+  total: <span class="d">180</span>,
+  items: [ { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> } ]
+}
+{
+  _id: <span class="d">103</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'cancelled'</span>,
+  placed: ISODate(<span class="s">'2026-01-20'</span>),
+  total: <span class="d">320</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">104</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-03'</span>),
+  total: <span class="d">540</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">3</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> }
+  ]
+}
+{
+  _id: <span class="d">105</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-14'</span>),
+  total: <span class="d">500</span>,
+  items: [ { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">2</span>, price: <span class="d">250</span> } ]
+}
+{
+  _id: <span class="d">106</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'pending'</span>,
+  placed: ISODate(<span class="s">'2026-02-21'</span>),
+  total: <span class="d">640</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">2</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">107</span>,
+  customerId: <span class="d">5</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-02'</span>),
+  total: <span class="d">120</span>,
+  items: [ { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">120</span> } ]
+}
+{
+  _id: <span class="d">108</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-09'</span>),
+  total: <span class="d">680</span>,
+  items: [
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">180</span> },
+    { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> }
+  ]
+}</pre><p class="cnt">8 documents</p><h3>employees</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Anita'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">150</span>, managerId: <span class="k">null</span> }
+{ _id: <span class="d">2</span>, name: <span class="s">'Rohan'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">3</span>, name: <span class="s">'Meera'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">160</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">4</span>, name: <span class="s">'Farah'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">60</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">5</span>, name: <span class="s">'Neel'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">65</span>, managerId: <span class="d">4</span> }
+{ _id: <span class="d">6</span>, name: <span class="s">'Kabir'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }</pre><p class="cnt">6 documents</p><h3>newsletter</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">2</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">3</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">4</span>, email: <span class="s">'zoya@example.com'</span> }
+{ _id: <span class="d">5</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">6</span>, email: <span class="s">'rhea@example.com'</span> }</pre><p class="cnt">6 documents</p></dialog>
+<p class="jump">On this page: <a href="#insert">Insert</a> <a href="#update-which-one-and-what">Update: which one, and what</a> <a href="#change-an-element-inside-an-array">Change an element inside an array</a> <a href="#upsert-update-it-or-create-it">Upsert: update it, or create it</a> <a href="#all-or-nothing-for-one-document">All or nothing, for one document</a> <a href="#delete">Delete</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>To change a document, you send a small order: “set the city to Goa”, “add 1 to the quantity”. MongoDB does it in place. You don't send the whole document back.</p></div><h2 id="insert">Insert</h2><div class="box" data-run><div class="lbl"><span>One, and several</span></div><pre tabindex="0"><span class="k">db</span>.customers.insertOne({ _id: <span class="d">6</span>, name: <span class="s">'Lata'</span>, city: <span class="s">'Goa'</span> });
+<span class="k">db</span>.customers.insertMany([{ _id: <span class="d">7</span>, name: <span class="s">'Om'</span> }, { _id: <span class="d">8</span>, name: <span class="s">'Pari'</span> }]);
+<span class="k">db</span>.customers.countDocuments({});</pre><div class="out"><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedId: <span class="d">6</span> }</pre><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedIds: { <span class="s">'0'</span>: <span class="d">7</span>, <span class="s">'1'</span>: <span class="d">8</span> } }</pre><pre class="docs" tabindex="0"><span class="d">8</span></pre></div></div><div class="box" data-run><div class="lbl"><span>The same _id twice</span></div><pre tabindex="0"><span class="k">db</span>.customers.insertOne({ _id: <span class="d">1</span>, name: <span class="s">'Somebody else'</span> });</pre><div class="out"><p class="msg bad">E11000 duplicate key error: _id 1 exists already</p></div></div><p>The collection doesn't have to exist. The first insert creates it. So a typing mistake in the name doesn't give an error, it gives a new collection.</p><h2 id="update-which-one-and-what">Update: which one, and what</h2><p>The first object says which document, the second one says what to do. Choose an operator and see what happens to the document.</p><section class="demo" data-demo="update"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">Operator</th><th scope="col">Does</th></tr></thead><tbody><tr><th scope="row"><code>$set</code>, <code>$unset</code></th><td data-l="Does">writes a field, removes a field</td></tr><tr><th scope="row"><code>$inc</code>, <code>$mul</code></th><td data-l="Does">adds to a number, multiplies it</td></tr><tr><th scope="row"><code>$min</code>, <code>$max</code></th><td data-l="Does">writes only if the new value is smaller, or larger</td></tr><tr><th scope="row"><code>$push</code>, <code>$addToSet</code></th><td data-l="Does">adds to an array; the second one only if it isn't there yet</td></tr><tr><th scope="row"><code>$pull</code>, <code>$pop</code></th><td data-l="Does">removes matching elements; removes the first or the last one</td></tr><tr><th scope="row"><code>$rename</code>, <code>$currentDate</code></th><td data-l="Does">renames a field, writes the current date</td></tr></tbody></table></div><div class="box" data-run><div class="lbl"><span>Two changes in one step</span></div><pre tabindex="0"><span class="k">db</span>.customers.updateOne({ name: <span class="s">'Amit'</span> }, { <span class="k">$set</span>: { city: <span class="s">'Goa'</span> }, <span class="k">$addToSet</span>: { tags: <span class="s">'vip'</span> } });
+<span class="k">db</span>.customers.findOne({ name: <span class="s">'Amit'</span> });</pre><div class="out"><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedId: <span class="k">null</span>, matchedCount: <span class="d">1</span>, modifiedCount: <span class="d">1</span>, upsertedCount: <span class="d">0</span> }</pre><pre class="docs" tabindex="0">{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Amit'</span>,
+  city: <span class="s">'Goa'</span>,
+  joined: ISODate(<span class="s">'2025-11-20'</span>),
+  tags: [ <span class="s">'tea'</span>, <span class="s">'vip'</span> ]
+}</pre></div></div><p><code>matchedCount</code> says how many were found, <code>modifiedCount</code> how many really changed. Matched 1 and modified 0 means that the value was already right.</p><div class="note warn"><strong>Watch out</strong><p><code>updateOne</code> changes the <strong>first</strong> match and stops. <code>updateMany</code> changes all of them. And without an operator such as <code>$set</code>, MongoDB refuses:</p></div><div class="box" data-run><div class="lbl"><span>Forgot $set</span></div><pre tabindex="0"><span class="k">db</span>.customers.updateOne({ name: <span class="s">'Amit'</span> }, { city: <span class="s">'Goa'</span> });</pre><div class="out"><p class="msg bad">Update document requires atomic operators, such as $set.</p></div></div><p><code>replaceOne</code> is the command that really swaps the whole document. Everything you don't write is gone, except <code>_id</code>.</p><h2 id="change-an-element-inside-an-array">Change an element inside an array</h2><p>You want to change one item of an order. The <code>$</code> stands for “the element that my filter found”.</p><div class="box" data-run><div class="lbl"><span>One more Masala Tea in order 101</span></div><pre tabindex="0"><span class="k">db</span>.orders.updateOne({ _id: <span class="d">101</span>, <span class="s">'items.name'</span>: <span class="s">'Masala Tea'</span> }, { <span class="k">$inc</span>: { <span class="s">'items.$.qty'</span>: <span class="d">1</span>, total: <span class="d">120</span> } });
+<span class="k">db</span>.orders.findOne({ _id: <span class="d">101</span> }, { total: <span class="d">1</span>, items: <span class="d">1</span> });</pre><div class="out"><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedId: <span class="k">null</span>, matchedCount: <span class="d">1</span>, modifiedCount: <span class="d">1</span>, upsertedCount: <span class="d">0</span> }</pre><pre class="docs" tabindex="0">{
+  _id: <span class="d">101</span>,
+  total: <span class="d">610</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">3</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">1</span>, price: <span class="d">250</span> }
+  ]
+}</pre></div></div><p><code>$[]</code> means all elements. <code>$[x]</code> means those that fit a named filter:</p><div class="box" data-run><div class="lbl"><span>10 off for every item above 300, in all orders</span></div><pre tabindex="0"><span class="k">db</span>.orders.updateMany({}, { <span class="k">$inc</span>: { <span class="s">'items.$[x].price'</span>: <span class="d">-10</span> } }, { arrayFilters: [{ <span class="s">'x.price'</span>: { <span class="k">$gt</span>: <span class="d">300</span> } }] });
+<span class="k">db</span>.orders.find({ <span class="s">'items.price'</span>: <span class="d">310</span> }, { items: <span class="d">1</span> });</pre><div class="out"><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedId: <span class="k">null</span>, matchedCount: <span class="d">8</span>, modifiedCount: <span class="d">3</span>, upsertedCount: <span class="d">0</span> }</pre><pre class="docs" tabindex="0">{ _id: <span class="d">103</span>, items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">310</span> } ] }
+{ _id: <span class="d">106</span>, items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">2</span>, price: <span class="d">310</span> } ] }
+{
+  _id: <span class="d">108</span>,
+  items: [
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">180</span> },
+    { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">310</span> }
+  ]
+}</pre><p class="cnt">3 documents</p></div></div><h2 id="upsert-update-it-or-create-it">Upsert: update it, or create it</h2><p>With <code>upsert: true</code>, MongoDB updates the document if it exists, and creates it if it doesn't. Counters are the classic example.</p><div class="box" data-run><div class="lbl"><span>Run it twice in your head: first it creates, then it counts</span></div><pre tabindex="0"><span class="k">db</span>.visits.updateOne({ _id: <span class="s">'home'</span> }, { <span class="k">$inc</span>: { count: <span class="d">1</span> }, <span class="k">$setOnInsert</span>: { since: ISODate(<span class="s">'2026-03-01'</span>) } }, { upsert: <span class="k">true</span> });
+<span class="k">db</span>.visits.updateOne({ _id: <span class="s">'home'</span> }, { <span class="k">$inc</span>: { count: <span class="d">1</span> }, <span class="k">$setOnInsert</span>: { since: ISODate(<span class="s">'2026-04-01'</span>) } }, { upsert: <span class="k">true</span> });
+<span class="k">db</span>.visits.find();</pre><div class="out"><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedId: <span class="s">'home'</span>, matchedCount: <span class="d">0</span>, modifiedCount: <span class="d">0</span>, upsertedCount: <span class="d">1</span> }</pre><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedId: <span class="k">null</span>, matchedCount: <span class="d">1</span>, modifiedCount: <span class="d">1</span>, upsertedCount: <span class="d">0</span> }</pre><pre class="docs" tabindex="0">{ _id: <span class="s">'home'</span>, since: ISODate(<span class="s">'2026-03-01'</span>), count: <span class="d">2</span> }</pre><p class="cnt">1 document</p></div></div><p><code>$setOnInsert</code> only writes when the document is new, so <code>since</code> keeps the first date.</p><h2 id="all-or-nothing-for-one-document">All or nothing, for one document</h2><p>A change to <strong>one document</strong> is <strong>atomic</strong>: other people see it completely or not at all, even if it touches ten fields. So a good filter can protect you. “Take one from the stock, but only if there is one”:</p><div class="box" data-run><div class="lbl"><span>Sell the last one only once</span></div><pre tabindex="0"><span class="k">db</span>.stock.insertOne({ _id: <span class="s">'cup'</span>, left: <span class="d">1</span> });
+<span class="k">db</span>.stock.updateOne({ _id: <span class="s">'cup'</span>, left: { <span class="k">$gte</span>: <span class="d">1</span> } }, { <span class="k">$inc</span>: { left: <span class="d">-1</span> } });
+<span class="k">db</span>.stock.updateOne({ _id: <span class="s">'cup'</span>, left: { <span class="k">$gte</span>: <span class="d">1</span> } }, { <span class="k">$inc</span>: { left: <span class="d">-1</span> } });</pre><div class="out"><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedId: <span class="s">'cup'</span> }</pre><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedId: <span class="k">null</span>, matchedCount: <span class="d">1</span>, modifiedCount: <span class="d">1</span>, upsertedCount: <span class="d">0</span> }</pre><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedId: <span class="k">null</span>, matchedCount: <span class="d">0</span>, modifiedCount: <span class="d">0</span>, upsertedCount: <span class="d">0</span> }</pre></div></div><p>The second customer gets <code>matchedCount: 0</code>, and your code says “sold out”. Reading first and writing later would let both of them buy.</p><p><code>findOneAndUpdate</code> does the same and gives you the document, before or after the change.</p><div class="box" data-run><div class="lbl"><span>Change it and see the new version</span></div><pre tabindex="0"><span class="k">db</span>.products.findOneAndUpdate({ _id: <span class="d">5</span> }, { <span class="k">$inc</span>: { price: <span class="d">10</span> } }, { returnDocument: <span class="s">'after'</span> });</pre><div class="out"><pre class="docs" tabindex="0">{
+  _id: <span class="d">5</span>,
+  name: <span class="s">'Clay Cup'</span>,
+  category: <span class="s">'cup'</span>,
+  price: <span class="d">100</span>,
+  specs: { ml: <span class="d">180</span>, colours: [ <span class="s">'brown'</span>, <span class="s">'white'</span> ] }
+}</pre></div></div><h2 id="delete">Delete</h2><div class="box" data-run><div class="lbl"><span>Look first, then delete</span></div><pre tabindex="0"><span class="k">db</span>.orders.countDocuments({ status: <span class="s">'cancelled'</span> });
+<span class="k">db</span>.orders.deleteMany({ status: <span class="s">'cancelled'</span> });</pre><div class="out"><pre class="docs" tabindex="0"><span class="d">1</span></pre><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, deletedCount: <span class="d">1</span> }</pre></div></div><div class="note warn"><strong>Watch out</strong><p><code>deleteMany({})</code> deletes everything. Run <code>countDocuments</code> with the same filter first. And many teams don't delete at all: they set <code>deletedAt</code>, so a mistake can be undone.</p></div><div class="task" id="t-c1"><p class="tq"><b>Try it</b> Raise the price of every product in the category <code>tea</code> by 10.</p><noscript><pre><span class="k">db</span>.products.updateMany({ category: <span class="s">'tea'</span> }, { <span class="k">$inc</span>: { price: <span class="d">10</span> } });</pre></noscript><script type="application/json">{"id":"t-c1","q":"Raise the price of every product in the category `tea` by 10.","sol":"db.products.updateMany({ category: 'tea' }, { $inc: { price: 10 } });","hint":"Several documents, and add to a number.","state":"db.products.find();"}</script></div><div class="task" id="t-c2"><p class="tq"><b>Try it</b> Give every customer from Pune the tag <code>local</code>. Nobody may get it twice.</p><noscript><pre><span class="k">db</span>.customers.updateMany({ city: <span class="s">'Pune'</span> }, { <span class="k">$addToSet</span>: { tags: <span class="s">'local'</span> } });</pre></noscript><script type="application/json">{"id":"t-c2","q":"Give every customer from Pune the tag `local`. Nobody may get it twice.","sol":"db.customers.updateMany({ city: 'Pune' }, { $addToSet: { tags: 'local' } });","hint":"$addToSet, not $push.","state":"db.customers.find();","after":"$addToSet also creates the array if it is missing."}</script></div><div class="task" id="t-c3"><p class="tq"><b>Try it</b> Remove the tag <code>vip</code> from everybody.</p><noscript><pre><span class="k">db</span>.customers.updateMany({}, { <span class="k">$pull</span>: { tags: <span class="s">'vip'</span> } });</pre></noscript><script type="application/json">{"id":"t-c3","q":"Remove the tag `vip` from everybody.","sol":"db.customers.updateMany({}, { $pull: { tags: 'vip' } });","hint":"Pull it out of the array.","state":"db.customers.find();"}</script></div><div class="task" id="t-c4"><p class="tq"><b>Try it</b> Remove the field <code>address</code> from all customers. The rest stays.</p><noscript><pre><span class="k">db</span>.customers.updateMany({}, { <span class="k">$unset</span>: { address: <span class="s">''</span> } });</pre></noscript><script type="application/json">{"id":"t-c4","q":"Remove the field `address` from all customers. The rest stays.","sol":"db.customers.updateMany({}, { $unset: { address: '' } });","hint":"The opposite of $set.","state":"db.customers.find();"}</script></div><div class="task" id="t-c5"><p class="tq"><b>Try it</b> Delete all cancelled orders.</p><noscript><pre><span class="k">db</span>.orders.deleteMany({ status: <span class="s">'cancelled'</span> });</pre></noscript><script type="application/json">{"id":"t-c5","q":"Delete all cancelled orders.","sol":"db.orders.deleteMany({ status: 'cancelled' });","hint":"More than one document can match.","state":"db.orders.find();"}</script></div><div class="quiz" data-quiz="db-users-updateone-mail-a-b-c-set-seen-true-upsert-true-and-nobody-has-this-address-what-happens"><p class="qz"><code>db.users.updateOne({ mail: 'a@b.c' }, { $set: { seen: true } }, { upsert: true })</code> and nobody has this address. What happens?</p><div class="opts"><button type="button" data-ok="1" data-why="The equal conditions of the filter become part of the new document.">A new document with <code>mail</code> and <code>seen</code></button><button type="button" data-ok="0" data-why="That is the result without &lt;code&gt;upsert&lt;/code&gt;.">Nothing</button><button type="button" data-ok="0" data-why="An upsert is made for this case.">An error</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>updateOne</code>, <code>updateMany</code> and <code>replaceOne</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The first changes the first match, the second all matches, both with operators such as <code>$set</code>. <code>replaceOne</code> puts a whole new document in place of the first match and keeps only <code>_id</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is an upsert?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>An update that inserts a new document when nothing matches. <code>$setOnInsert</code> holds the fields that are only written then.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>$push</code> and <code>$addToSet</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>$push</code> always adds the value. <code>$addToSet</code> adds it only if the array doesn't contain it yet.</p></div></details>
+<details class="qa often"><summary><span class="qt">Is a write in MongoDB atomic?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A write to one document always is, including its embedded objects and arrays. Writes to several documents are not, unless you use a transaction.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you update one element of an array?</span></summary><div class="ans"><p>With the positional <code>$</code> for the element that the filter found, <code>$[]</code> for all, or <code>$[name]</code> with <code>arrayFilters</code> for those that fit a condition.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>findOneAndUpdate</code> and <code>updateOne</code>?</span></summary><div class="ans"><p>Both change one document atomically. <code>updateOne</code> returns counts, <code>findOneAndUpdate</code> returns the document itself, before or after the change. It is useful for counters and job queues.</p></div></details>
+<details class="qa "><summary><span class="qt">Difference between <code>deleteMany({})</code> and <code>drop()</code>?</span></summary><div class="ans"><p><code>deleteMany({})</code> removes the documents one by one and keeps the collection and its indexes. <code>drop()</code> removes the whole collection with its indexes, and is much faster.</p></div></details>
+<details class="qa next"><summary><span class="qt">Two upserts with the same new key run at the same moment. What can go wrong?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Without a unique index, both may insert, and you have it twice. With a unique index on the key, one wins and the other gets a duplicate key error, which you can retry.</p></div></details>
+<details class="qa next"><summary><span class="qt">What does <code>ordered: false</code> do in <code>insertMany</code>?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>MongoDB goes on after an error and inserts the rest. With the default, <code>true</code>, it stops at the first error. In both cases the ones before the error stay.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="changing">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="nested.html"><small>Previous</small>Inside objects and arrays</a><a rel="next" href="pipeline.html"><small>Next</small>The aggregation pipeline</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=3" data-guide="mongodb-field-guide"></script>
+<script src="../guide-kit/practice.js?v=3"></script>
+<script src="db.js?v=3"></script>
+<script src="practice.js?v=3"></script>
+<script src="demos.js?v=3"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MongoDB $group and $unwind with examples · MongoDB Field Guide</title>
+<meta name="description" content="Totals, averages and counts in MongoDB with $group and $unwind, also over the items inside arrays.">
+<meta property="og:title" content="MongoDB $group and $unwind with examples · MongoDB Field Guide">
+<meta property="og:description" content="Totals, averages and counts in MongoDB with $group and $unwind, also over the items inside arrays.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/mongodb-field-guide/grouping">
+<meta property="og:image" content="https://yashgandhi.app/mongodb-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MongoDB Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/mongodb-field-guide/grouping">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"MongoDB $group and $unwind with examples · MongoDB Field Guide","description":"Totals, averages and counts in MongoDB with $group and $unwind, also over the items inside arrays.","url":"https://yashgandhi.app/mongodb-field-guide/grouping","image":"https://yashgandhi.app/mongodb-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"MongoDB Field Guide","item":"https://yashgandhi.app/mongodb-field-guide/"},{"@type":"ListItem","position":3,"name":"Grouping and unwinding","item":"https://yashgandhi.app/mongodb-field-guide/grouping"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5140%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%7B%20%7D%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=3">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body data-page="grouping">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">MongoDB Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Asking questions</p><a href="documents.html" data-ch="documents"><span class="n">1</span><span>Documents and collections</span></a><a href="reading.html" data-ch="reading"><span class="n">2</span><span>Finding documents</span></a><a href="nested.html" data-ch="nested"><span class="n">3</span><span>Inside objects and arrays</span></a><a href="changing.html" data-ch="changing"><span class="n">4</span><span>Changing data</span></a><p class="part">Pipelines</p><a href="pipeline.html" data-ch="pipeline"><span class="n">5</span><span>The aggregation pipeline</span></a><a href="grouping.html" aria-current="page" data-ch="grouping"><span class="n">6</span><span>Grouping and unwinding</span></a><a href="lookup.html" data-ch="lookup"><span class="n">7</span><span>Joining collections</span></a><a href="expressions.html" data-ch="expressions"><span class="n">8</span><span>Calculating and ranking</span></a><p class="part">Designing data</p><a href="modelling.html" data-ch="modelling"><span class="n">9</span><span>Embed or reference</span></a><a href="shapes.html" data-ch="shapes"><span class="n">10</span><span>Schema patterns</span></a><p class="part">Under the hood</p><a href="indexes.html" data-ch="indexes"><span class="n">11</span><span>Indexes and slow queries</span></a><a href="replication.html" data-ch="replication"><span class="n">12</span><span>Replica sets</span></a><a href="sharding.html" data-ch="sharding"><span class="n">13</span><span>Sharding</span></a><a href="safety.html" data-ch="safety"><span class="n">14</span><span>Transactions and safety</span></a><p class="part">Get ready</p><a href="patterns.html" data-ch="patterns"><span class="n">15</span><span>Classic interview problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 6 of 15</p>
+<h1>Grouping and unwinding</h1>
+<p class="lede">Totals, averages and counts, also over the items inside arrays.</p>
+<p class="tablebar"><button type="button" data-tables>See all collections</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">The practice collections</h2><form method="dialog"><button>Close</button></form></div><h3>customers</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Rhea'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2025-11-02'</span>),
+  tags: [ <span class="s">'vip'</span>, <span class="s">'tea'</span> ],
+  address: { street: <span class="s">'Lake Road'</span>, pin: <span class="s">'411001'</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Amit'</span>,
+  city: <span class="s">'Delhi'</span>,
+  joined: ISODate(<span class="s">'2025-11-20'</span>),
+  tags: [ <span class="s">'tea'</span> ]
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Zoya'</span>,
+  city: <span class="s">'Mumbai'</span>,
+  joined: ISODate(<span class="s">'2025-12-05'</span>),
+  tags: []
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Karan'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2026-01-15'</span>),
+  tags: [ <span class="s">'coffee'</span>, <span class="s">'vip'</span> ],
+  address: { street: <span class="s">'Hill Road'</span>, pin: <span class="s">'411038'</span> }
+}
+{ _id: <span class="d">5</span>, name: <span class="s">'Neha'</span>, city: <span class="k">null</span>, joined: ISODate(<span class="s">'2026-02-08'</span>) }</pre><p class="cnt">5 documents</p><h3>products</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Masala Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">120</span>,
+  specs: { grams: <span class="d">250</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Green Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">180</span>,
+  specs: { grams: <span class="d">100</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Filter Coffee'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">250</span>,
+  specs: { grams: <span class="d">500</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Cold Brew'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">320</span>,
+  specs: { ml: <span class="d">300</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">5</span>,
+  name: <span class="s">'Clay Cup'</span>,
+  category: <span class="s">'cup'</span>,
+  price: <span class="d">90</span>,
+  specs: { ml: <span class="d">180</span>, colours: [ <span class="s">'brown'</span>, <span class="s">'white'</span> ] }
+}</pre><p class="cnt">5 documents</p><h3>orders</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">101</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-05'</span>),
+  total: <span class="d">490</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">1</span>, price: <span class="d">250</span> }
+  ]
+}
+{
+  _id: <span class="d">102</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-12'</span>),
+  total: <span class="d">180</span>,
+  items: [ { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> } ]
+}
+{
+  _id: <span class="d">103</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'cancelled'</span>,
+  placed: ISODate(<span class="s">'2026-01-20'</span>),
+  total: <span class="d">320</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">104</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-03'</span>),
+  total: <span class="d">540</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">3</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> }
+  ]
+}
+{
+  _id: <span class="d">105</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-14'</span>),
+  total: <span class="d">500</span>,
+  items: [ { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">2</span>, price: <span class="d">250</span> } ]
+}
+{
+  _id: <span class="d">106</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'pending'</span>,
+  placed: ISODate(<span class="s">'2026-02-21'</span>),
+  total: <span class="d">640</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">2</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">107</span>,
+  customerId: <span class="d">5</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-02'</span>),
+  total: <span class="d">120</span>,
+  items: [ { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">120</span> } ]
+}
+{
+  _id: <span class="d">108</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-09'</span>),
+  total: <span class="d">680</span>,
+  items: [
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">180</span> },
+    { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> }
+  ]
+}</pre><p class="cnt">8 documents</p><h3>employees</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Anita'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">150</span>, managerId: <span class="k">null</span> }
+{ _id: <span class="d">2</span>, name: <span class="s">'Rohan'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">3</span>, name: <span class="s">'Meera'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">160</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">4</span>, name: <span class="s">'Farah'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">60</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">5</span>, name: <span class="s">'Neel'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">65</span>, managerId: <span class="d">4</span> }
+{ _id: <span class="d">6</span>, name: <span class="s">'Kabir'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }</pre><p class="cnt">6 documents</p><h3>newsletter</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">2</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">3</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">4</span>, email: <span class="s">'zoya@example.com'</span> }
+{ _id: <span class="d">5</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">6</span>, email: <span class="s">'rhea@example.com'</span> }</pre><p class="cnt">6 documents</p></dialog>
+<p class="jump">On this page: <a href="#make-piles-with-group">Make piles with $group</a> <a href="#group-by-two-things">Group by two things</a> <a href="#filter-the-piles">Filter the piles</a> <a href="#cut-arrays-open-with-unwind">Cut arrays open with $unwind</a> <a href="#without-unwinding">Without unwinding</a> <a href="#ranges">Ranges</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Put all receipts of one customer on one pile, and write the sum on top. <code>$group</code> makes the piles. <code>$unwind</code> cuts a receipt into its lines first, so you can also make piles per product.</p></div><h2 id="make-piles-with-group">Make piles with $group</h2><p><code>_id</code> says what belongs together. The other fields say what to calculate for each pile.</p><div class="box" data-run><div class="lbl"><span>Orders and money for each status</span></div><pre tabindex="0"><span class="k">db</span>.orders.aggregate([
+  { <span class="k">$group</span>: { _id: <span class="s">'$status'</span>, orders: { <span class="k">$sum</span>: <span class="d">1</span> }, money: { <span class="k">$sum</span>: <span class="s">'$total'</span> } } },
+  { <span class="k">$sort</span>: { _id: <span class="d">1</span> } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="s">'cancelled'</span>, orders: <span class="d">1</span>, money: <span class="d">320</span> }
+{ _id: <span class="s">'paid'</span>, orders: <span class="d">6</span>, money: <span class="d">2510</span> }
+{ _id: <span class="s">'pending'</span>, orders: <span class="d">1</span>, money: <span class="d">640</span> }</pre><p class="cnt">3 documents</p></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Accumulator</th><th scope="col">Gives</th></tr></thead><tbody><tr><th scope="row"><code>$sum: 1</code></th><td data-l="Gives">how many documents</td></tr><tr><th scope="row"><code>$sum: '$total'</code></th><td data-l="Gives">the sum of a field</td></tr><tr><th scope="row"><code>$avg</code>, <code>$min</code>, <code>$max</code></th><td data-l="Gives">average, smallest, largest</td></tr><tr><th scope="row"><code>$push</code></th><td data-l="Gives">an array of all values</td></tr><tr><th scope="row"><code>$addToSet</code></th><td data-l="Gives">an array of the different values</td></tr><tr><th scope="row"><code>$first</code>, <code>$last</code></th><td data-l="Gives">the value of the first or last document, so sort before</td></tr></tbody></table></div><p>Everything in one pile? Use <code>_id: null</code>.</p><div class="box" data-run><div class="lbl"><span>One number for all paid orders</span></div><pre tabindex="0"><span class="k">db</span>.orders.aggregate([
+  { <span class="k">$match</span>: { status: <span class="s">'paid'</span> } },
+  { <span class="k">$group</span>: { _id: <span class="k">null</span>, average: { <span class="k">$avg</span>: <span class="s">'$total'</span> }, largest: { <span class="k">$max</span>: <span class="s">'$total'</span> } } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="k">null</span>, average: <span class="d">418.3333</span>, largest: <span class="d">680</span> }</pre><p class="cnt">1 document</p></div></div><h2 id="group-by-two-things">Group by two things</h2><div class="box" data-run><div class="lbl"><span>Per customer and status</span></div><pre tabindex="0"><span class="k">db</span>.orders.aggregate([
+  { <span class="k">$group</span>: { _id: { customer: <span class="s">'$customerId'</span>, status: <span class="s">'$status'</span> }, n: { <span class="k">$sum</span>: <span class="d">1</span> } } },
+  { <span class="k">$sort</span>: { <span class="s">'_id.customer'</span>: <span class="d">1</span>, <span class="s">'_id.status'</span>: <span class="d">1</span> } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: { customer: <span class="d">1</span>, status: <span class="s">'cancelled'</span> }, n: <span class="d">1</span> }
+{ _id: { customer: <span class="d">1</span>, status: <span class="s">'paid'</span> }, n: <span class="d">2</span> }
+{ _id: { customer: <span class="d">2</span>, status: <span class="s">'paid'</span> }, n: <span class="d">1</span> }
+{ _id: { customer: <span class="d">2</span>, status: <span class="s">'pending'</span> }, n: <span class="d">1</span> }
+{ _id: { customer: <span class="d">4</span>, status: <span class="s">'paid'</span> }, n: <span class="d">2</span> }
+{ _id: { customer: <span class="d">5</span>, status: <span class="s">'paid'</span> }, n: <span class="d">1</span> }</pre><p class="cnt">6 documents</p></div></div><h2 id="filter-the-piles">Filter the piles</h2><p>A <code>$match</code> after the group sees the piles, not the orders. It is SQL's <code>HAVING</code>.</p><div class="box" data-run><div class="lbl"><span>Customers with two or more paid orders</span></div><pre tabindex="0"><span class="k">db</span>.orders.aggregate([
+  { <span class="k">$match</span>: { status: <span class="s">'paid'</span> } },
+  { <span class="k">$group</span>: { _id: <span class="s">'$customerId'</span>, n: { <span class="k">$sum</span>: <span class="d">1</span> } } },
+  { <span class="k">$match</span>: { n: { <span class="k">$gte</span>: <span class="d">2</span> } } },
+  { <span class="k">$sort</span>: { _id: <span class="d">1</span> } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, n: <span class="d">2</span> }
+{ _id: <span class="d">4</span>, n: <span class="d">2</span> }</pre><p class="cnt">2 documents</p></div></div><h2 id="cut-arrays-open-with-unwind">Cut arrays open with $unwind</h2><p>How many packs of each product were sold? The answer is <strong>inside</strong> the arrays. <code>$unwind</code> makes one document out of each element. Then you can group.</p><section class="demo" data-demo="unwind"></section><div class="box" data-run><div class="lbl"><span>Packs per product, best first</span></div><pre tabindex="0"><span class="k">db</span>.orders.aggregate([
+  { <span class="k">$match</span>: { status: <span class="s">'paid'</span> } },
+  { <span class="k">$unwind</span>: <span class="s">'$items'</span> },
+  { <span class="k">$group</span>: { _id: <span class="s">'$items.name'</span>, packs: { <span class="k">$sum</span>: <span class="s">'$items.qty'</span> } } },
+  { <span class="k">$sort</span>: { packs: <span class="d">-1</span>, _id: <span class="d">1</span> } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="s">'Masala Tea'</span>, packs: <span class="d">6</span> }
+{ _id: <span class="s">'Green Tea'</span>, packs: <span class="d">4</span> }
+{ _id: <span class="s">'Filter Coffee'</span>, packs: <span class="d">3</span> }
+{ _id: <span class="s">'Cold Brew'</span>, packs: <span class="d">1</span> }</pre><p class="cnt">4 documents</p></div></div><div class="note warn"><strong>Watch out</strong><p>After <code>$unwind</code>, the order's <code>total</code> is repeated in each copy. If you sum <code>total</code> now, you count it several times. Sum <code>items.qty</code> times <code>items.price</code>, or calculate the total before you unwind.</p></div><div class="box" data-run><div class="lbl"><span>The mistake: order 101 is counted twice</span></div><pre tabindex="0"><span class="k">db</span>.orders.aggregate([ { <span class="k">$match</span>: { _id: <span class="d">101</span> } }, { <span class="k">$unwind</span>: <span class="s">'$items'</span> }, { <span class="k">$group</span>: { _id: <span class="k">null</span>, wrong: { <span class="k">$sum</span>: <span class="s">'$total'</span> } } } ]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="k">null</span>, wrong: <span class="d">980</span> }</pre><p class="cnt">1 document</p></div></div><div class="note warn"><strong>Watch out</strong><p><code>$unwind</code> also <strong>drops</strong> documents whose array is empty or missing. Keep them with the long form: <code>{ $unwind: { path: '$tags', preserveNullAndEmptyArrays: true } }</code>.</p></div><div class="box" data-run><div class="lbl"><span>5 customers go in. How many come out?</span></div><pre tabindex="0"><span class="k">db</span>.customers.aggregate([ { <span class="k">$unwind</span>: <span class="s">'$tags'</span> }, { <span class="k">$group</span>: { _id: <span class="s">'$name'</span> } }, { <span class="k">$count</span>: <span class="s">'customers'</span> } ]);
+<span class="k">db</span>.customers.aggregate([ { <span class="k">$unwind</span>: { path: <span class="s">'$tags'</span>, preserveNullAndEmptyArrays: <span class="k">true</span> } }, { <span class="k">$group</span>: { _id: <span class="s">'$name'</span> } }, { <span class="k">$count</span>: <span class="s">'customers'</span> } ]);</pre><div class="out"><pre class="docs" tabindex="0">{ customers: <span class="d">3</span> }</pre><p class="cnt">1 document</p><pre class="docs" tabindex="0">{ customers: <span class="d">5</span> }</pre><p class="cnt">1 document</p></div></div><h2 id="without-unwinding">Without unwinding</h2><p>For a sum inside one document you don't need to cut and group again. <code>$sum</code> also works on an array.</p><div class="box" data-run><div class="lbl"><span>Packs per order</span></div><pre tabindex="0"><span class="k">db</span>.orders.aggregate([ { <span class="k">$match</span>: { _id: { <span class="k">$lte</span>: <span class="d">104</span> } } }, { <span class="k">$project</span>: { packs: { <span class="k">$sum</span>: <span class="s">'$items.qty'</span> } } } ]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">101</span>, packs: <span class="d">3</span> }
+{ _id: <span class="d">102</span>, packs: <span class="d">1</span> }
+{ _id: <span class="d">103</span>, packs: <span class="d">1</span> }
+{ _id: <span class="d">104</span>, packs: <span class="d">4</span> }</pre><p class="cnt">4 documents</p></div></div><h2 id="ranges">Ranges</h2><p><code>$bucket</code> groups by ranges, for example for a chart.</p><div class="box" data-run><div class="lbl"><span>Small, middle and large orders</span></div><pre tabindex="0"><span class="k">db</span>.orders.aggregate([
+  { <span class="k">$bucket</span>: { groupBy: <span class="s">'$total'</span>, boundaries: [<span class="d">0</span>, <span class="d">200</span>, <span class="d">500</span>, <span class="d">1000</span>], output: { orders: { <span class="k">$sum</span>: <span class="d">1</span> } } } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">0</span>, orders: <span class="d">2</span> }
+{ _id: <span class="d">200</span>, orders: <span class="d">2</span> }
+{ _id: <span class="d">500</span>, orders: <span class="d">4</span> }</pre><p class="cnt">3 documents</p></div></div><p>Each <code>_id</code> is the lower edge. 500 belongs to the group that starts at 500.</p><div class="task" id="t-g1"><p class="tq"><b>Try it</b> For each <code>customerId</code>, how much money did the paid orders bring? Fields: <code>_id</code> and <code>spent</code>.</p><noscript><pre><span class="k">db</span>.orders.aggregate([
+  { <span class="k">$match</span>: { status: <span class="s">'paid'</span> } },
+  { <span class="k">$group</span>: { _id: <span class="s">'$customerId'</span>, spent: { <span class="k">$sum</span>: <span class="s">'$total'</span> } } }
+]);</pre></noscript><script type="application/json">{"id":"t-g1","q":"For each `customerId`, how much money did the paid orders bring? Fields: `_id` and `spent`.","sol":"db.orders.aggregate([\n  { $match: { status: 'paid' } },\n  { $group: { _id: '$customerId', spent: { $sum: '$total' } } }\n]);","hint":"$match first, then $group with $sum."}</script></div><div class="task" id="t-g2"><p class="tq"><b>Try it</b> For each product <code>category</code>: the number of products <code>n</code> and the highest price <code>top</code>.</p><noscript><pre><span class="k">db</span>.products.aggregate([
+  { <span class="k">$group</span>: { _id: <span class="s">'$category'</span>, n: { <span class="k">$sum</span>: <span class="d">1</span> }, top: { <span class="k">$max</span>: <span class="s">'$price'</span> } } }
+]);</pre></noscript><script type="application/json">{"id":"t-g2","q":"For each product `category`: the number of products `n` and the highest price `top`.","sol":"db.products.aggregate([\n  { $group: { _id: '$category', n: { $sum: 1 }, top: { $max: '$price' } } }\n]);","hint":"Two accumulators in one $group."}</script></div><div class="task" id="t-g3"><p class="tq"><b>Try it</b> How often is each tag used by the customers? Fields: <code>_id</code> and <code>n</code>, the most used first.</p><noscript><pre><span class="k">db</span>.customers.aggregate([
+  { <span class="k">$unwind</span>: <span class="s">'$tags'</span> },
+  { <span class="k">$group</span>: { _id: <span class="s">'$tags'</span>, n: { <span class="k">$sum</span>: <span class="d">1</span> } } },
+  { <span class="k">$sort</span>: { n: <span class="d">-1</span> } }
+]);</pre></noscript><script type="application/json">{"id":"t-g3","q":"How often is each tag used by the customers? Fields: `_id` and `n`, the most used first.","sol":"db.customers.aggregate([\n  { $unwind: '$tags' },\n  { $group: { _id: '$tags', n: { $sum: 1 } } },\n  { $sort: { n: -1 } }\n]);","hint":"Unwind the tags, group by the tag, sort by n.","order":"n"}</script></div><div class="task" id="t-g4"><p class="tq"><b>Try it</b> How much money did each product bring in paid orders? Use quantity times price of the items. Fields: <code>_id</code> (the name) and <code>money</code>.</p><noscript><pre><span class="k">db</span>.orders.aggregate([
+  { <span class="k">$match</span>: { status: <span class="s">'paid'</span> } },
+  { <span class="k">$unwind</span>: <span class="s">'$items'</span> },
+  { <span class="k">$group</span>: { _id: <span class="s">'$items.name'</span>, money: { <span class="k">$sum</span>: { <span class="k">$multiply</span>: [<span class="s">'$items.qty'</span>, <span class="s">'$items.price'</span>] } } } }
+]);</pre></noscript><script type="application/json">{"id":"t-g4","q":"How much money did each product bring in paid orders? Use quantity times price of the items. Fields: `_id` (the name) and `money`.","sol":"db.orders.aggregate([\n  { $match: { status: 'paid' } },\n  { $unwind: '$items' },\n  { $group: { _id: '$items.name', money: { $sum: { $multiply: ['$items.qty', '$items.price'] } } } }\n]);","hint":"{ $sum: { $multiply: ['$items.qty', '$items.price'] } } after an $unwind.","after":"Summing total here would count some orders twice."}</script></div><div class="quiz" data-quiz="10-orders-with-3-items-each-go-into-unwind-items-how-many-documents-come-out"><p class="qz">10 orders with 3 items each go into <code>$unwind: '$items'</code>. How many documents come out?</p><div class="opts"><button type="button" data-ok="1" data-why="One for each item. Each one carries a copy of the order's other fields.">30</button><button type="button" data-ok="0" data-why="That is what goes in.">10</button><button type="button" data-ok="0" data-why="Nothing is grouped here.">3</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do you do a <code>GROUP BY</code> in MongoDB?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>With the stage <code>$group</code>. <code>_id</code> holds the field or fields to group by, and accumulators such as <code>$sum</code>, <code>$avg</code> and <code>$push</code> calculate a value per group.</p></div></details>
+<details class="qa often"><summary><span class="qt">What does <code>$unwind</code> do?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>It turns one document with an array into one document per element. The other fields are copied. It is needed to group by something inside an array.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you write <code>HAVING</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A second <code>$match</code> after the <code>$group</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you count the documents in each group?</span></summary><div class="ans"><p><code>{ $sum: 1 }</code>, or <code>{ $count: {} }</code> as an accumulator in newer versions.</p></div></details>
+<details class="qa "><summary><span class="qt">What happens to documents with an empty array in <code>$unwind</code>?</span></summary><div class="ans"><p>They disappear, like in an inner join. <code>preserveNullAndEmptyArrays: true</code> keeps them.</p></div></details>
+<details class="qa "><summary><span class="qt">What does <code>_id: null</code> mean in <code>$group</code>?</span></summary><div class="ans"><p>One group for everything, for a grand total.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>$push</code> and <code>$addToSet</code> in a group?</span></summary><div class="ans"><p><code>$push</code> collects all values, also repeated ones. <code>$addToSet</code> collects each different value once, in no promised order.</p></div></details>
+<details class="qa next"><summary><span class="qt">Why is a big <code>$push</code> in a group dangerous?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The collected array sits in one document. It can reach the limit of 16 MB, or use a lot of memory. Collect only what you need, or keep the first few with <code>$firstN</code> or <code>$topN</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you get the newest order of each customer?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Sort by date downwards and take <code>$first</code> in the group, or use <code>$top</code> with its own <code>sortBy</code>. With an index on <code>{ customerId: 1, placed: -1 }</code>, MongoDB can jump from customer to customer.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="grouping">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="pipeline.html"><small>Previous</small>The aggregation pipeline</a><a rel="next" href="lookup.html"><small>Next</small>Joining collections</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=3" data-guide="mongodb-field-guide"></script>
+<script src="../guide-kit/practice.js?v=3"></script>
+<script src="db.js?v=3"></script>
+<script src="practice.js?v=3"></script>
+<script src="demos.js?v=3"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

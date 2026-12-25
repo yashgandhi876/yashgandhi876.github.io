@@ -1,0 +1,228 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MongoDB transactions and injection · MongoDB Field Guide</title>
+<meta name="description" content="Lost updates, transactions and operator injection in MongoDB, explained in plain words.">
+<meta property="og:title" content="MongoDB transactions and injection · MongoDB Field Guide">
+<meta property="og:description" content="Lost updates, transactions and operator injection in MongoDB, explained in plain words.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/mongodb-field-guide/safety">
+<meta property="og:image" content="https://yashgandhi.app/mongodb-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MongoDB Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/mongodb-field-guide/safety">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"MongoDB transactions and injection · MongoDB Field Guide","description":"Lost updates, transactions and operator injection in MongoDB, explained in plain words.","url":"https://yashgandhi.app/mongodb-field-guide/safety","image":"https://yashgandhi.app/mongodb-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"MongoDB Field Guide","item":"https://yashgandhi.app/mongodb-field-guide/"},{"@type":"ListItem","position":3,"name":"Transactions and safety","item":"https://yashgandhi.app/mongodb-field-guide/safety"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5140%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%7B%20%7D%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=3">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body data-page="safety">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">MongoDB Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Asking questions</p><a href="documents.html" data-ch="documents"><span class="n">1</span><span>Documents and collections</span></a><a href="reading.html" data-ch="reading"><span class="n">2</span><span>Finding documents</span></a><a href="nested.html" data-ch="nested"><span class="n">3</span><span>Inside objects and arrays</span></a><a href="changing.html" data-ch="changing"><span class="n">4</span><span>Changing data</span></a><p class="part">Pipelines</p><a href="pipeline.html" data-ch="pipeline"><span class="n">5</span><span>The aggregation pipeline</span></a><a href="grouping.html" data-ch="grouping"><span class="n">6</span><span>Grouping and unwinding</span></a><a href="lookup.html" data-ch="lookup"><span class="n">7</span><span>Joining collections</span></a><a href="expressions.html" data-ch="expressions"><span class="n">8</span><span>Calculating and ranking</span></a><p class="part">Designing data</p><a href="modelling.html" data-ch="modelling"><span class="n">9</span><span>Embed or reference</span></a><a href="shapes.html" data-ch="shapes"><span class="n">10</span><span>Schema patterns</span></a><p class="part">Under the hood</p><a href="indexes.html" data-ch="indexes"><span class="n">11</span><span>Indexes and slow queries</span></a><a href="replication.html" data-ch="replication"><span class="n">12</span><span>Replica sets</span></a><a href="sharding.html" data-ch="sharding"><span class="n">13</span><span>Sharding</span></a><a href="safety.html" aria-current="page" data-ch="safety"><span class="n">14</span><span>Transactions and safety</span></a><p class="part">Get ready</p><a href="patterns.html" data-ch="patterns"><span class="n">15</span><span>Classic interview problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 14 of 15</p>
+<h1>Transactions and safety</h1>
+<p class="lede">Two people at once, halfway failures and dangerous input.</p>
+<p class="tablebar"><button type="button" data-tables>See all collections</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">The practice collections</h2><form method="dialog"><button>Close</button></form></div><h3>customers</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Rhea'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2025-11-02'</span>),
+  tags: [ <span class="s">'vip'</span>, <span class="s">'tea'</span> ],
+  address: { street: <span class="s">'Lake Road'</span>, pin: <span class="s">'411001'</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Amit'</span>,
+  city: <span class="s">'Delhi'</span>,
+  joined: ISODate(<span class="s">'2025-11-20'</span>),
+  tags: [ <span class="s">'tea'</span> ]
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Zoya'</span>,
+  city: <span class="s">'Mumbai'</span>,
+  joined: ISODate(<span class="s">'2025-12-05'</span>),
+  tags: []
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Karan'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2026-01-15'</span>),
+  tags: [ <span class="s">'coffee'</span>, <span class="s">'vip'</span> ],
+  address: { street: <span class="s">'Hill Road'</span>, pin: <span class="s">'411038'</span> }
+}
+{ _id: <span class="d">5</span>, name: <span class="s">'Neha'</span>, city: <span class="k">null</span>, joined: ISODate(<span class="s">'2026-02-08'</span>) }</pre><p class="cnt">5 documents</p><h3>products</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Masala Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">120</span>,
+  specs: { grams: <span class="d">250</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Green Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">180</span>,
+  specs: { grams: <span class="d">100</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Filter Coffee'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">250</span>,
+  specs: { grams: <span class="d">500</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Cold Brew'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">320</span>,
+  specs: { ml: <span class="d">300</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">5</span>,
+  name: <span class="s">'Clay Cup'</span>,
+  category: <span class="s">'cup'</span>,
+  price: <span class="d">90</span>,
+  specs: { ml: <span class="d">180</span>, colours: [ <span class="s">'brown'</span>, <span class="s">'white'</span> ] }
+}</pre><p class="cnt">5 documents</p><h3>orders</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">101</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-05'</span>),
+  total: <span class="d">490</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">1</span>, price: <span class="d">250</span> }
+  ]
+}
+{
+  _id: <span class="d">102</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-12'</span>),
+  total: <span class="d">180</span>,
+  items: [ { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> } ]
+}
+{
+  _id: <span class="d">103</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'cancelled'</span>,
+  placed: ISODate(<span class="s">'2026-01-20'</span>),
+  total: <span class="d">320</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">104</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-03'</span>),
+  total: <span class="d">540</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">3</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> }
+  ]
+}
+{
+  _id: <span class="d">105</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-14'</span>),
+  total: <span class="d">500</span>,
+  items: [ { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">2</span>, price: <span class="d">250</span> } ]
+}
+{
+  _id: <span class="d">106</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'pending'</span>,
+  placed: ISODate(<span class="s">'2026-02-21'</span>),
+  total: <span class="d">640</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">2</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">107</span>,
+  customerId: <span class="d">5</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-02'</span>),
+  total: <span class="d">120</span>,
+  items: [ { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">120</span> } ]
+}
+{
+  _id: <span class="d">108</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-09'</span>),
+  total: <span class="d">680</span>,
+  items: [
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">180</span> },
+    { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> }
+  ]
+}</pre><p class="cnt">8 documents</p><h3>employees</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Anita'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">150</span>, managerId: <span class="k">null</span> }
+{ _id: <span class="d">2</span>, name: <span class="s">'Rohan'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">3</span>, name: <span class="s">'Meera'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">160</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">4</span>, name: <span class="s">'Farah'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">60</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">5</span>, name: <span class="s">'Neel'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">65</span>, managerId: <span class="d">4</span> }
+{ _id: <span class="d">6</span>, name: <span class="s">'Kabir'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }</pre><p class="cnt">6 documents</p><h3>newsletter</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">2</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">3</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">4</span>, email: <span class="s">'zoya@example.com'</span> }
+{ _id: <span class="d">5</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">6</span>, email: <span class="s">'rhea@example.com'</span> }</pre><p class="cnt">6 documents</p></dialog>
+<p class="jump">On this page: <a href="#one-document-is-always-safe">One document is always safe</a> <a href="#two-people-at-the-same-moment">Two people at the same moment</a> <a href="#transactions-over-several-documents">Transactions over several documents</a> <a href="#input-can-be-an-attack">Input can be an attack</a> <a href="#listen-to-changes">Listen to changes</a> <a href="#how-it-is-stored">How it is stored</a> <a href="#three-habits-that-keep-you-safe">Three habits that keep you safe</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You take money from one envelope and put it into another. If the phone rings in between, the money must not disappear. Either both steps happen, or none.</p></div><h2 id="one-document-is-always-safe">One document is always safe</h2><p>A write to <strong>one</strong> document is atomic, even if it changes many fields and array elements. So a good design often makes transactions unnecessary: what must change together lives in one document.</p><div class="box" data-run><div class="lbl"><span>Status and history change together or not at all</span></div><pre tabindex="0"><span class="k">db</span>.orders.updateOne({ _id: <span class="d">106</span> }, { <span class="k">$set</span>: { status: <span class="s">'paid'</span> }, <span class="k">$push</span>: { history: { status: <span class="s">'paid'</span>, at: ISODate(<span class="s">'2026-03-10'</span>) } } });
+<span class="k">db</span>.orders.findOne({ _id: <span class="d">106</span> }, { status: <span class="d">1</span>, history: <span class="d">1</span> });</pre><div class="out"><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedId: <span class="k">null</span>, matchedCount: <span class="d">1</span>, modifiedCount: <span class="d">1</span>, upsertedCount: <span class="d">0</span> }</pre><pre class="docs" tabindex="0">{
+  _id: <span class="d">106</span>,
+  status: <span class="s">'paid'</span>,
+  history: [ { status: <span class="s">'paid'</span>, at: ISODate(<span class="s">'2026-03-10'</span>) } ]
+}</pre></div></div><h2 id="two-people-at-the-same-moment">Two people at the same moment</h2><p>Two customers want the last cup. Play the two ways to write the code, step by step.</p><section class="demo" data-demo="race"></section><div class="note tip"><strong>Remember</strong><p>Never read a value, calculate in your code, and write the result back. Let the database do it: put the condition into the <strong>filter</strong> and the change into <code>$inc</code>.</p></div><p>If the calculation is too complicated for that, use a <strong>version number</strong>. Read version 7, and write with the filter <code>{ _id: 1, version: 7 }</code> and <code>$inc: { version: 1 }</code>. If somebody was faster, nothing matches, and you start again. This is <strong>optimistic locking</strong>.</p><h2 id="transactions-over-several-documents">Transactions over several documents</h2><p>Money moves from one account to another: two documents. Now you need a transaction.</p><div class="box"><div class="lbl"><span>The idea, in the shell</span></div><pre tabindex="0">const s = <span class="k">db</span>.getMongo().startSession();
+s.startTransaction();
+const accounts = s.getDatabase(<span class="s">'bank'</span>).accounts;
+accounts.updateOne({ _id: <span class="s">'asha'</span>, money: { <span class="k">$gte</span>: <span class="d">100</span> } }, { <span class="k">$inc</span>: { money: <span class="d">-100</span> } });
+accounts.updateOne({ _id: <span class="s">'bilal'</span> }, { <span class="k">$inc</span>: { money: <span class="d">100</span> } });
+s.commitTransaction();        <span class="c">// or s.abortTransaction()</span></pre><div class="out"></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Fact</th><th scope="col">What it means for you</th></tr></thead><tbody><tr><th scope="row">needs a replica set or a sharded cluster</th><td data-l="What it means for you">a single server without replication can't do it</td></tr><tr><th scope="row">sees one moment</th><td data-l="What it means for you">a snapshot: later changes by others are invisible inside</td></tr><tr><th scope="row">two transactions write the same document</th><td data-l="What it means for you">one gets a <code>WriteConflict</code> and has to try again</td></tr><tr><th scope="row">ends after 60 seconds by default</th><td data-l="What it means for you">keep it short, never wait for a person inside</td></tr></tbody></table></div><p>A <code>WriteConflict</code> is normal. MongoDB marks it as <code>TransientTransactionError</code>, which means: run the whole transaction again. The drivers' function <code>withTransaction</code> does this for you.</p><div class="note say"><strong>Say it in an interview</strong><p>“First I try to put what changes together into one document. For real changes across documents, such as a transfer, I use a transaction, keep it short, and retry on a conflict.”</p></div><h2 id="input-can-be-an-attack">Input can be an attack</h2><p>In SQL, attackers add text to a query. In MongoDB they send an <strong>object</strong> where you expect a text. A login form sends this JSON instead of a password:</p><div class="box" data-run><div class="lbl"><span>“The password is not empty” is true for everybody</span></div><pre tabindex="0"><span class="k">db</span>.users.insertOne({ name: <span class="s">'admin'</span>, password: <span class="s">'a-secret-hash'</span> });
+<span class="k">db</span>.users.find({ name: <span class="s">'admin'</span>, password: { <span class="k">$ne</span>: <span class="s">''</span> } });</pre><div class="out"><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedId: ObjectId(<span class="s">'6960b1f0a1b2c3d4e5000001'</span>) }</pre><pre class="docs" tabindex="0">{
+  _id: ObjectId(<span class="s">'6960b1f0a1b2c3d4e5000001'</span>),
+  name: <span class="s">'admin'</span>,
+  password: <span class="s">'a-secret-hash'</span>
+}</pre><p class="cnt">1 document</p></div></div><section class="demo" data-demo="operator"></section><ul><li>Check that the value is a <strong>text</strong> before it goes into a filter. Schemas in Mongoose or a checking library do this.</li><li>Never put user input into <code>$where</code> or other places that run JavaScript.</li><li>Never compare passwords in the query. Find the user by name, then check the password with a hash function.</li></ul><h2 id="listen-to-changes">Listen to changes</h2><p>A <strong>change stream</strong> tells your application about every insert, update and delete, as it happens. You can keep a search index up to date or send a notification, without asking every second. It reads the oplog, so it needs a replica set. After a break, a <strong>resume token</strong> lets it go on where it stopped.</p><h2 id="how-it-is-stored">How it is stored</h2><p>The storage engine is called <strong>WiredTiger</strong>. Three facts are enough for most interviews:</p><ul><li>It locks <strong>single documents</strong>, not whole collections. People who write different documents don't wait for each other.</li><li>Every change is first written to a <strong>journal</strong>. After a crash, the server repeats it from there.</li><li>Data is <strong>compressed</strong> on disk, and the part you use often stays in a cache in memory. If your indexes and active documents fit into memory, queries are fast.</li></ul><h2 id="three-habits-that-keep-you-safe">Three habits that keep you safe</h2><ol><li>Turn on access control, and give each application only the rights it needs. Never let a database be reached from the open internet.</li><li>Encrypt the connection, and the disk.</li><li>Make backups, and test that you can restore them. A replica set is <strong>not</strong> a backup: a wrong <code>deleteMany</code> is copied to all members within moments.</li></ol><div class="task" id="t-x1"><p class="tq"><b>Try it</b> Take 2 pieces of “Cold Brew” from the stock, but only if at least 2 are left. The stock is in products: first set <code>stock</code> of product 4 to 3 with one statement, then take 2 with a second statement whose filter protects you.</p><noscript><pre><span class="k">db</span>.products.updateOne({ _id: <span class="d">4</span> }, { <span class="k">$set</span>: { stock: <span class="d">3</span> } });
+<span class="k">db</span>.products.updateOne({ _id: <span class="d">4</span>, stock: { <span class="k">$gte</span>: <span class="d">2</span> } }, { <span class="k">$inc</span>: { stock: <span class="d">-2</span> } });</pre></noscript><script type="application/json">{"id":"t-x1","q":"Take 2 pieces of “Cold Brew” from the stock, but only if at least 2 are left. The stock is in products: first set `stock` of product 4 to 3 with one statement, then take 2 with a second statement whose filter protects you.","sol":"db.products.updateOne({ _id: 4 }, { $set: { stock: 3 } });\ndb.products.updateOne({ _id: 4, stock: { $gte: 2 } }, { $inc: { stock: -2 } });","hint":"updateOne with the filter { _id: 4, stock: { $gte: 2 } } and $inc: { stock: -2 }.","state":"db.products.find();"}</script></div><div class="task" id="t-x2"><p class="tq"><b>Try it</b> Optimistic locking: product 1 has no version yet. Set <code>version</code> to 1. Then change its <code>price</code> to 130 and add 1 to <code>version</code>, but only if <code>version</code> is still 1.</p><noscript><pre><span class="k">db</span>.products.updateOne({ _id: <span class="d">1</span> }, { <span class="k">$set</span>: { version: <span class="d">1</span> } });
+<span class="k">db</span>.products.updateOne({ _id: <span class="d">1</span>, version: <span class="d">1</span> }, { <span class="k">$set</span>: { price: <span class="d">130</span> }, <span class="k">$inc</span>: { version: <span class="d">1</span> } });</pre></noscript><script type="application/json">{"id":"t-x2","q":"Optimistic locking: product 1 has no version yet. Set `version` to 1. Then change its `price` to 130 and add 1 to `version`, but only if `version` is still 1.","sol":"db.products.updateOne({ _id: 1 }, { $set: { version: 1 } });\ndb.products.updateOne({ _id: 1, version: 1 }, { $set: { price: 130 }, $inc: { version: 1 } });","hint":"Two updates. The filter of the second one contains version: 1.","state":"db.products.find();","after":"If someone else had changed it, the second update would match nothing."}</script></div><div class="quiz" data-quiz="two-requests-run-updateone-id-1-inc-likes-1-at-the-same-time-what-is-the-result"><p class="qz">Two requests run <code>updateOne({ _id: 1 }, { $inc: { likes: 1 } })</code> at the same time. What is the result?</p><div class="opts"><button type="button" data-ok="1" data-why="Each &lt;code&gt;$inc&lt;/code&gt; is atomic. The second one works on the result of the first.">Both are counted</button><button type="button" data-ok="0" data-why="That happens if you read, add in your code and write back.">One is lost</button><button type="button" data-ok="0" data-why="Single updates are repeated inside the server. You don't see the conflict.">One gets an error</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">Does MongoDB support ACID transactions?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Yes. Changes to one document always were atomic. Transactions over several documents exist since 4.0 on replica sets and since 4.2 on sharded clusters.</p></div></details>
+<details class="qa often"><summary><span class="qt">When do you need a multi-document transaction?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>When several documents must change together and can't be one document, such as a transfer between accounts. If you need them all the time, look at the design again.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you avoid lost updates?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Use atomic operators such as <code>$inc</code> with a condition in the filter. For complicated changes, use a version field, or a transaction.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is NoSQL injection?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>An attacker sends an object with an operator, such as <code>{ &quot;$ne&quot;: &quot;&quot; }</code>, where the code expects a text. The condition becomes true for everybody. Check the types of all input.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a change stream?</span></summary><div class="ans"><p>A live feed of changes in a collection, database or cluster, based on the oplog. It can continue after a break with a resume token.</p></div></details>
+<details class="qa "><summary><span class="qt">What is WiredTiger?</span></summary><div class="ans"><p>MongoDB's default storage engine. It locks per document, writes a journal for crash safety, compresses data and keeps a cache in memory.</p></div></details>
+<details class="qa "><summary><span class="qt">Is a replica set a backup?</span></summary><div class="ans"><p>No. It protects against a broken server, not against a wrong command or an attacker, because mistakes are copied too. You need separate backups, and tested restores.</p></div></details>
+<details class="qa "><summary><span class="qt">What happens when two transactions change the same document?</span></summary><div class="ans"><p>The first one to write holds it. The other one gets a <code>WriteConflict</code> and must be tried again from the start.</p></div></details>
+<details class="qa next"><summary><span class="qt">Why are long transactions bad?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>MongoDB has to keep old versions of the data for their snapshot, which fills the cache. Conflicts become more likely, and after 60 seconds the server stops them by default.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you save data to MongoDB and send a message to Kafka, without losing one of them?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>With the outbox pattern: write the data and an “event to send” in one transaction or one document. A separate process, often a change stream, sends the event. The message can arrive twice, so the receiver must cope with repeats.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="safety">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="sharding.html"><small>Previous</small>Sharding</a><a rel="next" href="patterns.html"><small>Next</small>Classic interview problems</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=3" data-guide="mongodb-field-guide"></script>
+<script src="../guide-kit/practice.js?v=3"></script>
+<script src="db.js?v=3"></script>
+<script src="practice.js?v=3"></script>
+<script src="demos.js?v=3"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 export const guide = {
-  slug: 'sql-field-guide', title: 'SQL Field Guide', short: 'SQL', topic: 'SQL interview', summarySeo: 'SQL cheat sheet for interviews', summaryDesc: 'SQL on one page: the order a query runs in, one-line answers and four queries to know by heart. Read it before an interview.', tagline: 'learn SQL on a real database in your browser', v: '1', color: '#1638a8', icon: 'SQL', updated: 'December 2026',
+  slug: 'sql-field-guide', title: 'SQL Field Guide', short: 'SQL', topic: 'SQL interview', summarySeo: 'SQL cheat sheet for interviews', summaryDesc: 'SQL on one page: the order a query runs in, one-line answers and four queries to know by heart. Read it before an interview.', tagline: 'learn SQL on a real database in your browser', v: '3', color: '#1638a8', icon: 'SQL', updated: 'December 2026',
   description: 'SQL in plain words: {{chapters}} chapters, {{demos}} visual demos, {{tasks}} tasks on a real database in your browser and {{q}} interview questions with answers.',
-  scripts: ['db.js', 'practice.js', 'demos.js'],
+  scripts: ['@practice.js', 'db.js', 'practice.js', 'demos.js'],
   chapters: [
     { id: 'tables', seo: 'SQL basics: tables and your first query', desc: 'What a database is, how tables, rows and columns work, and how to write your first SQL query, with examples you can run in the browser.', part: 'Asking questions', title: 'Tables and your first query', sub: 'What a database is, why it exists, and how you ask it for something.' },
     { id: 'filtering', seo: 'SQL WHERE, ORDER BY, LIMIT and DISTINCT', desc: 'How to filter and sort rows in SQL: WHERE, AND before OR, ORDER BY, LIMIT and DISTINCT, and the order the database works in.', title: 'Choosing and sorting rows', sub: 'Keep the rows you want, in the order you want, without surprises.' },

@@ -1,0 +1,252 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MongoDB arrays and $elemMatch explained · MongoDB Field Guide</title>
+<meta name="description" content="Query inside objects and arrays in MongoDB, use dot paths, and avoid the $elemMatch trap that interviewers love.">
+<meta property="og:title" content="MongoDB arrays and $elemMatch explained · MongoDB Field Guide">
+<meta property="og:description" content="Query inside objects and arrays in MongoDB, use dot paths, and avoid the $elemMatch trap that interviewers love.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/mongodb-field-guide/nested">
+<meta property="og:image" content="https://yashgandhi.app/mongodb-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MongoDB Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/mongodb-field-guide/nested">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"MongoDB arrays and $elemMatch explained · MongoDB Field Guide","description":"Query inside objects and arrays in MongoDB, use dot paths, and avoid the $elemMatch trap that interviewers love.","url":"https://yashgandhi.app/mongodb-field-guide/nested","image":"https://yashgandhi.app/mongodb-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"MongoDB Field Guide","item":"https://yashgandhi.app/mongodb-field-guide/"},{"@type":"ListItem","position":3,"name":"Inside objects and arrays","item":"https://yashgandhi.app/mongodb-field-guide/nested"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5140%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%7B%20%7D%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=3">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body data-page="nested">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">MongoDB Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Asking questions</p><a href="documents.html" data-ch="documents"><span class="n">1</span><span>Documents and collections</span></a><a href="reading.html" data-ch="reading"><span class="n">2</span><span>Finding documents</span></a><a href="nested.html" aria-current="page" data-ch="nested"><span class="n">3</span><span>Inside objects and arrays</span></a><a href="changing.html" data-ch="changing"><span class="n">4</span><span>Changing data</span></a><p class="part">Pipelines</p><a href="pipeline.html" data-ch="pipeline"><span class="n">5</span><span>The aggregation pipeline</span></a><a href="grouping.html" data-ch="grouping"><span class="n">6</span><span>Grouping and unwinding</span></a><a href="lookup.html" data-ch="lookup"><span class="n">7</span><span>Joining collections</span></a><a href="expressions.html" data-ch="expressions"><span class="n">8</span><span>Calculating and ranking</span></a><p class="part">Designing data</p><a href="modelling.html" data-ch="modelling"><span class="n">9</span><span>Embed or reference</span></a><a href="shapes.html" data-ch="shapes"><span class="n">10</span><span>Schema patterns</span></a><p class="part">Under the hood</p><a href="indexes.html" data-ch="indexes"><span class="n">11</span><span>Indexes and slow queries</span></a><a href="replication.html" data-ch="replication"><span class="n">12</span><span>Replica sets</span></a><a href="sharding.html" data-ch="sharding"><span class="n">13</span><span>Sharding</span></a><a href="safety.html" data-ch="safety"><span class="n">14</span><span>Transactions and safety</span></a><p class="part">Get ready</p><a href="patterns.html" data-ch="patterns"><span class="n">15</span><span>Classic interview problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 3 of 15</p>
+<h1>Inside objects and arrays</h1>
+<p class="lede">Reach into a document, and avoid the array trap that interviewers love.</p>
+<p class="tablebar"><button type="button" data-tables>See all collections</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">The practice collections</h2><form method="dialog"><button>Close</button></form></div><h3>customers</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Rhea'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2025-11-02'</span>),
+  tags: [ <span class="s">'vip'</span>, <span class="s">'tea'</span> ],
+  address: { street: <span class="s">'Lake Road'</span>, pin: <span class="s">'411001'</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Amit'</span>,
+  city: <span class="s">'Delhi'</span>,
+  joined: ISODate(<span class="s">'2025-11-20'</span>),
+  tags: [ <span class="s">'tea'</span> ]
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Zoya'</span>,
+  city: <span class="s">'Mumbai'</span>,
+  joined: ISODate(<span class="s">'2025-12-05'</span>),
+  tags: []
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Karan'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2026-01-15'</span>),
+  tags: [ <span class="s">'coffee'</span>, <span class="s">'vip'</span> ],
+  address: { street: <span class="s">'Hill Road'</span>, pin: <span class="s">'411038'</span> }
+}
+{ _id: <span class="d">5</span>, name: <span class="s">'Neha'</span>, city: <span class="k">null</span>, joined: ISODate(<span class="s">'2026-02-08'</span>) }</pre><p class="cnt">5 documents</p><h3>products</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Masala Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">120</span>,
+  specs: { grams: <span class="d">250</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Green Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">180</span>,
+  specs: { grams: <span class="d">100</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Filter Coffee'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">250</span>,
+  specs: { grams: <span class="d">500</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Cold Brew'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">320</span>,
+  specs: { ml: <span class="d">300</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">5</span>,
+  name: <span class="s">'Clay Cup'</span>,
+  category: <span class="s">'cup'</span>,
+  price: <span class="d">90</span>,
+  specs: { ml: <span class="d">180</span>, colours: [ <span class="s">'brown'</span>, <span class="s">'white'</span> ] }
+}</pre><p class="cnt">5 documents</p><h3>orders</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">101</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-05'</span>),
+  total: <span class="d">490</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">1</span>, price: <span class="d">250</span> }
+  ]
+}
+{
+  _id: <span class="d">102</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-12'</span>),
+  total: <span class="d">180</span>,
+  items: [ { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> } ]
+}
+{
+  _id: <span class="d">103</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'cancelled'</span>,
+  placed: ISODate(<span class="s">'2026-01-20'</span>),
+  total: <span class="d">320</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">104</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-03'</span>),
+  total: <span class="d">540</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">3</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> }
+  ]
+}
+{
+  _id: <span class="d">105</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-14'</span>),
+  total: <span class="d">500</span>,
+  items: [ { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">2</span>, price: <span class="d">250</span> } ]
+}
+{
+  _id: <span class="d">106</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'pending'</span>,
+  placed: ISODate(<span class="s">'2026-02-21'</span>),
+  total: <span class="d">640</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">2</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">107</span>,
+  customerId: <span class="d">5</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-02'</span>),
+  total: <span class="d">120</span>,
+  items: [ { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">120</span> } ]
+}
+{
+  _id: <span class="d">108</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-09'</span>),
+  total: <span class="d">680</span>,
+  items: [
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">180</span> },
+    { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> }
+  ]
+}</pre><p class="cnt">8 documents</p><h3>employees</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Anita'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">150</span>, managerId: <span class="k">null</span> }
+{ _id: <span class="d">2</span>, name: <span class="s">'Rohan'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">3</span>, name: <span class="s">'Meera'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">160</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">4</span>, name: <span class="s">'Farah'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">60</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">5</span>, name: <span class="s">'Neel'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">65</span>, managerId: <span class="d">4</span> }
+{ _id: <span class="d">6</span>, name: <span class="s">'Kabir'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }</pre><p class="cnt">6 documents</p><h3>newsletter</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">2</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">3</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">4</span>, email: <span class="s">'zoya@example.com'</span> }
+{ _id: <span class="d">5</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">6</span>, email: <span class="s">'rhea@example.com'</span> }</pre><p class="cnt">6 documents</p></dialog>
+<p class="jump">On this page: <a href="#into-an-object">Into an object</a> <a href="#into-an-array">Into an array</a> <a href="#an-array-of-objects">An array of objects</a> <a href="#the-trap-elemmatch">The trap: $elemMatch</a> <a href="#an-empty-array-is-not-nothing">An empty array is not nothing</a> <a href="#show-only-a-part-of-an-array">Show only a part of an array</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A document has rooms inside rooms. To reach something, you write the way to it with dots: <code>address.pin</code> means “the pin in the address”.</p></div><h2 id="into-an-object">Into an object</h2><div class="box" data-run><div class="lbl"><span>Customers with this pin code</span></div><pre tabindex="0"><span class="k">db</span>.customers.find({ <span class="s">'address.pin'</span>: <span class="s">'411001'</span> }, { name: <span class="d">1</span>, address: <span class="d">1</span> });</pre><div class="out"><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Rhea'</span>,
+  address: { street: <span class="s">'Lake Road'</span>, pin: <span class="s">'411001'</span> }
+}</pre><p class="cnt">1 document</p></div></div><p>A name with a dot needs quotes. This is JavaScript's rule, and the most common typing mistake here.</p><div class="note warn"><strong>Watch out</strong><p><code>{ address: { pin: '411001' } }</code> means something else: the whole address must be <strong>exactly</strong> this object, with no other field and in the same order.</p></div><div class="box" data-run><div class="lbl"><span>Finds nobody, because the address also has a street</span></div><pre tabindex="0"><span class="k">db</span>.customers.countDocuments({ address: { pin: <span class="s">'411001'</span> } });</pre><div class="out"><pre class="docs" tabindex="0"><span class="d">0</span></pre></div></div><h2 id="into-an-array">Into an array</h2><p>If the field is an array, a simple filter means “at least one element is equal”.</p><div class="box" data-run><div class="lbl"><span>Everybody with the tag vip</span></div><pre tabindex="0"><span class="k">db</span>.customers.find({ tags: <span class="s">'vip'</span> }, { name: <span class="d">1</span>, tags: <span class="d">1</span> });</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Rhea'</span>, tags: [ <span class="s">'vip'</span>, <span class="s">'tea'</span> ] }
+{ _id: <span class="d">4</span>, name: <span class="s">'Karan'</span>, tags: [ <span class="s">'coffee'</span>, <span class="s">'vip'</span> ] }</pre><p class="cnt">2 documents</p></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Filter</th><th scope="col">Finds arrays that</th></tr></thead><tbody><tr><th scope="row"><code>{ tags: 'vip' }</code></th><td data-l="Finds arrays that">contain <code>'vip'</code></td></tr><tr><th scope="row"><code>{ tags: { $in: ['vip', 'new'] } }</code></th><td data-l="Finds arrays that">contain at least one of them</td></tr><tr><th scope="row"><code>{ tags: { $all: ['vip', 'tea'] } }</code></th><td data-l="Finds arrays that">contain both, in any order</td></tr><tr><th scope="row"><code>{ tags: ['vip', 'tea'] }</code></th><td data-l="Finds arrays that">are exactly this, in this order</td></tr><tr><th scope="row"><code>{ tags: { $size: 2 } }</code></th><td data-l="Finds arrays that">have two elements</td></tr><tr><th scope="row"><code>{ 'tags.0': 'vip' }</code></th><td data-l="Finds arrays that">have <code>'vip'</code> at the first place</td></tr></tbody></table></div><div class="box" data-run><div class="lbl"><span>Both tags, in any order</span></div><pre tabindex="0"><span class="k">db</span>.customers.find({ tags: { <span class="k">$all</span>: [<span class="s">'tea'</span>, <span class="s">'vip'</span>] } }, { name: <span class="d">1</span>, tags: <span class="d">1</span> });</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Rhea'</span>, tags: [ <span class="s">'vip'</span>, <span class="s">'tea'</span> ] }</pre><p class="cnt">1 document</p></div></div><h2 id="an-array-of-objects">An array of objects</h2><p><code>items</code> is a list of objects. With the dot you look into all of them.</p><div class="box" data-run><div class="lbl"><span>Orders that contain Cold Brew</span></div><pre tabindex="0"><span class="k">db</span>.orders.find({ <span class="s">'items.name'</span>: <span class="s">'Cold Brew'</span> }, { items: <span class="d">1</span> });</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">103</span>, items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> } ] }
+{ _id: <span class="d">106</span>, items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">2</span>, price: <span class="d">320</span> } ] }
+{
+  _id: <span class="d">108</span>,
+  items: [
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">180</span> },
+    { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> }
+  ]
+}</pre><p class="cnt">3 documents</p></div></div><h2 id="the-trap-elemmatch">The trap: $elemMatch</h2><p>You want orders with <strong>at least 3 packs of Masala Tea</strong>. This looks right:</p><div class="box" data-run><div class="lbl"><span>Wrong idea: two conditions, spread over different items</span></div><pre tabindex="0"><span class="k">db</span>.orders.find({ <span class="s">'items.name'</span>: <span class="s">'Green Tea'</span>, <span class="s">'items.qty'</span>: { <span class="k">$gte</span>: <span class="d">3</span> } }, { items: <span class="d">1</span> });</pre><div class="out"><pre class="docs" tabindex="0">{
+  _id: <span class="d">104</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">3</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> }
+  ]
+}</pre><p class="cnt">1 document</p></div></div><p>We asked for Green Tea with 3 or more, and got order 104. It has only one Green Tea. The <strong>3</strong> belongs to Masala Tea. Each condition only needs <strong>some</strong> item, not the same one.</p><p><code>$elemMatch</code> says: one single element must fulfil everything.</p><div class="box" data-run><div class="lbl"><span>Right: one item must match both</span></div><pre tabindex="0"><span class="k">db</span>.orders.find({ items: { <span class="k">$elemMatch</span>: { name: <span class="s">'Masala Tea'</span>, qty: { <span class="k">$gte</span>: <span class="d">3</span> } } } }, { items: <span class="d">1</span> });
+<span class="k">db</span>.orders.countDocuments({ items: { <span class="k">$elemMatch</span>: { name: <span class="s">'Green Tea'</span>, qty: { <span class="k">$gte</span>: <span class="d">3</span> } } } });</pre><div class="out"><pre class="docs" tabindex="0">{
+  _id: <span class="d">104</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">3</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> }
+  ]
+}</pre><p class="cnt">1 document</p><pre class="docs" tabindex="0"><span class="d">0</span></pre></div></div><p>Try both ways and see which item each condition touches.</p><section class="demo" data-demo="elem"></section><div class="note tip"><strong>Remember</strong><p>One condition on an array: use the dot. Two or more conditions that belong to the <strong>same</strong> element: use <code>$elemMatch</code>.</p></div><h2 id="an-empty-array-is-not-nothing">An empty array is not nothing</h2><p>Zoya has <code>tags: []</code>. Neha has no <code>tags</code> at all. These are different facts: “we know there are none” and “we don't know”.</p><div class="box" data-run><div class="lbl"><span>Empty, and missing</span></div><pre tabindex="0"><span class="k">db</span>.customers.find({ tags: { <span class="k">$size</span>: <span class="d">0</span> } }, { name: <span class="d">1</span> });
+<span class="k">db</span>.customers.find({ tags: { <span class="k">$exists</span>: <span class="k">false</span> } }, { name: <span class="d">1</span> });</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">3</span>, name: <span class="s">'Zoya'</span> }</pre><p class="cnt">1 document</p><pre class="docs" tabindex="0">{ _id: <span class="d">5</span>, name: <span class="s">'Neha'</span> }</pre><p class="cnt">1 document</p></div></div><p>“At least one tag” is easiest as “there is a first element”:</p><div class="box" data-run><div class="lbl"><span>Has at least one tag</span></div><pre tabindex="0"><span class="k">db</span>.customers.find({ <span class="s">'tags.0'</span>: { <span class="k">$exists</span>: <span class="k">true</span> } }, { _id: <span class="d">0</span>, name: <span class="d">1</span> });</pre><div class="out"><pre class="docs" tabindex="0">{ name: <span class="s">'Rhea'</span> }
+{ name: <span class="s">'Amit'</span> }
+{ name: <span class="s">'Karan'</span> }</pre><p class="cnt">3 documents</p></div></div><h2 id="show-only-a-part-of-an-array">Show only a part of an array</h2><div class="box" data-run><div class="lbl"><span>Only the first item of each order above 500</span></div><pre tabindex="0"><span class="k">db</span>.orders.find({ total: { <span class="k">$gt</span>: <span class="d">500</span> } }, { total: <span class="d">1</span>, items: { <span class="k">$slice</span>: <span class="d">1</span> } });</pre><div class="out"><pre class="docs" tabindex="0">{
+  _id: <span class="d">104</span>,
+  total: <span class="d">540</span>,
+  items: [ { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">3</span>, price: <span class="d">120</span> } ]
+}
+{
+  _id: <span class="d">106</span>,
+  total: <span class="d">640</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">2</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">108</span>,
+  total: <span class="d">680</span>,
+  items: [ { name: <span class="s">'Green Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">180</span> } ]
+}</pre><p class="cnt">3 documents</p></div></div><div class="task" id="t-n1"><p class="tq"><b>Try it</b> Show the orders that contain “Masala Tea”.</p><noscript><pre><span class="k">db</span>.orders.find({ <span class="s">'items.name'</span>: <span class="s">'Masala Tea'</span> });</pre></noscript><script type="application/json">{"id":"t-n1","q":"Show the orders that contain “Masala Tea”.","sol":"db.orders.find({ 'items.name': 'Masala Tea' });","hint":"Look into the array of objects with a dot. The name needs quotes."}</script></div><div class="task" id="t-n2"><p class="tq"><b>Try it</b> Show the orders with one item that costs at least 300 <strong>and</strong> has a quantity of 2 or more.</p><noscript><pre><span class="k">db</span>.orders.find({ items: { <span class="k">$elemMatch</span>: { price: { <span class="k">$gte</span>: <span class="d">300</span> }, qty: { <span class="k">$gte</span>: <span class="d">2</span> } } } });</pre></noscript><script type="application/json">{"id":"t-n2","q":"Show the orders with one item that costs at least 300 **and** has a quantity of 2 or more.","sol":"db.orders.find({ items: { $elemMatch: { price: { $gte: 300 }, qty: { $gte: 2 } } } });","hint":"Both facts belong to the same item.","after":"With two separate conditions, a cheap item with a big quantity could help an expensive one."}</script></div><div class="task" id="t-n3"><p class="tq"><b>Try it</b> Show the customers who are <code>vip</code> but don't have the tag <code>tea</code>.</p><noscript><pre><span class="k">db</span>.customers.find({ tags: { <span class="k">$eq</span>: <span class="s">'vip'</span>, <span class="k">$ne</span>: <span class="s">'tea'</span> } });</pre></noscript><script type="application/json">{"id":"t-n3","q":"Show the customers who are `vip` but don't have the tag `tea`.","sol":"db.customers.find({ tags: { $eq: 'vip', $ne: 'tea' } });","hint":"Two conditions on the same field go in one object: $all and $ne, or $eq and $ne."}</script></div><div class="task" id="t-n4"><p class="tq"><b>Try it</b> Show the customers with at least one tag. Show only <code>name</code>, without <code>_id</code>.</p><noscript><pre><span class="k">db</span>.customers.find({ <span class="s">'tags.0'</span>: { <span class="k">$exists</span>: <span class="k">true</span> } }, { _id: <span class="d">0</span>, name: <span class="d">1</span> });</pre></noscript><script type="application/json">{"id":"t-n4","q":"Show the customers with at least one tag. Show only `name`, without `_id`.","sol":"db.customers.find({ 'tags.0': { $exists: true } }, { _id: 0, name: 1 });","hint":"Ask if element 0 exists."}</script></div><div class="quiz" data-quiz="scores-gt-80-lt-90-on-the-document-scores-70-95-does-it-match"><p class="qz"><code>{ 'scores': { $gt: 80, $lt: 90 } }</code> on the document <code>{ scores: [70, 95] }</code>. Does it match?</p><div class="opts"><button type="button" data-ok="1" data-why="95 is above 80, and 70 is below 90. Different elements do the work. &lt;code&gt;$elemMatch&lt;/code&gt; would ask for one element between them.">Yes</button><button type="button" data-ok="0" data-why="It would be “no” with &lt;code&gt;$elemMatch&lt;/code&gt;.">No</button><button type="button" data-ok="0" data-why="Comparing an array field is allowed.">It is an error</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do you query a field in an embedded document?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>With dot notation in quotes: <code>{ 'address.city': 'Pune' }</code>. Comparing with a whole object needs an exact match, including the order of the fields.</p></div></details>
+<details class="qa often"><summary><span class="qt">What does <code>$elemMatch</code> do, and when do you need it?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>It asks for a single array element that fulfils all the conditions. Without it, each condition can be met by a different element.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>$all</code> and <code>$in</code> on an array?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>$all</code> needs every listed value to be in the array. <code>$in</code> needs at least one.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you find documents whose array has more than 2 elements?</span></summary><div class="ans"><p><code>$size</code> only takes an exact number. Ask if the third place exists: <code>{ 'tags.2': { $exists: true } }</code>. If you need it often, store the count in its own field.</p></div></details>
+<details class="qa "><summary><span class="qt">Does the order of fields matter when you compare with a whole object?</span></summary><div class="ans"><p>Yes. <code>{ a: 1, b: 2 }</code> and <code>{ b: 2, a: 1 }</code> are not equal for an exact match. That is one more reason to use dots.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between an empty array and a missing field?</span></summary><div class="ans"><p><code>{ $size: 0 }</code> finds only the empty array, <code>{ $exists: false }</code> only the missing field. <code>{ tags: null }</code> finds the missing one, not the empty one.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you return only the array elements that match?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>In <code>find</code>, the positional projection <code>{ 'items.$': 1 }</code> or <code>$elemMatch</code> in the projection gives the first match. For all matches, use <code>$filter</code> in an aggregation.</p></div></details>
+<details class="qa next"><summary><span class="qt">How deep can documents be nested?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>100 levels. In practice, more than two or three levels are hard to query and to update.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="nested">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="reading.html"><small>Previous</small>Finding documents</a><a rel="next" href="changing.html"><small>Next</small>Changing data</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=3" data-guide="mongodb-field-guide"></script>
+<script src="../guide-kit/practice.js?v=3"></script>
+<script src="db.js?v=3"></script>
+<script src="practice.js?v=3"></script>
+<script src="demos.js?v=3"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

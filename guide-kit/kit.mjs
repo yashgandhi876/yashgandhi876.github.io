@@ -40,6 +40,16 @@ export function parse(text, file = '') {
 
 export const question = (b, from = '') => `<details class="qa ${b.kind}"><summary><span class="qt">${inline(b.q)}</span>${b.kind === 'often' ? '<span class="tag star">Asked often</span>' : b.kind === 'next' ? '<span class="tag">Follow-up</span>' : ''}</summary><div class="ans">${b.a.map(x => `<p>${inline(x)}</p>`).join('')}${from}</div></details>`;
 
+/* ```task id | question, then hint: order: state: after: lines, then sol: and the solution */
+export function readTask(b, file) {
+  const m = b.label.match(/^(\w+) \| (.+)$/); if (!m) throw new Error(`${file}: task needs "id | question"`);
+  const [headText, sol] = b.text.split(/^sol:\n/m), t = { id: `t-${m[1]}`, q: m[2], sol }; if (!sol) throw new Error(`${file}: no sol in ${m[1]}`);
+  for (const l of headText.split('\n').filter(Boolean)) { const [, k, v] = l.match(/^(hint|order|state|after): (.+)$/) || (() => { throw new Error(`${file}: ${l}`); })(); t[k] = v; }
+  return t;
+}
+export const taskHtml = (t, tint) => `<div class="task" id="${t.id}"><p class="tq"><b>Try it</b> ${inline(t.q)}</p><noscript><pre>${tint(t.sol)}</pre></noscript><script type="application/json">${JSON.stringify(t).replace(/</g, '\\u003c')}</script></div>`;
+export const boxHtml = (label, code, out = '', attr = '') => `<div class="box"${attr}><div class="lbl"><span>${inline(label)}</span></div><pre tabindex="0">${code}</pre><div class="out">${out}</div></div>`;
+
 function quiz(b, file) {
   const opts = b.text.split('\n').filter(Boolean).map(l => { const m = l.match(/^([*-]) (.+?) \| (.+)$/); if (!m) throw new Error(`${file}: quiz line ${l}`); return m; });
   if (opts.filter(o => o[1] === '*').length !== 1) throw new Error(`${file}: a quiz needs one right answer: ${b.label}`);
@@ -111,7 +121,7 @@ ${existsSync(at('style.css')) ? `<link rel="stylesheet" href="style.css?v=${V}">
   const top = `<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">${esc(guide.title)}</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>`;
   const foot = `<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated ${esc(guide.updated)}. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
 <script src="${kit}/kit.js?v=${V}" data-guide="${guide.slug}"></script>
-${guide.scripts.map(s => `<script src="${s}?v=${V}"></script>`).join('\n')}
+${guide.scripts.map(s => `<script src="${s.replace(/^@/, kit + '/')}?v=${V}"></script>`).join('\n')}
 <!-- Cloudflare Web Analytics: cookieless page-view counts -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
 </body>

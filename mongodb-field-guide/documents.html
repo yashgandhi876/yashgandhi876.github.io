@@ -1,0 +1,237 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MongoDB documents and collections explained · MongoDB Field Guide</title>
+<meta name="description" content="What MongoDB stores, how a document differs from a table row, what ObjectId is, and when to choose MongoDB or SQL.">
+<meta property="og:title" content="MongoDB documents and collections explained · MongoDB Field Guide">
+<meta property="og:description" content="What MongoDB stores, how a document differs from a table row, what ObjectId is, and when to choose MongoDB or SQL.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/mongodb-field-guide/documents">
+<meta property="og:image" content="https://yashgandhi.app/mongodb-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MongoDB Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/mongodb-field-guide/documents">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"MongoDB documents and collections explained · MongoDB Field Guide","description":"What MongoDB stores, how a document differs from a table row, what ObjectId is, and when to choose MongoDB or SQL.","url":"https://yashgandhi.app/mongodb-field-guide/documents","image":"https://yashgandhi.app/mongodb-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"MongoDB Field Guide","item":"https://yashgandhi.app/mongodb-field-guide/"},{"@type":"ListItem","position":3,"name":"Documents and collections","item":"https://yashgandhi.app/mongodb-field-guide/documents"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5140%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%7B%20%7D%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=3">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body data-page="documents">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">MongoDB Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Asking questions</p><a href="documents.html" aria-current="page" data-ch="documents"><span class="n">1</span><span>Documents and collections</span></a><a href="reading.html" data-ch="reading"><span class="n">2</span><span>Finding documents</span></a><a href="nested.html" data-ch="nested"><span class="n">3</span><span>Inside objects and arrays</span></a><a href="changing.html" data-ch="changing"><span class="n">4</span><span>Changing data</span></a><p class="part">Pipelines</p><a href="pipeline.html" data-ch="pipeline"><span class="n">5</span><span>The aggregation pipeline</span></a><a href="grouping.html" data-ch="grouping"><span class="n">6</span><span>Grouping and unwinding</span></a><a href="lookup.html" data-ch="lookup"><span class="n">7</span><span>Joining collections</span></a><a href="expressions.html" data-ch="expressions"><span class="n">8</span><span>Calculating and ranking</span></a><p class="part">Designing data</p><a href="modelling.html" data-ch="modelling"><span class="n">9</span><span>Embed or reference</span></a><a href="shapes.html" data-ch="shapes"><span class="n">10</span><span>Schema patterns</span></a><p class="part">Under the hood</p><a href="indexes.html" data-ch="indexes"><span class="n">11</span><span>Indexes and slow queries</span></a><a href="replication.html" data-ch="replication"><span class="n">12</span><span>Replica sets</span></a><a href="sharding.html" data-ch="sharding"><span class="n">13</span><span>Sharding</span></a><a href="safety.html" data-ch="safety"><span class="n">14</span><span>Transactions and safety</span></a><p class="part">Get ready</p><a href="patterns.html" data-ch="patterns"><span class="n">15</span><span>Classic interview problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 1 of 15</p>
+<h1>Documents and collections</h1>
+<p class="lede">What MongoDB stores, and how that differs from a table.</p>
+<p class="tablebar"><button type="button" data-tables>See all collections</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">The practice collections</h2><form method="dialog"><button>Close</button></form></div><h3>customers</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Rhea'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2025-11-02'</span>),
+  tags: [ <span class="s">'vip'</span>, <span class="s">'tea'</span> ],
+  address: { street: <span class="s">'Lake Road'</span>, pin: <span class="s">'411001'</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Amit'</span>,
+  city: <span class="s">'Delhi'</span>,
+  joined: ISODate(<span class="s">'2025-11-20'</span>),
+  tags: [ <span class="s">'tea'</span> ]
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Zoya'</span>,
+  city: <span class="s">'Mumbai'</span>,
+  joined: ISODate(<span class="s">'2025-12-05'</span>),
+  tags: []
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Karan'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2026-01-15'</span>),
+  tags: [ <span class="s">'coffee'</span>, <span class="s">'vip'</span> ],
+  address: { street: <span class="s">'Hill Road'</span>, pin: <span class="s">'411038'</span> }
+}
+{ _id: <span class="d">5</span>, name: <span class="s">'Neha'</span>, city: <span class="k">null</span>, joined: ISODate(<span class="s">'2026-02-08'</span>) }</pre><p class="cnt">5 documents</p><h3>products</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Masala Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">120</span>,
+  specs: { grams: <span class="d">250</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Green Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">180</span>,
+  specs: { grams: <span class="d">100</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Filter Coffee'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">250</span>,
+  specs: { grams: <span class="d">500</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Cold Brew'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">320</span>,
+  specs: { ml: <span class="d">300</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">5</span>,
+  name: <span class="s">'Clay Cup'</span>,
+  category: <span class="s">'cup'</span>,
+  price: <span class="d">90</span>,
+  specs: { ml: <span class="d">180</span>, colours: [ <span class="s">'brown'</span>, <span class="s">'white'</span> ] }
+}</pre><p class="cnt">5 documents</p><h3>orders</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">101</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-05'</span>),
+  total: <span class="d">490</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">1</span>, price: <span class="d">250</span> }
+  ]
+}
+{
+  _id: <span class="d">102</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-12'</span>),
+  total: <span class="d">180</span>,
+  items: [ { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> } ]
+}
+{
+  _id: <span class="d">103</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'cancelled'</span>,
+  placed: ISODate(<span class="s">'2026-01-20'</span>),
+  total: <span class="d">320</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">104</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-03'</span>),
+  total: <span class="d">540</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">3</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> }
+  ]
+}
+{
+  _id: <span class="d">105</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-14'</span>),
+  total: <span class="d">500</span>,
+  items: [ { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">2</span>, price: <span class="d">250</span> } ]
+}
+{
+  _id: <span class="d">106</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'pending'</span>,
+  placed: ISODate(<span class="s">'2026-02-21'</span>),
+  total: <span class="d">640</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">2</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">107</span>,
+  customerId: <span class="d">5</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-02'</span>),
+  total: <span class="d">120</span>,
+  items: [ { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">120</span> } ]
+}
+{
+  _id: <span class="d">108</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-09'</span>),
+  total: <span class="d">680</span>,
+  items: [
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">180</span> },
+    { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> }
+  ]
+}</pre><p class="cnt">8 documents</p><h3>employees</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Anita'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">150</span>, managerId: <span class="k">null</span> }
+{ _id: <span class="d">2</span>, name: <span class="s">'Rohan'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">3</span>, name: <span class="s">'Meera'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">160</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">4</span>, name: <span class="s">'Farah'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">60</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">5</span>, name: <span class="s">'Neel'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">65</span>, managerId: <span class="d">4</span> }
+{ _id: <span class="d">6</span>, name: <span class="s">'Kabir'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }</pre><p class="cnt">6 documents</p><h3>newsletter</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">2</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">3</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">4</span>, email: <span class="s">'zoya@example.com'</span> }
+{ _id: <span class="d">5</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">6</span>, email: <span class="s">'rhea@example.com'</span> }</pre><p class="cnt">6 documents</p></dialog>
+<p class="jump">On this page: <a href="#three-words-to-start">Three words to start</a> <a href="#the-same-order-twice">The same order, twice</a> <a href="#what-can-be-in-a-field">What can be in a field</a> <a href="#the-id-field">The _id field</a> <a href="#when-mongodb-when-sql">When MongoDB, when SQL?</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>An SQL table is a form: every row has the same boxes. A MongoDB document is a folder: everything about one order is inside it, and two folders don't have to look the same.</p></div><h2 id="three-words-to-start">Three words to start</h2><p>A <strong>document</strong> is one thing with its facts: a customer, an order. It looks like a JavaScript object. A <strong>collection</strong> is a group of documents, such as <code>orders</code>. A <strong>database</strong> holds collections.</p><div class="box" data-run><div class="lbl"><span>One order, with its items inside</span></div><pre tabindex="0"><span class="k">db</span>.orders.findOne({ _id: <span class="d">101</span> });</pre><div class="out"><pre class="docs" tabindex="0">{
+  _id: <span class="d">101</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-05'</span>),
+  total: <span class="d">490</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">1</span>, price: <span class="d">250</span> }
+  ]
+}</pre></div></div><p>Press Run. Change <code>101</code> to <code>104</code> and run it again. In the boxes of this guide you can change everything, and nothing can break: each run starts with fresh data.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">In SQL</th><th scope="col">In MongoDB</th></tr></thead><tbody><tr><th scope="row">database</th><td data-l="In MongoDB">database</td></tr><tr><th scope="row">table</th><td data-l="In MongoDB">collection</td></tr><tr><th scope="row">row</th><td data-l="In MongoDB">document</td></tr><tr><th scope="row">column</th><td data-l="In MongoDB">field</td></tr><tr><th scope="row">join</th><td data-l="In MongoDB">often not needed, because related data is inside; else <code>$lookup</code></td></tr><tr><th scope="row">primary key</th><td data-l="In MongoDB"><code>_id</code></td></tr></tbody></table></div><h2 id="the-same-order-twice">The same order, twice</h2><p>In SQL, this order lives in three tables, and a join puts it together again. In MongoDB it can be one document. Switch between the two.</p><section class="demo" data-demo="shape"></section><p>Neither is “better”. One document is quick to read as a whole. Separate tables are easier when you look at the same facts from many sides.</p><h2 id="what-can-be-in-a-field">What can be in a field</h2><p>Text, numbers, <code>true</code> and <code>false</code>, dates, <code>null</code>, other objects, and arrays. An array can hold objects, as <code>items</code> does above.</p><div class="box" data-run><div class="lbl"><span>Fields can differ from one document to the next</span></div><pre tabindex="0"><span class="k">db</span>.products.find({ price: { <span class="k">$lt</span>: <span class="d">100</span> } });
+<span class="k">db</span>.products.find({ price: { <span class="k">$gt</span>: <span class="d">300</span> } });</pre><div class="out"><pre class="docs" tabindex="0">{
+  _id: <span class="d">5</span>,
+  name: <span class="s">'Clay Cup'</span>,
+  category: <span class="s">'cup'</span>,
+  price: <span class="d">90</span>,
+  specs: { ml: <span class="d">180</span>, colours: [ <span class="s">'brown'</span>, <span class="s">'white'</span> ] }
+}</pre><p class="cnt">1 document</p><pre class="docs" tabindex="0">{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Cold Brew'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">320</span>,
+  specs: { ml: <span class="d">300</span>, caffeine: <span class="k">true</span> }
+}</pre><p class="cnt">1 document</p></div></div><p>The cup has <code>colours</code>, and the coffee has <code>caffeine</code>. This is called a <strong>flexible schema</strong>. It doesn't mean “no rules”. Your application still expects certain fields, so somebody has to take care of them. You will see how in <a href="shapes.html#rules-in-the-database">Schema patterns</a>.</p><div class="note tip"><strong>Remember</strong><p>MongoDB stores documents as <strong>BSON</strong>, a binary form of JSON. BSON knows types that JSON doesn't have: dates, whole numbers of 32 and 64 bits, exact decimals, and <code>ObjectId</code>.</p></div><div class="note warn"><strong>Watch out</strong><p>Never keep money as a decimal fraction such as <code>0.1</code>. Like most languages, MongoDB calculates <code>0.1 + 0.2</code> as <code>0.30000000000000004</code>. Store the smallest unit as a whole number, or use the type <code>Decimal128</code>.</p></div><h2 id="the-id-field">The _id field</h2><p>Every document has an <code>_id</code>, and it is unique in its collection. It never changes. If you don't give one, you get an <code>ObjectId</code>.</p><div class="box" data-run><div class="lbl"><span>Insert without an _id</span></div><pre tabindex="0"><span class="k">db</span>.customers.insertOne({ name: <span class="s">'Lata'</span>, city: <span class="s">'Goa'</span> });
+<span class="k">db</span>.customers.find({ name: <span class="s">'Lata'</span> });</pre><div class="out"><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedId: ObjectId(<span class="s">'6960b1f0a1b2c3d4e5000001'</span>) }</pre><pre class="docs" tabindex="0">{ _id: ObjectId(<span class="s">'6960b1f0a1b2c3d4e5000001'</span>), name: <span class="s">'Lata'</span>, city: <span class="s">'Goa'</span> }</pre><p class="cnt">1 document</p></div></div><p>An <code>ObjectId</code> has 12 bytes: 4 for the time in seconds, 5 random ones for the machine and process, and 3 that count up. So ids made later are usually larger, and two servers can make ids without asking each other.</p><figure class="fig"><div class="oid"><div class="k0"><b>6960b1f0</b><span>4 bytes: the time in seconds</span></div><div class="k3"><b>a1b2c3d4e5</b><span>5 bytes: random, one per process</span></div><div class="k2"><b>f60718</b><span>3 bytes: a counter</span></div></div><figcaption>One <code>ObjectId</code>. Two characters are one byte, so 24 characters are 12 bytes.</figcaption></figure>
+<div class="note warn"><strong>Watch out</strong><p>A document can be up to <strong>16 MB</strong>. That is a lot of text, but a list that grows for ever reaches it. Files such as videos belong in a file store like S3, not in a document.</p></div><h2 id="when-mongodb-when-sql">When MongoDB, when SQL?</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">MongoDB fits well</th><th scope="col">SQL fits well</th></tr></thead><tbody><tr><th scope="row">you read and write one whole thing: a product page, a profile, an order</th><td data-l="SQL fits well">many reports that combine facts in new ways</td></tr><tr><th scope="row">the fields differ from item to item</th><td data-l="SQL fits well">the same strict fields for everybody</td></tr><tr><th scope="row">the shape changes often</th><td data-l="SQL fits well">rules across tables, such as foreign keys, matter most</td></tr><tr><th scope="row">data may need to spread over many servers</th><td data-l="SQL fits well">one strong server is enough, as for most companies</td></tr></tbody></table></div><div class="note say"><strong>Say it in an interview</strong><p>“I start from how the application reads the data. If it mostly needs one whole object, a document fits. If the same facts are combined in many ways, I choose SQL. Both have transactions and indexes, so that alone doesn't decide it.”</p></div><div class="task" id="t-d1"><p class="tq"><b>Try it</b> Show the order with <code>_id</code> 105.</p><noscript><pre><span class="k">db</span>.orders.findOne({ _id: <span class="d">105</span> });</pre></noscript><script type="application/json">{"id":"t-d1","q":"Show the order with `_id` 105.","sol":"db.orders.findOne({ _id: 105 });","hint":"findOne takes a filter: an object with the field and the value.","after":"One read, and you have the order and its items."}</script></div><div class="quiz" data-quiz="two-documents-in-one-collection-have-different-fields-what-happens"><p class="qz">Two documents in one collection have different fields. What happens?</p><div class="opts"><button type="button" data-ok="1" data-why="The collection doesn't force one shape, unless you add a rule for it.">This is allowed</button><button type="button" data-ok="0" data-why="Only if you added a validation rule.">The second insert fails</button><button type="button" data-ok="0" data-why="Nothing is added. A missing field is really missing.">Missing fields are filled with null</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is MongoDB, and how is it different from a relational database?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A document database. It stores JSON-like documents in collections. Related data can live inside one document, and documents can have different fields. A relational database splits data into tables with fixed columns and joins them.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a document, and what is a collection?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A document is one record made of fields and values, stored as BSON. A collection is a group of documents, like a table without fixed columns.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is BSON, and why not plain JSON?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>BSON is the binary format MongoDB stores and sends. It adds types that JSON lacks, such as dates, decimals and <code>ObjectId</code>, and it stores lengths, so the database can skip over fields quickly.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is an <code>ObjectId</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The default value for <code>_id</code>: 12 bytes with 4 bytes of time, 5 random bytes and a 3-byte counter. It can be created on any machine without asking the server.</p></div></details>
+<details class="qa often"><summary><span class="qt">When would you not choose MongoDB?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>When the data has many relationships that are queried from all sides, when strict rules across records matter most, or when the team and the reports are built around SQL.</p></div></details>
+<details class="qa "><summary><span class="qt">What does schemaless mean? Is it true?</span></summary><div class="ans"><p>The database doesn't force one shape on a collection by default. The data still has a schema: the one your code expects. “Flexible schema” is the better word, and you can enforce rules with validation.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the maximum size of a document?</span></summary><div class="ans"><p>16 MB. Larger files go to a file store, or to GridFS, which cuts a file into chunks.</p></div></details>
+<details class="qa "><summary><span class="qt">Can you use your own <code>_id</code>?</span></summary><div class="ans"><p>Yes, any value except an array, as long as it is unique, for example an order number. It can't be changed later.</p></div></details>
+<details class="qa "><summary><span class="qt">Is MongoDB a NoSQL database? What other kinds exist?</span></summary><div class="ans"><p>Yes, a document database. Other kinds are key-value stores such as Redis, wide-column stores such as Cassandra, and graph databases such as Neo4j.</p></div></details>
+<details class="qa next"><summary><span class="qt">Can you read the creation time from an <code>ObjectId</code>?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Yes. The first 4 bytes are seconds since 1970, and drivers offer <code>getTimestamp()</code>. So sorting by <code>_id</code> is roughly sorting by creation time. It isn't exact, because several machines create ids.</p></div></details>
+<details class="qa next"><summary><span class="qt">Does a missing field take space?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>No. But field names are stored in every document, so very long names cost space when you have billions of small documents. Compression softens this.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="documents">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="index.html"><small>Back to</small>Start page</a><a rel="next" href="reading.html"><small>Next</small>Finding documents</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=3" data-guide="mongodb-field-guide"></script>
+<script src="../guide-kit/practice.js?v=3"></script>
+<script src="db.js?v=3"></script>
+<script src="practice.js?v=3"></script>
+<script src="demos.js?v=3"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

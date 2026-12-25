@@ -1,0 +1,279 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MongoDB $cond, dates and window functions · MongoDB Field Guide</title>
+<meta name="description" content="Conditions, dates, arrays, ranking and running totals inside a MongoDB pipeline, with examples you can run.">
+<meta property="og:title" content="MongoDB $cond, dates and window functions · MongoDB Field Guide">
+<meta property="og:description" content="Conditions, dates, arrays, ranking and running totals inside a MongoDB pipeline, with examples you can run.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/mongodb-field-guide/expressions">
+<meta property="og:image" content="https://yashgandhi.app/mongodb-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MongoDB Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/mongodb-field-guide/expressions">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"MongoDB $cond, dates and window functions · MongoDB Field Guide","description":"Conditions, dates, arrays, ranking and running totals inside a MongoDB pipeline, with examples you can run.","url":"https://yashgandhi.app/mongodb-field-guide/expressions","image":"https://yashgandhi.app/mongodb-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"MongoDB Field Guide","item":"https://yashgandhi.app/mongodb-field-guide/"},{"@type":"ListItem","position":3,"name":"Calculating and ranking","item":"https://yashgandhi.app/mongodb-field-guide/expressions"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5140%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%7B%20%7D%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=3">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body data-page="expressions">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">MongoDB Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Asking questions</p><a href="documents.html" data-ch="documents"><span class="n">1</span><span>Documents and collections</span></a><a href="reading.html" data-ch="reading"><span class="n">2</span><span>Finding documents</span></a><a href="nested.html" data-ch="nested"><span class="n">3</span><span>Inside objects and arrays</span></a><a href="changing.html" data-ch="changing"><span class="n">4</span><span>Changing data</span></a><p class="part">Pipelines</p><a href="pipeline.html" data-ch="pipeline"><span class="n">5</span><span>The aggregation pipeline</span></a><a href="grouping.html" data-ch="grouping"><span class="n">6</span><span>Grouping and unwinding</span></a><a href="lookup.html" data-ch="lookup"><span class="n">7</span><span>Joining collections</span></a><a href="expressions.html" aria-current="page" data-ch="expressions"><span class="n">8</span><span>Calculating and ranking</span></a><p class="part">Designing data</p><a href="modelling.html" data-ch="modelling"><span class="n">9</span><span>Embed or reference</span></a><a href="shapes.html" data-ch="shapes"><span class="n">10</span><span>Schema patterns</span></a><p class="part">Under the hood</p><a href="indexes.html" data-ch="indexes"><span class="n">11</span><span>Indexes and slow queries</span></a><a href="replication.html" data-ch="replication"><span class="n">12</span><span>Replica sets</span></a><a href="sharding.html" data-ch="sharding"><span class="n">13</span><span>Sharding</span></a><a href="safety.html" data-ch="safety"><span class="n">14</span><span>Transactions and safety</span></a><p class="part">Get ready</p><a href="patterns.html" data-ch="patterns"><span class="n">15</span><span>Classic interview problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 8 of 15</p>
+<h1>Calculating and ranking</h1>
+<p class="lede">Conditions, dates, arrays and windows inside a pipeline.</p>
+<p class="tablebar"><button type="button" data-tables>See all collections</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">The practice collections</h2><form method="dialog"><button>Close</button></form></div><h3>customers</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Rhea'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2025-11-02'</span>),
+  tags: [ <span class="s">'vip'</span>, <span class="s">'tea'</span> ],
+  address: { street: <span class="s">'Lake Road'</span>, pin: <span class="s">'411001'</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Amit'</span>,
+  city: <span class="s">'Delhi'</span>,
+  joined: ISODate(<span class="s">'2025-11-20'</span>),
+  tags: [ <span class="s">'tea'</span> ]
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Zoya'</span>,
+  city: <span class="s">'Mumbai'</span>,
+  joined: ISODate(<span class="s">'2025-12-05'</span>),
+  tags: []
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Karan'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2026-01-15'</span>),
+  tags: [ <span class="s">'coffee'</span>, <span class="s">'vip'</span> ],
+  address: { street: <span class="s">'Hill Road'</span>, pin: <span class="s">'411038'</span> }
+}
+{ _id: <span class="d">5</span>, name: <span class="s">'Neha'</span>, city: <span class="k">null</span>, joined: ISODate(<span class="s">'2026-02-08'</span>) }</pre><p class="cnt">5 documents</p><h3>products</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Masala Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">120</span>,
+  specs: { grams: <span class="d">250</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Green Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">180</span>,
+  specs: { grams: <span class="d">100</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Filter Coffee'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">250</span>,
+  specs: { grams: <span class="d">500</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Cold Brew'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">320</span>,
+  specs: { ml: <span class="d">300</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">5</span>,
+  name: <span class="s">'Clay Cup'</span>,
+  category: <span class="s">'cup'</span>,
+  price: <span class="d">90</span>,
+  specs: { ml: <span class="d">180</span>, colours: [ <span class="s">'brown'</span>, <span class="s">'white'</span> ] }
+}</pre><p class="cnt">5 documents</p><h3>orders</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">101</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-05'</span>),
+  total: <span class="d">490</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">1</span>, price: <span class="d">250</span> }
+  ]
+}
+{
+  _id: <span class="d">102</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-12'</span>),
+  total: <span class="d">180</span>,
+  items: [ { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> } ]
+}
+{
+  _id: <span class="d">103</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'cancelled'</span>,
+  placed: ISODate(<span class="s">'2026-01-20'</span>),
+  total: <span class="d">320</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">104</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-03'</span>),
+  total: <span class="d">540</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">3</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> }
+  ]
+}
+{
+  _id: <span class="d">105</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-14'</span>),
+  total: <span class="d">500</span>,
+  items: [ { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">2</span>, price: <span class="d">250</span> } ]
+}
+{
+  _id: <span class="d">106</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'pending'</span>,
+  placed: ISODate(<span class="s">'2026-02-21'</span>),
+  total: <span class="d">640</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">2</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">107</span>,
+  customerId: <span class="d">5</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-02'</span>),
+  total: <span class="d">120</span>,
+  items: [ { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">120</span> } ]
+}
+{
+  _id: <span class="d">108</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-09'</span>),
+  total: <span class="d">680</span>,
+  items: [
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">180</span> },
+    { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> }
+  ]
+}</pre><p class="cnt">8 documents</p><h3>employees</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Anita'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">150</span>, managerId: <span class="k">null</span> }
+{ _id: <span class="d">2</span>, name: <span class="s">'Rohan'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">3</span>, name: <span class="s">'Meera'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">160</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">4</span>, name: <span class="s">'Farah'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">60</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">5</span>, name: <span class="s">'Neel'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">65</span>, managerId: <span class="d">4</span> }
+{ _id: <span class="d">6</span>, name: <span class="s">'Kabir'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }</pre><p class="cnt">6 documents</p><h3>newsletter</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">2</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">3</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">4</span>, email: <span class="s">'zoya@example.com'</span> }
+{ _id: <span class="d">5</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">6</span>, email: <span class="s">'rhea@example.com'</span> }</pre><p class="cnt">6 documents</p></dialog>
+<p class="jump">On this page: <a href="#if-this-then-that">If this, then that</a> <a href="#dates">Dates</a> <a href="#work-inside-an-array">Work inside an array</a> <a href="#rank-and-compare-windows">Rank and compare: windows</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A pipeline can also calculate: turn a number into a word, take the month out of a date, or give each person a place in a ranking. The rule is always the same: <code>{ $what: [ with what ] }</code>.</p></div><h2 id="if-this-then-that">If this, then that</h2><div class="box" data-run><div class="lbl"><span>Name the size of an order</span></div><pre tabindex="0"><span class="k">db</span>.orders.aggregate([
+  { <span class="k">$project</span>: { total: <span class="d">1</span>, size: { <span class="k">$cond</span>: [ { <span class="k">$gte</span>: [<span class="s">'$total'</span>, <span class="d">500</span>] }, <span class="s">'large'</span>, <span class="s">'small'</span> ] } } },
+  { <span class="k">$limit</span>: <span class="d">4</span> }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">101</span>, total: <span class="d">490</span>, size: <span class="s">'small'</span> }
+{ _id: <span class="d">102</span>, total: <span class="d">180</span>, size: <span class="s">'small'</span> }
+{ _id: <span class="d">103</span>, total: <span class="d">320</span>, size: <span class="s">'small'</span> }
+{ _id: <span class="d">104</span>, total: <span class="d">540</span>, size: <span class="s">'large'</span> }</pre><p class="cnt">4 documents</p></div></div><p>For more than two cases there is <code>$switch</code>. For a missing value there is <code>$ifNull</code>.</p><div class="box" data-run><div class="lbl"><span>No city? Then write “unknown”</span></div><pre tabindex="0"><span class="k">db</span>.customers.aggregate([
+  { <span class="k">$project</span>: { _id: <span class="d">0</span>, name: <span class="d">1</span>, city: { <span class="k">$ifNull</span>: [<span class="s">'$city'</span>, <span class="s">'unknown'</span>] } } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ name: <span class="s">'Rhea'</span>, city: <span class="s">'Pune'</span> }
+{ name: <span class="s">'Amit'</span>, city: <span class="s">'Delhi'</span> }
+{ name: <span class="s">'Zoya'</span>, city: <span class="s">'Mumbai'</span> }
+{ name: <span class="s">'Karan'</span>, city: <span class="s">'Pune'</span> }
+{ name: <span class="s">'Neha'</span>, city: <span class="s">'unknown'</span> }</pre><p class="cnt">5 documents</p></div></div><p>A useful trick: a condition inside <code>$sum</code> counts only some documents.</p><div class="box" data-run><div class="lbl"><span>Paid and not paid, side by side</span></div><pre tabindex="0"><span class="k">db</span>.orders.aggregate([
+  { <span class="k">$group</span>: { _id: <span class="s">'$customerId'</span>,
+      paid: { <span class="k">$sum</span>: { <span class="k">$cond</span>: [ { <span class="k">$eq</span>: [<span class="s">'$status'</span>, <span class="s">'paid'</span>] }, <span class="d">1</span>, <span class="d">0</span> ] } },
+      other: { <span class="k">$sum</span>: { <span class="k">$cond</span>: [ { <span class="k">$ne</span>: [<span class="s">'$status'</span>, <span class="s">'paid'</span>] }, <span class="d">1</span>, <span class="d">0</span> ] } } } },
+  { <span class="k">$sort</span>: { _id: <span class="d">1</span> } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, paid: <span class="d">2</span>, other: <span class="d">1</span> }
+{ _id: <span class="d">2</span>, paid: <span class="d">1</span>, other: <span class="d">1</span> }
+{ _id: <span class="d">4</span>, paid: <span class="d">2</span>, other: <span class="d">0</span> }
+{ _id: <span class="d">5</span>, paid: <span class="d">1</span>, other: <span class="d">0</span> }</pre><p class="cnt">4 documents</p></div></div><div class="note warn"><strong>Watch out</strong><p>There are two different <code>$gte</code>. In a filter it is <code>{ total: { $gte: 500 } }</code>. In an expression it is <code>{ $gte: ['$total', 500] }</code>. To use the second kind inside a filter, wrap it in <code>$expr</code>.</p></div><div class="box" data-run><div class="lbl"><span>Compare two fields of the same document with $expr</span></div><pre tabindex="0"><span class="k">db</span>.orders.find({ <span class="k">$expr</span>: { <span class="k">$gt</span>: [<span class="s">'$total'</span>, { <span class="k">$multiply</span>: [<span class="s">'$customerId'</span>, <span class="d">200</span>] }] } }, { customerId: <span class="d">1</span>, total: <span class="d">1</span> }).limit(<span class="d">3</span>);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">101</span>, customerId: <span class="d">1</span>, total: <span class="d">490</span> }
+{ _id: <span class="d">103</span>, customerId: <span class="d">1</span>, total: <span class="d">320</span> }
+{ _id: <span class="d">105</span>, customerId: <span class="d">1</span>, total: <span class="d">500</span> }</pre><p class="cnt">3 documents</p></div></div><h2 id="dates">Dates</h2><div class="box" data-run><div class="lbl"><span>Money per month</span></div><pre tabindex="0"><span class="k">db</span>.orders.aggregate([
+  { <span class="k">$match</span>: { status: <span class="s">'paid'</span> } },
+  { <span class="k">$group</span>: { _id: { <span class="k">$dateToString</span>: { date: <span class="s">'$placed'</span>, format: <span class="s">'%Y-%m'</span> } }, money: { <span class="k">$sum</span>: <span class="s">'$total'</span> } } },
+  { <span class="k">$sort</span>: { _id: <span class="d">1</span> } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="s">'2026-01'</span>, money: <span class="d">670</span> }
+{ _id: <span class="s">'2026-02'</span>, money: <span class="d">1040</span> }
+{ _id: <span class="s">'2026-03'</span>, money: <span class="d">800</span> }</pre><p class="cnt">3 documents</p></div></div><p>MongoDB stores dates in UTC. An order placed at 1 in the morning in India belongs to the day before in UTC. Give <code>timezone: 'Asia/Kolkata'</code> when a day or month matters.</p><h2 id="work-inside-an-array">Work inside an array</h2><p><code>$filter</code> keeps some elements, <code>$map</code> changes each one, <code>$reduce</code> turns the list into one value. If you know <code>filter</code>, <code>map</code> and <code>reduce</code> from JavaScript, you know them here.</p><div class="box" data-run><div class="lbl"><span>Only the expensive items, with the price of the line</span></div><pre tabindex="0"><span class="k">db</span>.orders.aggregate([
+  { <span class="k">$match</span>: { _id: { <span class="k">$in</span>: [<span class="d">101</span>, <span class="d">108</span>] } } },
+  { <span class="k">$project</span>: { lines: { <span class="k">$map</span>: {
+      input: { <span class="k">$filter</span>: { input: <span class="s">'$items'</span>, as: <span class="s">'i'</span>, cond: { <span class="k">$gte</span>: [<span class="s">'$$i.price'</span>, <span class="d">180</span>] } } },
+      as: <span class="s">'i'</span>,
+      in: { name: <span class="s">'$$i.name'</span>, cost: { <span class="k">$multiply</span>: [<span class="s">'$$i.qty'</span>, <span class="s">'$$i.price'</span>] } }
+  } } } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">101</span>, lines: [ { name: <span class="s">'Filter Coffee'</span>, cost: <span class="d">250</span> } ] }
+{
+  _id: <span class="d">108</span>,
+  lines: [ { name: <span class="s">'Green Tea'</span>, cost: <span class="d">360</span> }, { name: <span class="s">'Cold Brew'</span>, cost: <span class="d">320</span> } ]
+}</pre><p class="cnt">2 documents</p></div></div><p>One dollar is a field, <code>'$items'</code>. Two dollars is a variable you named, <code>'$$i.price'</code>.</p><h2 id="rank-and-compare-windows">Rank and compare: windows</h2><p><code>$group</code> melts documents together. A <strong>window</strong> keeps each document and adds something it sees around it: its place, a running total, the value before.</p><section class="demo" data-demo="rank"></section><div class="box" data-run><div class="lbl"><span>The place inside the department</span></div><pre tabindex="0"><span class="k">db</span>.employees.aggregate([
+  { <span class="k">$setWindowFields</span>: {
+      partitionBy: <span class="s">'$dept'</span>,
+      sortBy: { salary: <span class="d">-1</span> },
+      output: { place: { <span class="k">$denseRank</span>: {} } }
+  } },
+  { <span class="k">$project</span>: { _id: <span class="d">0</span>, name: <span class="d">1</span>, dept: <span class="d">1</span>, salary: <span class="d">1</span>, place: <span class="d">1</span> } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ name: <span class="s">'Neel'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">65</span>, place: <span class="d">1</span> }
+{ name: <span class="s">'Farah'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">60</span>, place: <span class="d">2</span> }
+{ name: <span class="s">'Meera'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">160</span>, place: <span class="d">1</span> }
+{ name: <span class="s">'Anita'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">150</span>, place: <span class="d">2</span> }
+{ name: <span class="s">'Rohan'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, place: <span class="d">3</span> }
+{ name: <span class="s">'Kabir'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, place: <span class="d">3</span> }</pre><p class="cnt">6 documents</p></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Function</th><th scope="col">For 160, 150, 90, 90, 80</th></tr></thead><tbody><tr><th scope="row"><code>$documentNumber</code></th><td data-l="For 160, 150, 90, 90, 80">1, 2, 3, 4, 5</td></tr><tr><th scope="row"><code>$rank</code></th><td data-l="For 160, 150, 90, 90, 80">1, 2, 3, 3, 5</td></tr><tr><th scope="row"><code>$denseRank</code></th><td data-l="For 160, 150, 90, 90, 80">1, 2, 3, 3, 4</td></tr></tbody></table></div><p>A running total needs a frame: from the start of the partition up to me.</p><div class="box" data-run><div class="lbl"><span>Running total of the paid orders</span></div><pre tabindex="0"><span class="k">db</span>.orders.aggregate([
+  { <span class="k">$match</span>: { status: <span class="s">'paid'</span> } },
+  { <span class="k">$setWindowFields</span>: {
+      sortBy: { placed: <span class="d">1</span> },
+      output: { soFar: { <span class="k">$sum</span>: <span class="s">'$total'</span>, window: { documents: [<span class="s">'unbounded'</span>, <span class="s">'current'</span>] } } }
+  } },
+  { <span class="k">$project</span>: { total: <span class="d">1</span>, soFar: <span class="d">1</span> } }
+]);</pre><div class="out"><pre class="docs" tabindex="0">{ _id: <span class="d">101</span>, total: <span class="d">490</span>, soFar: <span class="d">490</span> }
+{ _id: <span class="d">102</span>, total: <span class="d">180</span>, soFar: <span class="d">670</span> }
+{ _id: <span class="d">104</span>, total: <span class="d">540</span>, soFar: <span class="d">1210</span> }
+{ _id: <span class="d">105</span>, total: <span class="d">500</span>, soFar: <span class="d">1710</span> }
+{ _id: <span class="d">107</span>, total: <span class="d">120</span>, soFar: <span class="d">1830</span> }
+{ _id: <span class="d">108</span>, total: <span class="d">680</span>, soFar: <span class="d">2510</span> }</pre><p class="cnt">6 documents</p></div></div><div class="task" id="t-e1"><p class="tq"><b>Try it</b> Show each product's <code>name</code> and <code>level</code>: <code>'cheap'</code> below 150, else <code>'normal'</code>. No <code>_id</code>.</p><noscript><pre><span class="k">db</span>.products.aggregate([
+  { <span class="k">$project</span>: { _id: <span class="d">0</span>, name: <span class="d">1</span>, level: { <span class="k">$cond</span>: [ { <span class="k">$lt</span>: [<span class="s">'$price'</span>, <span class="d">150</span>] }, <span class="s">'cheap'</span>, <span class="s">'normal'</span> ] } } }
+]);</pre></noscript><script type="application/json">{"id":"t-e1","q":"Show each product's `name` and `level`: `'cheap'` below 150, else `'normal'`. No `_id`.","sol":"db.products.aggregate([\n  { $project: { _id: 0, name: 1, level: { $cond: [ { $lt: ['$price', 150] }, 'cheap', 'normal' ] } } }\n]);","hint":"$cond with [ condition, then, else ]. The condition is { $lt: ['$price', 150] }."}</script></div><div class="task" id="t-e2"><p class="tq"><b>Try it</b> How many customers joined in each year? Fields: <code>_id</code> (the year as a number) and <code>n</code>.</p><noscript><pre><span class="k">db</span>.customers.aggregate([
+  { <span class="k">$group</span>: { _id: { <span class="k">$year</span>: <span class="s">'$joined'</span> }, n: { <span class="k">$sum</span>: <span class="d">1</span> } } }
+]);</pre></noscript><script type="application/json">{"id":"t-e2","q":"How many customers joined in each year? Fields: `_id` (the year as a number) and `n`.","sol":"db.customers.aggregate([\n  { $group: { _id: { $year: '$joined' }, n: { $sum: 1 } } }\n]);","hint":"{ $year: '$joined' } can stand in the _id of $group."}</script></div><div class="task" id="t-e3"><p class="tq"><b>Try it</b> For each employee show <code>name</code> and <code>gap</code>: how much less they earn than the best paid person of their department. No <code>_id</code>.</p><noscript><pre><span class="k">db</span>.employees.aggregate([
+  { <span class="k">$setWindowFields</span>: { partitionBy: <span class="s">'$dept'</span>, output: { best: { <span class="k">$max</span>: <span class="s">'$salary'</span> } } } },
+  { <span class="k">$project</span>: { _id: <span class="d">0</span>, name: <span class="d">1</span>, gap: { <span class="k">$subtract</span>: [<span class="s">'$best'</span>, <span class="s">'$salary'</span>] } } }
+]);</pre></noscript><script type="application/json">{"id":"t-e3","q":"For each employee show `name` and `gap`: how much less they earn than the best paid person of their department. No `_id`.","sol":"db.employees.aggregate([\n  { $setWindowFields: { partitionBy: '$dept', output: { best: { $max: '$salary' } } } },\n  { $project: { _id: 0, name: 1, gap: { $subtract: ['$best', '$salary'] } } }\n]);","hint":"A window with partitionBy and { $max: '$salary' }, then $subtract.","after":"Without sortBy and without a frame, the window is the whole department."}</script></div><div class="quiz" data-quiz="salaries-are-100-90-90-80-which-function-gives-80-the-place-3"><p class="qz">Salaries are 100, 90, 90, 80. Which function gives 80 the place 3?</p><div class="opts"><button type="button" data-ok="1" data-why="Equal values share a place, and nothing is skipped."><code>$denseRank</code></button><button type="button" data-ok="0" data-why="It skips a place after the tie and gives 4."><code>$rank</code></button><button type="button" data-ok="0" data-why="It counts every document and gives 4."><code>$documentNumber</code></button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do you write a condition in an aggregation?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>$cond</code> with condition, then and else. <code>$switch</code> for several cases, and <code>$ifNull</code> for a missing value.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>'$field'</code> and <code>'$$name'</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>One dollar reads a field of the current document. Two dollars read a variable, such as the element in <code>$map</code>, or a system variable such as <code>$$ROOT</code> or <code>$$NOW</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What does <code>$expr</code> do?</span></summary><div class="ans"><p>It lets you use aggregation expressions in a filter, for example to compare two fields of the same document. Plain filters only compare a field with a fixed value.</p></div></details>
+<details class="qa "><summary><span class="qt">What are window functions in MongoDB?</span></summary><div class="ans"><p><code>$setWindowFields</code>, since version 5.0. It calculates over neighbouring documents without merging them: rank, running total, moving average, previous value with <code>$shift</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you group by day or month?</span></summary><div class="ans"><p>With <code>$dateToString</code> or <code>$dateTrunc</code> in the <code>_id</code> of <code>$group</code>. Think of the time zone, because dates are stored in UTC.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you return only some elements of an array?</span></summary><div class="ans"><p><code>$filter</code> with <code>input</code>, <code>as</code> and <code>cond</code>. In a simple <code>find</code>, <code>$slice</code> or the positional projection can be enough.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is the difference between <code>$rank</code> and <code>$denseRank</code>?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>After a tie, <code>$rank</code> leaves a gap, <code>$denseRank</code> doesn't. For “the second highest salary”, <code>$denseRank</code> is what you want.</p></div></details>
+<details class="qa next"><summary><span class="qt">What does <code>$$ROOT</code> contain?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The whole document as it enters the stage. <code>{ $push: '$$ROOT' }</code> collects complete documents in a group.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="expressions">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="lookup.html"><small>Previous</small>Joining collections</a><a rel="next" href="modelling.html"><small>Next</small>Embed or reference</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=3" data-guide="mongodb-field-guide"></script>
+<script src="../guide-kit/practice.js?v=3"></script>
+<script src="db.js?v=3"></script>
+<script src="practice.js?v=3"></script>
+<script src="demos.js?v=3"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

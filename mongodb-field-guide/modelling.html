@@ -1,0 +1,218 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MongoDB schema design: embed or reference · MongoDB Field Guide</title>
+<meta name="description" content="When to embed and when to reference in MongoDB, with the questions to ask and how to defend your choice.">
+<meta property="og:title" content="MongoDB schema design: embed or reference · MongoDB Field Guide">
+<meta property="og:description" content="When to embed and when to reference in MongoDB, with the questions to ask and how to defend your choice.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/mongodb-field-guide/modelling">
+<meta property="og:image" content="https://yashgandhi.app/mongodb-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MongoDB Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/mongodb-field-guide/modelling">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"MongoDB schema design: embed or reference · MongoDB Field Guide","description":"When to embed and when to reference in MongoDB, with the questions to ask and how to defend your choice.","url":"https://yashgandhi.app/mongodb-field-guide/modelling","image":"https://yashgandhi.app/mongodb-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"MongoDB Field Guide","item":"https://yashgandhi.app/mongodb-field-guide/"},{"@type":"ListItem","position":3,"name":"Embed or reference","item":"https://yashgandhi.app/mongodb-field-guide/modelling"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5140%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3E%7B%20%7D%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=3">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body data-page="modelling">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">MongoDB Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Asking questions</p><a href="documents.html" data-ch="documents"><span class="n">1</span><span>Documents and collections</span></a><a href="reading.html" data-ch="reading"><span class="n">2</span><span>Finding documents</span></a><a href="nested.html" data-ch="nested"><span class="n">3</span><span>Inside objects and arrays</span></a><a href="changing.html" data-ch="changing"><span class="n">4</span><span>Changing data</span></a><p class="part">Pipelines</p><a href="pipeline.html" data-ch="pipeline"><span class="n">5</span><span>The aggregation pipeline</span></a><a href="grouping.html" data-ch="grouping"><span class="n">6</span><span>Grouping and unwinding</span></a><a href="lookup.html" data-ch="lookup"><span class="n">7</span><span>Joining collections</span></a><a href="expressions.html" data-ch="expressions"><span class="n">8</span><span>Calculating and ranking</span></a><p class="part">Designing data</p><a href="modelling.html" aria-current="page" data-ch="modelling"><span class="n">9</span><span>Embed or reference</span></a><a href="shapes.html" data-ch="shapes"><span class="n">10</span><span>Schema patterns</span></a><p class="part">Under the hood</p><a href="indexes.html" data-ch="indexes"><span class="n">11</span><span>Indexes and slow queries</span></a><a href="replication.html" data-ch="replication"><span class="n">12</span><span>Replica sets</span></a><a href="sharding.html" data-ch="sharding"><span class="n">13</span><span>Sharding</span></a><a href="safety.html" data-ch="safety"><span class="n">14</span><span>Transactions and safety</span></a><p class="part">Get ready</p><a href="patterns.html" data-ch="patterns"><span class="n">15</span><span>Classic interview problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 9 of 15</p>
+<h1>Embed or reference</h1>
+<p class="lede">The most important decision in MongoDB, and how to defend it.</p>
+<p class="tablebar"><button type="button" data-tables>See all collections</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">The practice collections</h2><form method="dialog"><button>Close</button></form></div><h3>customers</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Rhea'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2025-11-02'</span>),
+  tags: [ <span class="s">'vip'</span>, <span class="s">'tea'</span> ],
+  address: { street: <span class="s">'Lake Road'</span>, pin: <span class="s">'411001'</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Amit'</span>,
+  city: <span class="s">'Delhi'</span>,
+  joined: ISODate(<span class="s">'2025-11-20'</span>),
+  tags: [ <span class="s">'tea'</span> ]
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Zoya'</span>,
+  city: <span class="s">'Mumbai'</span>,
+  joined: ISODate(<span class="s">'2025-12-05'</span>),
+  tags: []
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Karan'</span>,
+  city: <span class="s">'Pune'</span>,
+  joined: ISODate(<span class="s">'2026-01-15'</span>),
+  tags: [ <span class="s">'coffee'</span>, <span class="s">'vip'</span> ],
+  address: { street: <span class="s">'Hill Road'</span>, pin: <span class="s">'411038'</span> }
+}
+{ _id: <span class="d">5</span>, name: <span class="s">'Neha'</span>, city: <span class="k">null</span>, joined: ISODate(<span class="s">'2026-02-08'</span>) }</pre><p class="cnt">5 documents</p><h3>products</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">1</span>,
+  name: <span class="s">'Masala Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">120</span>,
+  specs: { grams: <span class="d">250</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">2</span>,
+  name: <span class="s">'Green Tea'</span>,
+  category: <span class="s">'tea'</span>,
+  price: <span class="d">180</span>,
+  specs: { grams: <span class="d">100</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">3</span>,
+  name: <span class="s">'Filter Coffee'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">250</span>,
+  specs: { grams: <span class="d">500</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">4</span>,
+  name: <span class="s">'Cold Brew'</span>,
+  category: <span class="s">'coffee'</span>,
+  price: <span class="d">320</span>,
+  specs: { ml: <span class="d">300</span>, caffeine: <span class="k">true</span> }
+}
+{
+  _id: <span class="d">5</span>,
+  name: <span class="s">'Clay Cup'</span>,
+  category: <span class="s">'cup'</span>,
+  price: <span class="d">90</span>,
+  specs: { ml: <span class="d">180</span>, colours: [ <span class="s">'brown'</span>, <span class="s">'white'</span> ] }
+}</pre><p class="cnt">5 documents</p><h3>orders</h3><pre class="docs" tabindex="0">{
+  _id: <span class="d">101</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-05'</span>),
+  total: <span class="d">490</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">1</span>, price: <span class="d">250</span> }
+  ]
+}
+{
+  _id: <span class="d">102</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-01-12'</span>),
+  total: <span class="d">180</span>,
+  items: [ { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> } ]
+}
+{
+  _id: <span class="d">103</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'cancelled'</span>,
+  placed: ISODate(<span class="s">'2026-01-20'</span>),
+  total: <span class="d">320</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">104</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-03'</span>),
+  total: <span class="d">540</span>,
+  items: [
+    { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">3</span>, price: <span class="d">120</span> },
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">180</span> }
+  ]
+}
+{
+  _id: <span class="d">105</span>,
+  customerId: <span class="d">1</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-02-14'</span>),
+  total: <span class="d">500</span>,
+  items: [ { name: <span class="s">'Filter Coffee'</span>, qty: <span class="d">2</span>, price: <span class="d">250</span> } ]
+}
+{
+  _id: <span class="d">106</span>,
+  customerId: <span class="d">2</span>,
+  status: <span class="s">'pending'</span>,
+  placed: ISODate(<span class="s">'2026-02-21'</span>),
+  total: <span class="d">640</span>,
+  items: [ { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">2</span>, price: <span class="d">320</span> } ]
+}
+{
+  _id: <span class="d">107</span>,
+  customerId: <span class="d">5</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-02'</span>),
+  total: <span class="d">120</span>,
+  items: [ { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">120</span> } ]
+}
+{
+  _id: <span class="d">108</span>,
+  customerId: <span class="d">4</span>,
+  status: <span class="s">'paid'</span>,
+  placed: ISODate(<span class="s">'2026-03-09'</span>),
+  total: <span class="d">680</span>,
+  items: [
+    { name: <span class="s">'Green Tea'</span>, qty: <span class="d">2</span>, price: <span class="d">180</span> },
+    { name: <span class="s">'Cold Brew'</span>, qty: <span class="d">1</span>, price: <span class="d">320</span> }
+  ]
+}</pre><p class="cnt">8 documents</p><h3>employees</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, name: <span class="s">'Anita'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">150</span>, managerId: <span class="k">null</span> }
+{ _id: <span class="d">2</span>, name: <span class="s">'Rohan'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">3</span>, name: <span class="s">'Meera'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">160</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">4</span>, name: <span class="s">'Farah'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">60</span>, managerId: <span class="d">1</span> }
+{ _id: <span class="d">5</span>, name: <span class="s">'Neel'</span>, dept: <span class="s">'HR'</span>, salary: <span class="d">65</span>, managerId: <span class="d">4</span> }
+{ _id: <span class="d">6</span>, name: <span class="s">'Kabir'</span>, dept: <span class="s">'IT'</span>, salary: <span class="d">90</span>, managerId: <span class="d">1</span> }</pre><p class="cnt">6 documents</p><h3>newsletter</h3><pre class="docs" tabindex="0">{ _id: <span class="d">1</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">2</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">3</span>, email: <span class="s">'rhea@example.com'</span> }
+{ _id: <span class="d">4</span>, email: <span class="s">'zoya@example.com'</span> }
+{ _id: <span class="d">5</span>, email: <span class="s">'amit@example.com'</span> }
+{ _id: <span class="d">6</span>, email: <span class="s">'rhea@example.com'</span> }</pre><p class="cnt">6 documents</p></dialog>
+<p class="jump">On this page: <a href="#two-ways-to-connect">Two ways to connect</a> <a href="#choose-for-real-cases">Choose for real cases</a> <a href="#five-questions-that-decide">Five questions that decide</a> <a href="#how-many-is-many">How many is “many”?</a> <a href="#copying-is-allowed">Copying is allowed</a> <a href="#a-design-step-by-step">A design, step by step</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Do you keep the receipt inside the parcel, or in a separate file with a number on it? If you always open both together, put it inside. If many parcels share one paper, or the pile of papers never stops growing, keep it apart and write down the number.</p></div><h2 id="two-ways-to-connect">Two ways to connect</h2><p><strong>Embed</strong>: put the related data inside the document. <strong>Reference</strong>: store its <code>_id</code> and look it up when needed.</p><figure class="fig"><div class="er"><div><b>Embed</b><div class="doc">order 101<div class="doc in k0">address</div><div class="doc in k3">item 1</div><div class="doc in k3">item 2</div></div><p>One read. One document.</p></div><div><b>Reference</b><div class="pair"><div class="doc">order 101<div class="doc in k2">customerId: 1</div></div><i aria-hidden="true">→</i><div class="doc k2">customer 1</div></div><div class="pair"><div class="doc">order 105<div class="doc in k2">customerId: 1</div></div><i aria-hidden="true">→</i><span>the same customer</span></div><p>Two reads. The customer is written once.</p></div></div></figure>
+<p>SQL design starts with the facts: write each one down once. MongoDB design starts with the <strong>questions of your application</strong>: which screens exist, what do they show together, and how often?</p><div class="note tip"><strong>Remember</strong><p>Data that is <strong>read together</strong> should be <strong>stored together</strong>.</p></div><h2 id="choose-for-real-cases">Choose for real cases</h2><p>Pick a case, think of your own answer first, and then compare.</p><section class="demo" data-demo="choose"></section><h2 id="five-questions-that-decide">Five questions that decide</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Question</th><th scope="col">Embed</th><th scope="col">Reference</th></tr></thead><tbody><tr><th scope="row">Do I need both parts at the same time?</th><td data-l="Embed">nearly always</td><td data-l="Reference">rarely</td></tr><tr><th scope="row">How many are there?</th><td data-l="Embed">a few, with a limit</td><td data-l="Reference">hundreds, or no limit</td></tr><tr><th scope="row">Who owns it?</th><td data-l="Embed">one parent only</td><td data-l="Reference">shared by many</td></tr><tr><th scope="row">Does it change often on its own?</th><td data-l="Embed">seldom</td><td data-l="Reference">often</td></tr><tr><th scope="row">Do I search for it alone?</th><td data-l="Embed">no</td><td data-l="Reference">yes</td></tr></tbody></table></div><h2 id="how-many-is-many">How many is “many”?</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Relation</th><th scope="col">Example</th><th scope="col">Usual choice</th></tr></thead><tbody><tr><th scope="row">one to one</th><td data-l="Example">user and settings</td><td data-l="Usual choice">embed</td></tr><tr><th scope="row">one to few</th><td data-l="Example">person and addresses</td><td data-l="Usual choice">embed the list</td></tr><tr><th scope="row">one to many</th><td data-l="Example">product and its 200 parts</td><td data-l="Usual choice">list of ids in the parent, or the parent's id in each child</td></tr><tr><th scope="row">one to millions</th><td data-l="Example">server and its log lines</td><td data-l="Usual choice">each child holds the parent's id</td></tr><tr><th scope="row">many to many</th><td data-l="Example">students and courses</td><td data-l="Usual choice">a list of ids on one side or both</td></tr></tbody></table></div><div class="note warn"><strong>Watch out</strong><p>An array that grows for ever is the most common design mistake. Every comment in the post, every login in the user: the document gets slower with each write and stops at 16 MB.</p></div><h2 id="copying-is-allowed">Copying is allowed</h2><p>In our orders, each item has its own <code>name</code> and <code>price</code>, although the product has them too. In SQL class this is called redundancy. Here it is on purpose, for two reasons:</p><ul><li>The order can be shown without a second lookup.</li><li>It is <strong>right</strong>. If the tea gets more expensive tomorrow, yesterday's order must not change.</li></ul><div class="box" data-run><div class="lbl"><span>The order keeps the old price</span></div><pre tabindex="0"><span class="k">db</span>.products.updateOne({ name: <span class="s">'Masala Tea'</span> }, { <span class="k">$set</span>: { price: <span class="d">150</span> } });
+<span class="k">db</span>.orders.findOne({ _id: <span class="d">107</span> }, { items: <span class="d">1</span> });</pre><div class="out"><pre class="docs w" tabindex="0">{ acknowledged: <span class="k">true</span>, insertedId: <span class="k">null</span>, matchedCount: <span class="d">1</span>, modifiedCount: <span class="d">1</span>, upsertedCount: <span class="d">0</span> }</pre><pre class="docs" tabindex="0">{ _id: <span class="d">107</span>, items: [ { name: <span class="s">'Masala Tea'</span>, qty: <span class="d">1</span>, price: <span class="d">120</span> } ] }</pre></div></div><p>But a copied customer name must follow when the customer marries. Then somebody has to update all copies. So ask for each copied field: <strong>should it follow, or stay as it was?</strong> And if it should follow: how often does it change?</p><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Copy (denormalise)</th><th scope="col">Look it up</th></tr></thead><tbody><tr><th scope="row">Reading</th><td data-l="Copy (denormalise)">one read</td><td data-l="Look it up">a second read or <code>$lookup</code></td></tr><tr><th scope="row">Writing</th><td data-l="Copy (denormalise)">change it in many places</td><td data-l="Look it up">change it once</td></tr><tr><th scope="row">Good when</th><td data-l="Copy (denormalise)">read often, changes seldom</td><td data-l="Look it up">changes often, or must be exact</td></tr></tbody></table></div><h2 id="a-design-step-by-step">A design, step by step</h2><p>A blog has posts, comments and authors. The post page shows the post, the author's name, and the newest comments.</p><ol><li><strong>List the questions.</strong> Show one post. Show more comments. Write a comment. List all posts of an author.</li><li><strong>Count.</strong> One author per post. Between 0 and 50,000 comments per post.</li><li><strong>Decide.</strong> Comments have no limit, so they get their own collection with a <code>postId</code>. The author is shared, so a reference. But the page always shows the name, so copy the name next to the id.</li><li><strong>Help the main page.</strong> Keep the 10 newest comments inside the post as well. This is the <a href="shapes.html">subset pattern</a>.</li></ol><div class="box"><div class="lbl"><span>The result</span></div><pre tabindex="0">{ _id: <span class="d">7</span>, title: <span class="s">'Tea at work'</span>, text: <span class="s">'…'</span>,
+  author: { _id: <span class="d">3</span>, name: <span class="s">'Rhea'</span> },
+  commentCount: <span class="d">1240</span>,
+  newest: [ { by: <span class="s">'Amit'</span>, text: <span class="s">'Nice!'</span> } ] }
+
+{ _id: <span class="d">9001</span>, postId: <span class="d">7</span>, by: <span class="s">'Amit'</span>, text: <span class="s">'Nice!'</span>, at: ISODate(<span class="s">'2026-03-01'</span>) }</pre><div class="out"></div></div><div class="note say"><strong>Say it in an interview</strong><p>“First I ask which queries matter and how many related items there can be. I embed what is read together and limited. I reference what is shared, large or unlimited. If I copy a field, I say who keeps it up to date.”</p></div><div class="task" id="t-m1"><p class="tq"><b>Try it</b> An address belongs to one person and is always shown with them. Add to customer 2 an embedded <code>address</code> with <code>street: 'Park Lane'</code> and <code>pin: '110001'</code>.</p><noscript><pre><span class="k">db</span>.customers.updateOne({ _id: <span class="d">2</span> }, { <span class="k">$set</span>: { address: { street: <span class="s">'Park Lane'</span>, pin: <span class="s">'110001'</span> } } });</pre></noscript><script type="application/json">{"id":"t-m1","q":"An address belongs to one person and is always shown with them. Add to customer 2 an embedded `address` with `street: 'Park Lane'` and `pin: '110001'`.","sol":"db.customers.updateOne({ _id: 2 }, { $set: { address: { street: 'Park Lane', pin: '110001' } } });","hint":"$set with an object as the value.","state":"db.customers.find();"}</script></div><div class="task" id="t-m2"><p class="tq"><b>Try it</b> The order page needs the customer's name without a lookup. Copy it by hand: in all orders of customer 1, set <code>customerName</code> to <code>'Rhea'</code>.</p><noscript><pre><span class="k">db</span>.orders.updateMany({ customerId: <span class="d">1</span> }, { <span class="k">$set</span>: { customerName: <span class="s">'Rhea'</span> } });</pre></noscript><script type="application/json">{"id":"t-m2","q":"The order page needs the customer's name without a lookup. Copy it by hand: in all orders of customer 1, set `customerName` to `'Rhea'`.","sol":"db.orders.updateMany({ customerId: 1 }, { $set: { customerName: 'Rhea' } });","hint":"Several documents, so updateMany.","after":"In a real system, the name is copied when the order is created.","state":"db.orders.find();"}</script></div><div class="quiz" data-quiz="a-chat-group-can-have-millions-of-messages-where-do-they-go"><p class="qz">A chat group can have millions of messages. Where do they go?</p><div class="opts"><button type="button" data-ok="1" data-why="The list has no limit, and you load it page by page.">One document per message, with the group's id</button><button type="button" data-ok="0" data-why="It would grow until the 16 MB limit, and each new message makes the document heavier.">An array inside the group</button><button type="button" data-ok="0" data-why="The list of ids has the same problem.">An array of message ids inside the group</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">Embedding or referencing: how do you decide?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>By how the data is used. Embed what is read together, belongs to one parent and has a limit. Reference what is shared, big, unlimited, or often used alone.</p></div></details>
+<details class="qa often"><summary><span class="qt">What are the advantages and risks of embedding?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>One read brings everything, and a write to it is atomic. The risks are growing documents, the 16 MB limit, and copies that have to be kept the same.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you model one-to-many in MongoDB?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Few: embed an array. Many: keep the parent's id in each child, with an index on it. Some: a list of child ids in the parent is possible.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you model many-to-many?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>With an array of ids on the side you ask from most, or on both sides. If the relation has its own facts, such as a grade or a date, use a third collection for it.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is denormalisation, and when is it right?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Storing a copy of a fact to save a lookup. It is right when the copy is read often and changes seldom, or when it must keep its old value, such as a price in an order.</p></div></details>
+<details class="qa "><summary><span class="qt">What is an unbounded array?</span></summary><div class="ans"><p>An array without a limit, such as all events of a device. It makes the document slow to write and can hit 16 MB. Move the elements to their own collection.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you keep copied data up to date?</span></summary><div class="ans"><p>Update the copies in the same transaction if they must always agree. If a short delay is fine, do it in the background, for example with a change stream. And copy only fields that change seldom.</p></div></details>
+<details class="qa "><summary><span class="qt">Can MongoDB check foreign keys?</span></summary><div class="ans"><p>No. Nothing stops you from storing an id that doesn't exist. The application, or a transaction, has to take care.</p></div></details>
+<details class="qa next"><summary><span class="qt">You are moving an SQL database with 40 tables to MongoDB. Is that 40 collections?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Almost never. I would look at the main queries and put tables that are always joined into one document. The number of collections is usually much smaller.</p></div></details>
+<details class="qa next"><summary><span class="qt">A document is embedded, and now you need to query it alone. What do you do?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>A small need can be served with an index on the embedded field and a pipeline. If it becomes common, move it to its own collection and keep a small copy where it was.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="modelling">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="expressions.html"><small>Previous</small>Calculating and ranking</a><a rel="next" href="shapes.html"><small>Next</small>Schema patterns</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=3" data-guide="mongodb-field-guide"></script>
+<script src="../guide-kit/practice.js?v=3"></script>
+<script src="db.js?v=3"></script>
+<script src="practice.js?v=3"></script>
+<script src="demos.js?v=3"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
