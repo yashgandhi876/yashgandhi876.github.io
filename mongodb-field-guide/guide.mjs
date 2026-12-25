@@ -1,5 +1,5 @@
 export const guide = {
-  slug: 'mongodb-field-guide', title: 'MongoDB Field Guide', short: 'MongoDB', tagline: 'learn MongoDB by asking a database in your browser', v: '1', color: '#0b5140', icon: '{ }', updated: 'December 2026',
+  slug: 'mongodb-field-guide', title: 'MongoDB Field Guide', short: 'MongoDB', tagline: 'learn MongoDB by asking a database in your browser', v: '3', color: '#0b5140', icon: '{ }', updated: 'December 2026',
   description: 'MongoDB in plain words: {{chapters}} chapters, {{demos}} visual demos, {{tasks}} tasks you solve in the page and {{q}} interview questions with answers.',
   scripts: ['@practice.js', 'db.js', 'practice.js', 'demos.js'],
   chapters: [
