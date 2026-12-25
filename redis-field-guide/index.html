@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redis Field Guide: learn Redis by typing real commands in your browser</title>
+<meta name="description" content="Redis in plain words: 15 chapters, 18 visual demos, 37 tasks with a small Redis inside the page and 124 interview questions with answers.">
+<meta property="og:title" content="Redis Field Guide: learn Redis by typing real commands in your browser">
+<meta property="og:description" content="Redis in plain words: 15 chapters, 18 visual demos, 37 tasks with a small Redis inside the page and 124 interview questions with answers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/redis-field-guide/">
+<meta property="og:image" content="https://yashgandhi.app/redis-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Redis Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/redis-field-guide/">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Redis Field Guide: learn Redis by typing real commands in your browser","description":"Redis in plain words: 15 chapters, 18 visual demos, 37 tasks with a small Redis inside the page and 124 interview questions with answers.","url":"https://yashgandhi.app/redis-field-guide/","image":"https://yashgandhi.app/redis-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Redis Field Guide","item":"https://yashgandhi.app/redis-field-guide/"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23a3271c%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Erd%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="index">
+<a class="skip" href="#chapters">Skip to the chapters</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Redis Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<header class="cover"><div class="wrap">
+<div>
+<h1>Redis Field Guide</h1>
+<p class="lede">The fast shelf beside your database. Plain words, pictures you can play with, and a small Redis inside the page that you can type into.</p>
+<p class="facts">15 chapters, 37 tasks that check your commands, 18 visual demos and 124 interview questions.</p>
+<a class="start" href="basics.html">Start with chapter 1</a>
+</div>
+<div class="hero" id="hero"></div>
+</div></header>
+<main class="wrap" id="chapters">
+<div class="paths"><p><b>New to Redis?</b> Go from top to bottom, one chapter a day. You don’t need to know another database first. Type the commands yourself, don’t only read them.</p><p><b>You use it as a cache only?</b> Start with <a href="sets.html">sorted sets</a>, <a href="patterns.html">locks and limits</a>, then <a href="caching.html">what goes wrong with caches</a>.</p><p><b>Interview this week?</b> Read the <a href="summary.html">one-page summary</a>, solve the <a href="problems.html">problems</a>, and use the <a href="questions.html">questions</a>.</p></div>
+<div class="progress"><div class="bar" aria-hidden="true"><span id="bar"></span></div><span id="ptext"></span><button id="reset" type="button">Clear my progress</button></div>
+<div class="toc"><h3>The structures</h3><ol start="1"><li data-ch="basics"><a href="basics.html"><b>What Redis is</b><span>The small shelf beside the till: little space, everything within reach.</span></a><small>2 tasks, 8 questions</small></li><li data-ch="strings"><a href="strings.html"><b>Strings and counters</b><span>Store, count, and be the first one.</span></a><small>3 tasks, 8 questions</small></li><li data-ch="expiry"><a href="expiry.html"><b>Expiry and full memory</b><span>What gets thrown away, when, and who decides.</span></a><small>3 tasks, 9 questions</small></li><li data-ch="hashes"><a href="hashes.html"><b>Hashes and lists</b><span>Forms with fields, and people in a queue.</span></a><small>3 tasks, 8 questions</small></li><li data-ch="sets"><a href="sets.html"><b>Sets and sorted sets</b><span>The guest list and the score board.</span></a><small>4 tasks, 9 questions</small></li><li data-ch="streams"><a href="streams.html"><b>Pub/Sub and streams</b><span>The loudspeaker and the notice board.</span></a><small>2 tasks, 8 questions</small></li><li data-ch="special"><a href="special.html"><b>Clever small structures</b><span>About right is often good enough.</span></a><small>2 tasks, 7 questions</small></li></ol><h3>Using it well</h3><ol start="8"><li data-ch="atomic"><a href="atomic.html"><b>Several steps as one</b><span>Pipelines, transactions and scripts.</span></a><small>2 tasks, 8 questions</small></li><li data-ch="patterns"><a href="patterns.html"><b>Locks, limits and sessions</b><span>The patterns interviewers ask for most.</span></a><small>3 tasks, 9 questions</small></li><li data-ch="caching"><a href="caching.html"><b>Caching</b><span>Quick answers, and how old they may be.</span></a><small>2 tasks, 10 questions</small></li></ol><h3>In real life</h3><ol start="11"><li data-ch="persistence"><a href="persistence.html"><b>Keeping the data</b><span>The photo and the diary.</span></a><small>1 task, 8 questions</small></li><li data-ch="scaling"><a href="scaling.html"><b>More than one server</b><span>Copies, a watcher, and volumes A to Z.</span></a><small>1 task, 9 questions</small></li><li data-ch="speed"><a href="speed.html"><b>Speed and what is inside</b><span>One fast cashier for the whole supermarket.</span></a><small>2 tasks, 8 questions</small></li><li data-ch="running"><a href="running.html"><b>Running it every day</b><span>Doors, memory, alarms and time limits.</span></a><small>1 task, 7 questions</small></li></ol><h3>Get ready</h3><ol start="15"><li data-ch="problems"><a href="problems.html"><b>Problems and design</b><span>Put the pieces together.</span></a><small>6 tasks, 8 questions</small></li></ol></div>
+<p class="sub" style="margin-top:30px">Then: <a href="questions.html">all interview questions and a mock interview</a>, and the <a href="summary.html">one-page summary</a>.</p>
+</main>
+
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="redis-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="redis.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+/* Checks the pages, every example and every solution. With PORT=<a real Redis 8 you don't need, it gets emptied; several with commas are quicker> each example and solution also runs there, and the replies must be the same.
+   CPORT=<a server with cluster-enabled yes> checks the slots. */
+import { readFileSync, readdirSync } from 'node:fs';
+import { blocks, tasks } from '../build.mjs';
+import { real } from './real.mjs';
+
+const R = globalThis.RDS, bad = [], dir = new URL('..', import.meta.url), S = x => JSON.stringify(x, (k, v) => Array.isArray(v) && v.every(x => typeof x === 'string') ? [...v].sort() : v), ANY = /^(sinter|sunion|sdiff|smembers|keys)$/i; let n = 0;
+const rows = db => db.out.map(({ src, ...x }) => x), late = l => { const r = []; let g = []; const end = () => { r.push(...g.sort((a, b) => a.c < b.c ? -1 : 1)); g = []; }; for (const x of l) if (x.late) g.push(x); else { end(); r.push(x); } end(); return r; };
+const all = [...blocks.map(b => [`${b.file}: ${b.label}`, b.text]), ...tasks.flatMap(t => [t.given || '', t.other].filter(x => x !== undefined).map((g, i) => [`${t.file} ${t.id}${i ? ' (other data)' : ''}`, `${g.replaceAll(' ; ', '\n')}\n${t.sol}\n${(t.then || '').replaceAll(' ; ', '\n')}`]))];
+for (const [name, text] of all) { const L = rows(R.run(text)), errs = L.filter(x => x.r?.e && !/WRONGTYPE|not an integer/.test(x.r.e)); n++; if (errs.length) bad.push(`${name}: ${S(errs)}`); }
+for (const t of tasks) { n += 2; for (const [w, a] of [['nothing', 'PING'], ['too much', t.sol + 'SET extra 1']]) { const g = R.grade(a, t); if (g.ok) bad.push(`${t.file} ${t.id}: ${w} is accepted`); else if (process.env.SHOW && w === 'nothing') console.log(t.id, '→', g.text.replace(/\n/g, ' / ')); } }
+if (process.env.PORT) { const ports = process.env.PORT.split(','), slow = ([, t]) => R.parse(t).reduce((s, x) => s + (x.sleep || 0), 0);
+  /* long waits are shortened: the same example with all times divided */
+  const quick = text => { const s = slow([0, text]), k = s > 6000 ? s / 1500 : 1; if (k === 1) return text; return text.replace(/^(sleep) ([\d.]+)/gm, (m, a, s) => `${a} ${s / k}`).replace(/ ; sleep ([\d.]+)/g, (m, s) => ` ; sleep ${s / k}`).replace(/\bEX (\d+)/g, (m, s) => `PX ${Math.round(s * 1000 / k)}`).replace(/\bPX (\d+)(?=\s*$)/gm, (m, s) => m).replace(/^EXPIRE (\S+) (\d+)/gm, (m, a, s) => `PEXPIRE ${a} ${Math.round(s * 1000 / k)}`).replace(/^TTL /gm, 'EXISTS ').replace(/(XAUTOCLAIM \S+ \S+ \S+) (\d+)/g, (m, a, s) => `${a} ${Math.round(s / k)}`); };
+  let i = 0; await Promise.all(ports.map(async port => { while (i < all.length) { const [name, text] = all[i++]; if (/HEXPIRE/.test(text) && slow([0, text]) > 6000) { const t = text.replace(/HEXPIRE (\S+) 60/, 'HEXPIRE $1 1').replace('sleep 61', 'sleep 1.1'); await one(name, t, port); } else await one(name, quick(text), port); } })); }
+async function one(name, text, port) { n++; const steps = R.parse(text), cl = steps.filter(s => /^cluster$/i.test(s.args?.[0])), a = late(rows(R.run(text))), b = late(await real(steps.filter(s => !cl.includes(s)), port)); for (const s of cl) { if (!process.env.CPORT) break; const [r] = await real([s], +process.env.CPORT); if (S(r.r) !== S(a.find(x => S(x.cmd) === S(s.args)).r)) bad.push(`${name}: slot ${s.src} is ${S(r.r)}`); }
+  const x = a.filter(r => !/^cluster$/i.test(r.cmd?.[0])); for (let i = 0; i < Math.max(x.length, b.length); i++) if (S(x[i]) !== S(b[i])) { bad.push(`${name}\n   real ${JSON.stringify(b[i])}\n   page ${JSON.stringify(x[i])}`); break; } }
+
+/* pages: links, ids, and no leftovers */
+const htmls = readdirSync(dir).filter(f => f.endsWith('.html')), ids = Object.fromEntries(htmls.map(f => [f, new Set([...readFileSync(new URL(f, dir), 'utf8').matchAll(/ id="([^"]+)"/g)].map(m => m[1]))]));
+for (const f of htmls) { const s = readFileSync(new URL(f, dir), 'utf8'); for (const [, h] of s.matchAll(/ href="([^"]+)"/g)) { if (/^(https?:|data:|\.\.\/|\/)/.test(h)) continue; n++; const [p, id] = h.replace(/\?.*/, '').replace('./', '').split('#'), t = p || f; if (t.endsWith('.html') && !ids[t]) bad.push(`${f}: no page ${h}`); else if (id && !ids[t].has(id)) bad.push(`${f}: no place ${h}`); } if (/\{\{\w+\}\}/.test(s.replace(/<script type="application\/json">[\s\S]*?<\/script>|<pre[\s\S]*?<\/pre>|<code>[^<]*<\/code>/g, ''))) bad.push(`${f}: open {{ }}`); }
+console.log(bad.length ? bad.join('\n') + `\n${bad.length} of ${n} checks failed` : `All ${n} checks passed`); process.exit(bad.length ? 1 : 0);
