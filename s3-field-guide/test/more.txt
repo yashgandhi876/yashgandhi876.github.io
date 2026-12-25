@@ -1,0 +1,44 @@
+aws s3 mb s3://asha-a
+echo one > a.txt
+echo two22 > d/b.txt
+aws s3 cp a.txt s3://asha-a/x
+aws s3 cp a.txt s3://asha-a/dir/
+aws s3 cp nope.txt s3://asha-a/
+aws s3 cp s3://asha-a/nope .
+aws s3 cp s3://asha-a/x y.txt
+cat y.txt
+aws s3 cp s3://asha-a/dir/a.txt d/
+aws s3 cp s3://asha-a s3://asha-a/copy --recursive
+aws s3 ls s3://asha-a/d
+aws s3 ls s3://asha-a/dir
+aws s3 ls s3://asha-a --recursive --human-readable --summarize
+aws s3 ls s3://asha-nothing
+aws s3 rb s3://asha-a
+aws s3 rm s3://asha-a/none
+aws s3 rm s3://asha-a --recursive --exclude "x"
+aws s3api list-objects-v2 --bucket asha-a
+aws s3api get-object --bucket asha-a --key x --range bytes=1- o.txt --query '[ContentLength,ContentRange]'
+aws s3api get-object --bucket asha-a --key x --range bytes=-2 o.txt --query '[ContentLength,ContentRange]'
+aws s3api get-object --bucket asha-a --key x --range bytes=99-100 o.txt
+aws s3api head-object --bucket asha-a --key none
+aws s3api get-bucket-versioning --bucket asha-a
+aws s3api get-bucket-policy --bucket asha-a
+aws s3api get-bucket-lifecycle-configuration --bucket asha-a
+aws s3api put-bucket-lifecycle-configuration --bucket asha-a --lifecycle-configuration '{"Rules":[{"Status":"Enabled","Filter":{"Prefix":"a/"},"Expiration":{"Days":3}}]}'
+aws s3api copy-object --bucket asha-a --key z --copy-source asha-a/x --query CopyObjectResult.ETag
+aws s3api copy-object --bucket asha-a --key z --copy-source asha-a/none
+aws s3api delete-object --bucket asha-a --key z
+aws s3api get-object-tagging --bucket asha-a --key x
+aws s3 mv s3://asha-a/x s3://asha-a/moved/
+aws s3 sync s3://asha-a down
+aws s3 sync s3://asha-a down
+aws s3 cp a.txt s3://asha-no/a.txt
+aws s3api list-objects-v2 --bucket asha-a --query 'Contents[].{name:Key,size:Size}'
+aws s3api list-objects-v2 --bucket asha-a --query 'length(Contents)'
+aws s3api list-objects-v2 --bucket asha-a --query 'Contents[].[Key,Size]' --output text
+aws s3api list-objects-v2 --bucket asha-a --query 'sort_by(Contents,&Size)[-1].Key' --output text
+aws s3api put-object --bucket asha-a --key q --body a.txt --tagging "a=1&b=2" --metadata who=asha,x=y --query ETag
+aws s3api head-object --bucket asha-a --key q
+aws s3api delete-bucket --bucket asha-a
+aws s3 rb s3://asha-a --force
+aws s3 ls
