@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript call stack and recursion · JavaScript Field Guide</title>
+<meta name="description" content="The call stack as a pile of plates, execution contexts, recursion and how to read a stack trace.">
+<meta property="og:title" content="JavaScript call stack and recursion · JavaScript Field Guide">
+<meta property="og:description" content="The call stack as a pile of plates, execution contexts, recursion and how to read a stack trace.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/javascript-field-guide/stack">
+<meta property="og:image" content="https://yashgandhi.app/javascript-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaScript Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/javascript-field-guide/stack">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"JavaScript call stack and recursion · JavaScript Field Guide","description":"The call stack as a pile of plates, execution contexts, recursion and how to read a stack trace.","url":"https://yashgandhi.app/javascript-field-guide/stack","image":"https://yashgandhi.app/javascript-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"JavaScript Field Guide","item":"https://yashgandhi.app/javascript-field-guide/"},{"@type":"ListItem","position":3,"name":"How code runs","item":"https://yashgandhi.app/javascript-field-guide/stack"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%236b5700%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="stack">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">JavaScript Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="start.html" data-ch="start"><span class="n">1</span><span>What JavaScript is</span></a><a href="values.html" data-ch="values"><span class="n">2</span><span>Values and types</span></a><a href="equal.html" data-ch="equal"><span class="n">3</span><span>Comparing and converting</span></a><a href="variables.html" data-ch="variables"><span class="n">4</span><span>Variables and scope</span></a><a href="flow.html" data-ch="flow"><span class="n">5</span><span>Choices and loops</span></a><p class="part">Functions</p><a href="functions.html" data-ch="functions"><span class="n">6</span><span>Functions</span></a><a href="stack.html" aria-current="page" data-ch="stack"><span class="n">7</span><span>How code runs</span></a><a href="closures.html" data-ch="closures"><span class="n">8</span><span>Closures</span></a><a href="this.html" data-ch="this"><span class="n">9</span><span>The word this</span></a><p class="part">Data</p><a href="objects.html" data-ch="objects"><span class="n">10</span><span>Objects and copies</span></a><a href="arrays.html" data-ch="arrays"><span class="n">11</span><span>Arrays</span></a><a href="maps.html" data-ch="maps"><span class="n">12</span><span>Map, Set and JSON</span></a><a href="classes.html" data-ch="classes"><span class="n">13</span><span>Prototypes and classes</span></a><p class="part">Waiting</p><a href="promises.html" data-ch="promises"><span class="n">14</span><span>Promises</span></a><a href="async.html" data-ch="async"><span class="n">15</span><span>async and await</span></a><a href="loop.html" data-ch="loop"><span class="n">16</span><span>The event loop</span></a><p class="part">In the browser</p><a href="dom.html" data-ch="dom"><span class="n">17</span><span>The page and its events</span></a><a href="calm.html" data-ch="calm"><span class="n">18</span><span>Debounce and throttle</span></a><a href="fetch.html" data-ch="fetch"><span class="n">19</span><span>Fetching and storing data</span></a><p class="part">Going deeper</p><a href="errors.html" data-ch="errors"><span class="n">20</span><span>Errors and debugging</span></a><a href="modules.html" data-ch="modules"><span class="n">21</span><span>Modules</span></a><a href="generators.html" data-ch="generators"><span class="n">22</span><span>Iterators and generators</span></a><a href="memory.html" data-ch="memory"><span class="n">23</span><span>Memory and speed</span></a><a href="modern.html" data-ch="modern"><span class="n">24</span><span>Newer JavaScript</span></a><p class="part">TypeScript</p><a href="types.html" data-ch="types"><span class="n">25</span><span>What TypeScript adds</span></a><a href="shapes.html" data-ch="shapes"><span class="n">26</span><span>Shapes, unions and narrowing</span></a><a href="generics.html" data-ch="generics"><span class="n">27</span><span>Generics</span></a><a href="utility.html" data-ch="utility"><span class="n">28</span><span>Types made from types</span></a><a href="tswork.html" data-ch="tswork"><span class="n">29</span><span>TypeScript at work</span></a><p class="part">Get ready</p><a href="predict.html" data-ch="predict"><span class="n">30</span><span>What does it print?</span></a><a href="code.html" data-ch="code"><span class="n">31</span><span>Write it yourself</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 7 of 31</p>
+<h1>How code runs</h1>
+<p class="lede">The call stack, and functions that call themselves.</p>
+
+<p class="jump">On this page: <a href="#the-pile-of-plates">The pile of plates</a> <a href="#recursion">Recursion</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>The engine has one worker and one pile of plates. Each time you call a function, a plate goes on the pile. When the function returns, its plate comes off, and the worker continues with the plate below. That pile is the <strong>call stack</strong>.</p></div><h2 id="the-pile-of-plates">The pile of plates</h2><section class="demo" data-demo="stack"></section><p>Each plate holds the function’s own variables and its <code>this</code>. The proper name for a plate is <strong>execution context</strong>.</p><h2 id="recursion">Recursion</h2><p>If a function calls itself and never stops, the pile gets too high:</p><div class="box" data-run data-lang="js"><div class="lbl"><span>Too many plates</span></div><pre tabindex="0"><span class="k">function</span> forever() { <span class="k">return</span> forever(); }
+<span class="k">try</span> { forever(); } <span class="k">catch</span> (error) { console.log(error.name); }
+<span class="k">function</span> countDown(n) {
+  <span class="k">if</span> (n === 0) <span class="k">return</span> <span class="s">'done'</span>;                  <span class="c">// recursion needs a way out</span>
+  <span class="k">return</span> countDown(n - 1);
+}
+console.log(countDown(3));</pre><div class="out"><pre class="o">RangeError
+done</pre></div></div><div class="note tip"><strong>Remember</strong><p>When you read an error, the lines below the message are the call stack at that moment. The top line is where it broke. Find the first line that is your own code.</p></div><h2 id="practice">Practice</h2><div class="quiz" data-quiz="a-function-returns-what-happens-to-its-plate-on-the-call-stack"><p class="qz">A function returns. What happens to its plate on the call stack?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. Last in, first out.">It is taken off, and the caller goes on</button><button type="button" data-ok="0" data-why="Only the top of the pile ever changes.">It moves to the bottom</button><button type="button" data-ok="0" data-why="Then even a short loop would fill the stack.">It stays until the program ends</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-depth"><p class="tq"><b>How deep is the list? <span class="lv medium">Medium</span></b></p><p><code>depth(list)</code> tells how many levels of lists there are. <code>[]</code> and <code>[1, 2]</code> have depth 1, <code>[1, [2, [3]]]</code> has depth 3.</p><noscript><pre><span class="k">function</span> depth(list) {
+  <span class="k">if</span> (!Array.isArray(list)) <span class="k">return</span> 0;
+  <span class="k">return</span> 1 + Math.max(0, ...list.map(depth));
+}</pre></noscript><script type="application/json">{"id":"t-depth","q":"How deep is the list?","lang":"js","sol":"function depth(list) {\n  if (!Array.isArray(list)) return 0;\n  return 1 + Math.max(0, ...list.map(depth));\n}","test":"check('flat', depth([1, 2]), 1); check('empty', depth([]), 1); check('nested', depth([1, [2, [3]]]), 3); check('the deepest counts', depth([[1], [[2]], 3]), 3)","start":"function depth(list) {\n  // your code\n}","hint":"The depth is 1 plus the biggest depth of the lists inside. A thing that isn’t a list has depth 0.","after":"Say the rule in one sentence first. Then the recursion almost writes itself."}</script></div><div class="task" id="t-flatten"><p class="tq"><b>flatten <span class="lv medium">Medium</span></b></p><p>Write <code>flatten(list)</code>, which turns nested lists of any depth into one flat list. Don’t use <code>flat()</code>.</p><noscript><pre><span class="k">function</span> flatten(list) {
+  <span class="k">const</span> flat = [];
+  <span class="k">for</span> (<span class="k">const</span> item <span class="k">of</span> list) {
+    <span class="k">if</span> (Array.isArray(item)) flat.push(...flatten(item));
+    <span class="k">else</span> flat.push(item);
+  }
+  <span class="k">return</span> flat;
+}</pre></noscript><script type="application/json">{"id":"t-flatten","q":"flatten","lang":"js","sol":"function flatten(list) {\n  const flat = [];\n  for (const item of list) {\n    if (Array.isArray(item)) flat.push(...flatten(item));\n    else flat.push(item);\n  }\n  return flat;\n}","test":"check('deep lists', flatten([1, [2, [3, [4]]], 5]), [1, 2, 3, 4, 5]); check('text and objects stay whole', flatten(['ab', [{ x: 1 }]]), ['ab', { x: 1 }]); check('empty lists vanish', flatten([[], [[]]]), []); const l = [1, [2]]; flatten(l); check('the original is unchanged', l, [1, [2]]);","start":"function flatten(list) {\n  // your code here\n}","hint":"For each item: if it is an array, flatten it and spread the result. Otherwise push it."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa "><summary><span class="qt">What are the risks of recursion?</span></summary><div class="ans"><p>Without a way out it overflows the call stack, and even a correct one can fail at a depth of around ten thousand calls. Most engines don’t optimise tail calls, so use a loop or your own stack for very deep data.</p></div></details>
+<details class="qa "><summary><span class="qt">Is JavaScript compiled or interpreted?</span></summary><div class="ans"><p>Both. Engines first turn the code into bytecode and run it at once. Parts that run often are then compiled to fast machine code while the program runs. This is called just-in-time compilation.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the call stack?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The list of functions that are running at this moment, with the newest on top. A call puts a frame on it, a return takes it off. JavaScript has one per thread, so a function that takes long blocks everything else.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is an execution context?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>What the engine keeps for a running function: its variables, its link to the outer scope and its <code>this</code>. There is one for the whole script and a new one for each call.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="stack">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="functions.html"><small>Previous</small>Functions</a><a rel="next" href="closures.html"><small>Next</small>Closures</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="javascript-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="../guide-kit/stage.js?v=2"></script>
+<script src="runner.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="programs.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript prototypes, classes and inheritance · JavaScript Field Guide</title>
+<meta name="description" content="The prototype chain, classes, private fields, what new does, and composition or inheritance.">
+<meta property="og:title" content="JavaScript prototypes, classes and inheritance · JavaScript Field Guide">
+<meta property="og:description" content="The prototype chain, classes, private fields, what new does, and composition or inheritance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/javascript-field-guide/classes">
+<meta property="og:image" content="https://yashgandhi.app/javascript-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaScript Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/javascript-field-guide/classes">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"JavaScript prototypes, classes and inheritance · JavaScript Field Guide","description":"The prototype chain, classes, private fields, what new does, and composition or inheritance.","url":"https://yashgandhi.app/javascript-field-guide/classes","image":"https://yashgandhi.app/javascript-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"JavaScript Field Guide","item":"https://yashgandhi.app/javascript-field-guide/"},{"@type":"ListItem","position":3,"name":"Prototypes and classes","item":"https://yashgandhi.app/javascript-field-guide/classes"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%236b5700%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="classes">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">JavaScript Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="start.html" data-ch="start"><span class="n">1</span><span>What JavaScript is</span></a><a href="values.html" data-ch="values"><span class="n">2</span><span>Values and types</span></a><a href="equal.html" data-ch="equal"><span class="n">3</span><span>Comparing and converting</span></a><a href="variables.html" data-ch="variables"><span class="n">4</span><span>Variables and scope</span></a><a href="flow.html" data-ch="flow"><span class="n">5</span><span>Choices and loops</span></a><p class="part">Functions</p><a href="functions.html" data-ch="functions"><span class="n">6</span><span>Functions</span></a><a href="stack.html" data-ch="stack"><span class="n">7</span><span>How code runs</span></a><a href="closures.html" data-ch="closures"><span class="n">8</span><span>Closures</span></a><a href="this.html" data-ch="this"><span class="n">9</span><span>The word this</span></a><p class="part">Data</p><a href="objects.html" data-ch="objects"><span class="n">10</span><span>Objects and copies</span></a><a href="arrays.html" data-ch="arrays"><span class="n">11</span><span>Arrays</span></a><a href="maps.html" data-ch="maps"><span class="n">12</span><span>Map, Set and JSON</span></a><a href="classes.html" aria-current="page" data-ch="classes"><span class="n">13</span><span>Prototypes and classes</span></a><p class="part">Waiting</p><a href="promises.html" data-ch="promises"><span class="n">14</span><span>Promises</span></a><a href="async.html" data-ch="async"><span class="n">15</span><span>async and await</span></a><a href="loop.html" data-ch="loop"><span class="n">16</span><span>The event loop</span></a><p class="part">In the browser</p><a href="dom.html" data-ch="dom"><span class="n">17</span><span>The page and its events</span></a><a href="calm.html" data-ch="calm"><span class="n">18</span><span>Debounce and throttle</span></a><a href="fetch.html" data-ch="fetch"><span class="n">19</span><span>Fetching and storing data</span></a><p class="part">Going deeper</p><a href="errors.html" data-ch="errors"><span class="n">20</span><span>Errors and debugging</span></a><a href="modules.html" data-ch="modules"><span class="n">21</span><span>Modules</span></a><a href="generators.html" data-ch="generators"><span class="n">22</span><span>Iterators and generators</span></a><a href="memory.html" data-ch="memory"><span class="n">23</span><span>Memory and speed</span></a><a href="modern.html" data-ch="modern"><span class="n">24</span><span>Newer JavaScript</span></a><p class="part">TypeScript</p><a href="types.html" data-ch="types"><span class="n">25</span><span>What TypeScript adds</span></a><a href="shapes.html" data-ch="shapes"><span class="n">26</span><span>Shapes, unions and narrowing</span></a><a href="generics.html" data-ch="generics"><span class="n">27</span><span>Generics</span></a><a href="utility.html" data-ch="utility"><span class="n">28</span><span>Types made from types</span></a><a href="tswork.html" data-ch="tswork"><span class="n">29</span><span>TypeScript at work</span></a><p class="part">Get ready</p><a href="predict.html" data-ch="predict"><span class="n">30</span><span>What does it print?</span></a><a href="code.html" data-ch="code"><span class="n">31</span><span>Write it yourself</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 13 of 31</p>
+<h1>Prototypes and classes</h1>
+<p class="lede">Ask the parent.</p>
+
+<p class="jump">On this page: <a href="#the-prototype-chain">The prototype chain</a> <a href="#classes">Classes</a> <a href="#what-new-does">What new does</a> <a href="#has-or-is">Has or is?</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Imagine a child who is asked for a recipe. If they don’t know it, they ask a parent. If the parent doesn’t know, they ask a grandparent. If nobody knows, the answer is <code>undefined</code>.</p></div><h2 id="the-prototype-chain">The prototype chain</h2><p>Objects work like that. Each object has a link to another object, its <strong>prototype</strong>. When a property is missing, the engine follows the link. All the links together are the <strong>prototype chain</strong>.</p><section class="demo" data-demo="proto"></section><h2 id="classes">Classes</h2><p>A <code>class</code> is a tidy way to build that chain. Methods live once on the prototype and are shared by all the objects.</p><div class="box" data-run data-lang="js"><div class="lbl"><span>A class with everything</span></div><pre tabindex="0"><span class="k">class</span> Drink {
+  <span class="k">static</span> count = 0;                          <span class="c">// belongs to the class itself</span>
+  #cost;                                     <span class="c">// private: only code in this class can see it</span>
+  constructor(name, price, cost) {
+    <span class="k">this</span>.name = name;
+    <span class="k">this</span>.price = price;
+    <span class="k">this</span>.#cost = cost;
+    Drink.count++;
+  }
+  <span class="k">get</span> profit() { <span class="k">return</span> <span class="k">this</span>.price - <span class="k">this</span>.#cost; }
+  label() { <span class="k">return</span> <span class="s">`${this.name}: ₹${this.price}`</span>; }
+}
+<span class="k">class</span> Tea <span class="k">extends</span> Drink {
+  constructor(name, price, cost, leaf) { <span class="k">super</span>(name, price, cost); <span class="k">this</span>.leaf = leaf; }   <span class="c">// super first</span>
+  label() { <span class="k">return</span> <span class="s">`${super.label()} (${this.leaf})`</span>; }
+}
+<span class="k">const</span> cup = <span class="k">new</span> Tea(<span class="s">'Assam'</span>, 40, 15, <span class="s">'black'</span>);
+console.log(cup.label(), cup.profit, Drink.count);
+console.log(cup <span class="k">instanceof</span> Drink, Object.hasOwn(cup, <span class="s">'label'</span>));
+console.log(<span class="k">typeof</span> Tea);</pre><div class="out"><pre class="o">Assam: ₹40 (black) 25 1
+true false
+function</pre></div></div><h2 id="what-new-does">What new does</h2><p>**What does <code>new</code> do?** Four small steps: make an empty object, link it to <code>Tea.prototype</code>, run the constructor with <code>this</code> set to that object, and return the object.</p><div class="box" data-run data-lang="js"><div class="lbl"><span>The old way does the same</span></div><pre tabindex="0"><span class="k">function</span> Cup(size) { <span class="k">this</span>.size = size; }
+Cup.prototype.fill = <span class="k">function</span> () { <span class="k">return</span> <span class="s">`filled ${this.size} ml`</span>; };
+<span class="k">const</span> mug = <span class="k">new</span> Cup(300);
+console.log(mug.fill());
+console.log(Object.getPrototypeOf(mug) === Cup.prototype);
+<span class="k">const</span> child = Object.create({ hello: <span class="s">'from the parent'</span> });   <span class="c">// choose the parent yourself</span>
+console.log(child.hello);</pre><div class="out"><pre class="o">filled 300 ml
+true
+from the parent</pre></div></div><div class="note tip"><strong>Remember</strong><p><code>Cup.prototype</code> is the parent that new cups will get. <code>Object.getPrototypeOf(mug)</code> is the parent this mug has. Many people mix these up.</p></div><h2 id="has-or-is">Has or is?</h2><p>Long family trees are hard to change. If a thing <strong>has</strong> something, put it in a field. Use <code>extends</code> only when a thing truly <strong>is</strong> a kind of the other.</p><h2 id="practice">Practice</h2><div class="quiz" data-quiz="you-make-1-000-tea-objects-how-often-does-the-method-label-exist-in-memory"><p class="qz">You make 1,000 Tea objects. How often does the method label exist in memory?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. Each object only has a link to it.">Once, on Tea.prototype</button><button type="button" data-ok="0" data-why="That happens with arrow functions as fields: &lt;code&gt;label = () =&amp;gt; …&lt;/code&gt;.">1,000 times</button><button type="button" data-ok="0" data-why="It exists once and is found through the chain.">Never, it is copied when called</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-wallet"><p class="tq"><b>A wallet that can’t be cheated <span class="lv medium">Medium</span></b></p><p>Write <code>Wallet</code>. <code>add(amount)</code> ignores amounts that aren’t positive. <code>pay(amount)</code> gives <code>true</code> and takes the money, or <code>false</code> if there isn’t enough. <code>balance</code> can be read but not set from outside.</p><noscript><pre><span class="k">class</span> Wallet {
+  #money = 0;
+  <span class="k">get</span> balance() { <span class="k">return</span> <span class="k">this</span>.#money; }
+  add(amount) {
+    <span class="k">if</span> (amount &gt; 0) <span class="k">this</span>.#money += amount;
+  }
+  pay(amount) {
+    <span class="k">if</span> (amount &gt; <span class="k">this</span>.#money) <span class="k">return</span> <span class="k">false</span>;
+    <span class="k">this</span>.#money -= amount;
+    <span class="k">return</span> <span class="k">true</span>;
+  }
+}</pre></noscript><script type="application/json">{"id":"t-wallet","q":"A wallet that can’t be cheated","lang":"js","sol":"class Wallet {\n  #money = 0;\n  get balance() { return this.#money; }\n  add(amount) {\n    if (amount > 0) this.#money += amount;\n  }\n  pay(amount) {\n    if (amount > this.#money) return false;\n    this.#money -= amount;\n    return true;\n  }\n}","test":"const w = new Wallet(); w.add(100); w.add(-50); check('adds', w.balance, 100); check('pays', [w.pay(30), w.balance], [true, 70]); check('not enough', [w.pay(71), w.balance], [false, 70]); try { w.balance = 1000; } catch {} check('can’t be set', w.balance, 70)","start":"class Wallet {\n  // your code\n}","hint":"Keep the money in a private field #money and add a getter: get balance() { return this.#money; }.","after":"Nobody can write wallet.#money outside the class: that is a SyntaxError."}</script></div><div class="task" id="t-emitter"><p class="tq"><b>Event emitter <span class="lv hard">Hard</span></b></p><p>Write a class Emitter with <code>on(name, fn)</code>, <code>off(name, fn)</code>, <code>once(name, fn)</code> and <code>emit(name, ...args)</code>. on returns a function that removes the listener again.</p><noscript><pre><span class="k">class</span> Emitter {
+  #listeners = <span class="k">new</span> Map();
+  on(name, fn) {
+    <span class="k">if</span> (!<span class="k">this</span>.#listeners.has(name)) <span class="k">this</span>.#listeners.set(name, []);
+    <span class="k">this</span>.#listeners.get(name).push(fn);
+    <span class="k">return</span> () =&gt; <span class="k">this</span>.off(name, fn);
+  }
+  off(name, fn) {
+    <span class="k">const</span> list = <span class="k">this</span>.#listeners.get(name) ?? [];
+    <span class="k">this</span>.#listeners.set(name, list.filter(f =&gt; f !== fn));
+  }
+  once(name, fn) {
+    <span class="k">const</span> stop = <span class="k">this</span>.on(name, (...args) =&gt; { stop(); fn(...args); });
+    <span class="k">return</span> stop;
+  }
+  emit(name, ...args) {
+    <span class="k">for</span> (<span class="k">const</span> fn <span class="k">of</span> [...(<span class="k">this</span>.#listeners.get(name) ?? [])]) fn(...args);
+  }
+}</pre></noscript><script type="application/json">{"id":"t-emitter","q":"Event emitter","lang":"js","sol":"class Emitter {\n  #listeners = new Map();\n  on(name, fn) {\n    if (!this.#listeners.has(name)) this.#listeners.set(name, []);\n    this.#listeners.get(name).push(fn);\n    return () => this.off(name, fn);\n  }\n  off(name, fn) {\n    const list = this.#listeners.get(name) ?? [];\n    this.#listeners.set(name, list.filter(f => f !== fn));\n  }\n  once(name, fn) {\n    const stop = this.on(name, (...args) => { stop(); fn(...args); });\n    return stop;\n  }\n  emit(name, ...args) {\n    for (const fn of [...(this.#listeners.get(name) ?? [])]) fn(...args);\n  }\n}","test":"const e = new Emitter(), got = []; const a = x => got.push('a' + x), b = x => got.push('b' + x); const stop = e.on('hi', a); e.on('hi', b); e.emit('hi', 1); check('calls all listeners in order', got, ['a1', 'b1']); e.off('hi', a); e.emit('hi', 2); check('off removes one', got.slice(2), ['b2']); const c = []; e.once('x', v => c.push(v)); e.on('x', v => c.push('on' + v)); e.emit('x', 1); e.emit('x', 2); check('once runs one time and skips nobody', c, [1, 'on1', 'on2']); const d = []; e.on('y', () => d.push(1))(); e.emit('y'); check('on returns a stop function', d, []); e.emit('nobody'); check('no listeners is fine', true, true);","start":"class Emitter {\n  // your code here\n}","hint":"Keep a Map from each name to a list of functions. In emit, loop over a copy, because a listener may remove itself."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How does prototypal inheritance work?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Every object has a link to another object, its prototype. When a property is missing, the engine looks there, and then at the prototype of the prototype, until it reaches <code>null</code>. Shared methods live once on the prototype.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between prototype and __proto__?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>prototype</code> is a property of a constructor function: the parent its future objects will get. <code>__proto__</code> is an old way to reach the parent an object has now. Use <code>Object.getPrototypeOf(obj)</code> instead.</p></div></details>
+<details class="qa often"><summary><span class="qt">What does the new keyword do?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Creates an empty object, links it to the function’s <code>prototype</code>, runs the function with <code>this</code> set to it, and returns it. If the function returns an object of its own, you get that one instead.</p></div></details>
+<details class="qa "><summary><span class="qt">Are classes just syntactic sugar?</span></summary><div class="ans"><p>Mostly. They use the same prototypes. But classes also add things of their own: private <code>#fields</code>, they must be called with <code>new</code>, their code is always strict, and they can’t be used before their line.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you make private data?</span></summary><div class="ans"><p>With <code>#name</code> fields in a class, which nothing outside can read, or with a closure. A leading underscore, <code>_name</code>, is only a polite request.</p></div></details>
+<details class="qa "><summary><span class="qt">What are static members for?</span></summary><div class="ans"><p>They belong to the class, not to each object. Use them for helpers such as <code>Date.now()</code>, for factory methods, or for constants.</p></div></details>
+<details class="qa "><summary><span class="qt">How does instanceof work?</span></summary><div class="ans"><p>It checks whether the constructor’s <code>prototype</code> is somewhere in the object’s prototype chain. It can fail for objects from another frame, because that frame has its own <code>Array</code> and <code>Object</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">Composition or inheritance?</span></summary><div class="ans"><p>Prefer composition: build a thing from small parts it <strong>has</strong>. Inheritance ties classes closely together, so a change in the parent can break every child. Use it when a thing truly <strong>is</strong> a kind of the other, such as a custom Error.</p></div></details>
+<details class="qa "><summary><span class="qt">Why is it bad to extend built-in prototypes?</span></summary><div class="ans"><p>Your <code>Array.prototype.last</code> could clash with another library or with a future version of the language, and it can appear in <code>for…in</code> loops. Write a small function instead. A polyfill for a missing standard feature is the usual exception.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="classes">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="maps.html"><small>Previous</small>Map, Set and JSON</a><a rel="next" href="promises.html"><small>Next</small>Promises</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="javascript-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="../guide-kit/stage.js?v=2"></script>
+<script src="runner.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="programs.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

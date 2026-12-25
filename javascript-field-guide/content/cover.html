@@ -1,0 +1,16 @@
+<header class="cover"><div class="wrap">
+<div>
+<h1>JavaScript Field Guide</h1>
+<p class="lede">JavaScript from the first line to the interview, with TypeScript as its last part. In plain words, with pictures you can step through. Change and run the examples, and solve the tasks here in the page.</p>
+<p class="facts">{{chapters}} chapters, {{tasks}} tasks that check your code, {{demos}} visual demos and {{q}} interview questions.</p>
+<a class="start" href="start.html">Start with chapter 1</a>
+</div>
+<div class="hero" id="hero"></div>
+</div></header>
+<main class="wrap" id="chapters">
+<div class="paths"><p><b>New to JavaScript?</b> Go from top to bottom, one chapter a day. Run each example, change it, and do the tasks.</p><p><b>You know JavaScript?</b> Go to <a href="types.html">TypeScript</a>. The real compiler checks your code in the page.</p><p><b>Interview this week?</b> Read the <a href="summary.html">one-page summary</a>, guess the <a href="predict.html">output puzzles</a>, <a href="code.html">write the classic tools</a>, and say your answers to the <a href="questions.html">questions</a> out loud. Next: <a href="../react-field-guide/">React</a>, <a href="../angular-field-guide/">Angular</a> or <a href="../node-field-guide/">Node.js</a>.</p></div>
+<div class="progress"><div class="bar" aria-hidden="true"><span id="bar"></span></div><span id="ptext"></span><button id="reset" type="button">Clear my progress</button></div>
+<div class="toc">[[toc]]</div>
+<p class="sub" style="margin-top:30px">Then: <a href="questions.html">all interview questions and a mock interview</a>, and the <a href="summary.html">one-page summary</a>.</p>
+</main>
+<script>/* links to the old one-page guide */(() => { const h = location.hash.slice(1).replace(/^lab-/, ''), old = 'start values equal variables flow functions stack closures this objects arrays maps classes promises async loop dom calm fetch errors modules generators memory modern predict code'.split(' '), moved = { hoist: 'variables', closure: 'closures', copy: 'objects', proto: 'classes', serial: 'async', bubble: 'dom', gen: 'generators', questions: 'questions', interview: 'questions', mock: 'questions', cheat: 'summary' }, to = old.includes(h) ? h : moved[h]; if (to) location.replace(to + '.html'); })();</script>

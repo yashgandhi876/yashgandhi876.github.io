@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript Map, Set, WeakMap and JSON · JavaScript Field Guide</title>
+<meta name="description" content="When to take a Map instead of an object, sets, WeakMap, and what JSON loses. Build an LRU cache.">
+<meta property="og:title" content="JavaScript Map, Set, WeakMap and JSON · JavaScript Field Guide">
+<meta property="og:description" content="When to take a Map instead of an object, sets, WeakMap, and what JSON loses. Build an LRU cache.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/javascript-field-guide/maps">
+<meta property="og:image" content="https://yashgandhi.app/javascript-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaScript Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/javascript-field-guide/maps">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"JavaScript Map, Set, WeakMap and JSON · JavaScript Field Guide","description":"When to take a Map instead of an object, sets, WeakMap, and what JSON loses. Build an LRU cache.","url":"https://yashgandhi.app/javascript-field-guide/maps","image":"https://yashgandhi.app/javascript-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"JavaScript Field Guide","item":"https://yashgandhi.app/javascript-field-guide/"},{"@type":"ListItem","position":3,"name":"Map, Set and JSON","item":"https://yashgandhi.app/javascript-field-guide/maps"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%236b5700%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="maps">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">JavaScript Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="start.html" data-ch="start"><span class="n">1</span><span>What JavaScript is</span></a><a href="values.html" data-ch="values"><span class="n">2</span><span>Values and types</span></a><a href="equal.html" data-ch="equal"><span class="n">3</span><span>Comparing and converting</span></a><a href="variables.html" data-ch="variables"><span class="n">4</span><span>Variables and scope</span></a><a href="flow.html" data-ch="flow"><span class="n">5</span><span>Choices and loops</span></a><p class="part">Functions</p><a href="functions.html" data-ch="functions"><span class="n">6</span><span>Functions</span></a><a href="stack.html" data-ch="stack"><span class="n">7</span><span>How code runs</span></a><a href="closures.html" data-ch="closures"><span class="n">8</span><span>Closures</span></a><a href="this.html" data-ch="this"><span class="n">9</span><span>The word this</span></a><p class="part">Data</p><a href="objects.html" data-ch="objects"><span class="n">10</span><span>Objects and copies</span></a><a href="arrays.html" data-ch="arrays"><span class="n">11</span><span>Arrays</span></a><a href="maps.html" aria-current="page" data-ch="maps"><span class="n">12</span><span>Map, Set and JSON</span></a><a href="classes.html" data-ch="classes"><span class="n">13</span><span>Prototypes and classes</span></a><p class="part">Waiting</p><a href="promises.html" data-ch="promises"><span class="n">14</span><span>Promises</span></a><a href="async.html" data-ch="async"><span class="n">15</span><span>async and await</span></a><a href="loop.html" data-ch="loop"><span class="n">16</span><span>The event loop</span></a><p class="part">In the browser</p><a href="dom.html" data-ch="dom"><span class="n">17</span><span>The page and its events</span></a><a href="calm.html" data-ch="calm"><span class="n">18</span><span>Debounce and throttle</span></a><a href="fetch.html" data-ch="fetch"><span class="n">19</span><span>Fetching and storing data</span></a><p class="part">Going deeper</p><a href="errors.html" data-ch="errors"><span class="n">20</span><span>Errors and debugging</span></a><a href="modules.html" data-ch="modules"><span class="n">21</span><span>Modules</span></a><a href="generators.html" data-ch="generators"><span class="n">22</span><span>Iterators and generators</span></a><a href="memory.html" data-ch="memory"><span class="n">23</span><span>Memory and speed</span></a><a href="modern.html" data-ch="modern"><span class="n">24</span><span>Newer JavaScript</span></a><p class="part">TypeScript</p><a href="types.html" data-ch="types"><span class="n">25</span><span>What TypeScript adds</span></a><a href="shapes.html" data-ch="shapes"><span class="n">26</span><span>Shapes, unions and narrowing</span></a><a href="generics.html" data-ch="generics"><span class="n">27</span><span>Generics</span></a><a href="utility.html" data-ch="utility"><span class="n">28</span><span>Types made from types</span></a><a href="tswork.html" data-ch="tswork"><span class="n">29</span><span>TypeScript at work</span></a><p class="part">Get ready</p><a href="predict.html" data-ch="predict"><span class="n">30</span><span>What does it print?</span></a><a href="code.html" data-ch="code"><span class="n">31</span><span>Write it yourself</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 12 of 31</p>
+<h1>Map, Set and JSON</h1>
+<p class="lede">Other boxes for data.</p>
+
+<p class="jump">On this page: <a href="#map-and-set">Map and Set</a> <a href="#weakmap">WeakMap</a> <a href="#json">JSON</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A <strong>Map</strong> is like an object, but any value can be a key. A <strong>Set</strong> is a list without doubles.</p></div><h2 id="map-and-set">Map and Set</h2><div class="box" data-run data-lang="js"><div class="lbl"><span>Map and Set</span></div><pre tabindex="0"><span class="k">const</span> stock = <span class="k">new</span> Map([[<span class="s">'chai'</span>, 12]]);
+stock.set(<span class="s">'green'</span>, 4).set(<span class="s">'chai'</span>, 11);
+console.log(stock.get(<span class="s">'chai'</span>), stock.size, stock.has(<span class="s">'black'</span>));
+<span class="k">const</span> seen = <span class="k">new</span> Set([<span class="s">'a'</span>, <span class="s">'b'</span>, <span class="s">'a'</span>]);
+console.log(seen.size, [...seen]);
+console.log(<span class="k">new</span> Set([1, 2, 3]).intersection(<span class="k">new</span> Set([2, 3, 4])));</pre><div class="out"><pre class="o">11 2 false
+2 ['a', 'b']
+Set(2) {2, 3}</pre></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Object</th><th scope="col">Map</th></tr></thead><tbody><tr><th scope="row">Keys</th><td data-l="Object">Text and symbols</td><td data-l="Map">Anything, even objects</td></tr><tr><th scope="row">Order</th><td data-l="Object">Number-like keys first, then as added</td><td data-l="Map">As added</td></tr><tr><th scope="row">Size</th><td data-l="Object"><code>Object.keys(o).length</code></td><td data-l="Map"><code>map.size</code></td></tr><tr><th scope="row">JSON</th><td data-l="Object">Works directly</td><td data-l="Map">Must be converted</td></tr><tr><th scope="row">Good for</th><td data-l="Object">A thing with known fields</td><td data-l="Map">A lookup table that grows and shrinks</td></tr></tbody></table></div><h2 id="weakmap">WeakMap</h2><p>A <strong>WeakMap</strong> holds its keys loosely: when nothing else uses the key object, the entry can disappear by itself. It suits extra notes about objects you don’t own, such as page elements. You can’t loop over it or ask its size.</p><h2 id="json">JSON</h2><p><strong>JSON</strong> is a way to write data as text, so that it can travel over a network or be saved.</p><div class="box" data-run data-lang="js"><div class="lbl"><span>To text and back</span></div><pre tabindex="0"><span class="k">const</span> data = { tea: <span class="s">'chai'</span>, price: 20, note: <span class="k">undefined</span>, at: <span class="k">new</span> Date(0) };
+<span class="k">const</span> text = JSON.stringify(data);
+console.log(text);
+console.log(<span class="k">typeof</span> JSON.parse(text).at);   <span class="c">// the date is only text now</span>
+<span class="k">try</span> { JSON.parse(<span class="s">'{tea: 1}'</span>); } <span class="k">catch</span> (error) { console.log(error.name); }</pre><div class="out"><pre class="o">{"tea":"chai","price":20,"at":"1970-01-01T00:00:00.000Z"}
+string
+SyntaxError</pre></div></div><h2 id="practice">Practice</h2><div class="quiz" data-quiz="you-use-an-object-as-the-key-in-a-plain-object-prices-tea-20-what-is-the-real-key"><p class="qz">You use an object as the key in a plain object: <code>prices[tea] = 20</code>. What is the real key?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. All objects would share that one key. A Map keeps the object itself.">The text '[object Object]'</button><button type="button" data-ok="0" data-why="Only a Map or WeakMap can do that.">The object tea</button><button type="button" data-ok="0" data-why="JavaScript doesn’t know the name of your variable here.">The name 'tea'</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-repeat"><p class="tq"><b>The first repeat <span class="lv easy">Easy</span></b></p><p><code>firstRepeat(list)</code> gives the first value that comes a second time, or <code>undefined</code>.</p><noscript><pre><span class="k">function</span> firstRepeat(list) {
+  <span class="k">const</span> seen = <span class="k">new</span> Set();
+  <span class="k">for</span> (<span class="k">const</span> value <span class="k">of</span> list) {
+    <span class="k">if</span> (seen.has(value)) <span class="k">return</span> value;
+    seen.add(value);
+  }
+  <span class="k">return</span> <span class="k">undefined</span>;
+}</pre></noscript><script type="application/json">{"id":"t-repeat","q":"The first repeat","lang":"js","sol":"function firstRepeat(list) {\n  const seen = new Set();\n  for (const value of list) {\n    if (seen.has(value)) return value;\n    seen.add(value);\n  }\n  return undefined;\n}","test":"check('numbers', firstRepeat([3, 1, 4, 1, 3]), 1); check('no repeat', firstRepeat([1, 2]), undefined); check('text and number differ', firstRepeat([1, '1', 1]), 1)","start":"function firstRepeat(list) {\n  // your code\n}","hint":"Walk through the list with a Set of what you have seen. Ask has before you add.","after":"With includes this would be O(n²). The Set makes it O(n)."}</script></div><div class="task" id="t-letters"><p class="tq"><b>Count the letters <span class="lv easy">Easy</span></b></p><p>Write <code>countLetters(text)</code>. It returns an object that says how often each letter appears. Ignore spaces, and treat capital and small letters as the same.</p><noscript><pre><span class="k">function</span> countLetters(text) {
+  <span class="k">const</span> count = {};
+  <span class="k">for</span> (<span class="k">const</span> letter <span class="k">of</span> text.toLowerCase()) {
+    <span class="k">if</span> (letter === <span class="s">' '</span>) <span class="k">continue</span>;
+    count[letter] = (count[letter] ?? 0) + 1;
+  }
+  <span class="k">return</span> count;
+}</pre></noscript><script type="application/json">{"id":"t-letters","q":"Count the letters","lang":"js","sol":"function countLetters(text) {\n  const count = {};\n  for (const letter of text.toLowerCase()) {\n    if (letter === ' ') continue;\n    count[letter] = (count[letter] ?? 0) + 1;\n  }\n  return count;\n}","test":"check('tea', countLetters('tea'), { t: 1, e: 1, a: 1 }); check('repeats, capitals and spaces', countLetters('Aa b'), { a: 2, b: 1 }); check('empty text', countLetters(''), {});","start":"function countLetters(text) {\n  // your code here\n}","hint":"Go through the text with for…of. If the letter isn’t in the object yet, start at 0."}</script></div><div class="task" id="t-lru"><p class="tq"><b>LRU cache <span class="lv hard">Hard</span></b></p><p>Write a class Cache with <code>constructor(limit)</code>, <code>get(key)</code> and <code>set(key, value)</code>. When it is full, it throws out the entry that hasn’t been used for the longest time. get counts as use. A missing key gives undefined.</p><noscript><pre><span class="k">class</span> Cache {
+  #map = <span class="k">new</span> Map();
+  constructor(limit) { <span class="k">this</span>.limit = limit; }
+  <span class="k">get</span>(key) {
+    <span class="k">if</span> (!<span class="k">this</span>.#map.has(key)) <span class="k">return</span> <span class="k">undefined</span>;
+    <span class="k">const</span> value = <span class="k">this</span>.#map.get(key);
+    <span class="k">this</span>.#map.delete(key);
+    <span class="k">this</span>.#map.set(key, value);
+    <span class="k">return</span> value;
+  }
+  <span class="k">set</span>(key, value) {
+    <span class="k">this</span>.#map.delete(key);
+    <span class="k">this</span>.#map.set(key, value);
+    <span class="k">if</span> (<span class="k">this</span>.#map.size &gt; <span class="k">this</span>.limit) <span class="k">this</span>.#map.delete(<span class="k">this</span>.#map.keys().next().value);
+  }
+}</pre></noscript><script type="application/json">{"id":"t-lru","q":"LRU cache","lang":"js","sol":"class Cache {\n  #map = new Map();\n  constructor(limit) { this.limit = limit; }\n  get(key) {\n    if (!this.#map.has(key)) return undefined;\n    const value = this.#map.get(key);\n    this.#map.delete(key);\n    this.#map.set(key, value);\n    return value;\n  }\n  set(key, value) {\n    this.#map.delete(key);\n    this.#map.set(key, value);\n    if (this.#map.size > this.limit) this.#map.delete(this.#map.keys().next().value);\n  }\n}","test":"const c = new Cache(2); c.set('a', 1); c.set('b', 2); check('stores', [c.get('a'), c.get('b')], [1, 2]); c.get('a'); c.set('c', 3); check('throws out the one not used for longest', [c.get('a'), c.get('b'), c.get('c')], [1, undefined, 3]); const d = new Cache(2); d.set('a', 1); d.set('b', 2); d.set('a', 9); d.set('c', 3); check('set counts as use, too', [d.get('a'), d.get('b')], [9, undefined]); const f = new Cache(1); f.set('x', 0); check('0 is a real value', f.get('x'), 0);","start":"class Cache {\n  constructor(limit) {\n    // your code here\n  }\n}","hint":"A Map remembers the order in which keys were added. Delete a key and set it again to move it to the end. The oldest is map.keys().next().value."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">When do you choose a Map over an object?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>When keys are not just text, when entries come and go often, when you need the size or a sure order, or when keys come from users. An object is better for a thing with known fields and for JSON.</p></div></details>
+<details class="qa "><summary><span class="qt">What are WeakMap and WeakSet?</span></summary><div class="ans"><p>Collections that don’t keep their keys alive. If nothing else uses a key object, the garbage collector may remove it with its entry. You can’t loop over them. Use them for private notes about objects that belong to someone else.</p></div></details>
+<details class="qa "><summary><span class="qt">What gets lost with JSON.stringify?</span></summary><div class="ans"><p>Undefined, functions and symbols are left out of objects and become <code>null</code> in arrays. Dates become text, <code>NaN</code> and <code>Infinity</code> become <code>null</code>, a Map becomes <code>{}</code>. BigInt and circular links throw an error.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="maps">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="arrays.html"><small>Previous</small>Arrays</a><a rel="next" href="classes.html"><small>Next</small>Prototypes and classes</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="javascript-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="../guide-kit/stage.js?v=2"></script>
+<script src="runner.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="programs.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

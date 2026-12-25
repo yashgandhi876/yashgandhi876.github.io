@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript loops, if and switch · JavaScript Field Guide</title>
+<meta name="description" content="for…of, for…in, forEach, while, switch and the conditional operator, with tasks such as FizzBuzz.">
+<meta property="og:title" content="JavaScript loops, if and switch · JavaScript Field Guide">
+<meta property="og:description" content="for…of, for…in, forEach, while, switch and the conditional operator, with tasks such as FizzBuzz.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/javascript-field-guide/flow">
+<meta property="og:image" content="https://yashgandhi.app/javascript-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaScript Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/javascript-field-guide/flow">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"JavaScript loops, if and switch · JavaScript Field Guide","description":"for…of, for…in, forEach, while, switch and the conditional operator, with tasks such as FizzBuzz.","url":"https://yashgandhi.app/javascript-field-guide/flow","image":"https://yashgandhi.app/javascript-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"JavaScript Field Guide","item":"https://yashgandhi.app/javascript-field-guide/"},{"@type":"ListItem","position":3,"name":"Choices and loops","item":"https://yashgandhi.app/javascript-field-guide/flow"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%236b5700%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="flow">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">JavaScript Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="start.html" data-ch="start"><span class="n">1</span><span>What JavaScript is</span></a><a href="values.html" data-ch="values"><span class="n">2</span><span>Values and types</span></a><a href="equal.html" data-ch="equal"><span class="n">3</span><span>Comparing and converting</span></a><a href="variables.html" data-ch="variables"><span class="n">4</span><span>Variables and scope</span></a><a href="flow.html" aria-current="page" data-ch="flow"><span class="n">5</span><span>Choices and loops</span></a><p class="part">Functions</p><a href="functions.html" data-ch="functions"><span class="n">6</span><span>Functions</span></a><a href="stack.html" data-ch="stack"><span class="n">7</span><span>How code runs</span></a><a href="closures.html" data-ch="closures"><span class="n">8</span><span>Closures</span></a><a href="this.html" data-ch="this"><span class="n">9</span><span>The word this</span></a><p class="part">Data</p><a href="objects.html" data-ch="objects"><span class="n">10</span><span>Objects and copies</span></a><a href="arrays.html" data-ch="arrays"><span class="n">11</span><span>Arrays</span></a><a href="maps.html" data-ch="maps"><span class="n">12</span><span>Map, Set and JSON</span></a><a href="classes.html" data-ch="classes"><span class="n">13</span><span>Prototypes and classes</span></a><p class="part">Waiting</p><a href="promises.html" data-ch="promises"><span class="n">14</span><span>Promises</span></a><a href="async.html" data-ch="async"><span class="n">15</span><span>async and await</span></a><a href="loop.html" data-ch="loop"><span class="n">16</span><span>The event loop</span></a><p class="part">In the browser</p><a href="dom.html" data-ch="dom"><span class="n">17</span><span>The page and its events</span></a><a href="calm.html" data-ch="calm"><span class="n">18</span><span>Debounce and throttle</span></a><a href="fetch.html" data-ch="fetch"><span class="n">19</span><span>Fetching and storing data</span></a><p class="part">Going deeper</p><a href="errors.html" data-ch="errors"><span class="n">20</span><span>Errors and debugging</span></a><a href="modules.html" data-ch="modules"><span class="n">21</span><span>Modules</span></a><a href="generators.html" data-ch="generators"><span class="n">22</span><span>Iterators and generators</span></a><a href="memory.html" data-ch="memory"><span class="n">23</span><span>Memory and speed</span></a><a href="modern.html" data-ch="modern"><span class="n">24</span><span>Newer JavaScript</span></a><p class="part">TypeScript</p><a href="types.html" data-ch="types"><span class="n">25</span><span>What TypeScript adds</span></a><a href="shapes.html" data-ch="shapes"><span class="n">26</span><span>Shapes, unions and narrowing</span></a><a href="generics.html" data-ch="generics"><span class="n">27</span><span>Generics</span></a><a href="utility.html" data-ch="utility"><span class="n">28</span><span>Types made from types</span></a><a href="tswork.html" data-ch="tswork"><span class="n">29</span><span>TypeScript at work</span></a><p class="part">Get ready</p><a href="predict.html" data-ch="predict"><span class="n">30</span><span>What does it print?</span></a><a href="code.html" data-ch="code"><span class="n">31</span><span>Write it yourself</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 5 of 31</p>
+<h1>Choices and loops</h1>
+<p class="lede">if, switch, for.</p>
+
+<p class="jump">On this page: <a href="#loops">Loops</a> <a href="#choosing">Choosing</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You choose with <code>if</code>, or with <code>? :</code> for a short choice between two values. You repeat with a loop.</p></div><h2 id="loops">Loops</h2><div class="box" data-run data-lang="js"><div class="lbl"><span>The loops worth knowing</span></div><pre tabindex="0"><span class="k">const</span> teas = [<span class="s">'Chai'</span>, <span class="s">'Green'</span>, <span class="s">'Black'</span>];
+<span class="k">for</span> (<span class="k">const</span> tea <span class="k">of</span> teas) console.log(tea);
+<span class="k">for</span> (<span class="k">const</span> [i, tea] <span class="k">of</span> teas.entries()) {
+  <span class="k">if</span> (i === 1) <span class="k">continue</span>;                           <span class="c">// skip this one</span>
+  console.log(i, tea);
+}
+<span class="k">const</span> price = { chai: 20, green: 35 };
+<span class="k">for</span> (<span class="k">const</span> [name, cost] <span class="k">of</span> Object.entries(price)) console.log(name, cost);</pre><div class="out"><pre class="o">Chai
+Green
+Black
+0 Chai
+2 Black
+chai 20
+green 35</pre></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Loop</th><th scope="col">Gives you</th><th scope="col">Good for</th></tr></thead><tbody><tr><th scope="row"><code>for (const x of list)</code></th><td data-l="Gives you">The values</td><td data-l="Good for">Arrays, strings, maps, sets</td></tr><tr><th scope="row"><code>for (const k in object)</code></th><td data-l="Gives you">The keys, as text, including inherited ones</td><td data-l="Good for">Rarely. Prefer <code>Object.keys</code></td></tr><tr><th scope="row"><code>list.forEach(fn)</code></th><td data-l="Gives you">The values</td><td data-l="Good for">Short side effects. You can’t stop it early or <code>await</code> in it</td></tr><tr><th scope="row"><code>while (test)</code></th><td data-l="Gives you">Nothing</td><td data-l="Good for">When you don’t know how many rounds you need</td></tr></tbody></table></div><h2 id="choosing">Choosing</h2><div class="box" data-run data-lang="js"><div class="lbl"><span>switch and a short choice</span></div><pre tabindex="0"><span class="k">function</span> size(cups) {
+  <span class="k">switch</span> (<span class="k">true</span>) {
+    <span class="k">case</span> cups &gt; 10: <span class="k">return</span> <span class="s">'party'</span>;
+    <span class="k">case</span> cups &gt; 1:  <span class="k">return</span> <span class="s">'family'</span>;
+    default:        <span class="k">return</span> <span class="s">'just me'</span>;
+  }
+}
+console.log(size(12), size(3), size(1));
+<span class="k">const</span> open = <span class="k">true</span>;
+console.log(open ? <span class="s">'Come in'</span> : <span class="s">'Closed'</span>);</pre><div class="out"><pre class="o">party family just me
+Come in</pre></div></div><div class="note warn"><strong>Watch out</strong><p>Without <code>return</code> or <code>break</code>, a <code>switch</code> falls through into the next case.</p></div><h2 id="practice">Practice</h2><div class="quiz" data-quiz="you-want-to-stop-a-loop-as-soon-as-you-found-something-which-one-can-t-do-that"><p class="qz">You want to stop a loop as soon as you found something. Which one can’t do that?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. A return inside only ends that one call. Use for…of, find or some.">list.forEach(…)</button><button type="button" data-ok="0" data-why="break ends it.">for (const x of list)</button><button type="button" data-ok="0" data-why="break ends it, or the test becomes false.">while (test)</button></div><p class="why" role="status" hidden></p></div><div class="task" id="t-fizz"><p class="tq"><b>FizzBuzz <span class="lv easy">Easy</span></b></p><p><code>fizz(n)</code> gives a list for the numbers 1 to n. Multiples of 3 become <code>'Fizz'</code>, multiples of 5 <code>'Buzz'</code>, and multiples of both <code>'FizzBuzz'</code>.</p><noscript><pre><span class="k">function</span> fizz(n) {
+  <span class="k">const</span> list = [];
+  <span class="k">for</span> (<span class="k">let</span> i = 1; i &lt;= n; i++) {
+    <span class="k">const</span> word = (i % 3 ? <span class="s">''</span> : <span class="s">'Fizz'</span>) + (i % 5 ? <span class="s">''</span> : <span class="s">'Buzz'</span>);
+    list.push(word || i);
+  }
+  <span class="k">return</span> list;
+}</pre></noscript><script type="application/json">{"id":"t-fizz","q":"FizzBuzz","lang":"js","sol":"function fizz(n) {\n  const list = [];\n  for (let i = 1; i \u003c= n; i++) {\n    const word = (i % 3 ? '' : 'Fizz') + (i % 5 ? '' : 'Buzz');\n    list.push(word || i);\n  }\n  return list;\n}","test":"check('up to 5', fizz(5), [1, 2, 'Fizz', 4, 'Buzz']); check('15 is both', fizz(15)[14], 'FizzBuzz'); check('0 gives an empty list', fizz(0), [])","start":"function fizz(n) {\n  // your code\n}","hint":"Test for 15 first, or build the word: start with '' and add to it.","after":"The order of the tests matters. The special case has to come first."}</script></div><div class="task" id="t-longest"><p class="tq"><b>The longest word <span class="lv easy">Easy</span></b></p><p><code>longest(text)</code> gives the longest word. If two are equally long, the first one wins. Empty text gives <code>''</code>.</p><noscript><pre><span class="k">function</span> longest(text) {
+  <span class="k">let</span> best = <span class="s">''</span>;
+  <span class="k">for</span> (<span class="k">const</span> word <span class="k">of</span> text.split(<span class="s">' '</span>)) {
+    <span class="k">if</span> (word.length &gt; best.length) best = word;
+  }
+  <span class="k">return</span> best;
+}</pre></noscript><script type="application/json">{"id":"t-longest","q":"The longest word","lang":"js","sol":"function longest(text) {\n  let best = '';\n  for (const word of text.split(' ')) {\n    if (word.length > best.length) best = word;\n  }\n  return best;\n}","test":"check('normal', longest('a cup of tea'), 'cup'); check('longest later', longest('hot masala chai'), 'masala'); check('empty', longest(''), '')","start":"function longest(text) {\n  // your code\n}","hint":"Remember the best word so far, and replace it only if the new one is longer.","after":"“Remember the best so far” is the pattern behind many tasks."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa "><summary><span class="qt">What is the difference between for…in and for…of?</span></summary><div class="ans"><p><code>for…of</code> gives the <strong>values</strong> of anything iterable, such as an array. <code>for…in</code> gives the <strong>keys</strong> of an object as text, including inherited ones. Don’t use <code>for…in</code> on arrays.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between break, continue and return in a loop?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>break</code> ends the loop. <code>continue</code> ends only this round and starts the next. <code>return</code> ends the whole function, and the loop with it.</p></div></details>
+<details class="qa next"><summary><span class="qt">When is a switch better than several ifs?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>When you compare one value with many fixed ones. For a simple lookup, an object or a Map is often shorter than both. Remember that <code>switch</code> compares with <code>===</code>.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="flow">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="variables.html"><small>Previous</small>Variables and scope</a><a rel="next" href="functions.html"><small>Next</small>Functions</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="javascript-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="../guide-kit/stage.js?v=2"></script>
+<script src="runner.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="programs.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

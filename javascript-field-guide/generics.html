@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeScript generics explained simply · JavaScript Field Guide</title>
+<meta name="description" content="Why generics are better than any, limits with extends, keyof, and your own generic types.">
+<meta property="og:title" content="TypeScript generics explained simply · JavaScript Field Guide">
+<meta property="og:description" content="Why generics are better than any, limits with extends, keyof, and your own generic types.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/javascript-field-guide/generics">
+<meta property="og:image" content="https://yashgandhi.app/javascript-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaScript Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/javascript-field-guide/generics">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"TypeScript generics explained simply · JavaScript Field Guide","description":"Why generics are better than any, limits with extends, keyof, and your own generic types.","url":"https://yashgandhi.app/javascript-field-guide/generics","image":"https://yashgandhi.app/javascript-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"JavaScript Field Guide","item":"https://yashgandhi.app/javascript-field-guide/"},{"@type":"ListItem","position":3,"name":"Generics","item":"https://yashgandhi.app/javascript-field-guide/generics"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%236b5700%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJS%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="generics">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">JavaScript Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="start.html" data-ch="start"><span class="n">1</span><span>What JavaScript is</span></a><a href="values.html" data-ch="values"><span class="n">2</span><span>Values and types</span></a><a href="equal.html" data-ch="equal"><span class="n">3</span><span>Comparing and converting</span></a><a href="variables.html" data-ch="variables"><span class="n">4</span><span>Variables and scope</span></a><a href="flow.html" data-ch="flow"><span class="n">5</span><span>Choices and loops</span></a><p class="part">Functions</p><a href="functions.html" data-ch="functions"><span class="n">6</span><span>Functions</span></a><a href="stack.html" data-ch="stack"><span class="n">7</span><span>How code runs</span></a><a href="closures.html" data-ch="closures"><span class="n">8</span><span>Closures</span></a><a href="this.html" data-ch="this"><span class="n">9</span><span>The word this</span></a><p class="part">Data</p><a href="objects.html" data-ch="objects"><span class="n">10</span><span>Objects and copies</span></a><a href="arrays.html" data-ch="arrays"><span class="n">11</span><span>Arrays</span></a><a href="maps.html" data-ch="maps"><span class="n">12</span><span>Map, Set and JSON</span></a><a href="classes.html" data-ch="classes"><span class="n">13</span><span>Prototypes and classes</span></a><p class="part">Waiting</p><a href="promises.html" data-ch="promises"><span class="n">14</span><span>Promises</span></a><a href="async.html" data-ch="async"><span class="n">15</span><span>async and await</span></a><a href="loop.html" data-ch="loop"><span class="n">16</span><span>The event loop</span></a><p class="part">In the browser</p><a href="dom.html" data-ch="dom"><span class="n">17</span><span>The page and its events</span></a><a href="calm.html" data-ch="calm"><span class="n">18</span><span>Debounce and throttle</span></a><a href="fetch.html" data-ch="fetch"><span class="n">19</span><span>Fetching and storing data</span></a><p class="part">Going deeper</p><a href="errors.html" data-ch="errors"><span class="n">20</span><span>Errors and debugging</span></a><a href="modules.html" data-ch="modules"><span class="n">21</span><span>Modules</span></a><a href="generators.html" data-ch="generators"><span class="n">22</span><span>Iterators and generators</span></a><a href="memory.html" data-ch="memory"><span class="n">23</span><span>Memory and speed</span></a><a href="modern.html" data-ch="modern"><span class="n">24</span><span>Newer JavaScript</span></a><p class="part">TypeScript</p><a href="types.html" data-ch="types"><span class="n">25</span><span>What TypeScript adds</span></a><a href="shapes.html" data-ch="shapes"><span class="n">26</span><span>Shapes, unions and narrowing</span></a><a href="generics.html" aria-current="page" data-ch="generics"><span class="n">27</span><span>Generics</span></a><a href="utility.html" data-ch="utility"><span class="n">28</span><span>Types made from types</span></a><a href="tswork.html" data-ch="tswork"><span class="n">29</span><span>TypeScript at work</span></a><p class="part">Get ready</p><a href="predict.html" data-ch="predict"><span class="n">30</span><span>What does it print?</span></a><a href="code.html" data-ch="code"><span class="n">31</span><span>Write it yourself</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 27 of 31</p>
+<h1>Generics</h1>
+<p class="lede">A blank that is filled in later.</p>
+
+<p class="jump">On this page: <a href="#the-problem">The problem</a> <a href="#limits-with-extends">Limits with extends</a> <a href="#keyof-only-names-that-exist">keyof: only names that exist</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A generic is a blank in a form. The machine that packs things doesn’t care what you put in. But the label on the parcel should say what is inside, so the blank is filled in when you use it.</p></div><h2 id="the-problem">The problem</h2><p>A function that takes the first item of a list works for every list. With <code>any</code>, the compiler forgets what comes out. With a <strong>type parameter</strong>, it remembers.</p><div class="box" data-run data-lang="ts"><div class="lbl"><span>any forgets, T remembers</span></div><pre tabindex="0"><span class="k">function</span> firstAny(list: any[]): any { <span class="k">return</span> list[0]; }
+<span class="k">function</span> first&lt;T&gt;(list: T[]): T | <span class="k">undefined</span> { <span class="k">return</span> list[0]; }
+
+console.log(firstAny([60, 90]).toUpperCase === <span class="k">undefined</span>);  <span class="c">// any: no warning at all</span>
+<span class="k">const</span> price = first([60, 90]);          <span class="c">// T is number</span>
+<span class="k">const</span> tea = first([<span class="s">'chai'</span>, <span class="s">'green'</span>]);   <span class="c">// T is string</span>
+console.log(price?.toFixed(2), tea?.toUpperCase());
+price?.toUpperCase();</pre><div class="out"><p class="msg bad">Line 8: Property 'toUpperCase' does not exist on type 'number'. (TS2339)</p><pre class="o">true
+60.00 CHAI</pre><p class="msg bad">TypeError: price?.toUpperCase is not a function</p></div></div><section class="demo" data-demo="blank"></section><p>You rarely write <code>first&lt;number&gt;(…)</code>. The compiler fills in <code>T</code> from the arguments.</p><h2 id="limits-with-extends">Limits with extends</h2><p>Inside the function you know nothing about <code>T</code>, so you can’t use any of its fields. <code>extends</code> sets a limit: “any type, as long as it has this”.</p><div class="box" data-run data-lang="ts"><div class="lbl"><span>Anything with a price</span></div><pre tabindex="0"><span class="k">function</span> cheapest&lt;T <span class="k">extends</span> { price: number }&gt;(list: T[]): T | <span class="k">undefined</span> {
+  <span class="k">return</span> list.toSorted((a, b) =&gt; a.price - b.price)[0];
+}
+<span class="k">const</span> tea = cheapest([{ name: <span class="s">'Chai'</span>, price: 20 }, { name: <span class="s">'Green'</span>, price: 35 }]);
+console.log(tea?.name);          <span class="c">// the result still knows its name</span>
+cheapest([{ name: <span class="s">'Water'</span> }]);</pre><div class="out"><p class="msg bad">Line 6: Object literal may only specify known properties, and 'name' does not exist in type '{ price: number; }'. (TS2353)</p><pre class="o">Chai</pre></div></div><div class="note tip"><strong>Remember</strong><p>Why not simply <code>list: { price: number }[]</code>? Because then the result would only be known to have a price, and <code>name</code> would be lost.</p></div><h2 id="keyof-only-names-that-exist">keyof: only names that exist</h2><p><code>keyof T</code> is a union of the field names of <code>T</code>. <code>T[K]</code> is the type of that field.</p><div class="box" data-run data-lang="ts"><div class="lbl"><span>A safe way to read a field</span></div><pre tabindex="0"><span class="k">function</span> pluck&lt;T, K <span class="k">extends</span> <span class="k">keyof</span> T&gt;(list: T[], key: K): T[K][] {
+  <span class="k">return</span> list.map(item =&gt; item[key]);
+}
+<span class="k">const</span> teas = [{ name: <span class="s">'Chai'</span>, price: 20 }, { name: <span class="s">'Green'</span>, price: 35 }];
+<span class="k">const</span> prices = pluck(teas, <span class="s">'price'</span>);       <span class="c">// number[]</span>
+console.log(prices, pluck(teas, <span class="s">'name'</span>));
+pluck(teas, <span class="s">'colour'</span>);</pre><div class="out"><p class="msg bad">Line 7: Argument of type '"colour"' is not assignable to parameter of type '"name" | "price"'. (TS2345)</p><pre class="o">[20, 35] ['Chai', 'Green']</pre></div></div><p>Types can have blanks too. You use such types all the time: <code>Array&lt;T&gt;</code>, <code>Promise&lt;T&gt;</code>, <code>Map&lt;K, V&gt;</code>.</p><div class="box" data-run data-lang="ts"><div class="lbl"><span>Your own generic type</span></div><pre tabindex="0"><span class="k">type</span> Result&lt;T&gt; = { ok: <span class="k">true</span>; data: T } | { ok: <span class="k">false</span>; error: string };
+
+<span class="k">function</span> parse(text: string): Result&lt;number&gt; {
+  <span class="k">const</span> n = Number(text);
+  <span class="k">return</span> Number.isNaN(n) ? { ok: <span class="k">false</span>, error: <span class="s">`${text} is not a number`</span> } : { ok: <span class="k">true</span>, data: n };
+}
+<span class="k">for</span> (<span class="k">const</span> text <span class="k">of</span> [<span class="s">'12'</span>, <span class="s">'tea'</span>]) {
+  <span class="k">const</span> r = parse(text);
+  console.log(r.ok ? r.data * 2 : r.error);
+}</pre><div class="out"><pre class="o">24
+tea is not a number</pre></div></div><h2 id="practice">Practice</h2><div class="task" id="t-last"><p class="tq"><b>The last item <span class="lv easy">Easy</span></b></p><p>Write <code>last(list)</code>. The result must keep the type of the items, and it may be <code>undefined</code> for an empty list.</p><noscript><pre><span class="k">function</span> last&lt;T&gt;(list: T[]): T | <span class="k">undefined</span> {
+  <span class="k">return</span> list.at(-1);
+}</pre></noscript><script type="application/json">{"id":"t-last","q":"The last item","lang":"ts","sol":"function last\u003cT>(list: T[]): T | undefined {\n  return list.at(-1);\n}","test":"check('numbers', last([1, 2, 3]), 3); check('empty', last([]), undefined); const n: number | undefined = last([1]); const s: string | undefined = last(['a']);\n() => {\n// @ts-expect-error\nlast([1])?.toUpperCase();\n};","start":"function last(list) {\n  // your code\n}","hint":"function last\u003cT>(list: T[]): T | undefined. list.at(-1) does the work.","after":"If T is used only once in a function, you probably don’t need it. Here it links the input to the output."}</script></div><div class="task" id="t-groupby"><p class="tq"><b>Group with types <span class="lv hard">Hard</span></b></p><p>Write <code>groupBy(list, keyOf)</code>. It gives a <code>Map</code> from each key to the items with that key. The compiler must know the type of the keys and of the items.</p><noscript><pre><span class="k">function</span> groupBy&lt;T, K&gt;(list: T[], keyOf: (item: T) =&gt; K): Map&lt;K, T[]&gt; {
+  <span class="k">const</span> groups = <span class="k">new</span> Map&lt;K, T[]&gt;();
+  <span class="k">for</span> (<span class="k">const</span> item <span class="k">of</span> list) {
+    <span class="k">const</span> key = keyOf(item), group = groups.get(key);
+    <span class="k">if</span> (group) group.push(item);
+    <span class="k">else</span> groups.set(key, [item]);
+  }
+  <span class="k">return</span> groups;
+}</pre></noscript><script type="application/json">{"id":"t-groupby","q":"Group with types","lang":"ts","sol":"function groupBy\u003cT, K>(list: T[], keyOf: (item: T) => K): Map\u003cK, T[]> {\n  const groups = new Map\u003cK, T[]>();\n  for (const item of list) {\n    const key = keyOf(item), group = groups.get(key);\n    if (group) group.push(item);\n    else groups.set(key, [item]);\n  }\n  return groups;\n}","test":"const g = groupBy([1, 2, 3], n => n % 2 === 0 ? 'even' : 'odd'); check('groups', [...g], [['odd', [1, 3]], ['even', [2]]]); const m: Map\u003cnumber, string[]> = groupBy(['a', 'bb', 'c'], s => s.length); check('by length', m.get(1), ['a', 'c']);\n() => {\n// @ts-expect-error\ngroupBy([1], n => n.toUpperCase());\n};","start":"function groupBy(list, keyOf) {\n  // your code\n}","hint":"Two blanks: groupBy\u003cT, K>(list: T[], keyOf: (item: T) => K): Map\u003cK, T[]>.","after":"Both blanks are filled in from the call. Nobody has to write them."}</script></div><div class="quiz" data-quiz="why-first-t-list-t-t-and-not-first-list-any-any"><p class="qz">Why <code>first&lt;T&gt;(list: T[]): T</code> and not <code>first(list: any[]): any</code>?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. any would switch off checking for everything that uses the result.">The result keeps its type, so later mistakes are found</button><button type="button" data-ok="0" data-why="Types are gone when the program runs.">It runs faster</button><button type="button" data-ok="0" data-why="any allows everything. That is the problem.">any doesn’t allow lists of objects</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What are generics?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Types with a blank that is filled in when you use them. <code>function first&lt;T&gt;(list: T[]): T | undefined</code> works for every list and keeps the type of its items.</p></div></details>
+<details class="qa often"><summary><span class="qt">What does extends mean in a generic?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A limit. <code>&lt;T extends { price: number }&gt;</code> accepts any type that has a numeric price, and lets you use <code>price</code> inside. <code>&lt;K extends keyof T&gt;</code> accepts only names of fields that exist in <code>T</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What does keyof do?</span></summary><div class="ans"><p>It makes a union of the field names of a type. <code>keyof { name: string; price: number }</code> is <code>'name' | 'price'</code>. With <code>T[K]</code> you get the type of a field.</p></div></details>
+<details class="qa next"><summary><span class="qt">Can a type parameter have a default?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Yes: <code>type Box&lt;T = string&gt;</code>. It is used when nobody gives a type and the compiler can’t find it from the arguments. React’s component types and many libraries do this.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="generics">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="shapes.html"><small>Previous</small>Shapes, unions and narrowing</a><a rel="next" href="utility.html"><small>Next</small>Types made from types</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="javascript-field-guide"></script>
+<script src="../guide-kit/practice.js?v=2"></script>
+<script src="../guide-kit/stage.js?v=2"></script>
+<script src="runner.js?v=2"></script>
+<script src="practice.js?v=2"></script>
+<script src="programs.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
