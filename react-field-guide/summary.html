@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React cheat sheet for interviews · React Field Guide</title>
+<meta name="description" content="React and Redux on one page: the main ideas, one-line answers and the code to know by heart. Read it before an interview.">
+<meta property="og:title" content="React cheat sheet for interviews · React Field Guide">
+<meta property="og:description" content="React and Redux on one page: the main ideas, one-line answers and the code to know by heart. Read it before an interview.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/react-field-guide/summary">
+<meta property="og:image" content="https://yashgandhi.app/react-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="React Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/react-field-guide/summary">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"React cheat sheet for interviews · React Field Guide","description":"React and Redux on one page: the main ideas, one-line answers and the code to know by heart. Read it before an interview.","url":"https://yashgandhi.app/react-field-guide/summary","image":"https://yashgandhi.app/react-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"React Field Guide","item":"https://yashgandhi.app/react-field-guide/"},{"@type":"ListItem","position":3,"name":"One-page summary","item":"https://yashgandhi.app/react-field-guide/summary"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5d7a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Erc%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="summary">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">React Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What React is</span></a><a href="jsx.html" data-ch="jsx"><span class="n">2</span><span>JSX, lists and events</span></a><a href="state.html" data-ch="state"><span class="n">3</span><span>State</span></a><a href="forms.html" data-ch="forms"><span class="n">4</span><span>Forms</span></a><a href="sharing.html" data-ch="sharing"><span class="n">5</span><span>Components that share</span></a><p class="part">Hooks and data</p><a href="effects.html" data-ch="effects"><span class="n">6</span><span>Effects</span></a><a href="hooks.html" data-ch="hooks"><span class="n">7</span><span>Refs, reducers and your own hooks</span></a><a href="data.html" data-ch="data"><span class="n">8</span><span>Loading data</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><p class="part">Under the hood</p><a href="render.html" data-ch="render"><span class="n">10</span><span>How React renders</span></a><a href="speed.html" data-ch="speed"><span class="n">11</span><span>Speed</span></a><a href="server.html" data-ch="server"><span class="n">12</span><span>React on the server</span></a><p class="part">Redux</p><a href="redux.html" data-ch="redux"><span class="n">13</span><span>Redux: the ideas</span></a><a href="async.html" data-ch="async"><span class="n">14</span><span>Redux and the server</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="older.html" data-ch="older"><span class="n">16</span><span>Reading older React</span></a><a href="problems.html" data-ch="problems"><span class="n">17</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html" aria-current="page"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p>Read this the evening before.</p><h2 id="the-big-picture">The big picture</h2><ul><li>A component is a <strong>function</strong>: props and state go in, a description of the page comes out.</li><li>Data goes <strong>down</strong> as props, wishes go <strong>up</strong> by calling functions.</li><li>A change of state asks for a <strong>render</strong>. React compares, then changes the DOM (<strong>commit</strong>).</li><li>State is a <strong>photo</strong> of this render. Never change it in place.</li><li>An effect connects to things <strong>outside</strong> React. For everything else you don't need one.</li></ul><h2 id="words-you-must-be-able-to-explain">Words you must be able to explain</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Word</th><th scope="col">In one line</th></tr></thead><tbody><tr><th scope="row">virtual DOM</th><td data-l="In one line">the tree of plain objects that React compares</td></tr><tr><th scope="row">reconciliation</th><td data-l="In one line">comparing: another type builds again, the same type updates, keys match rows</td></tr><tr><th scope="row">Fiber</th><td data-l="In one line">the engine that can pause and go on</td></tr><tr><th scope="row">batching</th><td data-l="In one line">many changes, one render</td></tr><tr><th scope="row">stale closure</th><td data-l="In one line">a function that still sees an old render</td></tr><tr><th scope="row">controlled input</th><td data-l="In one line">React holds the text</td></tr><tr><th scope="row">lifting state</th><td data-l="In one line">move it to the common parent</td></tr><tr><th scope="row">hydration</th><td data-l="In one line">HTML from the server becomes a living app</td></tr><tr><th scope="row">Server Component</th><td data-l="In one line">its code never reaches the browser</td></tr><tr><th scope="row">transition</th><td data-l="In one line">an update that may wait</td></tr><tr><th scope="row">reducer</th><td data-l="In one line">(old state, action) → new state</td></tr><tr><th scope="row">middleware</th><td data-l="In one line">a station between dispatch and reducer</td></tr></tbody></table></div><h2 id="which-hook">Which hook?</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">I need</th><th scope="col">Hook</th></tr></thead><tbody><tr><th scope="row">a value people see</th><td data-l="Hook"><code>useState</code></td></tr><tr><th scope="row">many values that change together</th><td data-l="Hook"><code>useReducer</code></td></tr><tr><th scope="row">a value nobody sees, or an element</th><td data-l="Hook"><code>useRef</code></td></tr><tr><th scope="row">something outside React</th><td data-l="Hook"><code>useEffect</code></td></tr><tr><th scope="row">to measure before painting</th><td data-l="Hook"><code>useLayoutEffect</code></td></tr><tr><th scope="row">a value from far above</th><td data-l="Hook"><code>useContext</code></td></tr><tr><th scope="row">to keep a result or a function</th><td data-l="Hook"><code>useMemo</code>, <code>useCallback</code> (or the compiler)</td></tr><tr><th scope="row">to let slow work wait</th><td data-l="Hook"><code>useTransition</code>, <code>useDeferredValue</code></td></tr></tbody></table></div><h2 id="one-line-answers">One-line answers</h2><ul><li><strong>Why keys?</strong> To recognise a row after sorting, adding or deleting.</li><li><strong>Why not the index?</strong> It belongs to the place, not to the thing.</li><li><strong>Why does the log show the old state?</strong> The new value comes with the next render.</li><li><strong>Why does a child render?</strong> Its parent did. Props don't matter without <code>memo</code>.</li><li>**<code>useMemo</code> or <code>useCallback</code>?** A result, or a function.</li><li>**<code>useEffect</code> or <code>useLayoutEffect</code>?** After painting, or before.</li><li><strong>Why does the effect run twice?</strong> StrictMode tests your clean-up, only while developing.</li><li><strong>Context or Redux?</strong> Changes rarely, or changes often with many readers.</li><li>**Why may I write <code>state.n++</code> in a slice?** Immer makes the copy.</li><li>**A 404, and <code>catch</code> didn't run?** <code>fetch</code> only fails without an answer. Check <code>r.ok</code>.</li><li><strong>Which part still needs a class?</strong> The error boundary.</li><li><strong>SSR or Server Components?</strong> When the HTML is made, or where the code lives.</li></ul><h2 id="code-to-know-by-heart">Code to know by heart</h2><div class="box"><div class="lbl"><span>Load data, without a race</span></div><pre tabindex="0"><span class="d">useEffect</span>(() =&gt; {
+  <span class="k">const</span> stop = <span class="k">new</span> AbortController();
+  fetch(<span class="s">`/api/users/${id}`</span>, { signal: stop.signal })
+    .then(r =&gt; { <span class="k">if</span> (!r.ok) <span class="k">throw</span> <span class="k">new</span> Error(r.status); <span class="k">return</span> r.json(); })
+    .then(setUser)
+    .<span class="k">catch</span>(e =&gt; { <span class="k">if</span> (e.name !== <span class="s">'AbortError'</span>) setError(e.message); });
+  <span class="k">return</span> () =&gt; stop.abort();
+}, [id]);</pre><div class="out"></div></div><div class="box"><div class="lbl"><span>useDebounce</span></div><pre tabindex="0"><span class="k">function</span> <span class="d">useDebounce</span>(value, ms) {
+  <span class="k">const</span> [late, setLate] = <span class="d">useState</span>(value);
+  <span class="d">useEffect</span>(() =&gt; {
+    <span class="k">const</span> t = setTimeout(() =&gt; setLate(value), ms);
+    <span class="k">return</span> () =&gt; clearTimeout(t);
+  }, [value, ms]);
+  <span class="k">return</span> late;
+}</pre><div class="out"></div></div><div class="box"><div class="lbl"><span>A slice, a store, a component</span></div><pre tabindex="0"><span class="k">const</span> counter = createSlice({
+  name: <span class="s">'counter'</span>,
+  initialState: { value: <span class="n">0</span> },
+  reducers: { added(state, action) { state.value += action.payload; } },
+});
+<span class="k">const</span> store = configureStore({ reducer: { counter: counter.reducer } });
+
+<span class="k">const</span> value = <span class="d">useSelector</span>(s =&gt; s.counter.value);
+<span class="k">const</span> dispatch = <span class="d">useDispatch</span>();
+dispatch(counter.actions.added(<span class="n">5</span>));</pre><div class="out"></div></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="questions.html"><small>Previous</small>All interview questions</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="react-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

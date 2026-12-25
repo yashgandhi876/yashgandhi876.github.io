@@ -1,0 +1,146 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React Testing Library: what and how to test · React Field Guide</title>
+<meta name="description" content="Write React tests in the browser: render, userEvent, getBy, queryBy and findBy, mocks and Redux.">
+<meta property="og:title" content="React Testing Library: what and how to test · React Field Guide">
+<meta property="og:description" content="Write React tests in the browser: render, userEvent, getBy, queryBy and findBy, mocks and Redux.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/react-field-guide/testing">
+<meta property="og:image" content="https://yashgandhi.app/react-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="React Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/react-field-guide/testing">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"React Testing Library: what and how to test · React Field Guide","description":"Write React tests in the browser: render, userEvent, getBy, queryBy and findBy, mocks and Redux.","url":"https://yashgandhi.app/react-field-guide/testing","image":"https://yashgandhi.app/react-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"React Field Guide","item":"https://yashgandhi.app/react-field-guide/"},{"@type":"ListItem","position":3,"name":"Testing","item":"https://yashgandhi.app/react-field-guide/testing"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5d7a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Erc%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="testing">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">React Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What React is</span></a><a href="jsx.html" data-ch="jsx"><span class="n">2</span><span>JSX, lists and events</span></a><a href="state.html" data-ch="state"><span class="n">3</span><span>State</span></a><a href="forms.html" data-ch="forms"><span class="n">4</span><span>Forms</span></a><a href="sharing.html" data-ch="sharing"><span class="n">5</span><span>Components that share</span></a><p class="part">Hooks and data</p><a href="effects.html" data-ch="effects"><span class="n">6</span><span>Effects</span></a><a href="hooks.html" data-ch="hooks"><span class="n">7</span><span>Refs, reducers and your own hooks</span></a><a href="data.html" data-ch="data"><span class="n">8</span><span>Loading data</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><p class="part">Under the hood</p><a href="render.html" data-ch="render"><span class="n">10</span><span>How React renders</span></a><a href="speed.html" data-ch="speed"><span class="n">11</span><span>Speed</span></a><a href="server.html" data-ch="server"><span class="n">12</span><span>React on the server</span></a><p class="part">Redux</p><a href="redux.html" data-ch="redux"><span class="n">13</span><span>Redux: the ideas</span></a><a href="async.html" data-ch="async"><span class="n">14</span><span>Redux and the server</span></a><p class="part">Get ready</p><a href="testing.html" aria-current="page" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="older.html" data-ch="older"><span class="n">16</span><span>Reading older React</span></a><a href="problems.html" data-ch="problems"><span class="n">17</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 15 of 17</p>
+<h1>Testing</h1>
+<p class="lede">Write tests that run right here in the page.</p>
+
+<p class="jump">On this page: <a href="#what-to-test">What to test</a> <a href="#your-first-test-runs-here">Your first test runs here</a> <a href="#how-to-find-something">How to find something</a> <a href="#things-that-take-time">Things that take time</a> <a href="#test-the-rules-without-a-page">Test the rules without a page</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You don't check a kettle by looking at its wires. You fill it, press the switch and see whether the water boils. Good tests do the same: they use the page like a person.</p></div><h2 id="what-to-test">What to test</h2><div class="note tip"><strong>Remember</strong><p>Test what a person can notice: the text, what happens after a click, an error message. Don't test the name of a state or how often a function ran. Then you can rebuild the inside, and the tests stay green.</p></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Kind</th><th scope="col">Checks</th><th scope="col">Tool</th></tr></thead><tbody><tr><th scope="row">Unit</th><td data-l="Checks">one function, a reducer, a hook</td><td data-l="Tool">Vitest or Jest</td></tr><tr><th scope="row">Component</th><td data-l="Checks">a few components together, in a pretend browser</td><td data-l="Tool">React Testing Library</td></tr><tr><th scope="row">End to end</th><td data-l="Checks">the real app in a real browser</td><td data-l="Tool">Playwright or Cypress</td></tr></tbody></table></div><p>Most React teams have many component tests, and a few end-to-end tests for the ways that matter most, such as log in and pay.</p><h2 id="your-first-test-runs-here">Your first test runs here</h2><p>The box below has the real <strong>React Testing Library</strong> and a small copy of the <code>test</code> and <code>expect</code> that you know from Vitest and Jest.</p><div class="box" data-run><div class="lbl"><span>Render, act, expect</span></div><pre tabindex="0"><span class="k">function</span> Counter() {
+  <span class="k">const</span> [n, setN] = <span class="d">useState</span>(<span class="n">0</span>);
+  <span class="k">return</span> <span class="t">&lt;button</span> onClick={() =&gt; setN(n + <span class="n">1</span>)}&gt;Pressed {n} times<span class="t">&lt;/button</span>&gt;;
+}
+
+test(<span class="s">'counts the presses'</span>, <span class="k">async</span> () =&gt; {
+  render(<span class="t">&lt;Counter</span> <span class="t">/&gt;</span>);
+
+  <span class="k">await</span> userEvent.click(screen.getByRole(<span class="s">'button'</span>));
+
+  expect(screen.getByRole(<span class="s">'button'</span>)).toHaveTextContent(<span class="s">'Pressed 1 times'</span>);
+});
+
+test(<span class="s">'starts at zero'</span>, () =&gt; {
+  render(<span class="t">&lt;Counter</span> <span class="t">/&gt;</span>);
+  expect(screen.getByText(<span class="s">'Pressed 0 times'</span>)).toBeInTheDocument();
+});</pre><div class="out"><div class="shot" inert><div><p class="pass">✓ counts the presses</p><p class="pass">✓ starts at zero</p></div></div></div></div><p>Each test has three steps: <strong>arrange</strong> (render), <strong>act</strong> (click), <strong>assert</strong> (compare). Change <code>n + 1</code> to <code>n + 2</code> with <strong>Edit</strong> and watch a test fail.</p><h2 id="how-to-find-something">How to find something</h2><p>Look for it the way a person does, also a person with a screen reader. Take the first one that works:</p><ol><li><code>getByRole('button', { name: 'Buy' })</code></li><li><code>getByLabelText('Email')</code> for form fields</li><li><code>getByText('Your cart is empty')</code></li><li><code>getByTestId('chart')</code> only if nothing else helps</li></ol><div class="tbl"><table class="stack"><thead><tr><th scope="col">Starts with</th><th scope="col">Nothing there</th><th scope="col">Waits</th></tr></thead><tbody><tr><th scope="row"><code>getBy…</code></th><td data-l="Nothing there">throws an error</td><td data-l="Waits">no</td></tr><tr><th scope="row"><code>queryBy…</code></th><td data-l="Nothing there">gives <code>null</code>; use it to check that something is <strong>not</strong> there</td><td data-l="Waits">no</td></tr><tr><th scope="row"><code>findBy…</code></th><td data-l="Nothing there">throws after a second</td><td data-l="Waits"><strong>yes</strong>; use it after loading</td></tr></tbody></table></div><h2 id="things-that-take-time">Things that take time</h2><div class="box" data-run><div class="lbl"><span>A fake server and findBy</span></div><pre tabindex="0"><span class="k">function</span> List({ load }) {
+  <span class="k">const</span> [items, setItems] = <span class="d">useState</span>(<span class="k">null</span>);
+  <span class="d">useEffect</span>(() =&gt; { load().then(setItems); }, [load]);
+  <span class="k">return</span> items ? <span class="t">&lt;ul</span>&gt;{items.map(i =&gt; <span class="t">&lt;li</span> key={i}&gt;{i}<span class="t">&lt;/li</span>&gt;)}<span class="t">&lt;/ul</span>&gt; : <span class="t">&lt;p</span>&gt;Loading…<span class="t">&lt;/p</span>&gt;;
+}
+
+test(<span class="s">'shows the products after loading'</span>, <span class="k">async</span> () =&gt; {
+  <span class="k">const</span> load = vi.fn(() =&gt; Promise.resolve([<span class="s">'Tea'</span>, <span class="s">'Coffee'</span>]));
+  render(<span class="t">&lt;List</span> load={load} <span class="t">/&gt;</span>);
+
+  expect(screen.getByText(<span class="s">'Loading…'</span>)).toBeInTheDocument();
+  expect(<span class="k">await</span> screen.findByText(<span class="s">'Tea'</span>)).toBeInTheDocument();
+  expect(screen.queryByText(<span class="s">'Loading…'</span>)).toBeNull();
+  expect(load).toHaveBeenCalledTimes(<span class="n">1</span>);
+});</pre><div class="out"><div class="shot" inert><div><p class="pass">✓ shows the products after loading</p></div></div></div></div><p><code>vi.fn()</code> makes a <strong>mock</strong>: a stand-in that remembers its calls. For whole requests, <strong>MSW</strong> (Mock Service Worker) answers in place of the server, and your code uses <code>fetch</code> as always.</p><p>React must finish its work before you look at the page. That is what <strong>act</strong> does. Testing Library calls it for you. If you see the warning “not wrapped in act”, something still changed after your test looked away. Wait for it with <code>findBy</code>.</p><h2 id="test-the-rules-without-a-page">Test the rules without a page</h2><div class="box" data-run><div class="lbl"><span>A reducer is the easiest thing to test</span></div><pre tabindex="0"><span class="k">const</span> cart = createSlice({
+  name: <span class="s">'cart'</span>,
+  initialState: [],
+  reducers: {
+    added(state, { payload }) {
+      <span class="k">const</span> line = state.find(l =&gt; l.name === payload);
+      <span class="k">if</span> (line) line.qty++; <span class="k">else</span> state.push({ name: payload, qty: <span class="n">1</span> });
+    },
+  },
+});
+
+test(<span class="s">'the same product twice is one line'</span>, () =&gt; {
+  <span class="k">let</span> state = cart.reducer(<span class="k">undefined</span>, cart.actions.added(<span class="s">'Tea'</span>));
+  state = cart.reducer(state, cart.actions.added(<span class="s">'Tea'</span>));
+  expect(state).toEqual([{ name: <span class="s">'Tea'</span>, qty: <span class="n">2</span> }]);
+});</pre><div class="out"><div class="shot" inert><div><p class="pass">✓ the same product twice is one line</p></div></div></div></div><p>For connected components, make a real store in the test and put a <code>Provider</code> around them. Redux itself recommends this. Don't fake <code>useSelector</code>.</p><div class="task" id="t-t1"><p class="tq"><b>Try it</b> Write a test for <code>Like</code>: after one click the button says <code>♥ 1</code>. The check also puts a bug into the component, and then your test must fail.</p><noscript><pre><span class="k">function</span> Like() {
+  <span class="k">const</span> [n, setN] = <span class="d">useState</span>(<span class="n">0</span>);
+  <span class="k">return</span> <span class="t">&lt;button</span> onClick={() =&gt; setN(n + <span class="n">1</span>)}&gt;♥ {n}<span class="t">&lt;/button</span>&gt;;
+}
+
+test(<span class="s">'one click gives one like'</span>, <span class="k">async</span> () =&gt; {
+  render(<span class="t">&lt;Like</span> <span class="t">/&gt;</span>);
+  <span class="k">await</span> userEvent.click(screen.getByRole(<span class="s">'button'</span>));
+  expect(screen.getByRole(<span class="s">'button'</span>)).toHaveTextContent(<span class="s">'♥ 1'</span>);
+});</pre></noscript><script type="application/json">{"id":"t-t1","q":"Write a test for `Like`: after one click the button says `♥ 1`. The check also puts a bug into the component, and then your test must fail.","sol":"function Like() {\n  const [n, setN] = useState(0);\n  return \u003cbutton onClick={() => setN(n + 1)}>♥ {n}\u003c/button>;\n}\n\ntest('one click gives one like', async () => {\n  render(\u003cLike />);\n  await userEvent.click(screen.getByRole('button'));\n  expect(screen.getByRole('button')).toHaveTextContent('♥ 1');\n});","hint":"render(\u003cLike />); await userEvent.click(screen.getByRole('button')); expect(screen.getByRole('button')).toHaveTextContent('♥ 1');","test":["const r = results(); ok(r.length > 0 && r.every(x => x.ok), 'Your test fails: ' + (r.find(x => !x.ok)?.text ?? 'there is none'))","const bug = await withBug('n + 1', 'n'); ok(bug.some(x => !x.ok), 'I broke the component, so that a click does nothing. Your test did not notice.')"],"start":"function Like() {\n  const [n, setN] = useState(0);\n  return \u003cbutton onClick={() => setN(n + 1)}>♥ {n}\u003c/button>;\n}\n\ntest('one click gives one like', async () => {\n\n});"}</script></div><div class="task" id="t-t2"><p class="tq"><b>Try it</b> Test the login form: with a name, <code>onLogin</code> is called with it. Without one, it is not called, and <code>Please enter a name</code> appears. Write two tests.</p><noscript><pre><span class="k">function</span> Login({ onLogin }) {
+  <span class="k">const</span> [name, setName] = <span class="d">useState</span>(<span class="s">''</span>);
+  <span class="k">const</span> [error, setError] = <span class="d">useState</span>(<span class="s">''</span>);
+  <span class="k">const</span> go = () =&gt; name ? onLogin(name) : setError(<span class="s">'Please enter a name'</span>);
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;label</span>&gt;Name <span class="t">&lt;input</span> value={name} onChange={e =&gt; setName(e.target.value)} <span class="t">/&gt;</span><span class="t">&lt;/label</span>&gt;
+      <span class="t">&lt;button</span> onClick={go}&gt;Log in<span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;p</span>&gt;{error}<span class="t">&lt;/p</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}
+
+test(<span class="s">'calls onLogin with the name'</span>, <span class="k">async</span> () =&gt; {
+  <span class="k">const</span> onLogin = vi.fn();
+  render(<span class="t">&lt;Login</span> onLogin={onLogin} <span class="t">/&gt;</span>);
+  <span class="k">await</span> userEvent.type(screen.getByLabelText(<span class="s">'Name'</span>), <span class="s">'Asha'</span>);
+  <span class="k">await</span> userEvent.click(screen.getByRole(<span class="s">'button'</span>, { name: <span class="s">'Log in'</span> }));
+  expect(onLogin).toHaveBeenCalledWith(<span class="s">'Asha'</span>);
+});
+
+test(<span class="s">'asks for a name'</span>, <span class="k">async</span> () =&gt; {
+  <span class="k">const</span> onLogin = vi.fn();
+  render(<span class="t">&lt;Login</span> onLogin={onLogin} <span class="t">/&gt;</span>);
+  <span class="k">await</span> userEvent.click(screen.getByRole(<span class="s">'button'</span>, { name: <span class="s">'Log in'</span> }));
+  expect(onLogin).not.toHaveBeenCalled();
+  expect(screen.getByText(<span class="s">'Please enter a name'</span>)).toBeInTheDocument();
+});</pre></noscript><script type="application/json">{"id":"t-t2","q":"Test the login form: with a name, `onLogin` is called with it. Without one, it is not called, and `Please enter a name` appears. Write two tests.","sol":"function Login({ onLogin }) {\n  const [name, setName] = useState('');\n  const [error, setError] = useState('');\n  const go = () => name ? onLogin(name) : setError('Please enter a name');\n  return (\n    \u003c>\n      \u003clabel>Name \u003cinput value={name} onChange={e => setName(e.target.value)} />\u003c/label>\n      \u003cbutton onClick={go}>Log in\u003c/button>\n      \u003cp>{error}\u003c/p>\n    \u003c/>\n  );\n}\n\ntest('calls onLogin with the name', async () => {\n  const onLogin = vi.fn();\n  render(\u003cLogin onLogin={onLogin} />);\n  await userEvent.type(screen.getByLabelText('Name'), 'Asha');\n  await userEvent.click(screen.getByRole('button', { name: 'Log in' }));\n  expect(onLogin).toHaveBeenCalledWith('Asha');\n});\n\ntest('asks for a name', async () => {\n  const onLogin = vi.fn();\n  render(\u003cLogin onLogin={onLogin} />);\n  await userEvent.click(screen.getByRole('button', { name: 'Log in' }));\n  expect(onLogin).not.toHaveBeenCalled();\n  expect(screen.getByText('Please enter a name')).toBeInTheDocument();\n});","hint":"const onLogin = vi.fn(); await userEvent.type(screen.getByLabelText('Name'), 'Asha'); expect(onLogin).toHaveBeenCalledWith('Asha'); and expect(onLogin).not.toHaveBeenCalled();","test":["const r = results(); ok(r.length >= 2, 'Write two tests.'); ok(r.every(x => x.ok), 'A test fails: ' + r.find(x => !x.ok)?.text)","const a = await withBug('onLogin(name)', \"onLogin('')\"); ok(a.some(x => !x.ok), 'I broke it: onLogin gets an empty name. No test noticed.')","const b = await withBug(\"setError('Please enter a name')\", \"setError('')\"); ok(b.some(x => !x.ok), 'I took the error message away. No test noticed.')"],"start":"function Login({ onLogin }) {\n  const [name, setName] = useState('');\n  const [error, setError] = useState('');\n  const go = () => name ? onLogin(name) : setError('Please enter a name');\n  return (\n    \u003c>\n      \u003clabel>Name \u003cinput value={name} onChange={e => setName(e.target.value)} />\u003c/label>\n      \u003cbutton onClick={go}>Log in\u003c/button>\n      \u003cp>{error}\u003c/p>\n    \u003c/>\n  );\n}\n\ntest('calls onLogin with the name', async () => {\n\n});"}</script></div><div class="quiz" data-quiz="you-want-to-check-that-an-error-message-is-not-on-the-page-which-one-fits"><p class="qz">You want to check that an error message is not on the page. Which one fits?</p><div class="opts"><button type="button" data-ok="1" data-why="It gives null when nothing is there, and you can expect that.">queryByText</button><button type="button" data-ok="0" data-why="It throws an error when it finds nothing, so your test stops.">getByText</button><button type="button" data-ok="0" data-why="It waits a second and then throws.">findByText</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do you test a React component?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>With React Testing Library: render it, use it like a person (<code>userEvent</code>), and check what is on the page. I look for elements by role, label or text, not by class names.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>getBy</code>, <code>queryBy</code> and <code>findBy</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>getBy</code> throws if there is nothing, <code>queryBy</code> gives <code>null</code>, and <code>findBy</code> waits for it. So: <code>getBy</code> normally, <code>queryBy</code> for “is not there”, <code>findBy</code> after loading.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>fireEvent</code> and <code>userEvent</code>?</span></summary><div class="ans"><p><code>fireEvent</code> sends one single event. <code>userEvent</code> does what a browser does for a real action: focus, key down, input, key up. Prefer <code>userEvent</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What does <code>act</code> do?</span></summary><div class="ans"><p>It makes sure that React has finished all updates and effects before you look. Testing Library calls it for you.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you test a component that loads data?</span></summary><div class="ans"><p>Replace the server: MSW for requests, or a fake function as a prop. Then <code>await screen.findBy…</code>. Also test the error and the empty answer.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you test a custom hook?</span></summary><div class="ans"><p>Through a component that uses it, or with <code>renderHook</code> from Testing Library. A small component is often clearer.</p></div></details>
+<details class="qa "><summary><span class="qt">What are snapshot tests, and what is the catch?</span></summary><div class="ans"><p>They save the output and compare it next time. They break at each small change, and people then accept the new one without reading it. Use them rarely and keep them small.</p></div></details>
+<details class="qa next"><summary><span class="qt">How much coverage do you want?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The number alone says little. I want the important ways and the known bugs covered. A test must be able to fail when the thing breaks.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you test a component that uses Redux?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Render it with a real store that has a start state, inside a <code>Provider</code>. Click, and check the page.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="testing">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="async.html"><small>Previous</small>Redux and the server</a><a rel="next" href="older.html"><small>Next</small>Reading older React</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="react-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

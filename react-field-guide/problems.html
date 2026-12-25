@@ -1,0 +1,284 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React machine coding round: 9 tasks with solutions · React Field Guide</title>
+<meta name="description" content="Build the apps that React interviews ask for: to-do list, search, star rating, accordion, tic-tac-toe, cart, checked in the page.">
+<meta property="og:title" content="React machine coding round: 9 tasks with solutions · React Field Guide">
+<meta property="og:description" content="Build the apps that React interviews ask for: to-do list, search, star rating, accordion, tic-tac-toe, cart, checked in the page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/react-field-guide/problems">
+<meta property="og:image" content="https://yashgandhi.app/react-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="React Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/react-field-guide/problems">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"React machine coding round: 9 tasks with solutions · React Field Guide","description":"Build the apps that React interviews ask for: to-do list, search, star rating, accordion, tic-tac-toe, cart, checked in the page.","url":"https://yashgandhi.app/react-field-guide/problems","image":"https://yashgandhi.app/react-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"React Field Guide","item":"https://yashgandhi.app/react-field-guide/"},{"@type":"ListItem","position":3,"name":"Coding round problems","item":"https://yashgandhi.app/react-field-guide/problems"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5d7a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Erc%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="problems">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">React Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What React is</span></a><a href="jsx.html" data-ch="jsx"><span class="n">2</span><span>JSX, lists and events</span></a><a href="state.html" data-ch="state"><span class="n">3</span><span>State</span></a><a href="forms.html" data-ch="forms"><span class="n">4</span><span>Forms</span></a><a href="sharing.html" data-ch="sharing"><span class="n">5</span><span>Components that share</span></a><p class="part">Hooks and data</p><a href="effects.html" data-ch="effects"><span class="n">6</span><span>Effects</span></a><a href="hooks.html" data-ch="hooks"><span class="n">7</span><span>Refs, reducers and your own hooks</span></a><a href="data.html" data-ch="data"><span class="n">8</span><span>Loading data</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><p class="part">Under the hood</p><a href="render.html" data-ch="render"><span class="n">10</span><span>How React renders</span></a><a href="speed.html" data-ch="speed"><span class="n">11</span><span>Speed</span></a><a href="server.html" data-ch="server"><span class="n">12</span><span>React on the server</span></a><p class="part">Redux</p><a href="redux.html" data-ch="redux"><span class="n">13</span><span>Redux: the ideas</span></a><a href="async.html" data-ch="async"><span class="n">14</span><span>Redux and the server</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="older.html" data-ch="older"><span class="n">16</span><span>Reading older React</span></a><a href="problems.html" aria-current="page" data-ch="problems"><span class="n">17</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 17 of 17</p>
+<h1>Coding round problems</h1>
+<p class="lede">The small apps that interviewers ask you to build.</p>
+
+<p class="jump">On this page: <a href="#a-plan-for-the-clock">A plan for the clock</a> <a href="#more-apps-to-practise">More apps to practise</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>In the coding round (many call it <strong>machine coding</strong>) you get 30 to 90 minutes and a small app to build. Nobody expects perfect code. They watch how you cut the problem into parts, name things, and check your own work.</p></div><h2 id="a-plan-for-the-clock">A plan for the clock</h2><ol><li><strong>Ask (2 minutes).</strong> What happens with an empty list? Does it need a server? Must it look nice?</li><li><strong>Say the state aloud (2 minutes).</strong> “I need the items and the typed text. The number of open ones follows from that.”</li><li><strong>Build the smallest thing that works.</strong> Then add.</li><li><strong>Keep talking.</strong> Say why, not what you type.</li><li><strong>Use the last five minutes to test:</strong> empty, twice, very fast, with the keyboard.</li></ol><div class="note tip"><strong>Remember</strong><p>Points that interviewers note: no state that could be calculated, good keys, clean-up in effects, real <code>&lt;button&gt;</code> and <code>&lt;label&gt;</code>, and errors that are shown.</p></div><p>The nine tasks below come from the lists of apps that interviews often ask for. The start code is only a frame. Try each one for 20 minutes before you look at the solution.</p><div class="task" id="t-m1"><p class="tq"><b>Try it</b> <strong>To-do list.</strong> Type a job and add it with the button or the Enter key. An empty text adds nothing. <code>Delete …</code> removes a job. The paragraph says how many are left.</p><noscript><pre><span class="k">function</span> App() {
+  <span class="k">const</span> [text, setText] = <span class="d">useState</span>(<span class="s">''</span>);
+  <span class="k">const</span> [jobs, setJobs] = <span class="d">useState</span>([]);
+  <span class="k">const</span> nextId = <span class="d">useRef</span>(<span class="n">1</span>);
+
+  <span class="k">function</span> add(e) {
+    e.preventDefault();
+    <span class="k">if</span> (!text.trim()) <span class="k">return</span>;
+    setJobs([...jobs, { id: nextId.current++, text: text.trim() }]);
+    setText(<span class="s">''</span>);
+  }
+
+  <span class="k">return</span> (
+    <span class="t">&lt;form</span> onSubmit={add}&gt;
+      <span class="t">&lt;input</span> aria-label=<span class="s">"New job"</span> value={text} onChange={e =&gt; setText(e.target.value)} <span class="t">/&gt;</span>
+      <span class="t">&lt;button</span>&gt;Add<span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;ul</span>&gt;
+        {jobs.map(j =&gt; (
+          <span class="t">&lt;li</span> key={j.id}&gt;
+            <span class="t">&lt;span</span>&gt;{j.text}<span class="t">&lt;/span</span>&gt;{<span class="s">' '</span>}
+            <span class="t">&lt;button</span> type=<span class="s">"button"</span> aria-label={<span class="s">'Delete '</span> + j.text} onClick={() =&gt; setJobs(jobs.filter(x =&gt; x.id !== j.id))}&gt;×<span class="t">&lt;/button</span>&gt;
+          <span class="t">&lt;/li</span>&gt;
+        ))}
+      <span class="t">&lt;/ul</span>&gt;
+      <span class="t">&lt;p</span>&gt;{jobs.length} left<span class="t">&lt;/p</span>&gt;
+    <span class="t">&lt;/form</span>&gt;
+  );
+}</pre></noscript><script type="application/json">{"id":"t-m1","q":"**To-do list.** Type a job and add it with the button or the Enter key. An empty text adds nothing. `Delete …` removes a job. The paragraph says how many are left.","sol":"function App() {\n  const [text, setText] = useState('');\n  const [jobs, setJobs] = useState([]);\n  const nextId = useRef(1);\n\n  function add(e) {\n    e.preventDefault();\n    if (!text.trim()) return;\n    setJobs([...jobs, { id: nextId.current++, text: text.trim() }]);\n    setText('');\n  }\n\n  return (\n    \u003cform onSubmit={add}>\n      \u003cinput aria-label=\"New job\" value={text} onChange={e => setText(e.target.value)} />\n      \u003cbutton>Add\u003c/button>\n      \u003cul>\n        {jobs.map(j => (\n          \u003cli key={j.id}>\n            \u003cspan>{j.text}\u003c/span>{' '}\n            \u003cbutton type=\"button\" aria-label={'Delete ' + j.text} onClick={() => setJobs(jobs.filter(x => x.id !== j.id))}>×\u003c/button>\n          \u003c/li>\n        ))}\n      \u003c/ul>\n      \u003cp>{jobs.length} left\u003c/p>\n    \u003c/form>\n  );\n}","hint":"A form gives you the Enter key for free. State: the text and the list.","test":["await submit(); eq(texts('li span'), [], 'After an empty text'); await type('input', 'Buy tea'); await submit(); await type('input', 'Call Asha'); await submit(); eq(texts('li span'), ['Buy tea', 'Call Asha'], 'After adding two jobs'); eq($('input').value, '', 'The field after adding'); eq(text('p'), '2 left', 'The number')","await click('Delete Buy tea'); eq(texts('li span'), ['Call Asha'], 'After deleting'); eq(text('p'), '1 left', 'The number after deleting'); await type('input', 'Call Asha'); await submit(); eq(texts('li span'), ['Call Asha', 'Call Asha'], 'The same text twice'); await click('Delete Call Asha'); eq(texts('li span'), ['Call Asha'], 'Only one of the two is deleted'); quiet()"],"start":"function App() {\n  return (\n    \u003cform>\n      \u003cinput aria-label=\"New job\" />\n      \u003cbutton>Add\u003c/button>\n      \u003cul>\u003c/ul>\n      \u003cp>0 left\u003c/p>\n    \u003c/form>\n  );\n}"}</script></div><div class="task" id="t-m2"><p class="tq"><b>Try it</b> <strong>Search with a server.</strong> Ask <code>/api/products?q=…</code> 200 ms after the last key. Show the names, <code>Loading…</code> meanwhile, and <code>Nothing found</code>. No request for an empty field. An old answer must never win.</p><noscript><pre><span class="k">function</span> App() {
+  <span class="k">const</span> [q, setQ] = <span class="d">useState</span>(<span class="s">''</span>);
+  <span class="k">const</span> [state, setState] = <span class="d">useState</span>({ status: <span class="s">'idle'</span>, items: [] });
+
+  <span class="k">function</span> change(e) {
+    <span class="k">const</span> text = e.target.value;
+    setQ(text);
+    setState({ status: text.trim() ? <span class="s">'loading'</span> : <span class="s">'idle'</span>, items: [] });
+  }
+
+  <span class="d">useEffect</span>(() =&gt; {
+    <span class="k">if</span> (!q.trim()) <span class="k">return</span>;
+    <span class="k">const</span> stop = <span class="k">new</span> AbortController();
+    <span class="k">const</span> timer = setTimeout(<span class="k">async</span> () =&gt; {
+      <span class="k">try</span> {
+        <span class="k">const</span> r = <span class="k">await</span> fetch(<span class="s">'/api/products?q='</span> + encodeURIComponent(q), { signal: stop.signal });
+        <span class="k">if</span> (!r.ok) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">'Status '</span> + r.status);
+        setState({ status: <span class="s">'ok'</span>, items: <span class="k">await</span> r.json() });
+      } <span class="k">catch</span> (e) {
+        <span class="k">if</span> (e.name !== <span class="s">'AbortError'</span>) setState({ status: <span class="s">'error'</span>, items: [] });
+      }
+    }, <span class="n">200</span>);
+    <span class="k">return</span> () =&gt; { clearTimeout(timer); stop.abort(); };
+  }, [q]);
+
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;input</span> aria-label=<span class="s">"Search"</span> value={q} onChange={change} <span class="t">/&gt;</span>
+      {state.status === <span class="s">'loading'</span> &amp;&amp; <span class="t">&lt;p</span>&gt;Loading…<span class="t">&lt;/p</span>&gt;}
+      {state.status === <span class="s">'error'</span> &amp;&amp; <span class="t">&lt;p</span>&gt;That did not work<span class="t">&lt;/p</span>&gt;}
+      {state.status === <span class="s">'ok'</span> &amp;&amp; state.items.length === <span class="n">0</span> &amp;&amp; <span class="t">&lt;p</span>&gt;Nothing found<span class="t">&lt;/p</span>&gt;}
+      <span class="t">&lt;ul</span>&gt;{state.items.map(p =&gt; <span class="t">&lt;li</span> key={p.id}&gt;{p.name}<span class="t">&lt;/li</span>&gt;)}<span class="t">&lt;/ul</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre></noscript><script type="application/json">{"id":"t-m2","q":"**Search with a server.** Ask `/api/products?q=…` 200 ms after the last key. Show the names, `Loading…` meanwhile, and `Nothing found`. No request for an empty field. An old answer must never win.","sol":"function App() {\n  const [q, setQ] = useState('');\n  const [state, setState] = useState({ status: 'idle', items: [] });\n\n  function change(e) {\n    const text = e.target.value;\n    setQ(text);\n    setState({ status: text.trim() ? 'loading' : 'idle', items: [] });\n  }\n\n  useEffect(() => {\n    if (!q.trim()) return;\n    const stop = new AbortController();\n    const timer = setTimeout(async () => {\n      try {\n        const r = await fetch('/api/products?q=' + encodeURIComponent(q), { signal: stop.signal });\n        if (!r.ok) throw new Error('Status ' + r.status);\n        setState({ status: 'ok', items: await r.json() });\n      } catch (e) {\n        if (e.name !== 'AbortError') setState({ status: 'error', items: [] });\n      }\n    }, 200);\n    return () => { clearTimeout(timer); stop.abort(); };\n  }, [q]);\n\n  return (\n    \u003c>\n      \u003cinput aria-label=\"Search\" value={q} onChange={change} />\n      {state.status === 'loading' && \u003cp>Loading…\u003c/p>}\n      {state.status === 'error' && \u003cp>That did not work\u003c/p>}\n      {state.status === 'ok' && state.items.length === 0 && \u003cp>Nothing found\u003c/p>}\n      \u003cul>{state.items.map(p => \u003cli key={p.id}>{p.name}\u003c/li>)}\u003c/ul>\n    \u003c/>\n  );\n}","hint":"One effect on the text: a timer and an AbortController, and both are stopped in the clean-up.","test":["await sleep(300); eq(String(asked.length), '0', 'Requests for an empty field'); await type('input', 'c'); await sleep(30); await type('input', 'co'); await sleep(30); await type('input', 'cof'); eq(text('p'), 'Loading…', 'While waiting'); await sleep(500); eq(texts('li'), ['Filter Coffee'], 'For “cof”'); eq(String(asked.length), '1', 'Requests after typing quickly')","await type('input', 'zzz'); await sleep(500); eq(text('p'), 'Nothing found', 'For “zzz”'); await type('input', 't'); await sleep(260); await type('input', 'tea'); await sleep(700); eq(texts('li'), ['Masala Tea', 'Green Tea'], 'After “t” and then “tea”')"],"start":"function App() {\n  const [q, setQ] = useState('');\n  return (\n    \u003c>\n      \u003cinput aria-label=\"Search\" value={q} onChange={e => setQ(e.target.value)} />\n      \u003cul>\u003c/ul>\n    \u003c/>\n  );\n}"}</script></div><div class="task" id="t-m3"><p class="tq"><b>Try it</b> <strong>Star rating.</strong> Five buttons with the names <code>1 star</code> to <code>5 stars</code>. The chosen number stays filled (★), the rest is empty (☆). Moving the mouse over a star shows a preview. Clicking the chosen star again takes the rating back to 0.</p><noscript><pre><span class="k">function</span> App() {
+  <span class="k">const</span> [rating, setRating] = <span class="d">useState</span>(<span class="n">0</span>);
+  <span class="k">const</span> [hover, setHover] = <span class="d">useState</span>(<span class="n">0</span>);
+  <span class="k">const</span> shown = hover || rating;
+
+  <span class="k">return</span> (
+    <span class="t">&lt;div</span> className=<span class="s">"stars"</span>&gt;
+      {[<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>].map(i =&gt; (
+        <span class="t">&lt;button</span>
+          key={i}
+          aria-label={i === <span class="n">1</span> ? <span class="s">'1 star'</span> : <span class="s">`${i} stars`</span>}
+          onClick={() =&gt; setRating(i === rating ? <span class="n">0</span> : i)}
+          onMouseEnter={() =&gt; setHover(i)}
+          onMouseLeave={() =&gt; setHover(<span class="n">0</span>)}
+        &gt;
+          {i &lt;= shown ? <span class="s">'★'</span> : <span class="s">'☆'</span>}
+        <span class="t">&lt;/button</span>&gt;
+      ))}
+    <span class="t">&lt;/div</span>&gt;
+  );
+}</pre></noscript><script type="application/json">{"id":"t-m3","q":"**Star rating.** Five buttons with the names `1 star` to `5 stars`. The chosen number stays filled (★), the rest is empty (☆). Moving the mouse over a star shows a preview. Clicking the chosen star again takes the rating back to 0.","sol":"function App() {\n  const [rating, setRating] = useState(0);\n  const [hover, setHover] = useState(0);\n  const shown = hover || rating;\n\n  return (\n    \u003cdiv className=\"stars\">\n      {[1, 2, 3, 4, 5].map(i => (\n        \u003cbutton\n          key={i}\n          aria-label={i === 1 ? '1 star' : `${i} stars`}\n          onClick={() => setRating(i === rating ? 0 : i)}\n          onMouseEnter={() => setHover(i)}\n          onMouseLeave={() => setHover(0)}\n        >\n          {i \u003c= shown ? '★' : '☆'}\n        \u003c/button>\n      ))}\n    \u003c/div>\n  );\n}","hint":"Two states: rating and hover. Filled if i \u003c= (hover || rating).","test":["eq(text('.stars'), '☆☆☆☆☆', 'At the start'); await click('3 stars'); await hover('[aria-label=\"3 stars\"]', false); eq(text('.stars'), '★★★☆☆', 'After choosing 3'); await hover('[aria-label=\"5 stars\"]'); eq(text('.stars'), '★★★★★', 'With the mouse over star 5'); await hover('[aria-label=\"5 stars\"]', false); eq(text('.stars'), '★★★☆☆', 'After the mouse has left'); await click('3 stars'); await hover('[aria-label=\"3 stars\"]', false); eq(text('.stars'), '☆☆☆☆☆', 'After pressing 3 again')"],"start":"function App() {\n  return \u003cdiv className=\"stars\">\u003c/div>;\n}"}</script></div><div class="task" id="t-m4"><p class="tq"><b>Try it</b> <strong>Accordion.</strong> Only one answer is open at a time. A click on the open question closes it. Each button says <code>aria-expanded</code>.</p><noscript><pre><span class="k">const</span> items = [
+  { id: <span class="n">1</span>, q: <span class="s">'What is JSX?'</span>, a: <span class="s">'Tags in JavaScript'</span> },
+  { id: <span class="n">2</span>, q: <span class="s">'What is a hook?'</span>, a: <span class="s">'A function that starts with use'</span> },
+];
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [open, setOpen] = <span class="d">useState</span>(<span class="k">null</span>);
+
+  <span class="k">return</span> (
+    <span class="t">&lt;div</span>&gt;
+      {items.map(i =&gt; (
+        <span class="t">&lt;div</span> key={i.id}&gt;
+          <span class="t">&lt;button</span> aria-expanded={open === i.id} onClick={() =&gt; setOpen(open === i.id ? <span class="k">null</span> : i.id)}&gt;{i.q}<span class="t">&lt;/button</span>&gt;
+          {open === i.id &amp;&amp; <span class="t">&lt;p</span>&gt;{i.a}<span class="t">&lt;/p</span>&gt;}
+        <span class="t">&lt;/div</span>&gt;
+      ))}
+    <span class="t">&lt;/div</span>&gt;
+  );
+}</pre></noscript><script type="application/json">{"id":"t-m4","q":"**Accordion.** Only one answer is open at a time. A click on the open question closes it. Each button says `aria-expanded`.","sol":"const items = [\n  { id: 1, q: 'What is JSX?', a: 'Tags in JavaScript' },\n  { id: 2, q: 'What is a hook?', a: 'A function that starts with use' },\n];\n\nfunction App() {\n  const [open, setOpen] = useState(null);\n\n  return (\n    \u003cdiv>\n      {items.map(i => (\n        \u003cdiv key={i.id}>\n          \u003cbutton aria-expanded={open === i.id} onClick={() => setOpen(open === i.id ? null : i.id)}>{i.q}\u003c/button>\n          {open === i.id && \u003cp>{i.a}\u003c/p>}\n        \u003c/div>\n      ))}\n    \u003c/div>\n  );\n}","hint":"The state is the id of the open one, or null.","test":["eq(texts('p'), [], 'At the start'); await click('What is JSX?'); eq(texts('p'), ['Tags in JavaScript'], 'After the first question'); eq(btn('What is JSX?').getAttribute('aria-expanded'), 'true', 'aria-expanded of the open one'); await click('What is a hook?'); eq(texts('p'), ['A function that starts with use'], 'After the second question'); eq(btn('What is JSX?').getAttribute('aria-expanded'), 'false', 'aria-expanded of the closed one'); await click('What is a hook?'); eq(texts('p'), [], 'After pressing it again')"],"start":"const items = [\n  { id: 1, q: 'What is JSX?', a: 'Tags in JavaScript' },\n  { id: 2, q: 'What is a hook?', a: 'A function that starts with use' },\n];\n\nfunction App() {\n  return \u003cdiv>{items.map(i => \u003cdiv key={i.id}>\u003cbutton>{i.q}\u003c/button>\u003c/div>)}\u003c/div>;\n}"}</script></div><div class="task" id="t-m5"><p class="tq"><b>Try it</b> <strong>Pages.</strong> Show 3 of the 8 names at a time, with <code>Back</code> and <code>Next</code>, and <code>Page 1 of 3</code>. The buttons are disabled at the ends.</p><noscript><pre><span class="k">const</span> names = [<span class="s">'Asha'</span>, <span class="s">'Bilal'</span>, <span class="s">'Chitra'</span>, <span class="s">'Dev'</span>, <span class="s">'Esha'</span>, <span class="s">'Farid'</span>, <span class="s">'Gita'</span>, <span class="s">'Hari'</span>];
+<span class="k">const</span> SIZE = <span class="n">3</span>;
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [page, setPage] = <span class="d">useState</span>(<span class="n">1</span>);
+  <span class="k">const</span> pages = Math.ceil(names.length / SIZE);
+  <span class="k">const</span> shown = names.slice((page - <span class="n">1</span>) * SIZE, page * SIZE);
+
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;ul</span>&gt;{shown.map(n =&gt; <span class="t">&lt;li</span> key={n}&gt;{n}<span class="t">&lt;/li</span>&gt;)}<span class="t">&lt;/ul</span>&gt;
+      <span class="t">&lt;button</span> disabled={page === <span class="n">1</span>} onClick={() =&gt; setPage(page - <span class="n">1</span>)}&gt;Back<span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;button</span> disabled={page === pages} onClick={() =&gt; setPage(page + <span class="n">1</span>)}&gt;Next<span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;p</span>&gt;Page {page} <span class="k">of</span> {pages}<span class="t">&lt;/p</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre></noscript><script type="application/json">{"id":"t-m5","q":"**Pages.** Show 3 of the 8 names at a time, with `Back` and `Next`, and `Page 1 of 3`. The buttons are disabled at the ends.","sol":"const names = ['Asha', 'Bilal', 'Chitra', 'Dev', 'Esha', 'Farid', 'Gita', 'Hari'];\nconst SIZE = 3;\n\nfunction App() {\n  const [page, setPage] = useState(1);\n  const pages = Math.ceil(names.length / SIZE);\n  const shown = names.slice((page - 1) * SIZE, page * SIZE);\n\n  return (\n    \u003c>\n      \u003cul>{shown.map(n => \u003cli key={n}>{n}\u003c/li>)}\u003c/ul>\n      \u003cbutton disabled={page === 1} onClick={() => setPage(page - 1)}>Back\u003c/button>\n      \u003cbutton disabled={page === pages} onClick={() => setPage(page + 1)}>Next\u003c/button>\n      \u003cp>Page {page} of {pages}\u003c/p>\n    \u003c/>\n  );\n}","hint":"The only state is the page. The rest follows: slice((page - 1) * 3, page * 3).","test":["eq(texts('li'), ['Asha', 'Bilal', 'Chitra'], 'Page 1'); eq(text('p'), 'Page 1 of 3', 'The text'); ok(btn('Back').disabled, 'Back must be disabled on page 1.'); await click('Next'); eq(texts('li'), ['Dev', 'Esha', 'Farid'], 'Page 2'); await click('Next'); eq(texts('li'), ['Gita', 'Hari'], 'Page 3'); ok(btn('Next').disabled, 'Next must be disabled on page 3.'); ok(!btn('Back').disabled, 'Back must work on page 3.')"],"start":"const names = ['Asha', 'Bilal', 'Chitra', 'Dev', 'Esha', 'Farid', 'Gita', 'Hari'];\n\nfunction App() {\n  return (\n    \u003c>\n      \u003cul>\u003c/ul>\n      \u003cbutton>Back\u003c/button>\n      \u003cbutton>Next\u003c/button>\n      \u003cp>\u003c/p>\n    \u003c/>\n  );\n}"}</script></div><div class="task" id="t-m6"><p class="tq"><b>Try it</b> <strong>Stopwatch</strong> with <code>Start</code>, <code>Stop</code> and <code>Reset</code>. It shows seconds with one digit after the point, such as <code>0.5</code>. Pressing Start twice must not make it run faster.</p><noscript><pre><span class="k">function</span> App() {
+  <span class="k">const</span> [ms, setMs] = <span class="d">useState</span>(<span class="n">0</span>);
+  <span class="k">const</span> [running, setRunning] = <span class="d">useState</span>(<span class="k">false</span>);
+
+  <span class="d">useEffect</span>(() =&gt; {
+    <span class="k">if</span> (!running) <span class="k">return</span>;
+    <span class="k">let</span> last = Date.now();
+    <span class="k">const</span> id = setInterval(() =&gt; {
+      <span class="k">const</span> now = Date.now();
+      <span class="k">const</span> passed = now - last;
+      last = now;
+      setMs(m =&gt; m + passed);
+    }, <span class="n">50</span>);
+    <span class="k">return</span> () =&gt; clearInterval(id);
+  }, [running]);
+
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;p</span>&gt;{(ms / <span class="n">1000</span>).toFixed(<span class="n">1</span>)}<span class="t">&lt;/p</span>&gt;
+      <span class="t">&lt;button</span> onClick={() =&gt; setRunning(<span class="k">true</span>)}&gt;Start<span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;button</span> onClick={() =&gt; setRunning(<span class="k">false</span>)}&gt;Stop<span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;button</span> onClick={() =&gt; { setRunning(<span class="k">false</span>); setMs(<span class="n">0</span>); }}&gt;Reset<span class="t">&lt;/button</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre></noscript><script type="application/json">{"id":"t-m6","q":"**Stopwatch** with `Start`, `Stop` and `Reset`. It shows seconds with one digit after the point, such as `0.5`. Pressing Start twice must not make it run faster.","sol":"function App() {\n  const [ms, setMs] = useState(0);\n  const [running, setRunning] = useState(false);\n\n  useEffect(() => {\n    if (!running) return;\n    let last = Date.now();\n    const id = setInterval(() => {\n      const now = Date.now();\n      const passed = now - last;\n      last = now;\n      setMs(m => m + passed);\n    }, 50);\n    return () => clearInterval(id);\n  }, [running]);\n\n  return (\n    \u003c>\n      \u003cp>{(ms / 1000).toFixed(1)}\u003c/p>\n      \u003cbutton onClick={() => setRunning(true)}>Start\u003c/button>\n      \u003cbutton onClick={() => setRunning(false)}>Stop\u003c/button>\n      \u003cbutton onClick={() => { setRunning(false); setMs(0); }}>Reset\u003c/button>\n    \u003c/>\n  );\n}","hint":"State: ms and running. An effect on running starts the interval and stops it in the clean-up. Exact: remember when it started, and calculate from Date.now().","test":["eq(text('p'), '0.0', 'At the start'); await click('Start'); await click('Start'); await sleep(500); await click('Stop'); const a = +text('p'); ok(a >= 0.4 && a \u003c= 0.9, `After about half a second it shows ${a}.`); await sleep(250); eq(text('p'), a.toFixed(1), 'It must stand still after Stop')","await click('Start'); await sleep(300); await click('Stop'); const b = +text('p'); ok(b >= 0.6 && b \u003c= 1.4, `After starting again it should go on, but it shows ${b}.`); await click('Reset'); eq(text('p'), '0.0', 'After Reset'); uses(/clearInterval|cancelAnimationFrame/, 'Stop the interval in the clean-up.')"],"start":"function App() {\n  return (\n    \u003c>\n      \u003cp>0.0\u003c/p>\n      \u003cbutton>Start\u003c/button>\n      \u003cbutton>Stop\u003c/button>\n      \u003cbutton>Reset\u003c/button>\n    \u003c/>\n  );\n}"}</script></div><div class="task" id="t-m7"><p class="tq"><b>Try it</b> <strong>Folder tree.</strong> Show the tree. A click on a folder opens or closes it. Files are plain text in a <code>&lt;span&gt;</code>. At the start all folders are closed.</p><noscript><pre><span class="k">const</span> tree = { name: <span class="s">'src'</span>, children: [
+  { name: <span class="s">'pages'</span>, children: [{ name: <span class="s">'Home.jsx'</span> }, { name: <span class="s">'Cart.jsx'</span> }] },
+  { name: <span class="s">'App.jsx'</span> },
+] };
+
+<span class="k">function</span> Node({ node }) {
+  <span class="k">const</span> [open, setOpen] = <span class="d">useState</span>(<span class="k">false</span>);
+  <span class="k">if</span> (!node.children) <span class="k">return</span> <span class="t">&lt;span</span>&gt;{node.name}<span class="t">&lt;/span</span>&gt;;
+
+  <span class="k">return</span> (
+    <span class="t">&lt;div</span>&gt;
+      <span class="t">&lt;button</span> aria-expanded={open} onClick={() =&gt; setOpen(!open)}&gt;{node.name}<span class="t">&lt;/button</span>&gt;
+      {open &amp;&amp; <span class="t">&lt;ul</span>&gt;{node.children.map(c =&gt; <span class="t">&lt;li</span> key={c.name}&gt;<span class="t">&lt;Node</span> node={c} <span class="t">/&gt;</span><span class="t">&lt;/li</span>&gt;)}<span class="t">&lt;/ul</span>&gt;}
+    <span class="t">&lt;/div</span>&gt;
+  );
+}
+
+<span class="k">function</span> App() {
+  <span class="k">return</span> <span class="t">&lt;Node</span> node={tree} <span class="t">/&gt;</span>;
+}</pre></noscript><script type="application/json">{"id":"t-m7","q":"**Folder tree.** Show the tree. A click on a folder opens or closes it. Files are plain text in a `\u003cspan>`. At the start all folders are closed.","sol":"const tree = { name: 'src', children: [\n  { name: 'pages', children: [{ name: 'Home.jsx' }, { name: 'Cart.jsx' }] },\n  { name: 'App.jsx' },\n] };\n\nfunction Node({ node }) {\n  const [open, setOpen] = useState(false);\n  if (!node.children) return \u003cspan>{node.name}\u003c/span>;\n\n  return (\n    \u003cdiv>\n      \u003cbutton aria-expanded={open} onClick={() => setOpen(!open)}>{node.name}\u003c/button>\n      {open && \u003cul>{node.children.map(c => \u003cli key={c.name}>\u003cNode node={c} />\u003c/li>)}\u003c/ul>}\n    \u003c/div>\n  );\n}\n\nfunction App() {\n  return \u003cNode node={tree} />;\n}","hint":"A component that uses itself for the children. Each folder has its own state “open”.","test":["eq(texts('button'), ['src'], 'At the start'); await click('src'); eq(texts('button'), ['src', 'pages'], 'Folders after opening src'); eq(texts('span'), ['App.jsx'], 'Files after opening src'); await click('pages'); eq(texts('span'), ['Home.jsx', 'Cart.jsx', 'App.jsx'], 'Files after opening pages'); await click('src'); eq(texts('span'), [], 'After closing src')"],"start":"const tree = { name: 'src', children: [\n  { name: 'pages', children: [{ name: 'Home.jsx' }, { name: 'Cart.jsx' }] },\n  { name: 'App.jsx' },\n] };\n\nfunction App() {\n  return \u003cdiv>\u003c/div>;\n}"}</script></div><div class="task" id="t-m8"><p class="tq"><b>Try it</b> <strong>Tic-tac-toe.</strong> Nine buttons with the labels <code>cell 1</code> to <code>cell 9</code>. X begins. The paragraph says <code>Next: X</code>, <code>Winner: X</code> or <code>Draw</code>. A taken cell can't be changed, and after a win nothing can. <code>New game</code> starts again.</p><noscript><pre><span class="k">const</span> LINES = [[<span class="n">0</span>, <span class="n">1</span>, <span class="n">2</span>], [<span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>], [<span class="n">6</span>, <span class="n">7</span>, <span class="n">8</span>], [<span class="n">0</span>, <span class="n">3</span>, <span class="n">6</span>], [<span class="n">1</span>, <span class="n">4</span>, <span class="n">7</span>], [<span class="n">2</span>, <span class="n">5</span>, <span class="n">8</span>], [<span class="n">0</span>, <span class="n">4</span>, <span class="n">8</span>], [<span class="n">2</span>, <span class="n">4</span>, <span class="n">6</span>]];
+<span class="k">const</span> EMPTY = Array(<span class="n">9</span>).fill(<span class="s">''</span>);
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [cells, setCells] = <span class="d">useState</span>(EMPTY);
+  <span class="k">const</span> used = cells.filter(Boolean).length;
+  <span class="k">const</span> next = used % <span class="n">2</span> === <span class="n">0</span> ? <span class="s">'X'</span> : <span class="s">'O'</span>;
+  <span class="k">const</span> line = LINES.find(([a, b, c]) =&gt; cells[a] &amp;&amp; cells[a] === cells[b] &amp;&amp; cells[a] === cells[c]);
+  <span class="k">const</span> winner = line &amp;&amp; cells[line[<span class="n">0</span>]];
+
+  <span class="k">function</span> play(i) {
+    <span class="k">if</span> (cells[i] || winner) <span class="k">return</span>;
+    setCells(cells.map((c, k) =&gt; k === i ? next : c));
+  }
+
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;p</span>&gt;{winner ? <span class="s">`Winner: ${winner}`</span> : used === <span class="n">9</span> ? <span class="s">'Draw'</span> : <span class="s">`Next: ${next}`</span>}<span class="t">&lt;/p</span>&gt;
+      <span class="t">&lt;div</span> style={{ display: <span class="s">'grid'</span>, gridTemplateColumns: <span class="s">'repeat(3, 44px)'</span>, gridAutoRows: <span class="n">44</span>, gap: <span class="n">4</span> }}&gt;
+        {cells.map((c, i) =&gt; <span class="t">&lt;button</span> key={i} aria-label={<span class="s">'cell '</span> + (i + <span class="n">1</span>)} onClick={() =&gt; play(i)}&gt;{c}<span class="t">&lt;/button</span>&gt;)}
+      <span class="t">&lt;/div</span>&gt;
+      <span class="t">&lt;button</span> onClick={() =&gt; setCells(EMPTY)}&gt;New game<span class="t">&lt;/button</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre></noscript><script type="application/json">{"id":"t-m8","q":"**Tic-tac-toe.** Nine buttons with the labels `cell 1` to `cell 9`. X begins. The paragraph says `Next: X`, `Winner: X` or `Draw`. A taken cell can't be changed, and after a win nothing can. `New game` starts again.","sol":"const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];\nconst EMPTY = Array(9).fill('');\n\nfunction App() {\n  const [cells, setCells] = useState(EMPTY);\n  const used = cells.filter(Boolean).length;\n  const next = used % 2 === 0 ? 'X' : 'O';\n  const line = LINES.find(([a, b, c]) => cells[a] && cells[a] === cells[b] && cells[a] === cells[c]);\n  const winner = line && cells[line[0]];\n\n  function play(i) {\n    if (cells[i] || winner) return;\n    setCells(cells.map((c, k) => k === i ? next : c));\n  }\n\n  return (\n    \u003c>\n      \u003cp>{winner ? `Winner: ${winner}` : used === 9 ? 'Draw' : `Next: ${next}`}\u003c/p>\n      \u003cdiv style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 44px)', gridAutoRows: 44, gap: 4 }}>\n        {cells.map((c, i) => \u003cbutton key={i} aria-label={'cell ' + (i + 1)} onClick={() => play(i)}>{c}\u003c/button>)}\n      \u003c/div>\n      \u003cbutton onClick={() => setCells(EMPTY)}>New game\u003c/button>\n    \u003c/>\n  );\n}","hint":"One state: the array with nine places. Who is next, and who has won, you calculate.","test":["eq(text('p'), 'Next: X', 'At the start'); await click('cell 1'); eq(text('p'), 'Next: O', 'After X'); await click('cell 1'); eq(btn('cell 1').textContent, 'X', 'A taken cell'); eq(text('p'), 'Next: O', 'After pressing a taken cell'); for (const c of [4, 2, 5, 3]) await click('cell ' + c); eq(text('p'), 'Winner: X', 'X has the top row'); await click('cell 9'); eq(btn('cell 9').textContent, '', 'A cell after the win')","await click('New game'); eq(text('p'), 'Next: X', 'A new game'); for (const c of [1, 2, 3, 5, 4, 6, 8, 7, 9]) await click('cell ' + c); eq(text('p'), 'Draw', 'A full board without a winner')"],"start":"const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];\n\nfunction App() {\n  return (\n    \u003c>\n      \u003cp>Next: X\u003c/p>\n      \u003cdiv style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 44px)', gridAutoRows: 44, gap: 4 }}>\u003c/div>\n      \u003cbutton>New game\u003c/button>\n    \u003c/>\n  );\n}"}</script></div><div class="task" id="t-m9"><p class="tq"><b>Try it</b> <strong>Cart with Redux Toolkit.</strong> <code>Add</code> puts a product into the cart, or raises its number. <code>−</code> lowers it, and at 0 the line disappears. Show each line as <code>Tea × 2</code> in a <code>&lt;span&gt;</code>, and the total in a <code>&lt;b&gt;</code> as <code>₹330</code>.</p><noscript><pre><span class="k">const</span> products = [{ id: <span class="n">1</span>, name: <span class="s">'Tea'</span>, price: <span class="n">120</span> }, { id: <span class="n">2</span>, name: <span class="s">'Cup'</span>, price: <span class="n">90</span> }];
+<span class="k">const</span> byId = id =&gt; products.find(p =&gt; p.id === id);
+
+<span class="k">const</span> cart = createSlice({
+  name: <span class="s">'cart'</span>,
+  initialState: [],
+  reducers: {
+    added(lines, { payload: id }) {
+      <span class="k">const</span> line = lines.find(l =&gt; l.id === id);
+      <span class="k">if</span> (line) line.qty++;
+      <span class="k">else</span> lines.push({ id, qty: <span class="n">1</span> });
+    },
+    lowered(lines, { payload: id }) {
+      <span class="k">const</span> i = lines.findIndex(l =&gt; l.id === id);
+      <span class="k">if</span> (i &gt;= <span class="n">0</span> &amp;&amp; --lines[i].qty === <span class="n">0</span>) lines.splice(i, <span class="n">1</span>);
+    },
+  },
+});
+<span class="k">const</span> { added, lowered } = cart.actions;
+<span class="k">const</span> store = configureStore({ reducer: { cart: cart.reducer } });
+<span class="k">const</span> selectTotal = s =&gt; s.cart.reduce((sum, l) =&gt; sum + byId(l.id).price * l.qty, <span class="n">0</span>);
+
+<span class="k">function</span> Shop() {
+  <span class="k">const</span> lines = <span class="d">useSelector</span>(s =&gt; s.cart), total = <span class="d">useSelector</span>(selectTotal), dispatch = <span class="d">useDispatch</span>();
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      {products.map(p =&gt; <span class="t">&lt;button</span> key={p.id} onClick={() =&gt; dispatch(added(p.id))}&gt;Add {p.name}<span class="t">&lt;/button</span>&gt;)}
+      <span class="t">&lt;ul</span>&gt;
+        {lines.map(l =&gt; (
+          <span class="t">&lt;li</span> key={l.id}&gt;
+            <span class="t">&lt;span</span>&gt;{byId(l.id).name} × {l.qty}<span class="t">&lt;/span</span>&gt;{<span class="s">' '</span>}
+            <span class="t">&lt;button</span> aria-label={<span class="s">'Less '</span> + byId(l.id).name} onClick={() =&gt; dispatch(lowered(l.id))}&gt;−<span class="t">&lt;/button</span>&gt;
+          <span class="t">&lt;/li</span>&gt;
+        ))}
+      <span class="t">&lt;/ul</span>&gt;
+      <span class="t">&lt;b</span>&gt;₹{total}<span class="t">&lt;/b</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}
+
+<span class="k">function</span> App() { <span class="k">return</span> <span class="t">&lt;Provider</span> store={store}&gt;<span class="t">&lt;Shop</span> <span class="t">/&gt;</span><span class="t">&lt;/Provider</span>&gt;; }</pre></noscript><script type="application/json">{"id":"t-m9","q":"**Cart with Redux Toolkit.** `Add` puts a product into the cart, or raises its number. `−` lowers it, and at 0 the line disappears. Show each line as `Tea × 2` in a `\u003cspan>`, and the total in a `\u003cb>` as `₹330`.","sol":"const products = [{ id: 1, name: 'Tea', price: 120 }, { id: 2, name: 'Cup', price: 90 }];\nconst byId = id => products.find(p => p.id === id);\n\nconst cart = createSlice({\n  name: 'cart',\n  initialState: [],\n  reducers: {\n    added(lines, { payload: id }) {\n      const line = lines.find(l => l.id === id);\n      if (line) line.qty++;\n      else lines.push({ id, qty: 1 });\n    },\n    lowered(lines, { payload: id }) {\n      const i = lines.findIndex(l => l.id === id);\n      if (i >= 0 && --lines[i].qty === 0) lines.splice(i, 1);\n    },\n  },\n});\nconst { added, lowered } = cart.actions;\nconst store = configureStore({ reducer: { cart: cart.reducer } });\nconst selectTotal = s => s.cart.reduce((sum, l) => sum + byId(l.id).price * l.qty, 0);\n\nfunction Shop() {\n  const lines = useSelector(s => s.cart), total = useSelector(selectTotal), dispatch = useDispatch();\n  return (\n    \u003c>\n      {products.map(p => \u003cbutton key={p.id} onClick={() => dispatch(added(p.id))}>Add {p.name}\u003c/button>)}\n      \u003cul>\n        {lines.map(l => (\n          \u003cli key={l.id}>\n            \u003cspan>{byId(l.id).name} × {l.qty}\u003c/span>{' '}\n            \u003cbutton aria-label={'Less ' + byId(l.id).name} onClick={() => dispatch(lowered(l.id))}>−\u003c/button>\n          \u003c/li>\n        ))}\n      \u003c/ul>\n      \u003cb>₹{total}\u003c/b>\n    \u003c/>\n  );\n}\n\nfunction App() { return \u003cProvider store={store}>\u003cShop />\u003c/Provider>; }","hint":"State: a list of { id, qty }. The price stays in the list of products, and the total is a selector.","test":["eq(text('b'), '₹0', 'At the start'); await click('Add Tea', 2); await click('Add Cup'); eq(texts('span'), ['Tea × 2', 'Cup × 1'], 'After adding'); eq(text('b'), '₹330', 'The total'); await click('Less Tea'); eq(texts('span'), ['Tea × 1', 'Cup × 1'], 'After one less'); await click('Less Tea'); eq(texts('span'), ['Cup × 1'], 'At zero the line is gone'); eq(text('b'), '₹90', 'The total at the end')","uses(/createSlice/, 'Use createSlice.'); quiet()"],"start":"const products = [{ id: 1, name: 'Tea', price: 120 }, { id: 2, name: 'Cup', price: 90 }];\n\nfunction App() {\n  return (\n    \u003c>\n      {products.map(p => \u003cbutton key={p.id}>Add {p.name}\u003c/button>)}\n      \u003cul>\u003c/ul>\n      \u003cb>₹0\u003c/b>\n    \u003c/>\n  );\n}"}</script></div><h2 id="more-apps-to-practise">More apps to practise</h2><p>Tabs, a dialog that closes with Escape, a progress bar, a traffic light, infinite scroll, a table you can sort, a quiz with a timer, comments with answers, a kanban board, a grid like Excel. Build each one the same way: say the state, build the smallest thing, test the edges.</p><div class="quiz" data-quiz="you-have-10-minutes-left-the-app-works-but-the-code-is-one-long-component-what-do-you-do-first"><p class="qz">You have 10 minutes left. The app works, but the code is one long component. What do you do first?</p><div class="opts"><button type="button" data-ok="1" data-why="A working app with known limits is worth more than nice code with a bug.">Test the edges, and say what you would split</button><button type="button" data-ok="0" data-why="You risk breaking what works, and nobody sees the gain in time.">Split everything into files</button><button type="button" data-ok="0" data-why="Nobody asked for them.">Add animations</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do you start a machine coding task?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>I ask about unclear points, name the state and the components aloud, and build the smallest version that works. Then I add the rest, step by step.</p></div></details>
+<details class="qa "><summary><span class="qt">What do interviewers look for?</span></summary><div class="ans"><p>Whether it works, little and right state, clear names, small components, clean-up in effects, keyboard and labels, and how you talk about your decisions.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you close a dialog properly?</span></summary><div class="ans"><p>With Escape, a click outside and a button. The focus moves into the dialog and later goes back. The native <code>&lt;dialog&gt;</code> element does most of this. <code>createPortal</code> draws it at the end of the page, outside of its parent's borders.</p></div></details>
+<details class="qa "><summary><span class="qt">How would you make the to-do list survive a reload?</span></summary><div class="ans"><p>Read <code>localStorage</code> in the function for the first state, and write in an effect when the list changes.</p></div></details>
+<details class="qa next"><summary><span class="qt">How would you sort and filter a table with 10,000 rows?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Sort and filter while rendering, kept with <code>useMemo</code>, and draw only the visible rows. If the data is even bigger, let the server do it.</p></div></details>
+<details class="qa next"><summary><span class="qt">What if you don't finish?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Say early what you leave out and how you would do it. That shows planning. Silence doesn't.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="problems">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="older.html"><small>Previous</small>Reading older React</a><a rel="next" href="questions.html"><small>Next</small>All interview questions</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="react-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fetch data in React: race conditions, Suspense · React Field Guide</title>
+<meta name="description" content="Loading, error and empty states, race conditions, Suspense, use and error boundaries in React.">
+<meta property="og:title" content="Fetch data in React: race conditions, Suspense · React Field Guide">
+<meta property="og:description" content="Loading, error and empty states, race conditions, Suspense, use and error boundaries in React.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/react-field-guide/data">
+<meta property="og:image" content="https://yashgandhi.app/react-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="React Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/react-field-guide/data">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Fetch data in React: race conditions, Suspense · React Field Guide","description":"Loading, error and empty states, race conditions, Suspense, use and error boundaries in React.","url":"https://yashgandhi.app/react-field-guide/data","image":"https://yashgandhi.app/react-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"React Field Guide","item":"https://yashgandhi.app/react-field-guide/"},{"@type":"ListItem","position":3,"name":"Loading data","item":"https://yashgandhi.app/react-field-guide/data"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5d7a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Erc%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="data">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">React Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What React is</span></a><a href="jsx.html" data-ch="jsx"><span class="n">2</span><span>JSX, lists and events</span></a><a href="state.html" data-ch="state"><span class="n">3</span><span>State</span></a><a href="forms.html" data-ch="forms"><span class="n">4</span><span>Forms</span></a><a href="sharing.html" data-ch="sharing"><span class="n">5</span><span>Components that share</span></a><p class="part">Hooks and data</p><a href="effects.html" data-ch="effects"><span class="n">6</span><span>Effects</span></a><a href="hooks.html" data-ch="hooks"><span class="n">7</span><span>Refs, reducers and your own hooks</span></a><a href="data.html" aria-current="page" data-ch="data"><span class="n">8</span><span>Loading data</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><p class="part">Under the hood</p><a href="render.html" data-ch="render"><span class="n">10</span><span>How React renders</span></a><a href="speed.html" data-ch="speed"><span class="n">11</span><span>Speed</span></a><a href="server.html" data-ch="server"><span class="n">12</span><span>React on the server</span></a><p class="part">Redux</p><a href="redux.html" data-ch="redux"><span class="n">13</span><span>Redux: the ideas</span></a><a href="async.html" data-ch="async"><span class="n">14</span><span>Redux and the server</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="older.html" data-ch="older"><span class="n">16</span><span>Reading older React</span></a><a href="problems.html" data-ch="problems"><span class="n">17</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 8 of 17</p>
+<h1>Loading data</h1>
+<p class="lede">Loading, error, empty, success: four states you always have to show.</p>
+
+<p class="jump">On this page: <a href="#load-with-an-effect">Load with an effect</a> <a href="#the-race">The race</a> <a href="#why-teams-use-a-library">Why teams use a library</a> <a href="#suspense-waiting-without-ifs">Suspense: waiting without ifs</a> <a href="#error-boundaries">Error boundaries</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You order tea. Three things can happen: it is on its way, it arrives, or the kitchen says no. A page that shows only the second case leaves people staring at an empty table.</p></div><h2 id="load-with-an-effect">Load with an effect</h2><p>The practice page has a small pretend server at <code>/api/products</code> and <code>/api/users</code>.</p><div class="box" data-run><div class="lbl"><span>Three states, always</span></div><pre tabindex="0"><span class="k">function</span> App() {
+  <span class="k">const</span> [state, setState] = <span class="d">useState</span>({ status: <span class="s">'loading'</span> });
+
+  <span class="d">useEffect</span>(() =&gt; {
+    <span class="k">const</span> stop = <span class="k">new</span> AbortController();
+    fetch(<span class="s">'/api/products'</span>, { signal: stop.signal })
+      .then(r =&gt; { <span class="k">if</span> (!r.ok) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">'Server says '</span> + r.status); <span class="k">return</span> r.json(); })
+      .then(items =&gt; setState({ status: <span class="s">'ok'</span>, items }))
+      .<span class="k">catch</span>(e =&gt; { <span class="k">if</span> (e.name !== <span class="s">'AbortError'</span>) setState({ status: <span class="s">'error'</span>, text: e.message }); });
+    <span class="k">return</span> () =&gt; stop.abort();
+  }, []);
+
+  <span class="k">if</span> (state.status === <span class="s">'loading'</span>) <span class="k">return</span> <span class="t">&lt;p</span>&gt;Loading…<span class="t">&lt;/p</span>&gt;;
+  <span class="k">if</span> (state.status === <span class="s">'error'</span>) <span class="k">return</span> <span class="t">&lt;p</span> className=<span class="s">"bad"</span>&gt;{state.text}<span class="t">&lt;/p</span>&gt;;
+  <span class="k">return</span> <span class="t">&lt;ul</span>&gt;{state.items.map(p =&gt; <span class="t">&lt;li</span> key={p.id}&gt;{p.name}<span class="t">&lt;/li</span>&gt;)}<span class="t">&lt;/ul</span>&gt;;
+}</pre><div class="out"><div class="shot" inert><ul><li>Masala Tea</li><li>Filter Coffee</li><li>Green Tea</li><li>Clay Cup</li></ul></div></div></div><p>Change the address to <code>/api/broken</code> with <strong>Edit</strong>, and look at the error.</p><div class="note warn"><strong>Watch out</strong><p><code>fetch</code> does not fail for a 404 or a 500. It only fails when there is no answer at all. Always check <code>r.ok</code>.</p></div><p>And there is a fourth state that people forget: the answer came, and it is <strong>empty</strong>. Say “Nothing found”.</p><h2 id="the-race">The race</h2><p>You click Asha, then quickly Bilal. Two requests are on the way. If Asha's answer is slower, it arrives last, and the page shows Asha under Bilal's name. This is a <strong>race condition</strong>.</p><section class="demo" data-demo="race"></section><div class="box" data-run><div class="lbl"><span>Watch the wrong name win</span></div><pre tabindex="0"><span class="k">function</span> User({ id }) {
+  <span class="k">const</span> [user, setUser] = <span class="d">useState</span>(<span class="k">null</span>);
+  <span class="d">useEffect</span>(() =&gt; {
+    fetch(<span class="s">'/api/users/'</span> + id).then(r =&gt; r.json()).then(setUser);
+  }, [id]);
+  <span class="k">return</span> <span class="t">&lt;p</span>&gt;Asked <span class="k">for</span> {id}, showing {user ? user.id + <span class="s">': '</span> + user.name : <span class="s">'…'</span>}<span class="t">&lt;/p</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [id, setId] = <span class="d">useState</span>(<span class="n">3</span>);
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;button</span> onClick={() =&gt; { setId(<span class="n">1</span>); setTimeout(() =&gt; setId(<span class="n">2</span>), <span class="n">50</span>); }}&gt;First <span class="n">1</span>, then quickly <span class="n">2</span><span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;User</span> id={id} <span class="t">/&gt;</span>
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre><div class="out"><div class="shot" inert><button>First 1, then quickly 2</button><p>Asked for 3, showing 3: Chitra</p></div></div></div><p>The cure is the clean-up. Before the effect runs for the next id, it cancels the old request, or it sets a flag so that the late answer is ignored.</p><div class="note say"><strong>Say it in an interview</strong><p>“In the clean-up I abort the old request. So the last thing the user asked for always wins, not the last answer that arrives.”</p></div><h2 id="why-teams-use-a-library">Why teams use a library</h2><p>The effect above is right, but it is only the start. Real apps also want: the same data in two places with one request, a memory for the back button, a new try after an error, fresh data when you come back to the tab. <strong>TanStack Query</strong>, <strong>SWR</strong> and <strong>RTK Query</strong> (chapter 14) do this.</p><p>Their idea: data from a server is not your state. It is a <strong>copy</strong> that gets old. So they keep a <strong>cache</strong> under a key, show the old copy at once, and fetch a fresh one in the background (<strong>stale while revalidate</strong>).</p><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">State of your page</th><th scope="col">Data from the server</th></tr></thead><tbody><tr><th scope="row">Owner</th><td data-l="State of your page">the browser</td><td data-l="Data from the server">the server</td></tr><tr><th scope="row">Can be out of date</th><td data-l="State of your page">no</td><td data-l="Data from the server">yes, at any time</td></tr><tr><th scope="row">Examples</th><td data-l="State of your page">open tab, typed text</td><td data-l="Data from the server">products, orders</td></tr><tr><th scope="row">Tool</th><td data-l="State of your page"><code>useState</code>, Redux</td><td data-l="Data from the server">a query library, or the framework</td></tr></tbody></table></div><h2 id="suspense-waiting-without-ifs">Suspense: waiting without ifs</h2><p>A component can say “I am not ready yet”. The nearest <code>&lt;Suspense&gt;</code> above shows its <code>fallback</code> until it is. <code>use</code> reads a promise and waits for it in this way.</p><div class="box" data-run><div class="lbl"><span>use and Suspense</span></div><pre tabindex="0"><span class="k">const</span> load = () =&gt; fetch(<span class="s">'/api/products'</span>).then(r =&gt; r.json());
+
+<span class="k">function</span> List({ promise }) {
+  <span class="k">const</span> items = use(promise);
+  <span class="k">return</span> <span class="t">&lt;ul</span>&gt;{items.map(p =&gt; <span class="t">&lt;li</span> key={p.id}&gt;{p.name}<span class="t">&lt;/li</span>&gt;)}<span class="t">&lt;/ul</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [promise, setPromise] = <span class="d">useState</span>(load);
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;Suspense</span> fallback={<span class="t">&lt;p</span>&gt;Loading…<span class="t">&lt;/p</span>&gt;}&gt;<span class="t">&lt;List</span> promise={promise} <span class="t">/&gt;</span><span class="t">&lt;/Suspense</span>&gt;
+      <span class="t">&lt;button</span> onClick={() =&gt; setPromise(load())}&gt;Load again<span class="t">&lt;/button</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre><div class="out"><div class="shot" inert><ul><li>Masala Tea</li><li>Filter Coffee</li><li>Green Tea</li><li>Clay Cup</li></ul><button>Load again</button></div></div></div><div class="note warn"><strong>Watch out</strong><p>Don't create the promise inside the component that waits for it. Each render would make a new one, and it would wait forever. Create it further up, in a cache, or on the server.</p></div><h2 id="error-boundaries">Error boundaries</h2><p>If a component throws an error while rendering, React removes the <strong>whole</strong> app from the page. An <strong>error boundary</strong> catches it and shows something else in that part.</p><div class="box" data-run><div class="lbl"><span>One broken part, the rest lives</span></div><pre tabindex="0"><span class="k">class</span> Boundary <span class="k">extends</span> Component {
+  state = { error: <span class="k">null</span> };
+  <span class="k">static</span> getDerivedStateFromError(error) { <span class="k">return</span> { error }; }
+  componentDidCatch(error) { console.log(<span class="s">'send this to the team:'</span>, error.message); }
+  render() {
+    <span class="k">return</span> <span class="k">this</span>.state.error ? <span class="t">&lt;p</span> className=<span class="s">"bad"</span>&gt;This part is broken.<span class="t">&lt;/p</span>&gt; : <span class="k">this</span>.props.children;
+  }
+}
+
+<span class="k">function</span> Reviews() { <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">'no reviews'</span>); }
+
+<span class="k">function</span> App() {
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;p</span>&gt;Masala Tea, ₹<span class="n">120</span><span class="t">&lt;/p</span>&gt;
+      <span class="t">&lt;Boundary</span>&gt;<span class="t">&lt;Reviews</span> <span class="t">/&gt;</span><span class="t">&lt;/Boundary</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre><div class="out"><div class="shot" inert><p>Masala Tea, ₹120</p><p class="bad">This part is broken.</p></div><div class="slog"><p>An error boundary caught: no reviews</p><p>send this to the team: no reviews</p></div></div></div><p>This is the one job that still needs a class. Most teams take the small package <code>react-error-boundary</code>. It doesn't catch errors in event handlers, in timers or on the server. There you need <code>try</code> and <code>catch</code>.</p><div class="task" id="t-d1"><p class="tq"><b>Try it</b> Show the user for the chosen id. A late answer must never replace a newer one. Show <code>Loading…</code> while waiting, also after a change of the id.</p><noscript><pre><span class="k">function</span> User({ id }) {
+  <span class="k">const</span> [user, setUser] = <span class="d">useState</span>(<span class="k">null</span>);
+
+  <span class="d">useEffect</span>(() =&gt; {
+    <span class="k">const</span> stop = <span class="k">new</span> AbortController();
+    fetch(<span class="s">'/api/users/'</span> + id, { signal: stop.signal })
+      .then(r =&gt; r.json())
+      .then(setUser)
+      .<span class="k">catch</span>(() =&gt; {});
+    <span class="k">return</span> () =&gt; stop.abort();
+  }, [id]);
+
+  <span class="k">return</span> <span class="t">&lt;p</span>&gt;{user ? <span class="s">`${user.name} from ${user.city}`</span> : <span class="s">'Loading…'</span>}<span class="t">&lt;/p</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [id, setId] = <span class="d">useState</span>(<span class="n">1</span>);
+  <span class="k">return</span> <span class="t">&lt;&gt;</span>{[<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>].map(n =&gt; <span class="t">&lt;button</span> key={n} onClick={() =&gt; setId(n)}&gt;{n}<span class="t">&lt;/button</span>&gt;)}<span class="t">&lt;User</span> key={id} id={id} <span class="t">/&gt;</span><span class="t">&lt;/&gt;</span>;
+}</pre></noscript><script type="application/json">{"id":"t-d1","q":"Show the user for the chosen id. A late answer must never replace a newer one. Show `Loading…` while waiting, also after a change of the id.","sol":"function User({ id }) {\n  const [user, setUser] = useState(null);\n\n  useEffect(() => {\n    const stop = new AbortController();\n    fetch('/api/users/' + id, { signal: stop.signal })\n      .then(r => r.json())\n      .then(setUser)\n      .catch(() => {});\n    return () => stop.abort();\n  }, [id]);\n\n  return \u003cp>{user ? `${user.name} from ${user.city}` : 'Loading…'}\u003c/p>;\n}\n\nfunction App() {\n  const [id, setId] = useState(1);\n  return \u003c>{[1, 2, 3].map(n => \u003cbutton key={n} onClick={() => setId(n)}>{n}\u003c/button>)}\u003cUser key={id} id={id} />\u003c/>;\n}","hint":"The effect needs [id] and a clean-up that aborts. At the start of the effect, or by giving User a key={id}, go back to “loading”.","test":["eq(text('p'), 'Loading…', 'At the start'); await sleep(500); eq(text('p'), 'Asha from Pune', 'User 1')","await click('2'); eq(text('p'), 'Loading…', 'Right after choosing 2'); await sleep(250); eq(text('p'), 'Bilal from Delhi', 'User 2'); await click('1'); await sleep(40); await click('3'); await sleep(600); eq(text('p'), 'Chitra from Goa', 'After quickly choosing 1 and then 3')"],"start":"function User({ id }) {\n  const [user, setUser] = useState(null);\n\n  useEffect(() => {\n    fetch('/api/users/' + id).then(r => r.json()).then(setUser);\n  }, [id]);\n\n  return \u003cp>{user ? `${user.name} from ${user.city}` : 'Loading…'}\u003c/p>;\n}\n\nfunction App() {\n  const [id, setId] = useState(1);\n  return \u003c>{[1, 2, 3].map(n => \u003cbutton key={n} onClick={() => setId(n)}>{n}\u003c/button>)}\u003cUser id={id} />\u003c/>;\n}"}</script></div><div class="task" id="t-d2"><p class="tq"><b>Try it</b> Write the hook <code>useFetch(url)</code>. It returns <code>{ data, error, loading }</code>. For a bad answer such as a 500, <code>error</code> is a text and <code>data</code> stays empty.</p><noscript><pre><span class="k">function</span> <span class="d">useFetch</span>(url) {
+  <span class="k">const</span> [state, setState] = <span class="d">useState</span>({ data: <span class="k">null</span>, error: <span class="k">null</span>, loading: <span class="k">true</span> });
+
+  <span class="d">useEffect</span>(() =&gt; {
+    <span class="k">const</span> stop = <span class="k">new</span> AbortController();
+    <span class="k">async</span> <span class="k">function</span> load() {
+      <span class="k">try</span> {
+        <span class="k">const</span> r = <span class="k">await</span> fetch(url, { signal: stop.signal });
+        <span class="k">if</span> (!r.ok) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">'Status '</span> + r.status);
+        setState({ data: <span class="k">await</span> r.json(), error: <span class="k">null</span>, loading: <span class="k">false</span> });
+      } <span class="k">catch</span> (e) {
+        <span class="k">if</span> (e.name !== <span class="s">'AbortError'</span>) setState({ data: <span class="k">null</span>, error: e.message, loading: <span class="k">false</span> });
+      }
+    }
+    load();
+    <span class="k">return</span> () =&gt; stop.abort();
+  }, [url]);
+
+  <span class="k">return</span> state;
+}
+
+<span class="k">function</span> Line({ name, url }) {
+  <span class="k">const</span> { data, error, loading } = <span class="d">useFetch</span>(url);
+  <span class="k">return</span> <span class="t">&lt;p</span>&gt;{name}: {loading ? <span class="s">'loading'</span> : error ? <span class="s">'error'</span> : <span class="s">`${data.length} products`</span>}<span class="t">&lt;/p</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">return</span> <span class="t">&lt;&gt;</span><span class="t">&lt;Line</span> name=<span class="s">"Good"</span> url=<span class="s">"/api/products"</span> <span class="t">/&gt;</span><span class="t">&lt;Line</span> name=<span class="s">"Bad"</span> url=<span class="s">"/api/broken"</span> <span class="t">/&gt;</span><span class="t">&lt;/&gt;</span>;
+}</pre></noscript><script type="application/json">{"id":"t-d2","q":"Write the hook `useFetch(url)`. It returns `{ data, error, loading }`. For a bad answer such as a 500, `error` is a text and `data` stays empty.","sol":"function useFetch(url) {\n  const [state, setState] = useState({ data: null, error: null, loading: true });\n\n  useEffect(() => {\n    const stop = new AbortController();\n    async function load() {\n      try {\n        const r = await fetch(url, { signal: stop.signal });\n        if (!r.ok) throw new Error('Status ' + r.status);\n        setState({ data: await r.json(), error: null, loading: false });\n      } catch (e) {\n        if (e.name !== 'AbortError') setState({ data: null, error: e.message, loading: false });\n      }\n    }\n    load();\n    return () => stop.abort();\n  }, [url]);\n\n  return state;\n}\n\nfunction Line({ name, url }) {\n  const { data, error, loading } = useFetch(url);\n  return \u003cp>{name}: {loading ? 'loading' : error ? 'error' : `${data.length} products`}\u003c/p>;\n}\n\nfunction App() {\n  return \u003c>\u003cLine name=\"Good\" url=\"/api/products\" />\u003cLine name=\"Bad\" url=\"/api/broken\" />\u003c/>;\n}","hint":"One state object. Check r.ok and throw an Error yourself.","test":["ok(/Good: loading/.test(text()), 'At the start both should say “loading”.'); await sleep(300); eq(texts('p'), ['Good: 4 products', 'Bad: error'], 'After the answers'); uses(/\\.ok\\b/, 'Check r.ok: fetch does not fail for a 500.')"],"start":"function useFetch(url) {\n  return { data: null, error: null, loading: true };\n}\n\nfunction Line({ name, url }) {\n  const { data, error, loading } = useFetch(url);\n  return \u003cp>{name}: {loading ? 'loading' : error ? 'error' : `${data.length} products`}\u003c/p>;\n}\n\nfunction App() {\n  return \u003c>\u003cLine name=\"Good\" url=\"/api/products\" />\u003cLine name=\"Bad\" url=\"/api/broken\" />\u003c/>;\n}"}</script></div><div class="quiz" data-quiz="fetch-api-orders-gets-a-500-from-the-server-what-happens-to-the-promise"><p class="qz">fetch('/api/orders') gets a 500 from the server. What happens to the promise?</p><div class="opts"><button type="button" data-ok="1" data-why="For fetch, any answer is an answer. You have to check it.">It is fulfilled, and r.ok is false</button><button type="button" data-ok="0" data-why="Only when no answer arrives, for example without a network.">It is rejected, so catch runs</button><button type="button" data-ok="0" data-why="A boundary only sees errors thrown while rendering.">React shows the nearest error boundary</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do you load data in React?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>For learning: <code>useEffect</code> with <code>fetch</code>, states for loading and error, and an abort in the clean-up. In real apps: a query library such as TanStack Query or RTK Query, or the framework on the server.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a race condition in an effect, and how do you prevent it?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Two requests run, and the older answer arrives last and overwrites the newer one. In the clean-up, abort the request or set an <code>ignore</code> flag.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is an error boundary? What does it not catch?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A component that shows a replacement when something below it throws while rendering. It needs a class with <code>getDerivedStateFromError</code>. It doesn't catch event handlers, timers, async code outside rendering, or its own errors.</p></div></details>
+<details class="qa "><summary><span class="qt">What does Suspense do?</span></summary><div class="ans"><p>It shows a fallback while something below is not ready: code from <code>lazy</code>, or data read with <code>use</code> or a library that supports it. A plain <code>fetch</code> in an effect does not trigger it.</p></div></details>
+<details class="qa "><summary><span class="qt">Why should server data not go into a global store by hand?</span></summary><div class="ans"><p>You would have to write the cache, reloads, retries and “is it old” yourself. Query libraries do exactly that. The store is for state that belongs to the page.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you avoid a waterfall of requests?</span></summary><div class="ans"><p>A waterfall is one request waiting for another without need. Start them together, high in the tree or in the router's loader, and don't wait for a child to render before it loads.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>use(promise)</code> and <code>await</code>?</span></summary><div class="ans"><p><code>await</code> pauses an async function. A component in the browser can't be async. <code>use</code> tells React to pause this component and to show the Suspense fallback in the meantime.</p></div></details>
+<details class="qa next"><summary><span class="qt">How would you build an endless list?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Watch a small element at the end with <code>IntersectionObserver</code>. When it comes into view, load the next page and add it. Keep a page number or a cursor, and stop when a page comes back empty.</p></div></details>
+<details class="qa next"><summary><span class="qt">What does “stale while revalidate” mean?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Show the old copy at once, and fetch a new one in the background. People see something immediately, and it is corrected a moment later.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="data">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="hooks.html"><small>Previous</small>Refs, reducers and your own hooks</a><a rel="next" href="routing.html"><small>Next</small>Routing</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="react-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

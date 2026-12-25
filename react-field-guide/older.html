@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React class components, lifecycle, HOC and connect · React Field Guide</title>
+<meta name="description" content="Read older React code: classes, lifecycle methods, higher-order components, render props and connect.">
+<meta property="og:title" content="React class components, lifecycle, HOC and connect · React Field Guide">
+<meta property="og:description" content="Read older React code: classes, lifecycle methods, higher-order components, render props and connect.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/react-field-guide/older">
+<meta property="og:image" content="https://yashgandhi.app/react-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="React Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/react-field-guide/older">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"React class components, lifecycle, HOC and connect · React Field Guide","description":"Read older React code: classes, lifecycle methods, higher-order components, render props and connect.","url":"https://yashgandhi.app/react-field-guide/older","image":"https://yashgandhi.app/react-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"React Field Guide","item":"https://yashgandhi.app/react-field-guide/"},{"@type":"ListItem","position":3,"name":"Reading older React","item":"https://yashgandhi.app/react-field-guide/older"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5d7a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Erc%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="older">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">React Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What React is</span></a><a href="jsx.html" data-ch="jsx"><span class="n">2</span><span>JSX, lists and events</span></a><a href="state.html" data-ch="state"><span class="n">3</span><span>State</span></a><a href="forms.html" data-ch="forms"><span class="n">4</span><span>Forms</span></a><a href="sharing.html" data-ch="sharing"><span class="n">5</span><span>Components that share</span></a><p class="part">Hooks and data</p><a href="effects.html" data-ch="effects"><span class="n">6</span><span>Effects</span></a><a href="hooks.html" data-ch="hooks"><span class="n">7</span><span>Refs, reducers and your own hooks</span></a><a href="data.html" data-ch="data"><span class="n">8</span><span>Loading data</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><p class="part">Under the hood</p><a href="render.html" data-ch="render"><span class="n">10</span><span>How React renders</span></a><a href="speed.html" data-ch="speed"><span class="n">11</span><span>Speed</span></a><a href="server.html" data-ch="server"><span class="n">12</span><span>React on the server</span></a><p class="part">Redux</p><a href="redux.html" data-ch="redux"><span class="n">13</span><span>Redux: the ideas</span></a><a href="async.html" data-ch="async"><span class="n">14</span><span>Redux and the server</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="older.html" aria-current="page" data-ch="older"><span class="n">16</span><span>Reading older React</span></a><a href="problems.html" data-ch="problems"><span class="n">17</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 16 of 17</p>
+<h1>Reading older React</h1>
+<p class="lede">Classes, lifecycle, HOCs and connect next to their modern form.</p>
+
+<p class="jump">On this page: <a href="#a-class-component">A class component</a> <a href="#the-lifecycle">The lifecycle</a> <a href="#sharing-logic-before-hooks">Sharing logic before hooks</a> <a href="#old-redux-with-connect">Old Redux with connect</a> <a href="#what-came-and-went">What came and went</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Old houses have other switches, but the light works the same way. Much React code in companies is from before hooks (2019). If you can read it, you are useful from the first day.</p></div><h2 id="a-class-component">A class component</h2><div class="box" data-run><div class="lbl"><span>The same counter as a class</span></div><pre tabindex="0"><span class="k">class</span> Counter <span class="k">extends</span> Component {
+  constructor(props) {
+    <span class="k">super</span>(props);
+    <span class="k">this</span>.state = { n: props.start };
+    <span class="k">this</span>.up = <span class="k">this</span>.up.bind(<span class="k">this</span>);
+  }
+
+  up() {
+    <span class="k">this</span>.setState(old =&gt; ({ n: old.n + <span class="k">this</span>.props.step }));
+  }
+
+  render() {
+    <span class="k">return</span> <span class="t">&lt;button</span> onClick={<span class="k">this</span>.up}&gt;{<span class="k">this</span>.state.n}<span class="t">&lt;/button</span>&gt;;
+  }
+}
+
+<span class="k">function</span> App() { <span class="k">return</span> <span class="t">&lt;Counter</span> start={<span class="n">5</span>} step={<span class="n">2</span>} <span class="t">/&gt;</span>; }</pre><div class="out"><div class="shot" inert><button>5</button></div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Class</th><th scope="col">Function</th></tr></thead><tbody><tr><th scope="row"><code>this.props.name</code></th><td data-l="Function"><code>{ name }</code> as a parameter</td></tr><tr><th scope="row"><code>this.state</code>, <code>this.setState({ n })</code></th><td data-l="Function"><code>useState</code></td></tr><tr><th scope="row"><code>setState</code> <strong>merges</strong> the object into the old state</th><td data-l="Function">the setter <strong>replaces</strong> the value</td></tr><tr><th scope="row"><code>this.up.bind(this)</code></th><td data-l="Function">not needed</td></tr><tr><th scope="row">lifecycle methods</th><td data-l="Function"><code>useEffect</code></td></tr><tr><th scope="row"><code>static contextType</code></th><td data-l="Function"><code>useContext</code></td></tr></tbody></table></div><p>**Why <code>bind</code>?** When React calls <code>up</code> later, <code>this</code> is <code>undefined</code>. <code>bind</code> ties the method to the object. An arrow function as a field, <code>up = () =&gt; { … }</code>, does the same.</p><h2 id="the-lifecycle">The lifecycle</h2><section class="demo" data-demo="life"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">Method</th><th scope="col">When</th><th scope="col">Today</th></tr></thead><tbody><tr><th scope="row"><code>componentDidMount</code></th><td data-l="When">once, when the page is ready</td><td data-l="Today"><code>useEffect(…, [])</code></td></tr><tr><th scope="row"><code>componentDidUpdate(oldProps, oldState)</code></th><td data-l="When">after each later update</td><td data-l="Today"><code>useEffect(…, [value])</code></td></tr><tr><th scope="row"><code>componentWillUnmount</code></th><td data-l="When">just before it goes</td><td data-l="Today">the clean-up function</td></tr><tr><th scope="row"><code>shouldComponentUpdate</code></th><td data-l="When">“do I need to render?”</td><td data-l="Today"><code>memo</code></td></tr><tr><th scope="row"><code>getDerivedStateFromError</code>, <code>componentDidCatch</code></th><td data-l="When">an error below</td><td data-l="Today">still a class</td></tr></tbody></table></div><div class="box" data-run><div class="lbl"><span>Subscribe, compare, clean up</span></div><pre tabindex="0"><span class="k">class</span> Chat <span class="k">extends</span> Component {
+  componentDidMount() { console.log(<span class="s">'connect'</span>, <span class="k">this</span>.props.room); }
+  componentDidUpdate(old) {
+    <span class="k">if</span> (old.room !== <span class="k">this</span>.props.room) console.log(<span class="s">'leave'</span>, old.room, <span class="s">'and connect'</span>, <span class="k">this</span>.props.room);
+  }
+  componentWillUnmount() { console.log(<span class="s">'disconnect'</span>, <span class="k">this</span>.props.room); }
+  render() { <span class="k">return</span> <span class="t">&lt;p</span>&gt;{<span class="k">this</span>.props.room}<span class="t">&lt;/p</span>&gt;; }
+}
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [room, setRoom] = <span class="d">useState</span>(<span class="s">'tea'</span>);
+  <span class="k">return</span> <span class="t">&lt;&gt;</span><span class="t">&lt;button</span> onClick={() =&gt; setRoom(<span class="s">'coffee'</span>)}&gt;coffee<span class="t">&lt;/button</span>&gt;<span class="t">&lt;button</span> onClick={() =&gt; setRoom(<span class="k">null</span>)}&gt;leave<span class="t">&lt;/button</span>&gt;{room &amp;&amp; <span class="t">&lt;Chat</span> room={room} <span class="t">/&gt;</span>}<span class="t">&lt;/&gt;</span>;
+}</pre><div class="out"><div class="shot" inert><button>coffee</button><button>leave</button><p>tea</p></div><div class="slog"><p>connect tea</p></div></div></div><p>See how one topic, “stay connected”, is spread over three methods? With <code>useEffect</code> it is one place. That is the main reason for hooks.</p><div class="note warn"><strong>Watch out</strong><p>In <code>componentDidUpdate</code>, always compare before you call <code>setState</code>. Otherwise it goes round without end.</p></div><p><code>componentWillMount</code>, <code>componentWillReceiveProps</code> and <code>componentWillUpdate</code> are outdated. You may see them with <code>UNSAFE_</code> in front.</p><h2 id="sharing-logic-before-hooks">Sharing logic before hooks</h2><p><strong>Higher-order component (HOC):</strong> a function that takes a component and returns a new one with something added. <code>connect</code> from Redux and <code>withRouter</code> are HOCs.</p><div class="box" data-run><div class="lbl"><span>A HOC and a render prop</span></div><pre tabindex="0"><span class="k">function</span> withUser(Inner) {
+  <span class="k">return</span> <span class="k">function</span> WithUser(props) { <span class="k">return</span> <span class="t">&lt;Inner</span> {...props} user=<span class="s">"Asha"</span> <span class="t">/&gt;</span>; };
+}
+<span class="k">const</span> Hello = withUser(({ user, word }) =&gt; <span class="t">&lt;p</span>&gt;{word}, {user}<span class="t">&lt;/p</span>&gt;);
+
+<span class="k">function</span> Mouse({ render }) {
+  <span class="k">const</span> [x, setX] = <span class="d">useState</span>(<span class="n">0</span>);
+  <span class="k">return</span> <span class="t">&lt;div</span> className=<span class="s">"card"</span> onMouseMove={e =&gt; setX(e.clientX)}&gt;{render(x)}<span class="t">&lt;/div</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">return</span> <span class="t">&lt;&gt;</span><span class="t">&lt;Hello</span> word=<span class="s">"Good morning"</span> <span class="t">/&gt;</span><span class="t">&lt;Mouse</span> render={x =&gt; <span class="t">&lt;p</span>&gt;Mouse at {x}<span class="t">&lt;/p</span>&gt;} <span class="t">/&gt;</span><span class="t">&lt;/&gt;</span>;
+}</pre><div class="out"><div class="shot" inert><p>Good morning, Asha</p><div class="card"><p>Mouse at 0</p></div></div></div></div><p><strong>Render prop:</strong> a component gets a function and asks it what to draw. Both ways lead to wrappers around wrappers. A custom hook does the same without any wrapper.</p><h2 id="old-redux-with-connect">Old Redux with connect</h2><div class="box" data-run><div class="lbl"><span>connect, mapState and mapDispatch</span></div><pre tabindex="0"><span class="k">const</span> ADD = <span class="s">'ADD'</span>;
+<span class="k">const</span> add = n =&gt; ({ type: ADD, payload: n });
+<span class="k">function</span> reducer(state = { n: <span class="n">0</span> }, action) {
+  <span class="k">switch</span> (action.type) {
+    <span class="k">case</span> ADD: <span class="k">return</span> { ...state, n: state.n + action.payload };
+    <span class="k">default</span>: <span class="k">return</span> state;
+  }
+}
+<span class="k">const</span> store = configureStore({ reducer });
+
+<span class="k">const</span> Plain = ({ n, add }) =&gt; <span class="t">&lt;button</span> onClick={() =&gt; add(<span class="n">5</span>)}&gt;{n}<span class="t">&lt;/button</span>&gt;;
+<span class="k">const</span> mapState = state =&gt; ({ n: state.n });
+<span class="k">const</span> Counter = connect(mapState, { add })(Plain);
+
+<span class="k">function</span> App() { <span class="k">return</span> <span class="t">&lt;Provider</span> store={store}&gt;<span class="t">&lt;Counter</span> <span class="t">/&gt;</span><span class="t">&lt;/Provider</span>&gt;; }</pre><div class="out"><div class="shot" inert><button>0</button></div></div></div><p><code>mapState</code> is today's <code>useSelector</code>, and the second argument is today's <code>useDispatch</code>.</p><h2 id="what-came-and-went">What came and went</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">You see</th><th scope="col">Means</th></tr></thead><tbody><tr><th scope="row"><code>ReactDOM.render(…)</code></th><td data-l="Means">before 18. Today <code>createRoot(…).render(…)</code>. Removed in 19</td></tr><tr><th scope="row"><code>PropTypes</code></th><td data-l="Means">checks of props while running. React 19 ignores them. Today: TypeScript</td></tr><tr><th scope="row"><code>defaultProps</code></th><td data-l="Means">for functions gone in 19. Write <code>{ size = 'M' }</code></td></tr><tr><th scope="row"><code>forwardRef</code></th><td data-l="Means">not needed since 19: <code>ref</code> is a normal prop</td></tr><tr><th scope="row"><code>&lt;Theme.Provider&gt;</code></th><td data-l="Means">since 19 also <code>&lt;Theme&gt;</code></td></tr><tr><th scope="row"><code>ref=&quot;name&quot;</code> as a text</th><td data-l="Means">removed in 19. Use <code>useRef</code></td></tr><tr><th scope="row"><code>PureComponent</code></th><td data-l="Means">a class with a built-in <code>memo</code></td></tr><tr><th scope="row"><code>import React from 'react'</code> in each file</th><td data-l="Means">needed before the new JSX of version 17</td></tr></tbody></table></div><div class="box"><div class="lbl"><span>The versions in one minute</span></div><pre tabindex="0"><span class="n">16.8</span>  <span class="n">2019</span>  hooks
+<span class="n">17</span>    <span class="n">2020</span>  no big news, easier updates
+<span class="n">18</span>    <span class="n">2022</span>  createRoot, concurrent rendering, batching everywhere, transitions
+<span class="n">19</span>    <span class="n">2024</span>  Actions, use, ref as a prop, Server Components stable
+<span class="n">19.2</span>  <span class="n">2025</span>  Activity, <span class="d">useEffectEvent</span>; React Compiler <span class="n">1.0</span> in the same month
+<span class="n">19.3</span>  <span class="n">2026</span>  ViewTransition, refs on fragments</pre><div class="out"></div></div><div class="task" id="t-o1"><p class="tq"><b>Try it</b> Turn the class into a function with hooks. It must behave the same, also the log.</p><noscript><pre><span class="k">function</span> Counter() {
+  <span class="k">const</span> [n, setN] = <span class="d">useState</span>(<span class="n">0</span>);
+
+  <span class="d">useEffect</span>(() =&gt; {
+    console.log(<span class="s">'hello'</span>);
+    <span class="k">return</span> () =&gt; console.log(<span class="s">'goodbye'</span>);
+  }, []);
+
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;p</span>&gt;Count: {n}<span class="t">&lt;/p</span>&gt;
+      <span class="t">&lt;button</span> onClick={() =&gt; setN(n + <span class="n">1</span>)}&gt;Up<span class="t">&lt;/button</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [show, setShow] = <span class="d">useState</span>(<span class="k">true</span>);
+  <span class="k">return</span> <span class="t">&lt;&gt;</span>{show &amp;&amp; <span class="t">&lt;Counter</span> <span class="t">/&gt;</span>}<span class="t">&lt;button</span> onClick={() =&gt; setShow(<span class="k">false</span>)}&gt;Remove<span class="t">&lt;/button</span>&gt;<span class="t">&lt;/&gt;</span>;
+}</pre></noscript><script type="application/json">{"id":"t-o1","q":"Turn the class into a function with hooks. It must behave the same, also the log.","sol":"function Counter() {\n  const [n, setN] = useState(0);\n\n  useEffect(() => {\n    console.log('hello');\n    return () => console.log('goodbye');\n  }, []);\n\n  return (\n    \u003c>\n      \u003cp>Count: {n}\u003c/p>\n      \u003cbutton onClick={() => setN(n + 1)}>Up\u003c/button>\n    \u003c/>\n  );\n}\n\nfunction App() {\n  const [show, setShow] = useState(true);\n  return \u003c>{show && \u003cCounter />}\u003cbutton onClick={() => setShow(false)}>Remove\u003c/button>\u003c/>;\n}","hint":"useState for the number, useEffect with a clean-up for the log.","test":["eq(text('p'), 'Count: 0', 'At the start'); await click('Up', 2); eq(text('p'), 'Count: 2', 'After two presses'); await click('Remove'); eq(logs, ['hello', 'goodbye'], 'The log')","not(/\\bclass\\s+\\w+/, 'There is still a class.'); not(/\\bthis\\./, 'There is still a “this”.')"],"start":"class Counter extends Component {\n  state = { n: 0 };\n  componentDidMount() { console.log('hello'); }\n  componentWillUnmount() { console.log('goodbye'); }\n  render() {\n    return (\n      \u003c>\n        \u003cp>Count: {this.state.n}\u003c/p>\n        \u003cbutton onClick={() => this.setState({ n: this.state.n + 1 })}>Up\u003c/button>\n      \u003c/>\n    );\n  }\n}\n\nfunction App() {\n  const [show, setShow] = useState(true);\n  return \u003c>{show && \u003cCounter />}\u003cbutton onClick={() => setShow(false)}>Remove\u003c/button>\u003c/>;\n}"}</script></div><div class="task" id="t-o2"><p class="tq"><b>Try it</b> Replace the HOC <code>withWidth</code> with a hook <code>useWidth</code>. The page must stay the same.</p><noscript><pre><span class="k">function</span> <span class="d">useWidth</span>() {
+  <span class="k">const</span> [width, setWidth] = <span class="d">useState</span>(<span class="n">300</span>);
+  <span class="k">return</span> { width, wider: () =&gt; setWidth(<span class="n">900</span>) };
+}
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> { width, wider } = <span class="d">useWidth</span>();
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;p</span>&gt;{width &gt; <span class="n">600</span> ? <span class="s">'big'</span> : <span class="s">'small'</span>}<span class="t">&lt;/p</span>&gt;
+      <span class="t">&lt;button</span> onClick={wider}&gt;Wider<span class="t">&lt;/button</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre></noscript><script type="application/json">{"id":"t-o2","q":"Replace the HOC `withWidth` with a hook `useWidth`. The page must stay the same.","sol":"function useWidth() {\n  const [width, setWidth] = useState(300);\n  return { width, wider: () => setWidth(900) };\n}\n\nfunction App() {\n  const { width, wider } = useWidth();\n  return (\n    \u003c>\n      \u003cp>{width > 600 ? 'big' : 'small'}\u003c/p>\n      \u003cbutton onClick={wider}>Wider\u003c/button>\n    \u003c/>\n  );\n}","hint":"function useWidth() { const [w, setW] = useState(300); return [w, setW]; } or return the number and a function.","test":["eq(text('p'), 'small', 'At the start'); await click('Wider'); eq(text('p'), 'big', 'After Wider'); uses(/function\\s+useWidth|const\\s+useWidth/, 'Write the hook useWidth.'); not(/withWidth/, 'withWidth is still there.')"],"start":"function withWidth(Inner) {\n  return function WithWidth(props) {\n    const [width, setWidth] = useState(300);\n    return \u003cInner {...props} width={width} wider={() => setWidth(900)} />;\n  };\n}\n\nconst App = withWidth(({ width, wider }) => (\n  \u003c>\n    \u003cp>{width > 600 ? 'big' : 'small'}\u003c/p>\n    \u003cbutton onClick={wider}>Wider\u003c/button>\n  \u003c/>\n));"}</script></div><div class="quiz" data-quiz="a-class-has-the-state-a-1-b-2-and-calls-this-setstate-a-5-what-is-the-state-then"><p class="qz">A class has the state { a: 1, b: 2 } and calls this.setState({ a: 5 }). What is the state then?</p><div class="opts"><button type="button" data-ok="1" data-why="In a class, setState merges.">{ a: 5, b: 2 }</button><button type="button" data-ok="0" data-why="That is how the setter of useState works: it replaces.">{ a: 5 }</button><button type="button" data-ok="0" data-why="Right after the call that is what this.state still shows, but not after the render.">{ a: 1, b: 2 }</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What are the lifecycle methods, and what are they with hooks?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>componentDidMount</code> is an effect with <code>[]</code>, <code>componentDidUpdate</code> an effect with values in the list, <code>componentWillUnmount</code> the clean-up. But don't translate one to one. An effect stands for one topic.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a higher-order component?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A function that takes a component and returns a new one with extra props or behaviour, for example <code>connect</code>. Today a custom hook mostly does this better.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between a class and a function component?</span></summary><div class="ans"><p>Classes have <code>this</code>, lifecycle methods, and <code>setState</code> that merges. Functions have hooks and see the values of their own render. New code uses functions. Only error boundaries still need a class.</p></div></details>
+<details class="qa "><summary><span class="qt">Why do you need <code>bind</code> in classes?</span></summary><div class="ans"><p>A method that is handed over loses its <code>this</code>. <code>bind</code> in the constructor or an arrow function as a field keeps it.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a render prop?</span></summary><div class="ans"><p>A prop that is a function returning elements. The component has the logic, and the caller decides what is drawn.</p></div></details>
+<details class="qa "><summary><span class="qt">What is new in React 19?</span></summary><div class="ans"><p>Actions with <code>useActionState</code> and <code>useOptimistic</code>, the function <code>use</code>, <code>ref</code> as a normal prop, stable Server Components, and <code>&lt;title&gt;</code> or <code>&lt;meta&gt;</code> in any component. Gone are <code>ReactDOM.render</code>, texts as refs, and <code>propTypes</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What is <code>PureComponent</code>?</span></summary><div class="ans"><p>A class that compares its props and state on the surface and skips the render if they are the same. For functions there is <code>memo</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">Must you rewrite old classes?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>No. They still work. Write new parts as functions, and change an old class when you have to work on it anyway.</p></div></details>
+<details class="qa next"><summary><span class="qt">What did React 18 change?</span><span class="tag">Follow-up</span></summary><div class="ans"><p><code>createRoot</code>, concurrent rendering, batching in promises and timers too, <code>useTransition</code>, <code>useDeferredValue</code>, <code>useId</code>, and streaming with Suspense on the server.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="older">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="testing.html"><small>Previous</small>Testing</a><a rel="next" href="problems.html"><small>Next</small>Coding round problems</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="react-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

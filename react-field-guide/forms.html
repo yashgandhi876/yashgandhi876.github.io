@@ -1,0 +1,188 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React forms: controlled, uncontrolled, actions · React Field Guide</title>
+<meta name="description" content="Controlled and uncontrolled inputs, error messages, useActionState and optimistic updates in React 19.">
+<meta property="og:title" content="React forms: controlled, uncontrolled, actions · React Field Guide">
+<meta property="og:description" content="Controlled and uncontrolled inputs, error messages, useActionState and optimistic updates in React 19.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/react-field-guide/forms">
+<meta property="og:image" content="https://yashgandhi.app/react-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="React Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/react-field-guide/forms">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"React forms: controlled, uncontrolled, actions · React Field Guide","description":"Controlled and uncontrolled inputs, error messages, useActionState and optimistic updates in React 19.","url":"https://yashgandhi.app/react-field-guide/forms","image":"https://yashgandhi.app/react-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"React Field Guide","item":"https://yashgandhi.app/react-field-guide/"},{"@type":"ListItem","position":3,"name":"Forms","item":"https://yashgandhi.app/react-field-guide/forms"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5d7a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Erc%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="forms">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">React Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What React is</span></a><a href="jsx.html" data-ch="jsx"><span class="n">2</span><span>JSX, lists and events</span></a><a href="state.html" data-ch="state"><span class="n">3</span><span>State</span></a><a href="forms.html" aria-current="page" data-ch="forms"><span class="n">4</span><span>Forms</span></a><a href="sharing.html" data-ch="sharing"><span class="n">5</span><span>Components that share</span></a><p class="part">Hooks and data</p><a href="effects.html" data-ch="effects"><span class="n">6</span><span>Effects</span></a><a href="hooks.html" data-ch="hooks"><span class="n">7</span><span>Refs, reducers and your own hooks</span></a><a href="data.html" data-ch="data"><span class="n">8</span><span>Loading data</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><p class="part">Under the hood</p><a href="render.html" data-ch="render"><span class="n">10</span><span>How React renders</span></a><a href="speed.html" data-ch="speed"><span class="n">11</span><span>Speed</span></a><a href="server.html" data-ch="server"><span class="n">12</span><span>React on the server</span></a><p class="part">Redux</p><a href="redux.html" data-ch="redux"><span class="n">13</span><span>Redux: the ideas</span></a><a href="async.html" data-ch="async"><span class="n">14</span><span>Redux and the server</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="older.html" data-ch="older"><span class="n">16</span><span>Reading older React</span></a><a href="problems.html" data-ch="problems"><span class="n">17</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 4 of 17</p>
+<h1>Forms</h1>
+<p class="lede">Who holds the text: React or the browser?</p>
+
+<p class="jump">On this page: <a href="#controlled-react-holds-the-text">Controlled: React holds the text</a> <a href="#uncontrolled-the-page-holds-the-text">Uncontrolled: the page holds the text</a> <a href="#many-fields-one-function">Many fields, one function</a> <a href="#say-what-is-wrong-at-the-right-time">Say what is wrong, at the right time</a> <a href="#actions-forms-that-send-something">Actions: forms that send something</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Two ways to run a guest book. Either a clerk writes down every word you say and shows you the page (<strong>controlled</strong>). Or you write yourself, and the clerk reads the page at the end (<strong>uncontrolled</strong>).</p></div><h2 id="controlled-react-holds-the-text">Controlled: React holds the text</h2><div class="box" data-run><div class="lbl"><span>The page follows each key</span></div><pre tabindex="0"><span class="k">function</span> App() {
+  <span class="k">const</span> [name, setName] = <span class="d">useState</span>(<span class="s">''</span>);
+
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;input</span> value={name} onChange={e =&gt; setName(e.target.value)} placeholder=<span class="s">"your name"</span> <span class="t">/&gt;</span>
+      <span class="t">&lt;p</span>&gt;{name ? <span class="s">`Hello, ${name}! ${name.length} letters.`</span> : <span class="s">'Who are you?'</span>}<span class="t">&lt;/p</span>&gt;
+      <span class="t">&lt;button</span> disabled={name.length &lt; <span class="n">2</span>}&gt;Go on<span class="t">&lt;/button</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre><div class="out"><div class="shot" inert><input placeholder="your name" value=""><p>Who are you?</p><button disabled="">Go on</button></div></div></div><p>The circle: you type, <code>onChange</code> sets the state, React renders, and the field shows <code>value</code>. React's <code>onChange</code> fires at <strong>every key</strong>, not only when you leave the field.</p><section class="demo" data-demo="control"></section><div class="box" data-run><div class="lbl"><span>A value without onChange: the field is frozen</span></div><pre tabindex="0"><span class="k">function</span> App() {
+  <span class="k">return</span> <span class="t">&lt;input</span> value=<span class="s">"try to change me"</span> <span class="t">/&gt;</span>;
+}</pre><div class="out"><div class="shot" inert><input value="try to change me"></div><div class="slog"><p class="warn">React warns: You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field. If the field should be mutable use `defaultValue`. Otherwise, set either `onChange` or `readOnly`.</p></div></div></div><h2 id="uncontrolled-the-page-holds-the-text">Uncontrolled: the page holds the text</h2><p>The browser keeps the text itself. You read it when you need it, for example when the form is sent.</p><div class="box" data-run><div class="lbl"><span>Read everything at the end</span></div><pre tabindex="0"><span class="k">function</span> App() {
+  <span class="k">const</span> [order, setOrder] = <span class="d">useState</span>(<span class="k">null</span>);
+
+  <span class="k">function</span> send(e) {
+    e.preventDefault();
+    <span class="k">const</span> data = <span class="k">new</span> FormData(e.currentTarget);
+    setOrder(Object.fromEntries(data));
+  }
+
+  <span class="k">return</span> (
+    <span class="t">&lt;form</span> onSubmit={send}&gt;
+      <span class="t">&lt;input</span> name=<span class="s">"drink"</span> defaultValue=<span class="s">"Tea"</span> <span class="t">/&gt;</span>
+      <span class="t">&lt;input</span> name=<span class="s">"cups"</span> type=<span class="s">"number"</span> defaultValue=<span class="s">"2"</span> <span class="t">/&gt;</span>
+      <span class="t">&lt;button</span>&gt;Order<span class="t">&lt;/button</span>&gt;
+      {order &amp;&amp; <span class="t">&lt;p</span>&gt;{order.cups} × {order.drink}<span class="t">&lt;/p</span>&gt;}
+    <span class="t">&lt;/form</span>&gt;
+  );
+}</pre><div class="out"><div class="shot" inert><form><input value="Tea"><input type="number" value="2"><button>Order</button></form></div></div></div><p>Use <code>defaultValue</code> for the first text. With <code>value</code>, React would take over.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Controlled</th><th scope="col">Uncontrolled</th></tr></thead><tbody><tr><th scope="row">Who holds the text</th><td data-l="Controlled">React state</td><td data-l="Uncontrolled">the browser</td></tr><tr><th scope="row">Start text</th><td data-l="Controlled"><code>value</code></td><td data-l="Uncontrolled"><code>defaultValue</code></td></tr><tr><th scope="row">Good for</th><td data-l="Controlled">help while typing, fields that depend on each other</td><td data-l="Uncontrolled">simple forms, files, very big forms</td></tr><tr><th scope="row">Renders at each key</th><td data-l="Controlled">yes</td><td data-l="Uncontrolled">no</td></tr></tbody></table></div><p>A file field <code>&lt;input type=&quot;file&quot;&gt;</code> is always uncontrolled, because only the user may choose a file.</p><h2 id="many-fields-one-function">Many fields, one function</h2><div class="box" data-run><div class="lbl"><span>One object, and the name of the field decides</span></div><pre tabindex="0"><span class="k">function</span> App() {
+  <span class="k">const</span> [form, setForm] = <span class="d">useState</span>({ city: <span class="s">'Pune'</span>, size: <span class="s">'M'</span>, gift: <span class="k">false</span> });
+  <span class="k">const</span> change = e =&gt; {
+    <span class="k">const</span> { name, type, value, checked } = e.target;
+    setForm({ ...form, [name]: type === <span class="s">'checkbox'</span> ? checked : value });
+  };
+
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;input</span> name=<span class="s">"city"</span> value={form.city} onChange={change} <span class="t">/&gt;</span>
+      <span class="t">&lt;select</span> name=<span class="s">"size"</span> value={form.size} onChange={change}&gt;
+        <span class="t">&lt;option</span>&gt;S<span class="t">&lt;/option</span>&gt;<span class="t">&lt;option</span>&gt;M<span class="t">&lt;/option</span>&gt;<span class="t">&lt;option</span>&gt;L<span class="t">&lt;/option</span>&gt;
+      <span class="t">&lt;/select</span>&gt;
+      <span class="t">&lt;label</span>&gt;<span class="t">&lt;input</span> name=<span class="s">"gift"</span> type=<span class="s">"checkbox"</span> checked={form.gift} onChange={change} <span class="t">/&gt;</span> a gift<span class="t">&lt;/label</span>&gt;
+      <span class="t">&lt;p</span>&gt;{form.city}, {form.size}{form.gift &amp;&amp; <span class="s">', wrapped as a gift'</span>}<span class="t">&lt;/p</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre><div class="out"><div class="shot" inert><input value="Pune"><select><option>S</option><option>M</option><option>L</option></select><label><input type="checkbox"> a gift</label><p>Pune, M</p></div></div></div><p><code>[name]: …</code> uses the value of <code>name</code> as the key. A checkbox has <code>checked</code>, not <code>value</code>. A <code>&lt;select&gt;</code> in React has a <code>value</code> too.</p><h2 id="say-what-is-wrong-at-the-right-time">Say what is wrong, at the right time</h2><p>Errors follow from the values, so calculate them. What you do need to remember is which fields the person has already left.</p><div class="box" data-run><div class="lbl"><span>An error only after leaving the field</span></div><pre tabindex="0"><span class="k">function</span> App() {
+  <span class="k">const</span> [email, setEmail] = <span class="d">useState</span>(<span class="s">''</span>);
+  <span class="k">const</span> [left, setLeft] = <span class="d">useState</span>(<span class="k">false</span>);
+  <span class="k">const</span> error = !email ? <span class="s">'We need your email.'</span> : !email.includes(<span class="s">'@'</span>) ? <span class="s">'An email has an @.'</span> : <span class="s">''</span>;
+
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;label</span>&gt;Email
+        <span class="t">&lt;input</span> value={email} onChange={e =&gt; setEmail(e.target.value)} onBlur={() =&gt; setLeft(<span class="k">true</span>)}
+          aria-invalid={left &amp;&amp; !!error} aria-describedby=<span class="s">"err"</span> <span class="t">/&gt;</span>
+      <span class="t">&lt;/label</span>&gt;
+      <span class="t">&lt;p</span> id=<span class="s">"err"</span> className=<span class="s">"bad"</span>&gt;{left &amp;&amp; error}<span class="t">&lt;/p</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre><div class="out"><div class="shot" inert><label>Email<input aria-invalid="false" value=""></label><p class="bad"></p></div></div></div><div class="note tip"><strong>Remember</strong><p>Checks in the browser help the user. The server must check again, because anybody can send it anything.</p></div><h2 id="actions-forms-that-send-something">Actions: forms that send something</h2><p>Since React 19 you can give a form a function. React calls it with the data, knows that it is running, and empties an uncontrolled form after success.</p><div class="box" data-run><div class="lbl"><span>useActionState: result, action, waiting</span></div><pre tabindex="0"><span class="k">async</span> <span class="k">function</span> join(previous, data) {
+  <span class="k">await</span> <span class="k">new</span> Promise(ok =&gt; setTimeout(ok, <span class="n">800</span>));
+  <span class="k">const</span> email = data.get(<span class="s">'email'</span>);
+  <span class="k">if</span> (!email.includes(<span class="s">'@'</span>)) <span class="k">return</span> { error: <span class="s">'That is not an email.'</span> };
+  <span class="k">return</span> { ok: <span class="s">`Welcome, ${email}`</span> };
+}
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [state, action, waiting] = <span class="d">useActionState</span>(join, {});
+
+  <span class="k">return</span> (
+    <span class="t">&lt;form</span> action={action}&gt;
+      <span class="t">&lt;input</span> name=<span class="s">"email"</span> placeholder=<span class="s">"email"</span> <span class="t">/&gt;</span>
+      <span class="t">&lt;button</span> disabled={waiting}&gt;{waiting ? <span class="s">'Sending…'</span> : <span class="s">'Join'</span>}<span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;p</span> className={state.error ? <span class="s">'bad'</span> : <span class="s">''</span>}&gt;{state.error || state.ok}<span class="t">&lt;/p</span>&gt;
+    <span class="t">&lt;/form</span>&gt;
+  );
+}</pre><div class="out"><div class="shot" inert><form><input placeholder="email"><button>Join</button><p class=""></p></form></div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Hook</th><th scope="col">Gives you</th></tr></thead><tbody><tr><th scope="row"><code>useActionState</code></th><td data-l="Gives you">the last result, the action for the form, and “is it running”</td></tr><tr><th scope="row"><code>useFormStatus</code></th><td data-l="Gives you">“is it running”, for a button component <strong>inside</strong> the form</td></tr><tr><th scope="row"><code>useOptimistic</code></th><td data-l="Gives you">a value to show now, while the server is still thinking</td></tr></tbody></table></div><div class="box" data-run><div class="lbl"><span>useOptimistic: show it at once, take it back if it fails</span></div><pre tabindex="0"><span class="k">const</span> send = text =&gt; <span class="k">new</span> Promise((ok, no) =&gt; setTimeout(() =&gt; text.includes(<span class="s">'bad'</span>) ? no() : ok(), <span class="n">900</span>));
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [list, setList] = <span class="d">useState</span>([<span class="s">'Hello'</span>]);
+  <span class="k">const</span> [shown, addNow] = <span class="d">useOptimistic</span>(list, (old, text) =&gt; [...old, <span class="s">`${text} (sending…)`</span>]);
+
+  <span class="k">async</span> <span class="k">function</span> action(data) {
+    <span class="k">const</span> text = data.get(<span class="s">'text'</span>);
+    addNow(text);
+    <span class="k">try</span> { <span class="k">await</span> send(text); setList(l =&gt; [...l, text]); } <span class="k">catch</span> { console.log(<span class="s">'Not sent, so it disappears again.'</span>); }
+  }
+
+  <span class="k">return</span> (
+    <span class="t">&lt;form</span> action={action}&gt;
+      {shown.map((t, i) =&gt; <span class="t">&lt;p</span> key={i}&gt;{t}<span class="t">&lt;/p</span>&gt;)}
+      <span class="t">&lt;input</span> name=<span class="s">"text"</span> defaultValue=<span class="s">"Good tea"</span> <span class="t">/&gt;</span> <span class="t">&lt;button</span>&gt;Send<span class="t">&lt;/button</span>&gt;
+    <span class="t">&lt;/form</span>&gt;
+  );
+}</pre><div class="out"><div class="shot" inert><form><p>Hello</p><input value="Good tea"> <button>Send</button></form></div></div></div><p>For big forms many teams use <strong>React Hook Form</strong> (mostly uncontrolled, so few renders) together with <strong>Zod</strong> (rules for the data).</p><div class="task" id="t-f1"><p class="tq"><b>Try it</b> Show <code>12 left</code> under the field: 20 letters are allowed, and the number goes down while typing. With more than 20 letters the button is disabled.</p><noscript><pre><span class="k">function</span> App() {
+  <span class="k">const</span> [text, setText] = <span class="d">useState</span>(<span class="s">''</span>);
+  <span class="k">const</span> left = <span class="n">20</span> - text.length;
+
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;textarea</span> value={text} onChange={e =&gt; setText(e.target.value)} <span class="t">/&gt;</span>
+      <span class="t">&lt;p</span>&gt;{left} left<span class="t">&lt;/p</span>&gt;
+      <span class="t">&lt;button</span> disabled={left &lt; <span class="n">0</span>}&gt;Send<span class="t">&lt;/button</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre></noscript><script type="application/json">{"id":"t-f1","q":"Show `12 left` under the field: 20 letters are allowed, and the number goes down while typing. With more than 20 letters the button is disabled.","sol":"function App() {\n  const [text, setText] = useState('');\n  const left = 20 - text.length;\n\n  return (\n    \u003c>\n      \u003ctextarea value={text} onChange={e => setText(e.target.value)} />\n      \u003cp>{left} left\u003c/p>\n      \u003cbutton disabled={left \u003c 0}>Send\u003c/button>\n    \u003c/>\n  );\n}","hint":"One state for the text. The rest follows from it.","test":["eq(text('p'), '20 left', 'At the start'); await type('textarea', 'Good tea'); eq(text('p'), '12 left', 'After typing “Good tea”'); ok(!$('button').disabled, 'With 8 letters the button must work.')","await type('textarea', 'x'.repeat(21)); eq(text('p'), '-1 left', 'With 21 letters'); ok($('button').disabled, 'With 21 letters the button must be disabled.')"],"start":"function App() {\n  return (\n    \u003c>\n      \u003ctextarea />\n      \u003cp>20 left\u003c/p>\n      \u003cbutton>Send\u003c/button>\n    \u003c/>\n  );\n}"}</script></div><div class="task" id="t-f2"><p class="tq"><b>Try it</b> Log in. Both fields are needed. Without one, show <code>Fill in both fields</code> in a paragraph. Otherwise show <code>Welcome, Asha</code>. The page must not reload.</p><noscript><pre><span class="k">function</span> App() {
+  <span class="k">const</span> [message, setMessage] = <span class="d">useState</span>(<span class="s">''</span>);
+
+  <span class="k">function</span> login(e) {
+    e.preventDefault();
+    <span class="k">const</span> data = <span class="k">new</span> FormData(e.currentTarget);
+    <span class="k">const</span> user = data.get(<span class="s">'user'</span>);
+    setMessage(user &amp;&amp; data.get(<span class="s">'pass'</span>) ? <span class="s">`Welcome, ${user}`</span> : <span class="s">'Fill in both fields'</span>);
+  }
+
+  <span class="k">return</span> (
+    <span class="t">&lt;form</span> onSubmit={login}&gt;
+      <span class="t">&lt;input</span> name=<span class="s">"user"</span> <span class="t">/&gt;</span>
+      <span class="t">&lt;input</span> name=<span class="s">"pass"</span> type=<span class="s">"password"</span> <span class="t">/&gt;</span>
+      <span class="t">&lt;button</span>&gt;Log in<span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;p</span>&gt;{message}<span class="t">&lt;/p</span>&gt;
+    <span class="t">&lt;/form</span>&gt;
+  );
+}</pre></noscript><script type="application/json">{"id":"t-f2","q":"Log in. Both fields are needed. Without one, show `Fill in both fields` in a paragraph. Otherwise show `Welcome, Asha`. The page must not reload.","sol":"function App() {\n  const [message, setMessage] = useState('');\n\n  function login(e) {\n    e.preventDefault();\n    const data = new FormData(e.currentTarget);\n    const user = data.get('user');\n    setMessage(user && data.get('pass') ? `Welcome, ${user}` : 'Fill in both fields');\n  }\n\n  return (\n    \u003cform onSubmit={login}>\n      \u003cinput name=\"user\" />\n      \u003cinput name=\"pass\" type=\"password\" />\n      \u003cbutton>Log in\u003c/button>\n      \u003cp>{message}\u003c/p>\n    \u003c/form>\n  );\n}","hint":"onSubmit on the form, e.preventDefault(), and new FormData(e.currentTarget). Or two controlled fields.","test":["await submit(); eq(text('p'), 'Fill in both fields', 'Empty form')","await type('[name=user]', 'Asha'); await submit(); eq(text('p'), 'Fill in both fields', 'Without a password'); await type('[name=user]', 'Asha'); await type('[name=pass]', 'secret'); await submit(); await sleep(50); eq(text('p'), 'Welcome, Asha', 'With both fields')"],"start":"function App() {\n  const [message, setMessage] = useState('');\n\n  return (\n    \u003cform>\n      \u003cinput name=\"user\" />\n      \u003cinput name=\"pass\" type=\"password\" />\n      \u003cbutton>Log in\u003c/button>\n      \u003cp>{message}\u003c/p>\n    \u003c/form>\n  );\n}"}</script></div><div class="quiz" data-quiz="you-want-to-show-password-too-short-while-somebody-types-which-way-fits"><p class="qz">You want to show “password too short” while somebody types. Which way fits?</p><div class="opts"><button type="button" data-ok="1" data-why="The text is in the state at each key, so you can calculate the message.">Controlled</button><button type="button" data-ok="0" data-why="You would only see the text when you read the field, for example at the end.">Uncontrolled</button><button type="button" data-ok="0" data-why="An uncontrolled field doesn't make the component render while typing.">Both the same</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between controlled and uncontrolled components?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>In a controlled field, React state holds the text (<code>value</code> and <code>onChange</code>). In an uncontrolled one, the browser holds it, and you read it with a ref or <code>FormData</code>. Controlled is good for live help. Uncontrolled is less code and fewer renders.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you handle many inputs with one handler?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Give each field a <code>name</code>, keep one object in the state, and write <code>setForm({ ...form, [e.target.name]: e.target.value })</code>. For a checkbox use <code>checked</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">Why does my input not accept any typing?</span></summary><div class="ans"><p>It has a <code>value</code> but no <code>onChange</code> that sets the state. React always shows <code>value</code>. Use <code>defaultValue</code> if you don't want to control it.</p></div></details>
+<details class="qa "><summary><span class="qt">What does the warning “changing an uncontrolled input to be controlled” mean?</span></summary><div class="ans"><p><code>value</code> was <code>undefined</code> first and got a text later. Start the state with an empty text: <code>useState('')</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What do form actions in React 19 bring?</span></summary><div class="ans"><p><code>&lt;form action={fn}&gt;</code> calls your function with the data. <code>useActionState</code> gives the result and the waiting state, and <code>useFormStatus</code> tells a button inside that the form is being sent. Before, you wrote that with three <code>useState</code> by hand.</p></div></details>
+<details class="qa "><summary><span class="qt">What is an optimistic update?</span></summary><div class="ans"><p>You show the result before the server has answered, because it nearly always works. If it fails, you take it back and say so. Good for a like, bad for a payment.</p></div></details>
+<details class="qa next"><summary><span class="qt">Why do teams use React Hook Form?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>A big controlled form renders at each key. This library leaves the text in the browser and only updates what needs it. It also brings rules, errors and “which field was touched”.</p></div></details>
+<details class="qa next"><summary><span class="qt">Is checking the input in the browser enough?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>No. It is only comfort. Anyone can call your server without your page, so the server must check everything again.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="forms">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="state.html"><small>Previous</small>State</a><a rel="next" href="sharing.html"><small>Next</small>Components that share</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="react-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

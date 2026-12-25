@@ -1,0 +1,188 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React Router: params, nested and private routes · React Field Guide</title>
+<meta name="description" content="How React Router picks a page, nested routes, search params, private routes and code splitting.">
+<meta property="og:title" content="React Router: params, nested and private routes · React Field Guide">
+<meta property="og:description" content="How React Router picks a page, nested routes, search params, private routes and code splitting.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/react-field-guide/routing">
+<meta property="og:image" content="https://yashgandhi.app/react-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="React Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/react-field-guide/routing">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"React Router: params, nested and private routes · React Field Guide","description":"How React Router picks a page, nested routes, search params, private routes and code splitting.","url":"https://yashgandhi.app/react-field-guide/routing","image":"https://yashgandhi.app/react-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"React Field Guide","item":"https://yashgandhi.app/react-field-guide/"},{"@type":"ListItem","position":3,"name":"Routing","item":"https://yashgandhi.app/react-field-guide/routing"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5d7a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Erc%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="routing">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">React Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What React is</span></a><a href="jsx.html" data-ch="jsx"><span class="n">2</span><span>JSX, lists and events</span></a><a href="state.html" data-ch="state"><span class="n">3</span><span>State</span></a><a href="forms.html" data-ch="forms"><span class="n">4</span><span>Forms</span></a><a href="sharing.html" data-ch="sharing"><span class="n">5</span><span>Components that share</span></a><p class="part">Hooks and data</p><a href="effects.html" data-ch="effects"><span class="n">6</span><span>Effects</span></a><a href="hooks.html" data-ch="hooks"><span class="n">7</span><span>Refs, reducers and your own hooks</span></a><a href="data.html" data-ch="data"><span class="n">8</span><span>Loading data</span></a><a href="routing.html" aria-current="page" data-ch="routing"><span class="n">9</span><span>Routing</span></a><p class="part">Under the hood</p><a href="render.html" data-ch="render"><span class="n">10</span><span>How React renders</span></a><a href="speed.html" data-ch="speed"><span class="n">11</span><span>Speed</span></a><a href="server.html" data-ch="server"><span class="n">12</span><span>React on the server</span></a><p class="part">Redux</p><a href="redux.html" data-ch="redux"><span class="n">13</span><span>Redux: the ideas</span></a><a href="async.html" data-ch="async"><span class="n">14</span><span>Redux and the server</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="older.html" data-ch="older"><span class="n">16</span><span>Reading older React</span></a><a href="problems.html" data-ch="problems"><span class="n">17</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 9 of 17</p>
+<h1>Routing</h1>
+<p class="lede">Many pages in one app, each with its own address.</p>
+
+<p class="jump">On this page: <a href="#addresses-and-pages">Addresses and pages</a> <a href="#which-route-wins">Which route wins?</a> <a href="#pages-with-a-shared-frame">Pages with a shared frame</a> <a href="#state-in-the-address">State in the address</a> <a href="#private-pages">Private pages</a> <a href="#load-code-only-when-it-is-needed">Load code only when it is needed</a> <a href="#three-ways-to-use-react-router">Three ways to use React Router</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A shop with many rooms and one door sign. When you go from room to room, the sign changes, but nobody rebuilds the house. In a <strong>single-page app</strong> the address changes, and JavaScript swaps the content without loading a new page.</p></div><p>React has no router of its own. This chapter uses <strong>React Router</strong>. Next.js and TanStack Router do the same job in other ways.</p><h2 id="addresses-and-pages">Addresses and pages</h2><div class="box" data-run><div class="lbl"><span>A small shop with three addresses</span></div><pre tabindex="0"><span class="k">function</span> Product() {
+  <span class="k">const</span> { id } = <span class="d">useParams</span>();
+  <span class="k">return</span> <span class="t">&lt;p</span>&gt;You look at product {id}.<span class="t">&lt;/p</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">return</span> (
+    <span class="t">&lt;BrowserRouter</span>&gt;
+      <span class="t">&lt;nav</span>&gt;
+        <span class="t">&lt;NavLink</span> to=<span class="s">"/"</span>&gt;Home<span class="t">&lt;/NavLink</span>&gt; <span class="t">&lt;NavLink</span> to=<span class="s">"/product/7"</span>&gt;Product <span class="n">7</span><span class="t">&lt;/NavLink</span>&gt; <span class="t">&lt;NavLink</span> to=<span class="s">"/hello"</span>&gt;Broken link<span class="t">&lt;/NavLink</span>&gt;
+      <span class="t">&lt;/nav</span>&gt;
+      <span class="t">&lt;Routes</span>&gt;
+        <span class="t">&lt;Route</span> path=<span class="s">"/"</span> element={<span class="t">&lt;p</span>&gt;Welcome!<span class="t">&lt;/p</span>&gt;} <span class="t">/&gt;</span>
+        <span class="t">&lt;Route</span> path=<span class="s">"/product/:id"</span> element={<span class="t">&lt;Product</span> <span class="t">/&gt;</span>} <span class="t">/&gt;</span>
+        <span class="t">&lt;Route</span> path=<span class="s">"*"</span> element={<span class="t">&lt;p</span>&gt;Nothing here.<span class="t">&lt;/p</span>&gt;} <span class="t">/&gt;</span>
+      <span class="t">&lt;/Routes</span>&gt;
+    <span class="t">&lt;/BrowserRouter</span>&gt;
+  );
+}</pre><div class="out"><div class="shot" inert><nav><a aria-current="page" class="active">Home</a> <a class="">Product 7</a> <a class="">Broken link</a></nav><p>Welcome!</p></div></div></div><p>(Inside this practice box the address bar doesn't change. The router only pretends.)</p><ul><li><code>&lt;Link&gt;</code> changes the address without a reload. A plain <code>&lt;a href&gt;</code> would load the whole app again, and all state would be gone.</li><li><code>&lt;NavLink&gt;</code> also gets the class <code>active</code> when it fits.</li><li><code>:id</code> is a gap. <code>useParams</code> reads what was in it, always as a <strong>text</strong>.</li></ul><h2 id="which-route-wins">Which route wins?</h2><p>React Router gives each route points and takes the <strong>best</strong> match. The order doesn't matter. A fixed word beats a gap, and <code>*</code> comes last.</p><section class="demo" data-demo="routes"></section><p>(Angular and Express take the first match. There the order does matter. Interviewers like this difference.)</p><h2 id="pages-with-a-shared-frame">Pages with a shared frame</h2><p>Routes can be nested. The parent draws the frame, and <code>&lt;Outlet /&gt;</code> is the hole for the child.</p><div class="box" data-run><div class="lbl"><span>A layout with an Outlet</span></div><pre tabindex="0"><span class="k">function</span> Account() {
+  <span class="k">return</span> (
+    <span class="t">&lt;div</span> className=<span class="s">"card"</span>&gt;
+      <span class="t">&lt;nav</span>&gt;<span class="t">&lt;NavLink</span> to=<span class="s">"/account"</span> end&gt;Profile<span class="t">&lt;/NavLink</span>&gt; <span class="t">&lt;NavLink</span> to=<span class="s">"/account/orders"</span>&gt;Orders<span class="t">&lt;/NavLink</span>&gt;<span class="t">&lt;/nav</span>&gt;
+      <span class="t">&lt;Outlet</span> <span class="t">/&gt;</span>
+    <span class="t">&lt;/div</span>&gt;
+  );
+}
+
+<span class="k">function</span> App() {
+  <span class="k">return</span> (
+    <span class="t">&lt;MemoryRouter</span> initialEntries={[<span class="s">'/account'</span>]}&gt;
+      <span class="t">&lt;Routes</span>&gt;
+        <span class="t">&lt;Route</span> path=<span class="s">"/account"</span> element={<span class="t">&lt;Account</span> <span class="t">/&gt;</span>}&gt;
+          <span class="t">&lt;Route</span> index element={<span class="t">&lt;p</span>&gt;Asha, Pune<span class="t">&lt;/p</span>&gt;} <span class="t">/&gt;</span>
+          <span class="t">&lt;Route</span> path=<span class="s">"orders"</span> element={<span class="t">&lt;p</span>&gt;Two orders<span class="t">&lt;/p</span>&gt;} <span class="t">/&gt;</span>
+        <span class="t">&lt;/Route</span>&gt;
+      <span class="t">&lt;/Routes</span>&gt;
+    <span class="t">&lt;/MemoryRouter</span>&gt;
+  );
+}</pre><div class="out"><div class="shot" inert><div class="card"><nav><a aria-current="page" class="active">Profile</a> <a class="">Orders</a></nav><p>Asha, Pune</p></div></div></div></div><p>The <code>index</code> route is shown when the address stops at the parent.</p><h2 id="state-in-the-address">State in the address</h2><p>A filter, a page number, an open tab: if someone should be able to share it as a link, it belongs in the address. <code>useSearchParams</code> works like <code>useState</code>, but the value lives behind the <code>?</code>.</p><div class="box" data-run><div class="lbl"><span>The filter survives a reload and can be sent to a friend</span></div><pre tabindex="0"><span class="k">function</span> Shop() {
+  <span class="k">const</span> [params, setParams] = <span class="d">useSearchParams</span>();
+  <span class="k">const</span> kind = params.get(<span class="s">'kind'</span>) ?? <span class="s">'all'</span>;
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      {[<span class="s">'all'</span>, <span class="s">'tea'</span>, <span class="s">'coffee'</span>].map(k =&gt; (
+        <span class="t">&lt;button</span> key={k} className={k === kind ? <span class="s">'on'</span> : <span class="s">''</span>} onClick={() =&gt; setParams({ kind: k })}&gt;{k}<span class="t">&lt;/button</span>&gt;
+      ))}
+      <span class="t">&lt;p</span>&gt;{<span class="d">useLocation</span>().pathname}{<span class="d">useLocation</span>().search}<span class="t">&lt;/p</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}
+
+<span class="k">function</span> App() {
+  <span class="k">return</span> <span class="t">&lt;MemoryRouter</span> initialEntries={[<span class="s">'/shop'</span>]}&gt;<span class="t">&lt;Shop</span> <span class="t">/&gt;</span><span class="t">&lt;/MemoryRouter</span>&gt;;
+}</pre><div class="out"><div class="shot" inert><button class="on">all</button><button class="">tea</button><button class="">coffee</button><p>/shop</p></div></div></div><h2 id="private-pages">Private pages</h2><p>A guard is only a component. It shows the page, or sends people to the login.</p><div class="box" data-run><div class="lbl"><span>Log in first</span></div><pre tabindex="0"><span class="k">const</span> Auth = createContext(<span class="k">null</span>);
+
+<span class="k">function</span> Private() {
+  <span class="k">const</span> { user } = <span class="d">useContext</span>(Auth);
+  <span class="k">const</span> here = <span class="d">useLocation</span>();
+  <span class="k">return</span> user ? <span class="t">&lt;Outlet</span> <span class="t">/&gt;</span> : <span class="t">&lt;Navigate</span> to=<span class="s">"/login"</span> state={{ <span class="k">from</span>: here.pathname }} replace <span class="t">/&gt;</span>;
+}
+
+<span class="k">function</span> Login() {
+  <span class="k">const</span> { setUser } = <span class="d">useContext</span>(Auth), go = <span class="d">useNavigate</span>(), <span class="k">from</span> = <span class="d">useLocation</span>().state?.<span class="k">from</span> ?? <span class="s">'/'</span>;
+  <span class="k">return</span> <span class="t">&lt;button</span> onClick={() =&gt; { setUser(<span class="s">'Asha'</span>); go(<span class="k">from</span>, { replace: <span class="k">true</span> }); }}&gt;Log in, then go to {<span class="k">from</span>}<span class="t">&lt;/button</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [user, setUser] = <span class="d">useState</span>(<span class="k">null</span>);
+  <span class="k">return</span> (
+    <span class="t">&lt;Auth</span> value={{ user, setUser }}&gt;
+      <span class="t">&lt;MemoryRouter</span>&gt;
+        <span class="t">&lt;nav</span>&gt;<span class="t">&lt;Link</span> to=<span class="s">"/orders"</span>&gt;My orders<span class="t">&lt;/Link</span>&gt;<span class="t">&lt;/nav</span>&gt;
+        <span class="t">&lt;Routes</span>&gt;
+          <span class="t">&lt;Route</span> path=<span class="s">"/"</span> element={<span class="t">&lt;p</span>&gt;Home<span class="t">&lt;/p</span>&gt;} <span class="t">/&gt;</span>
+          <span class="t">&lt;Route</span> path=<span class="s">"/login"</span> element={<span class="t">&lt;Login</span> <span class="t">/&gt;</span>} <span class="t">/&gt;</span>
+          <span class="t">&lt;Route</span> element={<span class="t">&lt;Private</span> <span class="t">/&gt;</span>}&gt;<span class="t">&lt;Route</span> path=<span class="s">"/orders"</span> element={<span class="t">&lt;p</span>&gt;Orders <span class="k">of</span> {user}<span class="t">&lt;/p</span>&gt;} <span class="t">/&gt;</span><span class="t">&lt;/Route</span>&gt;
+        <span class="t">&lt;/Routes</span>&gt;
+      <span class="t">&lt;/MemoryRouter</span>&gt;
+    <span class="t">&lt;/Auth</span>&gt;
+  );
+}</pre><div class="out"><div class="shot" inert><nav><a>My orders</a></nav><p>Home</p></div></div></div><p><code>replace</code> overwrites the last entry in the history, so the back button doesn't lead to the login again.</p><div class="note warn"><strong>Watch out</strong><p>A private route only hides the page. All code of the app is in the browser, and anybody can read it. The <strong>server</strong> must check each request.</p></div><h2 id="load-code-only-when-it-is-needed">Load code only when it is needed</h2><div class="box" data-run><div class="lbl"><span>lazy and Suspense</span></div><pre tabindex="0"><span class="k">const</span> Report = lazy(() =&gt; <span class="k">new</span> Promise(ok =&gt; {
+  console.log(<span class="s">'the file is loading now'</span>);
+  setTimeout(() =&gt; ok({ <span class="k">default</span>: () =&gt; <span class="t">&lt;p</span>&gt;The big report<span class="t">&lt;/p</span>&gt; }), <span class="n">500</span>);
+}));
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [open, setOpen] = <span class="d">useState</span>(<span class="k">false</span>);
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;button</span> onClick={() =&gt; setOpen(<span class="k">true</span>)}&gt;Show the report<span class="t">&lt;/button</span>&gt;
+      {open &amp;&amp; <span class="t">&lt;Suspense</span> fallback={<span class="t">&lt;p</span>&gt;One moment…<span class="t">&lt;/p</span>&gt;}&gt;<span class="t">&lt;Report</span> <span class="t">/&gt;</span><span class="t">&lt;/Suspense</span>&gt;}
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre><div class="out"><div class="shot" inert><button>Show the report</button></div></div></div><p>In a real app you write <code>lazy(() =&gt; import('./Report'))</code>. The build tool puts that file into its own package. This is <strong>code splitting</strong>, and routes are the best place for it.</p><h2 id="three-ways-to-use-react-router">Three ways to use React Router</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Mode</th><th scope="col">You write</th><th scope="col">You get</th></tr></thead><tbody><tr><th scope="row">Declarative</th><td data-l="You write"><code>&lt;BrowserRouter&gt;</code> and <code>&lt;Routes&gt;</code></td><td data-l="You get">pages, links, parameters</td></tr><tr><th scope="row">Data</th><td data-l="You write"><code>createBrowserRouter([…])</code></td><td data-l="You get">also <code>loader</code> (data before the page) and <code>action</code> (forms)</td></tr><tr><th scope="row">Framework</th><td data-l="You write">route files, a build plugin</td><td data-l="You get">also server rendering and splitting; this is what Remix became</td></tr></tbody></table></div><p>Since version 8 (June 2026) there is only the package <code>react-router</code>. Older projects import from <code>react-router-dom</code>.</p><div class="task" id="t-r1"><p class="tq"><b>Try it</b> Finish the shop. <code>/product/3</code> must show <code>Product 3</code>, and an unknown address must show <code>Not found</code>.</p><noscript><pre><span class="k">function</span> Product() {
+  <span class="k">const</span> { id } = <span class="d">useParams</span>();
+  <span class="k">return</span> <span class="t">&lt;p</span>&gt;Product {id}<span class="t">&lt;/p</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">return</span> (
+    <span class="t">&lt;BrowserRouter</span>&gt;
+      <span class="t">&lt;nav</span>&gt;<span class="t">&lt;Link</span> to=<span class="s">"/product/3"</span>&gt;Tea<span class="t">&lt;/Link</span>&gt; <span class="t">&lt;Link</span> to=<span class="s">"/product/4"</span>&gt;Cup<span class="t">&lt;/Link</span>&gt; <span class="t">&lt;Link</span> to=<span class="s">"/abc"</span>&gt;Lost<span class="t">&lt;/Link</span>&gt;<span class="t">&lt;/nav</span>&gt;
+      <span class="t">&lt;Routes</span>&gt;
+        <span class="t">&lt;Route</span> path=<span class="s">"/"</span> element={<span class="t">&lt;p</span>&gt;Home<span class="t">&lt;/p</span>&gt;} <span class="t">/&gt;</span>
+        <span class="t">&lt;Route</span> path=<span class="s">"/product/:id"</span> element={<span class="t">&lt;Product</span> <span class="t">/&gt;</span>} <span class="t">/&gt;</span>
+        <span class="t">&lt;Route</span> path=<span class="s">"*"</span> element={<span class="t">&lt;p</span>&gt;Not found<span class="t">&lt;/p</span>&gt;} <span class="t">/&gt;</span>
+      <span class="t">&lt;/Routes</span>&gt;
+    <span class="t">&lt;/BrowserRouter</span>&gt;
+  );
+}</pre></noscript><script type="application/json">{"id":"t-r1","q":"Finish the shop. `/product/3` must show `Product 3`, and an unknown address must show `Not found`.","sol":"function Product() {\n  const { id } = useParams();\n  return \u003cp>Product {id}\u003c/p>;\n}\n\nfunction App() {\n  return (\n    \u003cBrowserRouter>\n      \u003cnav>\u003cLink to=\"/product/3\">Tea\u003c/Link> \u003cLink to=\"/product/4\">Cup\u003c/Link> \u003cLink to=\"/abc\">Lost\u003c/Link>\u003c/nav>\n      \u003cRoutes>\n        \u003cRoute path=\"/\" element={\u003cp>Home\u003c/p>} />\n        \u003cRoute path=\"/product/:id\" element={\u003cProduct />} />\n        \u003cRoute path=\"*\" element={\u003cp>Not found\u003c/p>} />\n      \u003c/Routes>\n    \u003c/BrowserRouter>\n  );\n}","hint":"Two more routes: path=\"/product/:id\" and path=\"*\". Read the id with useParams.","test":["eq(text('p'), 'Home', 'At the start'); await click('Tea'); eq(text('p'), 'Product 3', 'After the link Tea'); await click('Cup'); eq(text('p'), 'Product 4', 'After the link Cup'); await click('Lost'); eq(text('p'), 'Not found', 'After the broken link')","uses(/useParams/, 'Read the id with useParams.')"],"start":"function App() {\n  return (\n    \u003cBrowserRouter>\n      \u003cnav>\u003cLink to=\"/product/3\">Tea\u003c/Link> \u003cLink to=\"/product/4\">Cup\u003c/Link> \u003cLink to=\"/abc\">Lost\u003c/Link>\u003c/nav>\n      \u003cRoutes>\n        \u003cRoute path=\"/\" element={\u003cp>Home\u003c/p>} />\n      \u003c/Routes>\n    \u003c/BrowserRouter>\n  );\n}"}</script></div><div class="task" id="t-r2"><p class="tq"><b>Try it</b> Keep the page number in the address, as <code>?page=2</code>, instead of in the state. Without it, the page is 1.</p><noscript><pre><span class="k">function</span> List() {
+  <span class="k">const</span> [params, setParams] = <span class="d">useSearchParams</span>();
+  <span class="k">const</span> page = Number(params.get(<span class="s">'page'</span>) ?? <span class="n">1</span>);
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;p</span>&gt;Page {page}<span class="t">&lt;/p</span>&gt;
+      <span class="t">&lt;button</span> onClick={() =&gt; setParams({ page: page + <span class="n">1</span> })}&gt;Next<span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;p</span>&gt;{<span class="d">useLocation</span>().search}<span class="t">&lt;/p</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}
+
+<span class="k">function</span> App() {
+  <span class="k">return</span> <span class="t">&lt;BrowserRouter</span>&gt;<span class="t">&lt;List</span> <span class="t">/&gt;</span><span class="t">&lt;/BrowserRouter</span>&gt;;
+}</pre></noscript><script type="application/json">{"id":"t-r2","q":"Keep the page number in the address, as `?page=2`, instead of in the state. Without it, the page is 1.","sol":"function List() {\n  const [params, setParams] = useSearchParams();\n  const page = Number(params.get('page') ?? 1);\n  return (\n    \u003c>\n      \u003cp>Page {page}\u003c/p>\n      \u003cbutton onClick={() => setParams({ page: page + 1 })}>Next\u003c/button>\n      \u003cp>{useLocation().search}\u003c/p>\n    \u003c/>\n  );\n}\n\nfunction App() {\n  return \u003cBrowserRouter>\u003cList />\u003c/BrowserRouter>;\n}","hint":"const [params, setParams] = useSearchParams(); const page = Number(params.get('page') ?? 1);","test":["eq(texts('p'), ['Page 1', ''], 'At the start'); await click('Next'); eq(texts('p'), ['Page 2', '?page=2'], 'After Next'); await click('Next'); eq(texts('p'), ['Page 3', '?page=3'], 'After Next twice')"],"start":"function List() {\n  const [page, setPage] = useState(1);\n  return (\n    \u003c>\n      \u003cp>Page {page}\u003c/p>\n      \u003cbutton onClick={() => setPage(page + 1)}>Next\u003c/button>\n      \u003cp>{useLocation().search}\u003c/p>\n    \u003c/>\n  );\n}\n\nfunction App() {\n  return \u003cBrowserRouter>\u003cList />\u003c/BrowserRouter>;\n}"}</script></div><div class="quiz" data-quiz="where-should-the-chosen-filter-of-a-product-list-live"><p class="qz">Where should the chosen filter of a product list live?</p><div class="opts"><button type="button" data-ok="1" data-why="A reload, the back button and a shared link keep it.">In the address</button><button type="button" data-ok="0" data-why="It works, but a reload or a shared link loses it.">In useState</button><button type="button" data-ok="0" data-why="A ref doesn't draw the list again.">In a ref</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How does routing work in a single-page app?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The router changes the address with the browser's History API, without a request. It finds the route that fits and renders its component. The server must send the same <code>index.html</code> for all addresses, otherwise a reload gives a 404.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you protect a route?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>With a component that checks the user and renders <code>&lt;Outlet /&gt;</code> or <code>&lt;Navigate to=&quot;/login&quot; replace /&gt;</code>. It is only for comfort. The server has to check the rights at each request.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>&lt;Link&gt;</code> and <code>&lt;a&gt;</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>&lt;Link&gt;</code> changes the address without loading the page again, so the state stays. <code>&lt;a&gt;</code> starts the app from zero.</p></div></details>
+<details class="qa "><summary><span class="qt">What is <code>&lt;Outlet /&gt;</code>?</span></summary><div class="ans"><p>The place in a parent route where the child route is drawn. With it, several pages share a frame.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you read values from the address?</span></summary><div class="ans"><p><code>useParams</code> for parts of the path such as <code>:id</code>, <code>useSearchParams</code> for what stands after the <code>?</code>. Both give texts.</p></div></details>
+<details class="qa "><summary><span class="qt">When do you use <code>useNavigate</code> instead of <code>&lt;Link&gt;</code>?</span></summary><div class="ans"><p>When your code decides, for example after a form was saved. If people click to go somewhere, use a link. Then they can also open it in a new tab.</p></div></details>
+<details class="qa "><summary><span class="qt">What is code splitting?</span></summary><div class="ans"><p>Cutting the JavaScript into several files and loading each one when it is needed. In React with <code>lazy(() =&gt; import(…))</code> and <code>Suspense</code>, mostly one file per route.</p></div></details>
+<details class="qa next"><summary><span class="qt">What do loaders give you?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The router starts loading the data as soon as you click, before the component renders. The data of all nested routes loads at the same time, so there is no waterfall.</p></div></details>
+<details class="qa next"><summary><span class="qt">A reload of <code>/orders</code> gives a 404 on the server. Why?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The server looks for a file with that name. Tell it to send <code>index.html</code> for all unknown addresses. Then the router in the browser takes over.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="routing">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="data.html"><small>Previous</small>Loading data</a><a rel="next" href="render.html"><small>Next</small>How React renders</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="react-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

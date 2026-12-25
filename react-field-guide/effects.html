@@ -1,0 +1,166 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React useEffect explained: dependencies, cleanup · React Field Guide</title>
+<meta name="description" content="When useEffect runs, what the dependency list does, cleanup, stale closures, and when you do not need an effect.">
+<meta property="og:title" content="React useEffect explained: dependencies, cleanup · React Field Guide">
+<meta property="og:description" content="When useEffect runs, what the dependency list does, cleanup, stale closures, and when you do not need an effect.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/react-field-guide/effects">
+<meta property="og:image" content="https://yashgandhi.app/react-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="React Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/react-field-guide/effects">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"React useEffect explained: dependencies, cleanup · React Field Guide","description":"When useEffect runs, what the dependency list does, cleanup, stale closures, and when you do not need an effect.","url":"https://yashgandhi.app/react-field-guide/effects","image":"https://yashgandhi.app/react-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"React Field Guide","item":"https://yashgandhi.app/react-field-guide/"},{"@type":"ListItem","position":3,"name":"Effects","item":"https://yashgandhi.app/react-field-guide/effects"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5d7a%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Erc%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="effects">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">React Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What React is</span></a><a href="jsx.html" data-ch="jsx"><span class="n">2</span><span>JSX, lists and events</span></a><a href="state.html" data-ch="state"><span class="n">3</span><span>State</span></a><a href="forms.html" data-ch="forms"><span class="n">4</span><span>Forms</span></a><a href="sharing.html" data-ch="sharing"><span class="n">5</span><span>Components that share</span></a><p class="part">Hooks and data</p><a href="effects.html" aria-current="page" data-ch="effects"><span class="n">6</span><span>Effects</span></a><a href="hooks.html" data-ch="hooks"><span class="n">7</span><span>Refs, reducers and your own hooks</span></a><a href="data.html" data-ch="data"><span class="n">8</span><span>Loading data</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><p class="part">Under the hood</p><a href="render.html" data-ch="render"><span class="n">10</span><span>How React renders</span></a><a href="speed.html" data-ch="speed"><span class="n">11</span><span>Speed</span></a><a href="server.html" data-ch="server"><span class="n">12</span><span>React on the server</span></a><p class="part">Redux</p><a href="redux.html" data-ch="redux"><span class="n">13</span><span>Redux: the ideas</span></a><a href="async.html" data-ch="async"><span class="n">14</span><span>Redux and the server</span></a><p class="part">Get ready</p><a href="testing.html" data-ch="testing"><span class="n">15</span><span>Testing</span></a><a href="older.html" data-ch="older"><span class="n">16</span><span>Reading older React</span></a><a href="problems.html" data-ch="problems"><span class="n">17</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 6 of 17</p>
+<h1>Effects</h1>
+<p class="lede">Keep something outside React in step. The favourite topic of interviewers.</p>
+
+<p class="jump">On this page: <a href="#when-an-effect-runs">When an effect runs</a> <a href="#the-list-decides-how-often">The list decides how often</a> <a href="#clean-up">Clean up</a> <a href="#old-values-in-an-effect">Old values in an effect</a> <a href="#you-might-not-need-an-effect">You might not need an effect</a> <a href="#uselayouteffect">useLayoutEffect</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A component draws a page. But sometimes it must also keep something outside in step: a clock, a chat connection, the title of the tab. An <strong>effect</strong> is that cable to the outside. Plug it in when the component appears, unplug it when it goes.</p></div><h2 id="when-an-effect-runs">When an effect runs</h2><div class="box" data-run><div class="lbl"><span>Render first, effect after</span></div><pre tabindex="0"><span class="k">function</span> App() {
+  <span class="k">const</span> [n, setN] = <span class="d">useState</span>(<span class="n">0</span>);
+  console.log(<span class="s">'1. render'</span>);
+
+  <span class="d">useEffect</span>(() =&gt; {
+    console.log(<span class="s">'2. effect: the page is ready'</span>);
+    document.title = <span class="s">`Pressed ${n} times`</span>;
+  }, [n]);
+
+  <span class="k">return</span> <span class="t">&lt;button</span> onClick={() =&gt; setN(n + <span class="n">1</span>)}&gt;Pressed {n} times<span class="t">&lt;/button</span>&gt;;
+}</pre><div class="out"><div class="shot" inert><button>Pressed 0 times</button></div><div class="slog"><p>1. render</p><p>2. effect: the page is ready</p></div></div></div><p>React calls your component, changes the page, lets the browser paint, and then runs the effect. So an effect never holds up the page.</p><h2 id="the-list-decides-how-often">The list decides how often</h2><p>The second argument is the list of values the effect uses: its <strong>dependencies</strong>. After each render React compares the list with the last one.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">You write</th><th scope="col">It runs</th></tr></thead><tbody><tr><th scope="row">no list</th><td data-l="It runs">after every render</td></tr><tr><th scope="row"><code>[]</code></th><td data-l="It runs">once, after the first render</td></tr><tr><th scope="row"><code>[id]</code></th><td data-l="It runs">after the first render, and when <code>id</code> is different</td></tr></tbody></table></div><section class="demo" data-demo="deps"></section><p>React compares with <code>Object.is</code>. An object or a function made while rendering is new each time, so an effect with it in the list runs every time.</p><div class="note tip"><strong>Remember</strong><p>The list is not a choice. Everything from the component that the effect reads must be in it. If it runs too often, change the <strong>code</strong>, not the list. The lint rule <code>exhaustive-deps</code> checks this for you.</p></div><h2 id="clean-up">Clean up</h2><p>An effect may return a function. React calls it before the effect runs again, and when the component goes away.</p><div class="box" data-run><div class="lbl"><span>A chat that connects and disconnects</span></div><pre tabindex="0"><span class="k">function</span> Chat({ room }) {
+  <span class="d">useEffect</span>(() =&gt; {
+    console.log(<span class="s">'connect to'</span>, room);
+    <span class="k">return</span> () =&gt; console.log(<span class="s">'disconnect from'</span>, room);
+  }, [room]);
+  <span class="k">return</span> <span class="t">&lt;p</span>&gt;You are in {room}.<span class="t">&lt;/p</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [room, setRoom] = <span class="d">useState</span>(<span class="s">'tea'</span>);
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;button</span> onClick={() =&gt; setRoom(<span class="s">'tea'</span>)}&gt;tea<span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;button</span> onClick={() =&gt; setRoom(<span class="s">'coffee'</span>)}&gt;coffee<span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;button</span> onClick={() =&gt; setRoom(<span class="k">null</span>)}&gt;leave<span class="t">&lt;/button</span>&gt;
+      {room &amp;&amp; <span class="t">&lt;Chat</span> room={room} <span class="t">/&gt;</span>}
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre><div class="out"><div class="shot" inert><button>tea</button><button>coffee</button><button>leave</button><p>You are in tea.</p></div><div class="slog"><p>connect to tea</p></div></div></div><p>Press coffee, then leave. Each connect has its disconnect. Without the clean-up you would sit in both rooms: a <strong>memory leak</strong> and double messages.</p><p>In <code>StrictMode</code>, React plays connect, disconnect, connect at the start, only while you develop. If your app breaks from that, the clean-up is missing.</p><div class="box" data-run><div class="lbl"><span>What StrictMode does</span></div><pre tabindex="0"><span class="k">function</span> Chat() {
+  <span class="d">useEffect</span>(() =&gt; {
+    console.log(<span class="s">'connect'</span>);
+    <span class="k">return</span> () =&gt; console.log(<span class="s">'disconnect'</span>);
+  }, []);
+  <span class="k">return</span> <span class="t">&lt;p</span>&gt;Chat<span class="t">&lt;/p</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">return</span> <span class="t">&lt;StrictMode</span>&gt;<span class="t">&lt;Chat</span> <span class="t">/&gt;</span><span class="t">&lt;/StrictMode</span>&gt;;
+}</pre><div class="out"><div class="shot" inert><p>Chat</p></div><div class="slog"><p>connect</p><p>disconnect</p><p>connect</p></div></div></div><h2 id="old-values-in-an-effect">Old values in an effect</h2><div class="box" data-run><div class="lbl"><span>The clock that stops at 1</span></div><pre tabindex="0"><span class="k">function</span> App() {
+  <span class="k">const</span> [n, setN] = <span class="d">useState</span>(<span class="n">0</span>);
+
+  <span class="d">useEffect</span>(() =&gt; {
+    <span class="k">const</span> id = setInterval(() =&gt; setN(n + <span class="n">1</span>), <span class="n">300</span>);
+    <span class="k">return</span> () =&gt; clearInterval(id);
+  }, []);
+
+  <span class="k">return</span> <span class="t">&lt;p</span>&gt;{n}<span class="t">&lt;/p</span>&gt;;
+}</pre><div class="out"><div class="shot" inert><p>1</p></div></div></div><p>The function was made in the first render. There <code>n</code> was 0, and it stays 0 for this function. So it sets 1 again and again. This is a <strong>stale closure</strong>: a function that still holds an old photo. Use <strong>Edit</strong> and write <code>setN(v =&gt; v + 1)</code>. Now it needs no <code>n</code> from outside.</p><p>If an effect has to <strong>read</strong> the newest value but must not start again because of it, use <code>useEffectEvent</code> (since React 19.2):</p><div class="box" data-run><div class="lbl"><span>The newest theme, without connecting again</span></div><pre tabindex="0"><span class="k">function</span> Chat({ room, theme }) {
+  <span class="k">const</span> onJoin = <span class="d">useEffectEvent</span>(() =&gt; console.log(<span class="s">`joined ${room}, theme is ${theme}`</span>));
+
+  <span class="d">useEffect</span>(() =&gt; {
+    onJoin();
+  }, [room]);
+
+  <span class="k">return</span> <span class="t">&lt;p</span>&gt;{room}, {theme}<span class="t">&lt;/p</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [room, setRoom] = <span class="d">useState</span>(<span class="s">'tea'</span>);
+  <span class="k">const</span> [theme, setTheme] = <span class="d">useState</span>(<span class="s">'light'</span>);
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;button</span> onClick={() =&gt; setTheme(<span class="s">'dark'</span>)}&gt;dark theme<span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;button</span> onClick={() =&gt; setRoom(<span class="s">'coffee'</span>)}&gt;coffee room<span class="t">&lt;/button</span>&gt;
+      <span class="t">&lt;Chat</span> room={room} theme={theme} <span class="t">/&gt;</span>
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre><div class="out"><div class="shot" inert><button>dark theme</button><button>coffee room</button><p>tea, light</p></div><div class="slog"><p>joined tea, theme is light</p></div></div></div><p>Changing the theme logs nothing. Changing the room logs with the newest theme.</p><h2 id="you-might-not-need-an-effect">You might not need an effect</h2><p>An effect is only for things <strong>outside React</strong>. These need none:</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">You want to</th><th scope="col">Better</th></tr></thead><tbody><tr><th scope="row">calculate something from props or state</th><td data-l="Better">calculate it while rendering</td></tr><tr><th scope="row">react to a click</th><td data-l="Better">do it in the click handler</td></tr><tr><th scope="row">start fresh for another user</th><td data-l="Better">give the component a <code>key={userId}</code></td></tr><tr><th scope="row">tell the parent about a change</th><td data-l="Better">call its function in the same handler</td></tr></tbody></table></div><div class="box" data-run><div class="lbl"><span>An effect too many: watch the log</span></div><pre tabindex="0"><span class="k">function</span> App() {
+  <span class="k">const</span> [items, setItems] = <span class="d">useState</span>([<span class="n">120</span>, <span class="n">250</span>]);
+  <span class="k">const</span> [total, setTotal] = <span class="d">useState</span>(<span class="n">0</span>);
+  console.log(<span class="s">'render, total is'</span>, total);
+
+  <span class="d">useEffect</span>(() =&gt; { setTotal(items.reduce((a, b) =&gt; a + b, <span class="n">0</span>)); }, [items]);
+
+  <span class="k">return</span> <span class="t">&lt;p</span>&gt;₹{total} <span class="t">&lt;button</span> onClick={() =&gt; setItems([...items, <span class="n">90</span>])}&gt;add a cup<span class="t">&lt;/button</span>&gt;<span class="t">&lt;/p</span>&gt;;
+}</pre><div class="out"><div class="shot" inert><p>₹370 <button>add a cup</button></p></div><div class="slog"><p>render, total is 0</p><p>render, total is 370</p></div></div></div><p>Each change renders twice, and the first time with a wrong total. <code>const total = items.reduce(…)</code> needs no effect, no second state and no second render.</p><div class="note say"><strong>Say it in an interview</strong><p>“An effect keeps something outside React in step with my component. If I only calculate or answer a click, I don't use one.”</p></div><h2 id="uselayouteffect">useLayoutEffect</h2><p>It runs <strong>before</strong> the browser paints. Use it only when you measure something on the page and correct it at once, for example the place of a tooltip. Otherwise the user would see it jump. It holds up the page, so the normal choice is <code>useEffect</code>.</p><div class="task" id="t-e1"><p class="tq"><b>Try it</b> A stopwatch. It must count up every 100 ms from the start, and stop when <code>Hide</code> takes it away. At the moment it stays at 1 and never stops.</p><noscript><pre><span class="k">function</span> Watch() {
+  <span class="k">const</span> [n, setN] = <span class="d">useState</span>(<span class="n">0</span>);
+  <span class="d">useEffect</span>(() =&gt; {
+    <span class="k">const</span> id = setInterval(() =&gt; setN(v =&gt; v + <span class="n">1</span>), <span class="n">100</span>);
+    <span class="k">return</span> () =&gt; clearInterval(id);
+  }, []);
+  <span class="k">return</span> <span class="t">&lt;p</span>&gt;{n}<span class="t">&lt;/p</span>&gt;;
+}
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [show, setShow] = <span class="d">useState</span>(<span class="k">true</span>);
+  <span class="k">return</span> <span class="t">&lt;&gt;</span>{show &amp;&amp; <span class="t">&lt;Watch</span> <span class="t">/&gt;</span>}<span class="t">&lt;button</span> onClick={() =&gt; setShow(!show)}&gt;{show ? <span class="s">'Hide'</span> : <span class="s">'Show'</span>}<span class="t">&lt;/button</span>&gt;<span class="t">&lt;/&gt;</span>;
+}</pre></noscript><script type="application/json">{"id":"t-e1","q":"A stopwatch. It must count up every 100 ms from the start, and stop when `Hide` takes it away. At the moment it stays at 1 and never stops.","sol":"function Watch() {\n  const [n, setN] = useState(0);\n  useEffect(() => {\n    const id = setInterval(() => setN(v => v + 1), 100);\n    return () => clearInterval(id);\n  }, []);\n  return \u003cp>{n}\u003c/p>;\n}\n\nfunction App() {\n  const [show, setShow] = useState(true);\n  return \u003c>{show && \u003cWatch />}\u003cbutton onClick={() => setShow(!show)}>{show ? 'Hide' : 'Show'}\u003c/button>\u003c/>;\n}","hint":"Two repairs: a function for the setter, and a clean-up with clearInterval.","test":["await sleep(560); const a = +text('p'); ok(a >= 3 && a \u003c= 7, `After half a second the number should be about 5, but it is ${a}.`)","uses(/clearInterval/, 'Stop the interval in the clean-up.'); await click('Hide'); ok(!$('p'), 'After Hide the watch should be gone.'); await sleep(150)"],"start":"function Watch() {\n  const [n, setN] = useState(0);\n  useEffect(() => {\n    setInterval(() => setN(n + 1), 100);\n  }, []);\n  return \u003cp>{n}\u003c/p>;\n}\n\nfunction App() {\n  const [show, setShow] = useState(true);\n  return \u003c>{show && \u003cWatch />}\u003cbutton onClick={() => setShow(!show)}>{show ? 'Hide' : 'Show'}\u003c/button>\u003c/>;\n}"}</script></div><div class="task" id="t-e2"><p class="tq"><b>Try it</b> Show the search result without an effect and without a second state. The page must stay the same.</p><noscript><pre><span class="k">const</span> names = [<span class="s">'Asha'</span>, <span class="s">'Bilal'</span>, <span class="s">'Chitra'</span>];
+
+<span class="k">function</span> App() {
+  <span class="k">const</span> [q, setQ] = <span class="d">useState</span>(<span class="s">''</span>);
+  <span class="k">const</span> found = names.filter(n =&gt; n.toLowerCase().includes(q.toLowerCase()));
+
+  <span class="k">return</span> (
+    <span class="t">&lt;&gt;</span>
+      <span class="t">&lt;input</span> value={q} onChange={e =&gt; setQ(e.target.value)} <span class="t">/&gt;</span>
+      <span class="t">&lt;ul</span>&gt;{found.map(n =&gt; <span class="t">&lt;li</span> key={n}&gt;{n}<span class="t">&lt;/li</span>&gt;)}<span class="t">&lt;/ul</span>&gt;
+    <span class="t">&lt;/&gt;</span>
+  );
+}</pre></noscript><script type="application/json">{"id":"t-e2","q":"Show the search result without an effect and without a second state. The page must stay the same.","sol":"const names = ['Asha', 'Bilal', 'Chitra'];\n\nfunction App() {\n  const [q, setQ] = useState('');\n  const found = names.filter(n => n.toLowerCase().includes(q.toLowerCase()));\n\n  return (\n    \u003c>\n      \u003cinput value={q} onChange={e => setQ(e.target.value)} />\n      \u003cul>{found.map(n => \u003cli key={n}>{n}\u003c/li>)}\u003c/ul>\n    \u003c/>\n  );\n}","hint":"Delete useEffect and the state `found`. Then: const found = names.filter(…)","test":["eq(texts('li'), ['Asha', 'Bilal', 'Chitra'], 'At the start'); await type('input', 'a'); eq(texts('li'), ['Asha', 'Bilal', 'Chitra'], 'With “a”'); await type('input', 'il'); eq(texts('li'), ['Bilal'], 'With “il”')","not(/useEffect/, 'There is still an effect.'); not(/setFound/, 'The result needs no state of its own.')"],"start":"const names = ['Asha', 'Bilal', 'Chitra'];\n\nfunction App() {\n  const [q, setQ] = useState('');\n  const [found, setFound] = useState(names);\n\n  useEffect(() => {\n    setFound(names.filter(n => n.toLowerCase().includes(q.toLowerCase())));\n  }, [q]);\n\n  return (\n    \u003c>\n      \u003cinput value={q} onChange={e => setQ(e.target.value)} />\n      \u003cul>{found.map(n => \u003cli key={n}>{n}\u003c/li>)}\u003c/ul>\n    \u003c/>\n  );\n}"}</script></div><div class="quiz" data-quiz="an-effect-has-the-list-options-and-options-room-is-made-while-rendering-how-often-does-it-run"><p class="qz">An effect has the list [options], and options = { room } is made while rendering. How often does it run?</p><div class="opts"><button type="button" data-ok="1" data-why="A new object each time is never “the same”. Put room in the list and make the object inside the effect.">After every render</button><button type="button" data-ok="0" data-why="React compares the object itself, not what is in it.">Only when room changes</button><button type="button" data-ok="0" data-why="That would be the empty list.">Once</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do the dependencies of <code>useEffect</code> work?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Without a list it runs after every render, with <code>[]</code> once, with <code>[a]</code> when <code>a</code> has changed since the last render. React compares each value with <code>Object.is</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">When does the clean-up function run?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Before the effect runs again, and when the component leaves the page. It gets the values of the render it belongs to. Use it to stop timers, remove listeners, close connections and cancel requests.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a stale closure?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A function that still sees values from an old render. Typical: a timer started in an effect with <code>[]</code>. Cures: the function form of the setter, the right dependencies, or <code>useEffectEvent</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>useEffect</code> and <code>useLayoutEffect</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>useEffect</code> runs after the browser has painted. <code>useLayoutEffect</code> runs after the DOM has changed but before painting, and holds it up. Use it only to measure and correct the layout.</p></div></details>
+<details class="qa often"><summary><span class="qt">When do you not need an effect?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>To calculate from state, to answer a user's action, or to reset a component. Calculate while rendering, use the handler, or a <code>key</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">Why does my effect run in an endless loop?</span></summary><div class="ans"><p>It sets a state that is in its own list, or the list holds an object or function that is new at each render. React stops it with “Maximum update depth exceeded”.</p></div></details>
+<details class="qa "><summary><span class="qt">Why does my effect run twice while I develop?</span></summary><div class="ans"><p><code>StrictMode</code> mounts, unmounts and mounts again to test your clean-up. Don't work around it. Write the clean-up.</p></div></details>
+<details class="qa "><summary><span class="qt">Can the function you give to <code>useEffect</code> be <code>async</code>?</span></summary><div class="ans"><p>No. An async function returns a promise, but React expects nothing or a clean-up function. Write an async function inside and call it.</p></div></details>
+<details class="qa "><summary><span class="qt">In which order do effects of parent and child run?</span></summary><div class="ans"><p>The child first, then the parent. When a component goes away, the clean-up of the parent runs first.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you replace <code>componentDidMount</code>?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>With <code>useEffect(…, [])</code>. But better not think in “once at the start”. Think: which outside thing must be in step with which values?</p></div></details>
+<details class="qa next"><summary><span class="qt">What does <code>useEffectEvent</code> give you?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>A function that always sees the newest props and state and doesn't belong in the list. Call it only from effects of the same component.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="effects">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="sharing.html"><small>Previous</small>Components that share</a><a rel="next" href="hooks.html"><small>Next</small>Refs, reducers and your own hooks</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="react-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

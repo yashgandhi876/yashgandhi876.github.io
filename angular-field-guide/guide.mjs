@@ -1,5 +1,5 @@
 export const guide = {
-  slug: 'angular-field-guide', title: 'Angular Field Guide', short: 'Angular', summarySeo: 'Angular cheat sheet for interviews', summaryDesc: 'Angular on one page: the main ideas, one-line answers and the code to know by heart. Read it before an interview.', tagline: 'learn Angular by running it in your browser', v: '1', color: '#a8123e', icon: 'ng', updated: 'December 2026',
+  slug: 'angular-field-guide', title: 'Angular Field Guide', short: 'Angular', summarySeo: 'Angular cheat sheet for interviews', summaryDesc: 'Angular on one page: the main ideas, one-line answers and the code to know by heart. Read it before an interview.', tagline: 'learn Angular by running it in your browser', v: '2', color: '#a8123e', icon: 'ng', updated: 'December 2026',
   description: 'Angular 22 in plain words: {{chapters}} chapters, {{demos}} visual demos, {{tasks}} tasks that run real Angular in the page and {{q}} interview questions with answers.',
   scripts: ['@practice.js', '@stage.js', 'tint.js', 'practice.js', 'demos.js'],
   chapters: [

@@ -1,0 +1,335 @@
+{
+ "2168d0a9529d": {
+  "html": "<p class=\"card\">Masala Tea: ₹120</p><p class=\"card\">Filter Coffee: ₹250</p><p class=\"card\">Clay Cup: ₹90</p>",
+  "logs": []
+ },
+ "77dfb21d84ae": {
+  "html": "<button class=\"on\">Buy</button>",
+  "logs": [
+   "type: button",
+   "props: {\"className\":\"on\",\"children\":\"Buy\"}"
+  ]
+ },
+ "5bd44168a8a9": {
+  "html": "<p>1 cups, ₹120</p><button>One more</button>",
+  "logs": []
+ },
+ "09188375ed10": {
+  "html": "<div><h2>Tea Shop</h2><p>Open until 20:00</p></div>",
+  "logs": []
+ },
+ "b9bdfd5edb21": {
+  "html": "<p class=\"bad\">Sold out</p><p>Only a few left<b> (3)</b></p><p>In stock</p>",
+  "logs": []
+ },
+ "6ccf34fc9181": {
+  "html": "<p>Cup for guest 1</p><p>Cup for guest 2</p><button>Draw again</button>",
+  "logs": []
+ },
+ "bc2156a51f87": {
+  "html": "<p>Wrong: 0</p><p>Right: </p>",
+  "logs": []
+ },
+ "b736ed96123b": {
+  "html": "<ul><li>Masala Tea, ₹120</li><li>Filter Coffee, ₹250</li></ul>",
+  "logs": []
+ },
+ "509ecae5c1df": {
+  "html": "<ul><li>Tea</li><li>Coffee</li></ul>",
+  "logs": [],
+  "warns": [
+   "Each child in a list should have a unique \"key\" prop.\nCheck the render method of `App`. See for more information."
+  ]
+ },
+ "5c4f1acaa434": {
+  "html": "<button>Add Dev at the top</button><p>Asha <input placeholder=\"a note\"></p><p>Bilal <input placeholder=\"a note\"></p>",
+  "logs": []
+ },
+ "187d0c646b5d": {
+  "html": "<button>n is 0</button>",
+  "logs": []
+ },
+ "c2e25ad83c64": {
+  "html": "<button>Greet Asha</button><a>A link</a><p>nothing yet</p>",
+  "logs": []
+ },
+ "880f3c08cea4": {
+  "html": "<button>a: 0</button><button>b: 0</button>",
+  "logs": []
+ },
+ "cfb46ee32411": {
+  "html": "<button>push</button><button>new array</button><p>tea</p>",
+  "logs": []
+ },
+ "a39ef0312cf6": {
+  "html": "<p>Tea × 1 <button>+</button></p><p>Cup × 2 <button>+</button></p><b>Total: ₹300</b>",
+  "logs": []
+ },
+ "ad3bbf6316ee": {
+  "html": "<input placeholder=\"your name\" value=\"\"><p>Who are you?</p><button disabled=\"\">Go on</button>",
+  "logs": []
+ },
+ "6cfb11d7b511": {
+  "html": "<input value=\"try to change me\">",
+  "logs": [],
+  "warns": [
+   "You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field. If the field should be mutable use `defaultValue`. Otherwise, set either `onChange` or `readOnly`."
+  ]
+ },
+ "21c1cd14df97": {
+  "html": "<form><input value=\"Tea\"><input type=\"number\" value=\"2\"><button>Order</button></form>",
+  "logs": []
+ },
+ "368c100fdc26": {
+  "html": "<input value=\"Pune\"><select><option>S</option><option>M</option><option>L</option></select><label><input type=\"checkbox\"> a gift</label><p>Pune, M</p>",
+  "logs": []
+ },
+ "888cff3a0c68": {
+  "html": "<label>Email<input aria-invalid=\"false\" value=\"\"></label><p class=\"bad\"></p>",
+  "logs": []
+ },
+ "c04daa400eda": {
+  "html": "<form><input placeholder=\"email\"><button>Join</button><p class=\"\"></p></form>",
+  "logs": []
+ },
+ "1686b4d8f4e2": {
+  "html": "<form><p>Hello</p><input value=\"Good tea\"> <button>Send</button></form>",
+  "logs": []
+ },
+ "f6ae22e90eb8": {
+  "html": "<p>1 cups <button>+</button></p><b>₹120</b>",
+  "logs": []
+ },
+ "a4e3b9df131d": {
+  "html": "<label>Rupees <input type=\"number\" value=\"180\"></label><label>Cups at ₹90 <input type=\"number\" value=\"2\"></label>",
+  "logs": []
+ },
+ "b08d5cad3a35": {
+  "html": "<div class=\"card\"><h3>Masala Tea</h3><p>Strong, with ginger.</p><small><button>Buy</button></small></div>",
+  "logs": []
+ },
+ "9498d2b3083b": {
+  "html": "<p>The toolbar knows nothing about it. <button class=\"\">I am light</button></p><button>Switch</button>",
+  "logs": []
+ },
+ "4f2d2be3ebec": {
+  "html": "<button>Pressed 0 times</button>",
+  "logs": [
+   "1. render",
+   "2. effect: the page is ready"
+  ]
+ },
+ "d20e198b9666": {
+  "html": "<button>tea</button><button>coffee</button><button>leave</button><p>You are in tea.</p>",
+  "logs": [
+   "connect to tea"
+  ]
+ },
+ "f48154dcbaa0": {
+  "html": "<p>Chat</p>",
+  "logs": [
+   "connect",
+   "disconnect",
+   "connect"
+  ]
+ },
+ "a08b5f782b9f": {
+  "err": "Rendered more hooks than during the previous render."
+ },
+ "650061367125": {
+  "html": "<button>dark theme</button><button>coffee room</button><p>tea, light</p>",
+  "logs": [
+   "joined tea, theme is light"
+  ]
+ },
+ "6122fb35917f": {
+  "html": "<p>₹370 <button>add a cup</button></p>",
+  "logs": [
+   "render, total is 0",
+   "render, total is 370"
+  ]
+ },
+ "f93771c8fad0": {
+  "html": "<button>Tea</button><button>Coffee</button><button>Empty</button><p>0 items, ₹0</p>",
+  "logs": []
+ },
+ "dd54a909cdef": {
+  "html": "<input placeholder=\"search\"><button>Focus the field</button><button>Draw again</button><p>Focused 0 times</p>",
+  "logs": []
+ },
+ "5a1658ec2d7e": {
+  "html": "<button>light</button>",
+  "logs": [
+   "saved dark false"
+  ]
+ },
+ "243ac7630ca4": {
+  "html": "<input placeholder=\"type fast\" value=\"\"><p>Now: </p><p>After a pause: </p>",
+  "logs": []
+ },
+ "3d695882ab3e": {
+  "html": "<p>1</p>",
+  "logs": []
+ },
+ "ae05c208dc87": {
+  "html": "<p>Masala Tea, ₹120</p><p class=\"bad\">This part is broken.</p>",
+  "logs": [
+   "An error boundary caught: no reviews",
+   "send this to the team: no reviews"
+  ]
+ },
+ "8fd8a5f88dba": {
+  "html": "<ul><li>Masala Tea</li><li>Filter Coffee</li><li>Green Tea</li><li>Clay Cup</li></ul>",
+  "logs": []
+ },
+ "57cba7a874c0": {
+  "html": "<button>First 1, then quickly 2</button><p>Asked for 3, showing 3: Chitra</p>",
+  "logs": []
+ },
+ "b5a3f9103fcc": {
+  "html": "<nav><a aria-current=\"page\" class=\"active\">Home</a> <a class=\"\">Product 7</a> <a class=\"\">Broken link</a></nav><p>Welcome!</p>",
+  "logs": []
+ },
+ "b5a9824b4981": {
+  "html": "<ul><li>Masala Tea</li><li>Filter Coffee</li><li>Green Tea</li><li>Clay Cup</li></ul><button>Load again</button>",
+  "logs": []
+ },
+ "4476ff935332": {
+  "html": "<div class=\"card\"><nav><a aria-current=\"page\" class=\"active\">Profile</a> <a class=\"\">Orders</a></nav><p>Asha, Pune</p></div>",
+  "logs": []
+ },
+ "3b9f3d6c5315": {
+  "html": "<button class=\"on\">all</button><button class=\"\">tea</button><button class=\"\">coffee</button><p>/shop</p>",
+  "logs": []
+ },
+ "fe1f3252a86d": {
+  "html": "<nav><a>My orders</a></nav><p>Home</p>",
+  "logs": []
+ },
+ "48dd69826cd3": {
+  "html": "<button>Show the report</button>",
+  "logs": []
+ },
+ "60acd815dd0e": {
+  "html": "<button>Press: 0</button><p>I have no props at all.</p>",
+  "logs": [
+   "app 0",
+   "  child"
+  ]
+ },
+ "d36469250bb7": {
+  "html": "<p>To Asha: <input placeholder=\"type something\"></p><button>Change the person</button>",
+  "logs": []
+ },
+ "ed72230259e5": {
+  "html": "<input placeholder=\"type here\"><button>Draw again (0)</button>",
+  "logs": []
+ },
+ "f45d4cbdcaeb": {
+  "html": "<input placeholder=\"type here\" value=\"\"><p>A big chart</p>",
+  "logs": [
+   "heavy part renders"
+  ]
+ },
+ "1aec99e67a93": {
+  "html": "<button>Unrelated: 0</button><p>Tea <button>Buy</button></p>",
+  "logs": [
+   "row Tea"
+  ]
+ },
+ "6f1f39843cb3": {
+  "html": "<p>Look below: the HTML has no onClick in it.</p>",
+  "logs": [
+   "<button>Tea<!-- --> <!-- -->♡</button>"
+  ]
+ },
+ "39e56b392292": {
+  "html": "<input placeholder=\"type quickly\" value=\"\"><div style=\"opacity: 1;\"><div style=\"height: 90px; overflow: auto;\"><div>tea 0</div><div>tea 1</div><div>tea 2</div><div>tea 3</div><div>tea 4</div><div>tea 5</div><div>tea 6</div><div>tea 7</div><div>tea 8</div><div>tea 9</div><div>tea 10</div><div>tea 11</div><div>tea 12</div><div>tea 13</div><div>tea 14</div><div>tea 15</div><div>tea 16</div><div>tea 17</div><div>tea 18</div><div>tea 19</div><div>tea 20</div><div>tea 21</div><div>tea 22</div><div>tea 23</div><div>tea 24</div><div>tea 25</div><div>tea 26</div><div>tea 27</div><div>tea 28</div><div>tea 29</div><div>tea 30</div><div>tea 31</div><div>tea 32</div><div>tea 33</div><div>tea 34</div><div>tea 35</div><div>tea 36</div><div>tea 37</div><div>tea 38</div><div>tea 39</div><div>tea 40</div><div>tea 41</div><div>tea 42</div><div>tea 43</div><div>tea 44</div><div>tea 45</div><div>tea 46</div><div>tea 47</div><div>tea 48</div><div>tea 49</div><div>tea 50</div><div>tea 51</div><div>tea 52</div><div>tea 53</div><div>tea 54</div><div>tea 55</div><div>tea 56</div><div>tea 57</div><div>tea 58</div><div>tea 59</div><div>tea 60</div><div>tea 61</div><div>tea 62</div><div>tea 63</div><div>tea 64</div><div>tea 65</div><div>tea 66</div><div>tea 67</div><div>tea 68</div><div>tea 69</div><div>tea 70</div><div>tea 71</div><div>tea 72</div><div>tea 73</div><div>tea 74</div><div>tea 75</div><div>tea 76</div><div>tea 77</div><div>tea 78</div><div>tea 79</div><div>tea 80</div><div>tea 81</div><div>tea 82</div><div>tea 83</div><div>tea 84</div><div>tea 85</div><div>tea 86</div><div>tea 87</div><div>tea 88</div><div>tea 89</div><div>tea 90</div><div>tea 91</div><div>tea 92</div><div>tea 93</div><div>tea 94</div><div>tea 95</div><div>tea 96</div><div>tea 97</div><div>tea 98</div><div>tea 99</div><div>tea 100</div><div>tea 101</div><div>tea 102</div><div>tea 103</div><div>tea 104</div><div>tea 105</div><div>tea 106</div><div>tea 107</div><div>tea 108</div><div>tea 109</div><div>tea 110</div><div>tea 111</div><div>tea 112</div><div>tea 113</div><div>tea 114</div><div>tea 115</div><div>tea 116</div><div>tea 117</div><div>tea 118</div><div>tea 119</div><div>tea 120</div><div>tea 121</div><div>tea 122</div><div>tea 123</div><div>tea 124</div><div>tea 125</div><div>tea 126</div><div>tea 127</div><div>tea 128</div><div>tea 129</div><div>tea 130</div><div>tea 131</div><div>tea 132</div><div>tea 133</div><div>tea 134</div><div>tea 135</div><div>tea 136</div><div>tea 137</div><div>tea 138</div><div>tea 139</div><div>tea 140</div><div>tea 141</div><div>tea 142</div><div>tea 143</div><div>tea 144</div><div>tea 145</div><div>tea 146</div><div>tea 147</div><div>tea 148</div><div>tea 149</div></div></div>",
+  "logs": []
+ },
+ "f20031af73ba": {
+  "html": "<div><p>Good evening</p></div>",
+  "logs": [
+   "Hydration failed because the server rendered text didn't match the client"
+  ]
+ },
+ "5b19967d56f1": {
+  "html": "<p>Look at the messages below.</p>",
+  "logs": [
+   "balance: 500",
+   "balance: 700"
+  ]
+ },
+ "977b070d9d15": {
+  "html": "<button>Tea</button><button>Cup</button><button>Empty</button><p><b>₹0</b></p>",
+  "logs": []
+ },
+ "3bb4727bfb4c": {
+  "html": "<p>Look at the messages below.</p>",
+  "logs": [
+   "Pune → Goa",
+   "same object? false | tags the same? true"
+  ]
+ },
+ "f8e727f7a30c": {
+  "html": "<p>2, 4</p><button>Something else</button>",
+  "logs": [
+   "Even renders"
+  ],
+  "warns": [
+   "Selector unknown returned a different result when called with the same parameters. This can lead to unnecessary rerenders.\nSelectors that return a new reference (such as an object or an array) should be memoized"
+  ]
+ },
+ "4d7293b1795e": {
+  "html": "<p>2, 4</p><button>Something else</button>",
+  "logs": [
+   "Even renders"
+  ]
+ },
+ "ddf82d8322f6": {
+  "html": "<button>Up</button>",
+  "logs": []
+ },
+ "8a1615b3efd0": {
+  "html": "<div><p class=\"pass\">✓ counts the presses</p><p class=\"pass\">✓ starts at zero</p></div>",
+  "logs": []
+ },
+ "c6d2e2e356db": {
+  "html": "<div><p class=\"pass\">✓ shows the products after loading</p></div>",
+  "logs": []
+ },
+ "15b58d5efea0": {
+  "html": "<p>nothing</p><button>Load</button>",
+  "logs": []
+ },
+ "f5333469535e": {
+  "html": "<button>Load</button><button>Load from a broken server</button><p class=\"\">idle </p>",
+  "logs": []
+ },
+ "6caa0b7faaa8": {
+  "html": "<b>4 products</b><p>Masala Tea, Filter Coffee, Green Tea, Clay Cup</p><button>Add honey</button>",
+  "logs": []
+ },
+ "66fc6d7d2d58": {
+  "html": "<div><p class=\"pass\">✓ the same product twice is one line</p></div>",
+  "logs": []
+ },
+ "44a6a0210a79": {
+  "html": "<button>5</button>",
+  "logs": []
+ },
+ "280b9c63f861": {
+  "html": "<button>coffee</button><button>leave</button><p>tea</p>",
+  "logs": [
+   "connect tea"
+  ]
+ },
+ "7089ccaf4606": {
+  "html": "<p>Good morning, Asha</p><div class=\"card\"><p>Mouse at 0</p></div>",
+  "logs": []
+ },
+ "a4d5ea233080": {
+  "html": "<button>0</button>",
+  "logs": []
+ }
+}
