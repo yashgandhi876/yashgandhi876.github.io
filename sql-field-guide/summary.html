@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-page summary · SQL Field Guide</title>
+<meta name="description" content="SQL on one page, to read before an interview.">
+<meta property="og:title" content="One-page summary · SQL Field Guide">
+<meta property="og:description" content="SQL on one page, to read before an interview.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/sql-field-guide/summary">
+<meta property="og:image" content="https://yashgandhi.app/sql-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SQL Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/sql-field-guide/summary">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231638a8%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESQL%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="summary">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">SQL Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Asking questions</p><a href="tables.html" data-ch="tables"><span class="n">1</span><span>Tables and your first query</span></a><a href="filtering.html" data-ch="filtering"><span class="n">2</span><span>Choosing and sorting rows</span></a><a href="nulls.html" data-ch="nulls"><span class="n">3</span><span>NULL, the missing value</span></a><a href="expressions.html" data-ch="expressions"><span class="n">4</span><span>Calculating with values</span></a><p class="part">Combining rows</p><a href="grouping.html" data-ch="grouping"><span class="n">5</span><span>Counting and grouping</span></a><a href="joins.html" data-ch="joins"><span class="n">6</span><span>Joins</span></a><a href="subqueries.html" data-ch="subqueries"><span class="n">7</span><span>Queries inside queries</span></a><a href="windows.html" data-ch="windows"><span class="n">8</span><span>Window functions</span></a><p class="part">Building a database</p><a href="design.html" data-ch="design"><span class="n">9</span><span>Designing tables</span></a><a href="changing.html" data-ch="changing"><span class="n">10</span><span>Changing data safely</span></a><p class="part">Under the hood</p><a href="indexes.html" data-ch="indexes"><span class="n">11</span><span>Indexes and slow queries</span></a><a href="transactions.html" data-ch="transactions"><span class="n">12</span><span>Transactions and locks</span></a><a href="systems.html" data-ch="systems"><span class="n">13</span><span>SQL in real systems</span></a><p class="part">Get ready</p><a href="patterns.html" data-ch="patterns"><span class="n">14</span><span>Classic interview problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html" aria-current="page"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<h2 id="the-order-of-a-query">The order of a query</h2><p><code>FROM</code> and <code>JOIN</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>SELECT</code> → <code>DISTINCT</code> → <code>ORDER BY</code> → <code>LIMIT</code></p><h2 id="say-it-in-one-line">Say it in one line</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Topic</th><th scope="col">One line</th></tr></thead><tbody><tr><th scope="row"><code>WHERE</code> or <code>HAVING</code></th><td data-l="One line">rows before grouping, or groups after it</td></tr><tr><th scope="row"><code>NULL</code></th><td data-l="One line">means unknown; use <code>IS NULL</code>; <code>NOT IN</code> with a <code>NULL</code> gives nothing</td></tr><tr><th scope="row"><code>COUNT(*)</code> or <code>COUNT(col)</code></th><td data-l="One line">all rows, or rows where the column has a value</td></tr><tr><th scope="row"><code>INNER</code> or <code>LEFT JOIN</code></th><td data-l="One line">only pairs, or also left rows without a partner</td></tr><tr><th scope="row">Filter in a left join</th><td data-l="One line">in <code>ON</code> it keeps the unmatched rows, in <code>WHERE</code> it loses them</td></tr><tr><th scope="row"><code>UNION</code> or <code>UNION ALL</code></th><td data-l="One line">removes repeated rows, or keeps all and is faster</td></tr><tr><th scope="row"><code>IN</code> or <code>EXISTS</code></th><td data-l="One line">compares with a list, or asks whether any row exists</td></tr><tr><th scope="row"><code>ROW_NUMBER</code>, <code>RANK</code>, <code>DENSE_RANK</code></th><td data-l="One line">for 100, 90, 90, 80: 1 2 3 4, then 1 2 2 4, then 1 2 2 3</td></tr><tr><th scope="row"><code>DELETE</code>, <code>TRUNCATE</code>, <code>DROP</code></th><td data-l="One line">some rows, all rows, the table itself</td></tr><tr><th scope="row">1NF, 2NF, 3NF</th><td data-l="One line">one value per cell; the whole key; nothing but the key</td></tr><tr><th scope="row">Index</th><td data-l="One line">sorted copy, usually a B-tree; faster reading, slower writing</td></tr><tr><th scope="row">Index on <code>(a, b)</code></th><td data-l="One line">helps for <code>a</code> and for <code>a, b</code>, not for <code>b</code> alone</td></tr><tr><th scope="row">Covering index</th><td data-l="One line">has every column the query needs</td></tr><tr><th scope="row">ACID</th><td data-l="One line">all or nothing, rules hold, no disturbing, survives a crash</td></tr><tr><th scope="row">Default isolation</th><td data-l="One line">read committed in PostgreSQL, repeatable read in MySQL</td></tr><tr><th scope="row">Deadlock</th><td data-l="One line">two wait for each other; lock in the same order and retry</td></tr><tr><th scope="row">Injection</th><td data-l="One line">never glue input into SQL; use parameters</td></tr><tr><th scope="row">N+1</th><td data-l="One line">one query per item; use a join or one <code>IN</code> query</td></tr></tbody></table></div><h2 id="four-queries-to-know-by-heart">Four queries to know by heart</h2><div class="box" data-run><div class="lbl"><span>Second highest salary</span></div><pre tabindex="0"><span class="k">SELECT</span> MAX(salary) <span class="k">AS</span> second_highest
+<span class="k">FROM</span> employees
+<span class="k">WHERE</span> salary &lt; (<span class="k">SELECT</span> MAX(salary) <span class="k">FROM</span> employees);</pre><div class="out"><div class="res"><table><thead><tr><th scope="col">second_highest</th></tr></thead><tbody><tr><td class="num">150000</td></tr></tbody></table></div><p class="cnt">1 row</p></div></div><div class="box" data-run><div class="lbl"><span>The top earner of each department</span></div><pre tabindex="0"><span class="k">WITH</span> r <span class="k">AS</span> (
+  <span class="k">SELECT</span> name, dept_id, salary,
+         DENSE_RANK() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> dept_id <span class="k">ORDER</span> <span class="k">BY</span> salary <span class="k">DESC</span>) <span class="k">AS</span> place
+  <span class="k">FROM</span> employees
+  <span class="k">WHERE</span> dept_id <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+)
+<span class="k">SELECT</span> dept_id, name, salary <span class="k">FROM</span> r <span class="k">WHERE</span> place = <span class="d">1</span>;</pre><div class="out"><div class="res"><table><thead><tr><th scope="col">dept_id</th><th scope="col">name</th><th scope="col">salary</th></tr></thead><tbody><tr><td class="num">1</td><td>Meera</td><td class="num">160000</td></tr><tr><td class="num">2</td><td>Neel</td><td class="num">65000</td></tr></tbody></table></div><p class="cnt">2 rows</p></div></div><div class="box" data-run><div class="lbl"><span>Customers without orders</span></div><pre tabindex="0"><span class="k">SELECT</span> c.name
+<span class="k">FROM</span> customers c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders o <span class="k">ON</span> o.customer_id = c.id
+<span class="k">WHERE</span> o.id <span class="k">IS</span> <span class="k">NULL</span>;</pre><div class="out"><div class="res"><table><thead><tr><th scope="col">name</th></tr></thead><tbody><tr><td>Zoya</td></tr></tbody></table></div><p class="cnt">1 row</p></div></div><div class="box" data-run><div class="lbl"><span>Emails that appear more than once</span></div><pre tabindex="0"><span class="k">SELECT</span> email, COUNT(*) <span class="k">AS</span> times
+<span class="k">FROM</span> newsletter
+<span class="k">GROUP</span> <span class="k">BY</span> email
+<span class="k">HAVING</span> COUNT(*) &gt; <span class="d">1</span>;</pre><div class="out"><div class="res"><table><thead><tr><th scope="col">email</th><th scope="col">times</th></tr></thead><tbody><tr><td>amit@example.com</td><td class="num">2</td></tr><tr><td>rhea@example.com</td><td class="num">3</td></tr></tbody></table></div><p class="cnt">2 rows</p></div></div><h2 id="five-minutes-before-the-interview">Five minutes before the interview</h2><ul><li>Ask about ties, <code>NULL</code>s and missing rows before you write.</li><li>Say what one row of the result is.</li><li>Build the query in steps with <code>WITH</code>, and speak while you do it.</li><li>Test it aloud with three rows.</li><li>If you don't know something, say how you would find out: <code>EXPLAIN</code>, a small test, the manual.</li></ul>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="questions.html"><small>Previous</small>All interview questions</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="sql-field-guide"></script>
+<script src="db.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

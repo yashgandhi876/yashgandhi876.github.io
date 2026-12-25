@@ -1,0 +1,21 @@
+export const guide = {
+  slug: 'sql-field-guide', title: 'SQL Field Guide', short: 'SQL', tagline: 'learn SQL on a real database in your browser', v: '1', color: '#1638a8', icon: 'SQL', updated: 'December 2026',
+  description: 'SQL in plain words: {{chapters}} chapters, {{demos}} visual demos, {{tasks}} tasks on a real database in your browser and {{q}} interview questions with answers.',
+  scripts: ['db.js', 'practice.js', 'demos.js'],
+  chapters: [
+    { id: 'tables', part: 'Asking questions', title: 'Tables and your first query', sub: 'What a database is, why it exists, and how you ask it for something.' },
+    { id: 'filtering', title: 'Choosing and sorting rows', sub: 'Keep the rows you want, in the order you want, without surprises.' },
+    { id: 'nulls', title: 'NULL, the missing value', sub: 'One small word behind many wrong answers, and a favourite trap in interviews.' },
+    { id: 'expressions', title: 'Calculating with values', sub: 'Text, numbers, dates and `CASE`: making new columns out of old ones.' },
+    { id: 'grouping', part: 'Combining rows', title: 'Counting and grouping', sub: 'Turn many rows into one number, or into one number for each group.' },
+    { id: 'joins', title: 'Joins', sub: 'Put rows from different tables next to each other.' },
+    { id: 'subqueries', title: 'Queries inside queries', sub: 'Subqueries, `EXISTS`, `WITH` and set operations: solve a big question in small steps.' },
+    { id: 'windows', title: 'Window functions', sub: 'Rank, compare and add up, while keeping every row.' },
+    { id: 'design', part: 'Building a database', title: 'Designing tables', sub: 'Keys, relationships and normalisation: write each fact down once.' },
+    { id: 'changing', title: 'Changing data safely', sub: 'Insert, update, delete, and how not to delete everything.' },
+    { id: 'indexes', part: 'Under the hood', title: 'Indexes and slow queries', sub: 'How a database finds one row among millions, and how to see what it does.' },
+    { id: 'transactions', title: 'Transactions and locks', sub: 'What happens when things fail halfway, or two people press the button together.' },
+    { id: 'systems', title: 'SQL in real systems', sub: 'The ideas behind safe, fast and growing databases, without the setup steps.' },
+    { id: 'patterns', part: 'Get ready', title: 'Classic interview problems', sub: 'The query puzzles that keep coming back, and the pattern behind each one.' },
+  ],
+};

@@ -1,0 +1,17 @@
+<header class="cover"><div class="wrap">
+<div>
+<h1>SQL Field Guide</h1>
+<p class="lede">Learn to ask a database anything. Plain words, pictures you can play with, and a real database in the page to practise on.</p>
+<p class="facts">{{chapters}} chapters, {{tasks}} tasks that check your answer, {{demos}} visual demos and {{q}} interview questions.</p>
+<a class="start" href="tables.html">Start with chapter 1</a>
+</div>
+<div class="hero" id="hero"><div class="asks" role="group" aria-label="Ask the table something"><button type="button" aria-pressed="true" data-k="all">Everything</button><button type="button" aria-pressed="false" data-k="paid">Only paid</button><button type="button" aria-pressed="false" data-k="big">Above 400</button><button type="button" aria-pressed="false" data-k="both">Both</button></div>
+<pre id="heroq"><span class="k">SELECT</span> * <span class="k">FROM</span> orders;</pre>
+<table><thead><tr><th>id</th><th>customer</th><th>status</th><th class="num">total</th></tr></thead><tbody><tr><td>101</td><td>Rhea</td><td>paid</td><td class="num">490</td></tr><tr><td>102</td><td>Amit</td><td>paid</td><td class="num">180</td></tr><tr><td>103</td><td>Rhea</td><td>cancelled</td><td class="num">320</td></tr><tr><td>104</td><td>Karan</td><td>paid</td><td class="num">540</td></tr><tr><td>105</td><td>Rhea</td><td>paid</td><td class="num">500</td></tr><tr><td>106</td><td>Amit</td><td>pending</td><td class="num">640</td></tr></tbody></table></div>
+</div></header>
+<main class="wrap" id="chapters">
+<div class="paths"><p><b>New to SQL?</b> Go from top to bottom, one chapter a day. Do the tasks, don’t only read them.</p><p><b>You know the basics?</b> Start at <a href="windows.html">window functions</a>, then <a href="indexes.html">indexes</a> and <a href="transactions.html">transactions</a>.</p><p><b>Interview this week?</b> Read the <a href="summary.html">one-page summary</a>, solve the <a href="patterns.html">classic problems</a>, and use the <a href="questions.html">questions</a>.</p></div>
+<div class="progress"><div class="bar" aria-hidden="true"><span id="bar"></span></div><span id="ptext"></span><button id="reset" type="button">Clear my progress</button></div>
+<div class="toc">[[toc]]</div>
+<p class="sub" style="margin-top:30px">Then: <a href="questions.html">all interview questions and a mock interview</a>, and the <a href="summary.html">one-page summary</a>.</p>
+</main>
