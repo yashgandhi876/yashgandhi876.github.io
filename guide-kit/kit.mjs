@@ -81,11 +81,18 @@ export async function build({ dir, guide, code = {}, bar = '', check = false }) 
     return [o, heads];
   };
 
-  const last = chapters.findLast(c => c.part)?.part, extra = [{ id: 'questions', title: 'All interview questions', part: last === 'Get ready' ? '' : 'Get ready' }, { id: 'summary', title: 'One-page summary' }];
+  const topic = guide.topic || `${guide.short} interview`;
+  const last = chapters.findLast(c => c.part)?.part, extra = [{ id: 'questions', title: 'All interview questions', seo: `${topic} questions and answers`, part: last === 'Get ready' ? '' : 'Get ready' }, { id: 'summary', title: 'One-page summary', seo: guide.summarySeo || `${guide.short} cheat sheet` }];
   const pages = [...chapters, ...extra], side = cur => { let o = '', n = 0; for (const p of pages) { if (p.part) o += `<p class="part">${esc(p.part)}</p>`; const ch = chapters.includes(p); if (ch) n++; o += `<a href="${p.id}.html"${p.id === cur ? ' aria-current="page"' : ''}${ch ? ` data-ch="${p.id}"` : ''}><span class="n">${ch ? n : ''}</span><span>${esc(p.title)}</span></a>`; } return o; };
 
   const url = `https://yashgandhi.app/${guide.slug}/`;
-  const head = (title, desc, file) => `<!doctype html>
+  /* Tells search engines who wrote the page and where it sits: home > guide > chapter */
+  const person = { '@type': 'Person', '@id': 'https://yashgandhi.app/#person', name: 'Yash Gandhi', url: 'https://yashgandhi.app/' };
+  const linked = (title, desc, file, crumb) => JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'TechArticle', headline: title, description: desc, url: url + file, image: `${url}og.png`, inLanguage: 'en', isAccessibleForFree: true, author: person, publisher: person },
+    { '@type': 'BreadcrumbList', itemListElement: [['Yash Gandhi', 'https://yashgandhi.app/'], [guide.title, url], ...(file ? [[crumb, url + file]] : [])].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  ] }).replace(/</g, '\\u003c');
+  const head = (title, desc, file, crumb) => `<!doctype html>
 <!-- Made by build.mjs from the content folder. Edit there, not here. -->
 <html lang="en">
 <head>
@@ -104,6 +111,7 @@ export async function build({ dir, guide, code = {}, bar = '', check = false }) 
 <link rel="canonical" href="${url}${file}">
 <meta name="author" content="Yash Gandhi">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${linked(title, desc, file, crumb)}</script>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="${guide.color}"/><text x="16" y="22" font-family="sans-serif" font-size="${guide.icon.length > 2 ? 12 : 16}" font-weight="700" text-anchor="middle" fill="#fff">${guide.icon}</text></svg>`)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,7 +128,7 @@ ${guide.scripts.map(s => `<script src="${s.replace(/^@/, kit + '/')}?v=${V}"></s
 </html>
 `;
   const shell = (p, main, desc) => { const k = pages.indexOf(p), prev = pages[k - 1], next = pages[k + 1];
-    return `${head(`${p.title} · ${guide.title}`, desc, p.id)}
+    return `${head(`${p.seo || p.title} · ${guide.title}`, desc, p.id, p.title)}
 <body data-page="${p.id}">
 <a class="skip" href="#main">Skip to the text</a>
 ${top}
@@ -155,8 +163,8 @@ ${qs.map(q => question(q)).join('\n')}
 <section class="demo" data-demo="mock"></section>
 <div class="filter" role="group" aria-label="Which questions to show"><button type="button" data-f="" aria-pressed="true">All</button><button type="button" data-f="often" aria-pressed="false">Asked often</button><button type="button" data-f="next" aria-pressed="false">Follow-ups</button></div>
 ${bank.map(([c, qs]) => `<section class="bank" data-name="${esc(c.title)}"><h2 id="${c.id}">${esc(c.title)}</h2>${qs.map(q => question(q, `<p><a href="${c.id}.html">Read the chapter</a></p>`)).join('\n')}</section>`).join('\n')}
-${fill(read('content/about-questions.html'))}`, `${count.q} ${guide.short} interview questions with short, plain answers.`);
-  files.summary = shell(extra[1], (await render(parse(read('content/summary.md')), { id: 'summary' }))[0], `${guide.short} on one page, to read before an interview.`);
+${fill(read('content/about-questions.html'))}`, `${count.q} ${topic} questions with short, plain answers you can say out loud. Filter by the ones asked often, or try a mock interview.`);
+  files.summary = shell(extra[1], (await render(parse(read('content/summary.md')), { id: 'summary' }))[0], guide.summaryDesc || `${guide.short} on one page, to read before an interview.`);
   let part = ''; const toc = chapters.map((c, n) => `${c.part ? `${part ? '</ol>' : ''}<h3>${esc(part = c.part)}</h3><ol start="${n + 1}">` : ''}<li data-ch="${c.id}"><a href="${c.id}.html"><b>${esc(c.title)}</b><span>${inline(c.sub)}</span></a><small>${c.tasks ? `${c.tasks} task${c.tasks > 1 ? 's' : ''}, ` : ''}${c.nq} questions</small></li>`).join('') + '</ol>';
   files.index = `${head(`${guide.title}: ${guide.tagline}`, fill(guide.description), '')}
 <body data-page="index">

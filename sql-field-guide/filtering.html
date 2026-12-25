@@ -4,10 +4,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Choosing and sorting rows · SQL Field Guide</title>
-<meta name="description" content="Keep the rows you want, in the order you want, without surprises.">
-<meta property="og:title" content="Choosing and sorting rows · SQL Field Guide">
-<meta property="og:description" content="Keep the rows you want, in the order you want, without surprises.">
+<title>SQL WHERE, ORDER BY, LIMIT and DISTINCT · SQL Field Guide</title>
+<meta name="description" content="How to filter and sort rows in SQL: WHERE, AND before OR, ORDER BY, LIMIT and DISTINCT, and the order the database works in.">
+<meta property="og:title" content="SQL WHERE, ORDER BY, LIMIT and DISTINCT · SQL Field Guide">
+<meta property="og:description" content="How to filter and sort rows in SQL: WHERE, AND before OR, ORDER BY, LIMIT and DISTINCT, and the order the database works in.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yashgandhi.app/sql-field-guide/filtering">
 <meta property="og:image" content="https://yashgandhi.app/sql-field-guide/og.png">
@@ -17,12 +17,13 @@
 <link rel="canonical" href="https://yashgandhi.app/sql-field-guide/filtering">
 <meta name="author" content="Yash Gandhi">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"SQL WHERE, ORDER BY, LIMIT and DISTINCT · SQL Field Guide","description":"How to filter and sort rows in SQL: WHERE, AND before OR, ORDER BY, LIMIT and DISTINCT, and the order the database works in.","url":"https://yashgandhi.app/sql-field-guide/filtering","image":"https://yashgandhi.app/sql-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"SQL Field Guide","item":"https://yashgandhi.app/sql-field-guide/"},{"@type":"ListItem","position":3,"name":"Choosing and sorting rows","item":"https://yashgandhi.app/sql-field-guide/filtering"}]}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231638a8%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESQL%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=3">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body data-page="filtering">
 <a class="skip" href="#main">Skip to the text</a>
@@ -62,11 +63,11 @@
 </main>
 </div>
 <footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
-<script src="../guide-kit/kit.js?v=2" data-guide="sql-field-guide"></script>
-<script src="../guide-kit/practice.js?v=2"></script>
-<script src="db.js?v=2"></script>
-<script src="practice.js?v=2"></script>
-<script src="demos.js?v=2"></script>
+<script src="../guide-kit/kit.js?v=3" data-guide="sql-field-guide"></script>
+<script src="../guide-kit/practice.js?v=3"></script>
+<script src="db.js?v=3"></script>
+<script src="practice.js?v=3"></script>
+<script src="demos.js?v=3"></script>
 <!-- Cloudflare Web Analytics: cookieless page-view counts -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
 </body>
