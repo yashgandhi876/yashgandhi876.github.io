@@ -85,7 +85,7 @@
 }
   </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=26">
+  <link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -161,9 +161,9 @@ yash.ship(<span class="n">11</span>); <span class="c">// apps and guides, live t
       <div class="wrap">
         <ul class="metrics" aria-label="At a glance">
           <li><b data-exp-since="2021-10-25" data-count="5.1" data-decimals="1" data-suffix="+">5.1+</b><span>years of experience</span></li>
-          <li><b data-count="11">11</b><span>apps and guides shipped solo</span></li>
+          <li><b data-count="3">3</b><span>apps shipped solo</span></li>
+          <li><b data-count="8">8</b><span>free learning guides</span></li>
           <li><b data-count="1" data-prefix="#">#1</b><span>at Airbus Aerothon 3.0</span></li>
-          <li><b data-count="45" data-prefix="~" data-suffix=" s">~45 s</b><span>to process a 150 MB payment file</span></li>
         </ul>
       </div>
     </section>
@@ -205,7 +205,7 @@ yash.ship(<span class="n">11</span>); <span class="c">// apps and guides, live t
           </div>
           <ul>
             <li>One of 5 engineers who took Hosted Batch, a bulk payments product, from design to production in 4 months.</li>
-            <li>Built a multi-threaded Spring Batch pipeline that processes 150 MB payment files (millions of transactions) in about 45 seconds, with backpressure and multipart uploads to AWS S3.</li>
+            <li>Built a multi-threaded Spring Batch pipeline that processes 150 MB payment files (millions of transactions), with backpressure and multipart uploads to AWS S3.</li>
             <li>Built Scientist-pattern shadow testing across 90+ merchant API versions so merchants could migrate with no changes, cutting integration failures by 80%.</li>
             <li>Ensured high availability on PCF with Resilience4j, Apache Ignite caching and Kafka messaging between services.</li>
           </ul>
@@ -264,6 +264,7 @@ yash.ship(<span class="n">11</span>); <span class="c">// apps and guides, live t
         </article>
 
         <article class="card app tone-spring">
+          <img class="app-shot" src="assets/spring-ai-starter-kit-screen.webp" alt="Spring AI Starter Kit project page, with a sample chat answer that cites its source documents" width="1200" height="750" loading="lazy" decoding="async">
           <div class="app-top">
             <span class="app-icon tile spring" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="4"/></svg>
@@ -285,8 +286,9 @@ yash.ship(<span class="n">11</span>); <span class="c">// apps and guides, live t
         <h2 id="learn-h">Free learning guides</h2>
         <p>Learn AI tools, JavaScript, Java, SQL, Kafka and more by doing. No sign-up.</p>
       </div>
-      <div class="grid apps three">
+      <div class="grid apps">
         <article class="card app tone-kafka">
+          <img class="app-shot" src="assets/kafka-field-guide-screen.webp" alt="Kafka Field Guide: an animated picture of producers, three partitions and two consumer groups" width="1200" height="750" loading="lazy" decoding="async">
           <div class="app-top">
             <span class="app-icon tile kafka" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M8 11l8-4M8 13l8 4"/></svg>
@@ -302,6 +304,7 @@ yash.ship(<span class="n">11</span>); <span class="c">// apps and guides, live t
         </article>
 
         <article class="card app tone-java">
+          <img class="app-shot" src="assets/java-field-guide-screen.webp" alt="Java Field Guide: a step-by-step demo of the stack and the heap while code runs" width="1200" height="750" loading="lazy" decoding="async">
           <div class="app-top">
             <span class="app-icon tile java" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3v3M12.5 3v3"/></svg>
@@ -317,6 +320,7 @@ yash.ship(<span class="n">11</span>); <span class="c">// apps and guides, live t
         </article>
 
         <article class="card app tone-ai">
+          <img class="app-shot" src="assets/ai-field-guide-screen.webp" alt="AI Field Guide: a chart comparing four ways to do one 8-hour job with and without AI" width="1200" height="750" loading="lazy" decoding="async">
           <div class="app-top">
             <span class="app-icon tile ai" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="28" height="28"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5"/><path d="M8.8 12.2l2.3 2.3 4.2-4.6"/></svg>
@@ -330,11 +334,9 @@ yash.ship(<span class="n">11</span>); <span class="c">// apps and guides, live t
           <ul class="tags"><li>Claude Code</li><li>Codex</li><li>Prompts</li><li>Automation</li></ul>
           <div class="links"><a class="link" href="https://yashgandhi.app/ai-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open the guide <span aria-hidden="true">→</span></a></div>
         </article>
-      </div>
-      <details class="more-guides">
-        <summary><span class="when-closed">See all 8 guides</span><span class="when-open">Show fewer guides</span></summary>
-        <div class="grid apps">
+
         <article class="card app tone-sql">
+          <img class="app-shot" src="assets/sql-field-guide-screen.webp" alt="SQL Field Guide: a window function ranking salaries inside each department" width="1200" height="750" loading="lazy" decoding="async">
           <div class="app-top">
             <span class="app-icon tile sql" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="28" height="28"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg>
@@ -350,6 +352,7 @@ yash.ship(<span class="n">11</span>); <span class="c">// apps and guides, live t
         </article>
 
         <article class="card app tone-java">
+          <img class="app-shot" src="assets/java-in-8-weeks-screen.webp" alt="Java in 8 Weeks: a browser lab that shows which HashMap bucket each key lands in" width="1200" height="750" loading="lazy" decoding="async">
           <div class="app-top">
             <span class="app-icon tile java" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>
@@ -365,6 +368,7 @@ yash.ship(<span class="n">11</span>); <span class="c">// apps and guides, live t
         </article>
 
         <article class="card app tone-full">
+          <img class="app-shot" src="assets/full-stack-field-guide-screen.webp" alt="Full-Stack Field Guide: the start page, with 16 topics and paths to follow" width="1200" height="750" loading="lazy" decoding="async">
           <div class="app-top">
             <span class="app-icon tile full" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 3l9 5-9 5-9-5 9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg>
@@ -380,6 +384,7 @@ yash.ship(<span class="n">11</span>); <span class="c">// apps and guides, live t
         </article>
 
         <article class="card app tone-js">
+          <img class="app-shot" src="assets/javascript-field-guide-screen.webp" alt="JavaScript Field Guide: the start page, with code you can change and run" width="1200" height="750" loading="lazy" decoding="async">
           <div class="app-top">
             <span class="app-icon tile js" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="28" height="28"><path d="M9 4c-3 0-3 2-3 4s0 3-2 4c2 1 2 2 2 4s0 4 3 4M15 4c3 0 3 2 3 4s0 3 2 4c-2 1-2 2-2 4s0 4-3 4"/></svg>
@@ -395,6 +400,7 @@ yash.ship(<span class="n">11</span>); <span class="c">// apps and guides, live t
         </article>
 
         <article class="card app tone-jwt">
+          <img class="app-shot" src="assets/jwt-field-guide-screen.webp" alt="JWT Field Guide: the three parts of a token, for how it is signed, who you are and the seal" width="1200" height="750" loading="lazy" decoding="async">
           <div class="app-top">
             <span class="app-icon tile jwt" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="8" cy="15" r="4.2"/><path d="M11.2 11.8L20 3M16 7l3 3"/></svg>
@@ -408,8 +414,7 @@ yash.ship(<span class="n">11</span>); <span class="c">// apps and guides, live t
           <ul class="tags"><li>JWT</li><li>Security</li><li>Spring Boot</li><li>Node.js</li><li>Interview prep</li></ul>
           <div class="links"><a class="link" href="https://yashgandhi.app/jwt-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open the guide <span aria-hidden="true">→</span></a></div>
         </article>
-        </div>
-      </details>
+      </div>
     </section>
 
     <section class="section wrap" id="skills" aria-labelledby="skills-h">
