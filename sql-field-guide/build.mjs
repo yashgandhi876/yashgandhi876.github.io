@@ -31,5 +31,7 @@ const code = {
   task: (b, c, n) => { n.tasks++; const t = readTask(b, c.id); if (tasks.some(x => x.id === t.id)) throw new Error('task id used twice: ' + t.id); tasks.push({ ...t, file: c.id }); for (const s of [0, 1]) { const g = Q.grade(L, t.sol, t); if (!g.ok) throw new Error(`${t.id}: ${g.text}`); }
     return `<div class="task" id="${t.id}"><p class="tq"><b>Try it</b> ${inline(t.q)}</p><noscript><pre>${Q.tint(t.sol)}</pre></noscript><script type="application/json">${JSON.stringify(t).replace(/</g, '\\u003c')}</script></div>`; },
 };
-const res = await build({ dir, guide, code, check: process.argv.includes('--check') });
+const show = run((Q.TABLES.match(/CREATE TABLE \w+/g)).map(t => `SELECT * FROM ${t.slice(13)};`).join('\n'));
+const bar = `<p class="tablebar"><button type="button" data-tables>See all tables</button></p><dialog id="tables" aria-labelledby="th"><div class="dh"><h2 id="th">The practice tables</h2><form method="dialog"><button>Close</button></form></div><div class="tabs">${Q.TABLES.match(/CREATE TABLE \w+/g).map((t, i) => `<div><h3>${t.slice(13)}</h3>${Q.html([show[i]])}</div>`).join('')}</div></dialog>`;
+const res = await build({ dir, guide, code, bar, check: process.argv.includes('--check') });
 export const { chapters, total, pages } = res;

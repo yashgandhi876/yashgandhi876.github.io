@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Field Guide: learn SQL on a real database in your browser</title>
+<meta name="description" content="SQL in plain words: 14 chapters, 10 visual demos, 43 tasks on a real database in your browser and 125 interview questions with answers.">
+<meta property="og:title" content="SQL Field Guide: learn SQL on a real database in your browser">
+<meta property="og:description" content="SQL in plain words: 14 chapters, 10 visual demos, 43 tasks on a real database in your browser and 125 interview questions with answers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/sql-field-guide/">
+<meta property="og:image" content="https://yashgandhi.app/sql-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SQL Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/sql-field-guide/">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231638a8%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESQL%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="index">
+<a class="skip" href="#chapters">Skip to the chapters</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">SQL Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<header class="cover"><div class="wrap">
+<div>
+<h1>SQL Field Guide</h1>
+<p class="lede">Learn to ask a database anything. Plain words, pictures you can play with, and a real database in the page to practise on.</p>
+<p class="facts">14 chapters, 43 tasks that check your answer, 10 visual demos and 125 interview questions.</p>
+<a class="start" href="tables.html">Start with chapter 1</a>
+</div>
+<div class="hero" id="hero"><div class="asks" role="group" aria-label="Ask the table something"><button type="button" aria-pressed="true" data-k="all">Everything</button><button type="button" aria-pressed="false" data-k="paid">Only paid</button><button type="button" aria-pressed="false" data-k="big">Above 400</button><button type="button" aria-pressed="false" data-k="both">Both</button></div>
+<pre id="heroq"><span class="k">SELECT</span> * <span class="k">FROM</span> orders;</pre>
+<table><thead><tr><th>id</th><th>customer</th><th>status</th><th class="num">total</th></tr></thead><tbody><tr><td>101</td><td>Rhea</td><td>paid</td><td class="num">490</td></tr><tr><td>102</td><td>Amit</td><td>paid</td><td class="num">180</td></tr><tr><td>103</td><td>Rhea</td><td>cancelled</td><td class="num">320</td></tr><tr><td>104</td><td>Karan</td><td>paid</td><td class="num">540</td></tr><tr><td>105</td><td>Rhea</td><td>paid</td><td class="num">500</td></tr><tr><td>106</td><td>Amit</td><td>pending</td><td class="num">640</td></tr></tbody></table></div>
+</div></header>
+<main class="wrap" id="chapters">
+<div class="paths"><p><b>New to SQL?</b> Go from top to bottom, one chapter a day. Do the tasks, don’t only read them.</p><p><b>You know the basics?</b> Start at <a href="windows.html">window functions</a>, then <a href="indexes.html">indexes</a> and <a href="transactions.html">transactions</a>.</p><p><b>Interview this week?</b> Read the <a href="summary.html">one-page summary</a>, solve the <a href="patterns.html">classic problems</a>, and use the <a href="questions.html">questions</a>.</p></div>
+<div class="progress"><div class="bar" aria-hidden="true"><span id="bar"></span></div><span id="ptext"></span><button id="reset" type="button">Clear my progress</button></div>
+<div class="toc"><h3>Asking questions</h3><ol start="1"><li data-ch="tables"><a href="tables.html"><b>Tables and your first query</b><span>What a database is, why it exists, and how you ask it for something.</span></a><small>1 tasks, 7 questions</small></li><li data-ch="filtering"><a href="filtering.html"><b>Choosing and sorting rows</b><span>Keep the rows you want, in the order you want, without surprises.</span></a><small>4 tasks, 8 questions</small></li><li data-ch="nulls"><a href="nulls.html"><b>NULL, the missing value</b><span>One small word behind many wrong answers, and a favourite trap in interviews.</span></a><small>3 tasks, 8 questions</small></li><li data-ch="expressions"><a href="expressions.html"><b>Calculating with values</b><span>Text, numbers, dates and <code>CASE</code>: making new columns out of old ones.</span></a><small>3 tasks, 6 questions</small></li></ol><h3>Combining rows</h3><ol start="5"><li data-ch="grouping"><a href="grouping.html"><b>Counting and grouping</b><span>Turn many rows into one number, or into one number for each group.</span></a><small>4 tasks, 9 questions</small></li><li data-ch="joins"><a href="joins.html"><b>Joins</b><span>Put rows from different tables next to each other.</span></a><small>5 tasks, 10 questions</small></li><li data-ch="subqueries"><a href="subqueries.html"><b>Queries inside queries</b><span>Subqueries, <code>EXISTS</code>, <code>WITH</code> and set operations: solve a big question in small steps.</span></a><small>4 tasks, 8 questions</small></li><li data-ch="windows"><a href="windows.html"><b>Window functions</b><span>Rank, compare and add up, while keeping every row.</span></a><small>4 tasks, 9 questions</small></li></ol><h3>Building a database</h3><ol start="9"><li data-ch="design"><a href="design.html"><b>Designing tables</b><span>Keys, relationships and normalisation: write each fact down once.</span></a><small>1 tasks, 10 questions</small></li><li data-ch="changing"><a href="changing.html"><b>Changing data safely</b><span>Insert, update, delete, and how not to delete everything.</span></a><small>4 tasks, 7 questions</small></li></ol><h3>Under the hood</h3><ol start="11"><li data-ch="indexes"><a href="indexes.html"><b>Indexes and slow queries</b><span>How a database finds one row among millions, and how to see what it does.</span></a><small>11 questions</small></li><li data-ch="transactions"><a href="transactions.html"><b>Transactions and locks</b><span>What happens when things fail halfway, or two people press the button together.</span></a><small>11 questions</small></li><li data-ch="systems"><a href="systems.html"><b>SQL in real systems</b><span>The ideas behind safe, fast and growing databases, without the setup steps.</span></a><small>11 questions</small></li></ol><h3>Get ready</h3><ol start="14"><li data-ch="patterns"><a href="patterns.html"><b>Classic interview problems</b><span>The query puzzles that keep coming back, and the pattern behind each one.</span></a><small>10 tasks, 10 questions</small></li></ol></div>
+<p class="sub" style="margin-top:30px">Then: <a href="questions.html">all interview questions and a mock interview</a>, and the <a href="summary.html">one-page summary</a>.</p>
+</main>
+
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="sql-field-guide"></script>
+<script src="db.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

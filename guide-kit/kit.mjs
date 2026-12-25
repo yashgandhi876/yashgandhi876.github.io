@@ -1,5 +1,6 @@
 /* Turns a guide's content folder into pages: one cover, one page per chapter, all questions, one summary.
-   A guide's build.mjs calls build({ dir, guide, code }). Edit content/, never the .html files. */
+   A guide's build.mjs calls build({ dir, guide, code, bar }).
+   code: { word: (block, chapter, count) => html } for ```word blocks. bar: html under the introduction of every chapter. Edit content/, never the .html files. */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -45,7 +46,7 @@ function quiz(b, file) {
   return `<div class="quiz" data-quiz="${slugify(b.label)}"><p class="qz">${inline(b.label)}</p><div class="opts">${opts.map(([, k, t, why]) => `<button type="button" data-ok="${k === '*' ? 1 : 0}" data-why="${esc(inline(why))}">${inline(t)}</button>`).join('')}</div><p class="why" role="status" hidden></p></div>`;
 }
 
-export async function build({ dir, guide, code = {}, check = false }) {
+export async function build({ dir, guide, code = {}, bar = '', check = false }) {
   const at = p => new URL(p, dir), read = p => readFileSync(at(p), 'utf8');
   const kit = process.env.KIT || '../guide-kit', V = guide.v, chapters = guide.chapters, count = { q: 0, often: 0, tasks: 0, demos: new Set(), quiz: 0, run: 0 };
   for (const c of chapters) c.blocks = parse(read(`content/${c.id}.md`), c.id);
@@ -129,6 +130,7 @@ ${foot}`; };
     files[c.id] = shell(c, `<p class="eyebrow">Chapter ${n + 1} of ${chapters.length}</p>
 <h1>${esc(c.title)}</h1>
 <p class="lede">${inline(c.sub)}</p>
+${bar}
 <p class="jump">On this page: ${[...heads, ['asked', 'Interview questions']].map(([id, t]) => `<a href="#${id}">${inline(t)}</a>`).join(' ')}</p>
 ${body}
 <h2 id="asked">Interview questions</h2>
