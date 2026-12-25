@@ -1,0 +1,152 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOLID and design patterns in Java · Java Field Guide</title>
+<meta name="description" content="SOLID in plain words, strategy, builder, singleton, observer and other patterns, with tasks.">
+<meta property="og:title" content="SOLID and design patterns in Java · Java Field Guide">
+<meta property="og:description" content="SOLID in plain words, strategy, builder, singleton, observer and other patterns, with tasks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/java-field-guide/design">
+<meta property="og:image" content="https://yashgandhi.app/java-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Java Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/java-field-guide/design">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"SOLID and design patterns in Java · Java Field Guide","description":"SOLID in plain words, strategy, builder, singleton, observer and other patterns, with tasks.","url":"https://yashgandhi.app/java-field-guide/design","image":"https://yashgandhi.app/java-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Java Field Guide","item":"https://yashgandhi.app/java-field-guide/"},{"@type":"ListItem","position":3,"name":"Clean design","item":"https://yashgandhi.app/java-field-guide/design"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%239a4a14%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJa%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="design">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Java Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="run.html" data-ch="run"><span class="n">1</span><span>How Java runs</span></a><a href="basics.html" data-ch="basics"><span class="n">2</span><span>The basics</span></a><a href="values.html" data-ch="values"><span class="n">3</span><span>Values and references</span></a><a href="strings.html" data-ch="strings"><span class="n">4</span><span>Strings</span></a><a href="arrays.html" data-ch="arrays"><span class="n">5</span><span>Arrays</span></a><p class="part">Objects</p><a href="oop.html" data-ch="oop"><span class="n">6</span><span>Classes and objects</span></a><a href="inherit.html" data-ch="inherit"><span class="n">7</span><span>Inheritance and interfaces</span></a><a href="equality.html" data-ch="equality"><span class="n">8</span><span>Equality and immutability</span></a><a href="data.html" data-ch="data"><span class="n">9</span><span>Records, enums and patterns</span></a><a href="exceptions.html" data-ch="exceptions"><span class="n">10</span><span>Exceptions</span></a><a href="generics.html" data-ch="generics"><span class="n">11</span><span>Generics</span></a><p class="part">The library</p><a href="collections.html" data-ch="collections"><span class="n">12</span><span>Collections</span></a><a href="hashmap.html" data-ch="hashmap"><span class="n">13</span><span>Inside HashMap</span></a><a href="lambdas.html" data-ch="lambdas"><span class="n">14</span><span>Lambdas and Optional</span></a><a href="streams.html" data-ch="streams"><span class="n">15</span><span>Streams</span></a><a href="library.html" data-ch="library"><span class="n">16</span><span>Files, dates and the web</span></a><p class="part">Many things at once</p><a href="threads.html" data-ch="threads"><span class="n">17</span><span>Threads and locks</span></a><a href="concurrency.html" data-ch="concurrency"><span class="n">18</span><span>Pools, futures, virtual threads</span></a><p class="part">Inside the JVM</p><a href="memory.html" data-ch="memory"><span class="n">19</span><span>Memory and garbage collection</span></a><a href="jvm.html" data-ch="jvm"><span class="n">20</span><span>Classes, reflection and tools</span></a><p class="part">Good code</p><a href="design.html" aria-current="page" data-ch="design"><span class="n">21</span><span>Clean design</span></a><a href="testing.html" data-ch="testing"><span class="n">22</span><span>Testing</span></a><p class="part">Get ready</p><a href="puzzles.html" data-ch="puzzles"><span class="n">23</span><span>What does it print?</span></a><a href="coding.html" data-ch="coding"><span class="n">24</span><span>The Java coding round</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 21 of 24</p>
+<h1>Clean design</h1>
+<p class="lede">SOLID and the patterns they ask about.</p>
+
+<p class="jump">On this page: <a href="#solid-without-the-big-words">SOLID without the big words</a> <a href="#strategy-swap-the-rule">Strategy: swap the rule</a> <a href="#builder-many-optional-parts">Builder: many optional parts</a> <a href="#singleton-exactly-one">Singleton: exactly one</a> <a href="#more-patterns-and-where-java-uses-them">More patterns, and where Java uses them</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<h2 id="solid-without-the-big-words">SOLID without the big words</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Letter</th><th scope="col">Name</th><th scope="col">In plain words</th></tr></thead><tbody><tr><th scope="row">S</th><td data-l="Name">Single responsibility</td><td data-l="In plain words">One class, one reason to change. The bill class should not also send emails</td></tr><tr><th scope="row">O</th><td data-l="Name">Open/closed</td><td data-l="In plain words">Add new behaviour with a new class, not by editing ten old ones</td></tr><tr><th scope="row">L</th><td data-l="Name">Liskov substitution</td><td data-l="In plain words">A child must work wherever the parent works. A <code>Penguin</code> that throws in <code>fly()</code> breaks this</td></tr><tr><th scope="row">I</th><td data-l="Name">Interface segregation</td><td data-l="In plain words">Several small interfaces beat one giant one</td></tr><tr><th scope="row">D</th><td data-l="Name">Dependency inversion</td><td data-l="In plain words">Depend on an interface that you are given, not on a class you create inside</td></tr></tbody></table></div><h2 id="strategy-swap-the-rule">Strategy: swap the rule</h2><p>You have several ways to do one thing. In Java, a lambda or a small interface is enough.</p><div class="box" data-run><div class="lbl"><span>Delivery price</span></div><pre class="java" tabindex="0">Map&lt;String, IntUnaryOperator&gt; delivery = Map.<span class="k">of</span>(
+        <span class="s">&quot;bike&quot;</span>, km -&gt; 10 + 5 * km,
+        <span class="s">&quot;van&quot;</span>, km -&gt; 50 + 3 * km);
+System.out.println(delivery.get(<span class="s">&quot;bike&quot;</span>).applyAsInt(4));
+System.out.println(delivery.get(<span class="s">&quot;van&quot;</span>).applyAsInt(4));</pre><div class="out"><div class="o">30
+62</div></div></div><p>A new kind of delivery is one more line, and no <code>if</code> chain grows. That is also the O in SOLID.</p><h2 id="builder-many-optional-parts">Builder: many optional parts</h2><div class="box" data-run><div class="lbl"><span>Readable, and safe to share afterwards</span></div><pre class="java" tabindex="0"><span class="k">class</span> Pizza {
+    <span class="k">private</span> <span class="k">final</span> String size;
+    <span class="k">private</span> <span class="k">final</span> <span class="k">boolean</span> cheese, olives;
+    <span class="k">private</span> Pizza(Builder b) { size = b.size; cheese = b.cheese; olives = b.olives; }
+    <span class="k">static</span> Builder size(String size) { <span class="k">return</span> <span class="k">new</span> Builder(size); }
+    @Override <span class="k">public</span> String toString() { <span class="k">return</span> size + <span class="s">&quot; cheese=&quot;</span> + cheese + <span class="s">&quot; olives=&quot;</span> + olives; }
+
+    <span class="k">static</span> <span class="k">class</span> Builder {
+        <span class="k">private</span> <span class="k">final</span> String size;
+        <span class="k">private</span> <span class="k">boolean</span> cheese, olives;
+        <span class="k">private</span> Builder(String size) { <span class="k">this</span>.size = size; }
+        Builder cheese() { cheese = <span class="k">true</span>; <span class="k">return</span> <span class="k">this</span>; }
+        Builder olives() { olives = <span class="k">true</span>; <span class="k">return</span> <span class="k">this</span>; }
+        Pizza build() { <span class="k">return</span> <span class="k">new</span> Pizza(<span class="k">this</span>); }
+    }
+}
+
+<span class="k">void</span> main() {
+    System.out.println(Pizza.size(<span class="s">&quot;large&quot;</span>).cheese().build());
+}</pre><div class="out"><div class="o">large cheese=true olives=false</div></div></div><h2 id="singleton-exactly-one">Singleton: exactly one</h2><div class="box" data-run><div class="lbl"><span>Three safe ways</span></div><pre class="java" tabindex="0"><span class="k">enum</span> Config {                                    <span class="c">// simplest and safest</span>
+    INSTANCE;
+    String city() { <span class="k">return</span> <span class="s">&quot;Pune&quot;</span>; }
+}
+<span class="k">class</span> Lazy {                                     <span class="c">// made on first use; class loading is thread-safe</span>
+    <span class="k">private</span> Lazy() {}
+    <span class="k">private</span> <span class="k">static</span> <span class="k">class</span> Holder { <span class="k">static</span> <span class="k">final</span> Lazy IT = <span class="k">new</span> Lazy(); }
+    <span class="k">static</span> Lazy get() { <span class="k">return</span> Holder.IT; }
+}
+<span class="k">class</span> Checked {                                  <span class="c">// double-checked locking: volatile is required</span>
+    <span class="k">private</span> <span class="k">static</span> volatile Checked it;
+    <span class="k">private</span> Checked() {}
+    <span class="k">static</span> Checked get() {
+        <span class="k">if</span> (it == <span class="k">null</span>) {
+            synchronized (Checked.<span class="k">class</span>) {
+                <span class="k">if</span> (it == <span class="k">null</span>) it = <span class="k">new</span> Checked();
+            }
+        }
+        <span class="k">return</span> it;
+    }
+}
+
+<span class="k">void</span> main() {
+    System.out.println(Config.INSTANCE.city());
+    System.out.println(Lazy.get() == Lazy.get());
+    System.out.println(Checked.get() == Checked.get());
+}</pre><div class="out"><div class="o">Pune
+true
+true</div></div></div><p>Without <code>volatile</code>, another thread could see the object before its constructor has finished. In Spring you rarely write any of these: a bean is a singleton by default.</p><h2 id="more-patterns-and-where-java-uses-them">More patterns, and where Java uses them</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Pattern</th><th scope="col">Idea</th><th scope="col">You have already used it</th></tr></thead><tbody><tr><th scope="row">Factory method</th><td data-l="Idea">A method picks and makes the object</td><td data-l="You have already used it"><code>List.of()</code>, <code>LocalDate.of()</code></td></tr><tr><th scope="row">Decorator</th><td data-l="Idea">Wrap an object to add something</td><td data-l="You have already used it"><code>new BufferedReader(new FileReader(f))</code></td></tr><tr><th scope="row">Adapter</th><td data-l="Idea">Make one shape fit another</td><td data-l="You have already used it"><code>Arrays.asList(array)</code></td></tr><tr><th scope="row">Observer</th><td data-l="Idea">Tell everyone who signed up</td><td data-l="You have already used it">Button listeners, Spring events</td></tr><tr><th scope="row">Template method</th><td data-l="Idea">The parent has the steps, the child fills the gaps</td><td data-l="You have already used it"><code>AbstractList</code></td></tr><tr><th scope="row">Proxy</th><td data-l="Idea">A stand-in that does extra work first</td><td data-l="You have already used it"><code>@Transactional</code> in Spring</td></tr></tbody></table></div><h2 id="practice">Practice</h2><div class="task" id="t-ship"><p class="tq"><b>From if to strategy <i class="lv medium">Medium</i></b></p><p>Return the delivery price. <code>bike</code>: 10 + 5 per km. <code>van</code>: 50 + 3 per km. <code>walk</code>: free. For an unknown kind return -1. Use a map of small functions, no <code>if</code> chain.</p><ul class="exs"><li><code>price(&quot;bike&quot;, 4)</code> gives <code>30</code></li><li><code>price(&quot;van&quot;, 4)</code> gives <code>62</code></li></ul><noscript><pre><span class="k">int</span> price(String kind, <span class="k">int</span> km) {
+  Map&lt;String, Function&lt;Integer, Integer&gt;&gt; prices = Map.<span class="k">of</span>(
+      <span class="s">&quot;bike&quot;</span>, d -&gt; 10 + 5 * d,
+      <span class="s">&quot;van&quot;</span>, d -&gt; 50 + 3 * d,
+      <span class="s">&quot;walk&quot;</span>, d -&gt; 0);
+  <span class="k">return</span> prices.getOrDefault(kind, d -&gt; -1).apply(km);
+}</pre></noscript><script type="application/json">{"id":"t-ship","title":"From if to strategy","level":"medium","hints":["Map\u003cString, Function\u003cInteger, Integer>>","getOrDefault(kind, d -> -1).apply(km)"],"tests":[[["bike",4],30],[["van",4],62],[["walk",9],0],[["rocket",1],-1]],"sol":"int price(String kind, int km) {\n  Map\u003cString, Function\u003cInteger, Integer>> prices = Map.of(\n      \"bike\", d -> 10 + 5 * d,\n      \"van\", d -> 50 + 3 * d,\n      \"walk\", d -> 0);\n  return prices.getOrDefault(kind, d -> -1).apply(km);\n}","fn":"int price(String kind, int km)","after":"Open for new kinds, closed for changes: that is the O in SOLID."}</script></div><div class="task" id="t-builder"><p class="tq"><b>Write a builder <i class="lv medium">Medium</i></b></p><p>Finish <code>MailBuilder</code>, so that the calls can be chained. The subject is <code>(no subject)</code> if nobody sets one. <code>build()</code> returns <code>to | subject | urgent</code> or without the last part.</p><ul class="exs"><li><code>mail(&quot;rhea&quot;, &quot;Tea?&quot;, true)</code> gives <code>&quot;rhea | Tea? | urgent&quot;</code></li><li><code>mail(&quot;amit&quot;, &quot;Hi&quot;, false)</code> gives <code>&quot;amit | Hi&quot;</code></li></ul><noscript><pre><span class="k">class</span> MailBuilder {
+  <span class="k">private</span> <span class="k">final</span> String to;
+  <span class="k">private</span> String subject = <span class="s">&quot;(no subject)&quot;</span>;
+  <span class="k">private</span> <span class="k">boolean</span> urgent;
+  MailBuilder(String to) { <span class="k">this</span>.to = to; }
+  MailBuilder subject(String s) { subject = s; <span class="k">return</span> <span class="k">this</span>; }
+  MailBuilder urgent() { urgent = <span class="k">true</span>; <span class="k">return</span> <span class="k">this</span>; }
+  String build() { <span class="k">return</span> to + <span class="s">&quot; | &quot;</span> + subject + (urgent ? <span class="s">&quot; | urgent&quot;</span> : <span class="s">&quot;&quot;</span>); }
+}
+
+String mail(String to, String subject, <span class="k">boolean</span> urgent) {
+  MailBuilder b = <span class="k">new</span> MailBuilder(to);
+  <span class="k">if</span> (!subject.isEmpty()) b = b.subject(subject);
+  <span class="k">if</span> (urgent) b = b.urgent();
+  <span class="k">return</span> b.build();
+}</pre></noscript><script type="application/json">{"id":"t-builder","title":"Write a builder","level":"medium","hints":["Each setter changes a field and returns this.","The field subject begins with \"(no subject)\"."],"tests":[[["rhea","Tea?",true],"rhea | Tea? | urgent"],[["amit","Hi",false],"amit | Hi"],[["zoya","",false],"zoya | (no subject)"]],"sol":"class MailBuilder {\n  private final String to;\n  private String subject = \"(no subject)\";\n  private boolean urgent;\n  MailBuilder(String to) { this.to = to; }\n  MailBuilder subject(String s) { subject = s; return this; }\n  MailBuilder urgent() { urgent = true; return this; }\n  String build() { return to + \" | \" + subject + (urgent ? \" | urgent\" : \"\"); }\n}\n\nString mail(String to, String subject, boolean urgent) {\n  MailBuilder b = new MailBuilder(to);\n  if (!subject.isEmpty()) b = b.subject(subject);\n  if (urgent) b = b.urgent();\n  return b.build();\n}","start":"class MailBuilder {\n  private final String to;\n  MailBuilder(String to) { this.to = to; }\n  // subject(String), urgent(), build()\n}\n\nString mail(String to, String subject, boolean urgent) {\n  MailBuilder b = new MailBuilder(to);\n  if (!subject.isEmpty()) b = b.subject(subject);\n  if (urgent) b = b.urgent();\n  return b.build();\n}","fn":"String mail(String to, String subject, boolean urgent)","after":"The caller reads like a sentence, and only names what is needed."}</script></div><div class="task" id="t-observer"><p class="tq"><b>Tell everybody <i class="lv medium">Medium</i></b></p><p>Finish <code>Bell</code>. Everyone who joined hears each ring, in the order they joined. Who leaves hears nothing any more.</p><ul class="exs"><li><code>day([&quot;join Rhea&quot;, &quot;ring&quot;, &quot;join Amit&quot;, &quot;ring&quot;])</code> gives <code>[&quot;Rhea&quot;, &quot;Rhea&quot;, &quot;Amit&quot;]</code></li><li><code>day([&quot;ring&quot;])</code> gives <code>[]</code></li></ul><noscript><pre><span class="k">class</span> Bell {
+  <span class="k">private</span> <span class="k">final</span> Map&lt;String, Runnable&gt; listeners = <span class="k">new</span> LinkedHashMap&lt;&gt;();
+  <span class="k">void</span> join(String name, Runnable r) { listeners.put(name, r); }
+  <span class="k">void</span> leave(String name) { listeners.remove(name); }
+  <span class="k">void</span> ring() { <span class="k">for</span> (Runnable r : listeners.values()) r.run(); }
+}
+
+List&lt;String&gt; day(List&lt;String&gt; steps) {
+  List&lt;String&gt; heard = <span class="k">new</span> ArrayList&lt;&gt;();
+  Bell bell = <span class="k">new</span> Bell();
+  <span class="k">for</span> (String s : steps) {
+    String[] p = s.split(<span class="s">&quot; &quot;</span>);
+    <span class="k">if</span> (p[0].equals(<span class="s">&quot;join&quot;</span>)) bell.join(p[1], () -&gt; heard.add(p[1]));
+    <span class="k">else</span> <span class="k">if</span> (p[0].equals(<span class="s">&quot;leave&quot;</span>)) bell.leave(p[1]);
+    <span class="k">else</span> bell.ring();
+  }
+  <span class="k">return</span> heard;
+}</pre></noscript><script type="application/json">{"id":"t-observer","title":"Tell everybody","level":"medium","hints":["Keep the listeners in a LinkedHashMap from the name to a Runnable.","ring() goes over all values and calls run()."],"tests":[[[["join Rhea","ring","join Amit","ring"]],["Rhea","Rhea","Amit"]],[[["ring"]],[]],[[["join Rhea","leave Rhea","ring"]],[]]],"sol":"class Bell {\n  private final Map\u003cString, Runnable> listeners = new LinkedHashMap\u003c>();\n  void join(String name, Runnable r) { listeners.put(name, r); }\n  void leave(String name) { listeners.remove(name); }\n  void ring() { for (Runnable r : listeners.values()) r.run(); }\n}\n\nList\u003cString> day(List\u003cString> steps) {\n  List\u003cString> heard = new ArrayList\u003c>();\n  Bell bell = new Bell();\n  for (String s : steps) {\n    String[] p = s.split(\" \");\n    if (p[0].equals(\"join\")) bell.join(p[1], () -> heard.add(p[1]));\n    else if (p[0].equals(\"leave\")) bell.leave(p[1]);\n    else bell.ring();\n  }\n  return heard;\n}","start":"class Bell {\n  void join(String name, Runnable r) { }\n  void leave(String name) { }\n  void ring() { }\n}\n\nList\u003cString> day(List\u003cString> steps) {\n  List\u003cString> heard = new ArrayList\u003c>();\n  Bell bell = new Bell();\n  for (String s : steps) {\n    String[] p = s.split(\" \");\n    if (p[0].equals(\"join\")) bell.join(p[1], () -> heard.add(p[1]));\n    else if (p[0].equals(\"leave\")) bell.leave(p[1]);\n    else bell.ring();\n  }\n  return heard;\n}","fn":"List\u003cString> day(List\u003cString> steps)","after":"The bell doesn’t know who listens or what they do. Forgotten listeners are also a classic memory leak."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">Explain the SOLID principles.</span><span class="tag star">Asked often</span></summary><div class="ans"><p>One reason to change, open to extension but closed to edits, children that can replace parents, small interfaces, and depending on abstractions. Pick two and tell a story from your own code; that beats reciting five.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you write a thread-safe singleton?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Best with an enum of one constant. Or with a static holder class, or double-checked locking with a <code>volatile</code> field. Say also that singletons make testing harder, and that dependency injection is often better.</p></div></details>
+<details class="qa often"><summary><span class="qt">Which design patterns have you used?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Choose ones you can show: strategy for pricing rules, builder for objects with many options, factory for creation. Say the problem first, then the pattern, then the result.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is dependency injection?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A class receives the things it needs, usually through its constructor, instead of creating them. It is easier to test and to change. Spring does the passing for you.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a builder good for?</span></summary><div class="ans"><p>Objects with many optional values. It is easier to read than a constructor with eight parameters, and the final object can still be immutable.</p></div></details>
+<details class="qa "><summary><span class="qt">Strategy vs state pattern?</span></summary><div class="ans"><p>Both hand work to a swappable object. With strategy, the caller picks the rule. With state, the object moves from one state to the next by itself.</p></div></details>
+<details class="qa next"><summary><span class="qt">Is a singleton a bad pattern?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>It is easy to misuse. It is a hidden global variable, and tests influence each other. Better: make one object at the start and pass it to those who need it. A Spring bean works like that.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is the difference between a factory and a builder?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>A factory decides which kind of object you get. A builder puts one object together step by step, when it has many optional parts.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="design">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="jvm.html"><small>Previous</small>Classes, reflection and tools</a><a rel="next" href="testing.html"><small>Next</small>Testing</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="java-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=2"></script>
+<script src="../guide-kit/java/lab.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

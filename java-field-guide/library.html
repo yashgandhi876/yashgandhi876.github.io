@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java files, dates, HttpClient and serialization · Java Field Guide</title>
+<meta name="description" content="Files, java.time and time zones, calling a web API, and serialization.">
+<meta property="og:title" content="Java files, dates, HttpClient and serialization · Java Field Guide">
+<meta property="og:description" content="Files, java.time and time zones, calling a web API, and serialization.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/java-field-guide/library">
+<meta property="og:image" content="https://yashgandhi.app/java-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Java Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/java-field-guide/library">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Java files, dates, HttpClient and serialization · Java Field Guide","description":"Files, java.time and time zones, calling a web API, and serialization.","url":"https://yashgandhi.app/java-field-guide/library","image":"https://yashgandhi.app/java-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Java Field Guide","item":"https://yashgandhi.app/java-field-guide/"},{"@type":"ListItem","position":3,"name":"Files, dates and the web","item":"https://yashgandhi.app/java-field-guide/library"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%239a4a14%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJa%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="library">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Java Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="run.html" data-ch="run"><span class="n">1</span><span>How Java runs</span></a><a href="basics.html" data-ch="basics"><span class="n">2</span><span>The basics</span></a><a href="values.html" data-ch="values"><span class="n">3</span><span>Values and references</span></a><a href="strings.html" data-ch="strings"><span class="n">4</span><span>Strings</span></a><a href="arrays.html" data-ch="arrays"><span class="n">5</span><span>Arrays</span></a><p class="part">Objects</p><a href="oop.html" data-ch="oop"><span class="n">6</span><span>Classes and objects</span></a><a href="inherit.html" data-ch="inherit"><span class="n">7</span><span>Inheritance and interfaces</span></a><a href="equality.html" data-ch="equality"><span class="n">8</span><span>Equality and immutability</span></a><a href="data.html" data-ch="data"><span class="n">9</span><span>Records, enums and patterns</span></a><a href="exceptions.html" data-ch="exceptions"><span class="n">10</span><span>Exceptions</span></a><a href="generics.html" data-ch="generics"><span class="n">11</span><span>Generics</span></a><p class="part">The library</p><a href="collections.html" data-ch="collections"><span class="n">12</span><span>Collections</span></a><a href="hashmap.html" data-ch="hashmap"><span class="n">13</span><span>Inside HashMap</span></a><a href="lambdas.html" data-ch="lambdas"><span class="n">14</span><span>Lambdas and Optional</span></a><a href="streams.html" data-ch="streams"><span class="n">15</span><span>Streams</span></a><a href="library.html" aria-current="page" data-ch="library"><span class="n">16</span><span>Files, dates and the web</span></a><p class="part">Many things at once</p><a href="threads.html" data-ch="threads"><span class="n">17</span><span>Threads and locks</span></a><a href="concurrency.html" data-ch="concurrency"><span class="n">18</span><span>Pools, futures, virtual threads</span></a><p class="part">Inside the JVM</p><a href="memory.html" data-ch="memory"><span class="n">19</span><span>Memory and garbage collection</span></a><a href="jvm.html" data-ch="jvm"><span class="n">20</span><span>Classes, reflection and tools</span></a><p class="part">Good code</p><a href="design.html" data-ch="design"><span class="n">21</span><span>Clean design</span></a><a href="testing.html" data-ch="testing"><span class="n">22</span><span>Testing</span></a><p class="part">Get ready</p><a href="puzzles.html" data-ch="puzzles"><span class="n">23</span><span>What does it print?</span></a><a href="coding.html" data-ch="coding"><span class="n">24</span><span>The Java coding round</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 16 of 24</p>
+<h1>Files, dates and the web</h1>
+<p class="lede">Everyday jobs with the standard library.</p>
+
+<p class="jump">On this page: <a href="#files">Files</a> <a href="#dates-and-times">Dates and times</a> <a href="#calling-a-web-api">Calling a web API</a> <a href="#serialization">Serialization</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<h2 id="files">Files</h2><div class="box real"><div class="lbl"><span>Write, read, search</span><i class="tag">Run on a real Java 21</i></div><pre class="java" tabindex="0">import java.nio.file.*;
+
+<span class="k">void</span> main() <span class="k">throws</span> Exception {
+    Path file = Files.createTempFile(<span class="s">&quot;menu&quot;</span>, <span class="s">&quot;.txt&quot;</span>);
+    Files.writeString(file, <span class="s">&quot;tea 20\nbun 30\nmilk tea 40\n&quot;</span>);
+    System.out.println(Files.readAllLines(file).size());
+    <span class="k">try</span> (Stream&lt;String&gt; lines = Files.lines(file)) {          <span class="c">// reads bit by bit, good for big files</span>
+        System.out.println(lines.filter(l -&gt; l.contains(<span class="s">&quot;tea&quot;</span>)).toList());
+    }
+    Files.delete(file);
+}</pre><div class="out"><div class="o">3
+[tea 20, milk tea 40]</div></div></div><p><code>InputStream</code> and <code>OutputStream</code> carry <strong>bytes</strong>: pictures, zip files. <code>Reader</code> and <code>Writer</code> carry <strong>characters</strong>. A <strong>buffered</strong> one reads big pieces at once, instead of going to the disk for every byte.</p><h2 id="dates-and-times">Dates and times</h2><p>Use <code>java.time</code>. The old <code>Date</code> and <code>Calendar</code> can change under your feet, and <code>SimpleDateFormat</code> breaks when threads share it.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Class</th><th scope="col">Holds</th><th scope="col">Use it for</th></tr></thead><tbody><tr><th scope="row"><code>LocalDate</code></th><td data-l="Holds">a day</td><td data-l="Use it for">birthdays, due dates</td></tr><tr><th scope="row"><code>LocalDateTime</code></th><td data-l="Holds">day and time, no zone</td><td data-l="Use it for">a wall clock, wherever you are</td></tr><tr><th scope="row"><code>ZonedDateTime</code></th><td data-l="Holds">day, time and zone</td><td data-l="Use it for">a meeting in Pune</td></tr><tr><th scope="row"><code>Instant</code></th><td data-l="Holds">one moment for the whole world</td><td data-l="Use it for">logs, “created at”</td></tr><tr><th scope="row"><code>Duration</code> / <code>Period</code></th><td data-l="Holds">hours and seconds / years, months, days</td><td data-l="Use it for">how long</td></tr></tbody></table></div><section class="demo" data-demo="zones"></section><div class="box real"><div class="lbl"><span>One moment, two clocks</span><i class="tag">Run on a real Java 21</i></div><pre class="java" tabindex="0">import java.time.*;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+
+<span class="k">void</span> main() <span class="k">throws</span> Exception {
+    LocalDate due = LocalDate.<span class="k">of</span>(2027, 1, 31).plusMonths(1);
+    System.out.println(due);                                       <span class="c">// no 31 February</span>
+    System.out.println(ChronoUnit.DAYS.between(LocalDate.<span class="k">of</span>(2027, 1, 1), due));
+
+    ZonedDateTime pune = ZonedDateTime.<span class="k">of</span>(2027, 1, 5, 18, 30, 0, 0, ZoneId.<span class="k">of</span>(<span class="s">&quot;Asia/Kolkata&quot;</span>));
+    DateTimeFormatter f = DateTimeFormatter.ofPattern(<span class="s">&quot;dd/MM/yyyy HH:mm&quot;</span>);
+    System.out.println(pune.format(f));
+    System.out.println(pune.withZoneSameInstant(ZoneId.<span class="k">of</span>(<span class="s">&quot;Europe/London&quot;</span>)).format(f));
+    System.out.println(pune.toInstant());
+}</pre><div class="out"><div class="o">2027-02-28
+58
+05/01/2027 18:30
+05/01/2027 13:00
+2027-01-05T13:00:00Z</div></div></div><div class="note tip"><strong>Remember</strong><p>Store moments as <code>Instant</code> (UTC). Turn them into local time only when you show them.</p></div><h2 id="calling-a-web-api">Calling a web API</h2><div class="box real"><div class="lbl"><span>HttpClient, Java 11, against a tiny server</span><i class="tag">Run on a real Java 21</i></div><pre class="java" tabindex="0">import com.sun.net.httpserver.HttpServer;
+import java.net.InetSocketAddress;
+import java.net.URI;
+import java.net.http.*;
+import java.time.Duration;
+
+<span class="k">void</span> main() <span class="k">throws</span> Exception {
+    HttpServer server = HttpServer.create(<span class="k">new</span> InetSocketAddress(<span class="s">&quot;127.0.0.1&quot;</span>, 0), 0);
+    server.createContext(<span class="s">&quot;/tea&quot;</span>, ex -&gt; {
+        byte[] body = <span class="s">&quot;{\&quot;price\&quot;:20}&quot;</span>.getBytes();
+        ex.sendResponseHeaders(200, body.length);
+        ex.getResponseBody().write(body);
+        ex.close();
+    });
+    server.start();
+
+    HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();
+    HttpRequest request = HttpRequest.newBuilder(URI.create(<span class="s">&quot;http://127.0.0.1:&quot;</span> + server.getAddress().getPort() + <span class="s">&quot;/tea&quot;</span>))
+            .timeout(Duration.ofSeconds(5))                        <span class="c">// always set a limit</span>
+            .GET().build();
+    HttpResponse&lt;String&gt; response = client.send(request, HttpResponse.BodyHandlers.ofString());
+    System.out.println(response.statusCode() + <span class="s">&quot; &quot;</span> + response.body());
+    server.stop(0);
+}</pre><div class="out"><div class="o">200 {&quot;price&quot;:20}</div></div></div><p>Create one <code>HttpClient</code> and use it for the whole app. It keeps connections open and shares them.</p><h2 id="serialization">Serialization</h2><p>Java can turn objects into bytes with <code>Serializable</code>. A field marked <code>transient</code> is left out. <code>serialVersionUID</code> is a version number: if it does not match, reading fails.</p><p>Reading serialized bytes from strangers is dangerous, because it can run code you did not expect. For new systems use JSON or Protocol Buffers.</p><h2 id="practice">Practice</h2><div class="task" id="t-clock"><p class="tq"><b>Seconds as a clock <i class="lv easy">Easy</i></b></p><p>Turn seconds into <code>h:mm:ss</code>. Minutes and seconds always have two digits.</p><ul class="exs"><li><code>clock(3661)</code> gives <code>&quot;1:01:01&quot;</code></li><li><code>clock(59)</code> gives <code>&quot;0:00:59&quot;</code></li></ul><noscript><pre>String clock(<span class="k">int</span> seconds) {
+  <span class="k">int</span> h = seconds / 3600, m = seconds % 3600 / 60, s = seconds % 60;
+  <span class="k">return</span> String.format(<span class="s">&quot;%d:%02d:%02d&quot;</span>, h, m, s);
+}</pre></noscript><script type="application/json">{"id":"t-clock","title":"Seconds as a clock","level":"easy","hints":["Hours are seconds / 3600. The minutes are the rest of that, divided by 60.","String.format(\"%d:%02d:%02d\", h, m, s)"],"tests":[[[3661],"1:01:01"],[[59],"0:00:59"],[[36000],"10:00:00"],[[0],"0:00:00"]],"sol":"String clock(int seconds) {\n  int h = seconds / 3600, m = seconds % 3600 / 60, s = seconds % 60;\n  return String.format(\"%d:%02d:%02d\", h, m, s);\n}","fn":"String clock(int seconds)","after":"%02d means: at least two digits, filled with 0."}</script></div><div class="task" id="t-csv"><p class="tq"><b>Read a small table <i class="lv medium">Medium</i></b></p><p>The first line has the names of the columns. Return the values of one column. If there is no such column, return an empty list.</p><ul class="exs"><li><code>column(&quot;item,price\ntea,20\nbun,30&quot;, &quot;price&quot;)</code> gives <code>[&quot;20&quot;, &quot;30&quot;]</code></li><li><code>column(&quot;item,price\ntea,20&quot;, &quot;item&quot;)</code> gives <code>[&quot;tea&quot;]</code></li></ul><noscript><pre>List&lt;String&gt; column(String text, String name) {
+  String[] lines = text.split(<span class="s">&quot;\n&quot;</span>);
+  <span class="k">int</span> at = Arrays.asList(lines[0].split(<span class="s">&quot;,&quot;</span>)).indexOf(name);
+  List&lt;String&gt; result = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">if</span> (at &lt; 0) <span class="k">return</span> result;
+  <span class="k">for</span> (<span class="k">int</span> i = 1; i &lt; lines.length; i++) result.add(lines[i].split(<span class="s">&quot;,&quot;</span>)[at]);
+  <span class="k">return</span> result;
+}</pre></noscript><script type="application/json">{"id":"t-csv","title":"Read a small table","level":"medium","hints":["text.split(\"\\n\") gives the lines. text.lines() gives a stream of them.","Arrays.asList(lines[0].split(\",\")).indexOf(name) finds the column, or -1."],"tests":[[["item,price\ntea,20\nbun,30","price"],["20","30"]],[["item,price\ntea,20","item"],["tea"]],[["item,price\ntea,20","size"],[]],[["a","a"],[]]],"sol":"List\u003cString> column(String text, String name) {\n  String[] lines = text.split(\"\\n\");\n  int at = Arrays.asList(lines[0].split(\",\")).indexOf(name);\n  List\u003cString> result = new ArrayList\u003c>();\n  if (at \u003c 0) return result;\n  for (int i = 1; i \u003c lines.length; i++) result.add(lines[i].split(\",\")[at]);\n  return result;\n}","fn":"List\u003cString> column(String text, String name)","after":"Real CSV files may have commas inside quotes. Then use a library."}</script></div><div class="quiz" data-quiz="a-user-in-pune-and-one-in-london-look-at-the-same-order-how-do-you-store-when-it-was-made"><p class="qz">A user in Pune and one in London look at the same order. How do you store when it was made?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. It is one moment for the whole world. Each user sees it in their own time zone.">As an Instant</button><button type="button" data-ok="0" data-why="It has no zone. 18:30 where?">As a LocalDateTime</button><button type="button" data-ok="0" data-why="You could not sort or compare it, and the other user would misread it.">As text in the format of the user</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">Why was java.time added when we already had Date?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>Date</code> and <code>Calendar</code> are mutable, confusing (months start at 0) and not thread-safe. <code>java.time</code> classes are immutable and have separate types for a day, a moment and a zone.</p></div></details>
+<details class="qa "><summary><span class="qt">LocalDateTime vs ZonedDateTime vs Instant?</span></summary><div class="ans"><p><code>LocalDateTime</code> has no zone, so it is not one exact moment. <code>ZonedDateTime</code> has a zone. <code>Instant</code> is one exact point in time in UTC, and is best for storing.</p></div></details>
+<details class="qa "><summary><span class="qt">Byte streams vs character streams?</span></summary><div class="ans"><p><code>InputStream</code> and <code>OutputStream</code> move raw bytes. <code>Reader</code> and <code>Writer</code> move text, using a charset such as UTF-8, the default since Java 18.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is serialization? What does transient do?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Turning an object into bytes to store or send. The class implements <code>Serializable</code>. <code>transient</code> fields are skipped and come back as 0, false or null.</p></div></details>
+<details class="qa "><summary><span class="qt">What is serialVersionUID?</span></summary><div class="ans"><p>A version number for a serializable class. If the stored one and the class’s one differ, reading throws <code>InvalidClassException</code>. Set it yourself, or a small change to the class can break old data.</p></div></details>
+<details class="qa "><summary><span class="qt">Path and Files vs the old File class?</span></summary><div class="ans"><p><code>Files</code> throws exceptions that say what went wrong, while <code>File</code> often only returns false. It also reads whole files in one line and can stream big ones.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="library">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="streams.html"><small>Previous</small>Streams</a><a rel="next" href="threads.html"><small>Next</small>Threads and locks</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="java-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=2"></script>
+<script src="../guide-kit/java/lab.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

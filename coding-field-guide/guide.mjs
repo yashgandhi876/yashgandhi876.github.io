@@ -1,7 +1,7 @@
 export const guide = {
-  slug: 'coding-field-guide', title: 'Coding Problems Field Guide', short: 'Coding problems', summarySeo: 'Data structures and algorithms cheat sheet', summaryDesc: 'Data structures, algorithms and patterns on one page: costs, templates, signals and one-line answers for interviews.', tagline: 'learn the patterns behind coding interviews and solve problems in Java or JavaScript in your browser', v: '1', color: '#5b3fb0', icon: 'DSA', updated: 'December 2026', topic: 'Data structures and algorithms interview',
+  slug: 'coding-field-guide', title: 'Coding Problems Field Guide', short: 'Coding problems', summarySeo: 'Data structures and algorithms cheat sheet', summaryDesc: 'Data structures, algorithms and patterns on one page: costs, templates, signals and one-line answers for interviews.', tagline: 'learn the patterns behind coding interviews and solve problems in Java or JavaScript in your browser', v: '2', color: '#5b3fb0', icon: 'DSA', updated: 'December 2026', topic: 'Data structures and algorithms interview',
   description: 'Data structures and algorithms in plain words: {{chapters}} chapters, {{demos}} step-by-step demos, {{tasks}} problems checked in the page in Java or JavaScript, and {{q}} interview questions.',
-  scripts: ['judge.js', 'lab.js', 'demos.js'],
+  scripts: ['@java/judge.js', '@java/lab.js', 'demos.js'],
   chapters: [
     { id: 'method', seo: 'How to solve coding interview problems', desc: 'A calm way to solve any coding problem in an interview: understand, example, simple way, better way, code, test.', part: 'Before you start', title: 'How to solve a problem', sub: 'Don’t run. Look at the map first.' },
     { id: 'bigo', seo: 'Big O notation explained in plain words', desc: 'Big O in plain words: O(1), O(log n), O(n), O(n log n), O(n²), space, and how to read the cost from code and limits.', title: 'How fast is it?', sub: 'What happens if there is ten times more?' },

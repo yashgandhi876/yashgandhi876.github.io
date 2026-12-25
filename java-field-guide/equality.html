@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java equals, hashCode and immutable classes · Java Field Guide</title>
+<meta name="description" content="The contract of equals and hashCode, immutable classes, shallow and deep copies.">
+<meta property="og:title" content="Java equals, hashCode and immutable classes · Java Field Guide">
+<meta property="og:description" content="The contract of equals and hashCode, immutable classes, shallow and deep copies.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/java-field-guide/equality">
+<meta property="og:image" content="https://yashgandhi.app/java-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Java Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/java-field-guide/equality">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Java equals, hashCode and immutable classes · Java Field Guide","description":"The contract of equals and hashCode, immutable classes, shallow and deep copies.","url":"https://yashgandhi.app/java-field-guide/equality","image":"https://yashgandhi.app/java-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Java Field Guide","item":"https://yashgandhi.app/java-field-guide/"},{"@type":"ListItem","position":3,"name":"Equality and immutability","item":"https://yashgandhi.app/java-field-guide/equality"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%239a4a14%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJa%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="equality">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Java Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="run.html" data-ch="run"><span class="n">1</span><span>How Java runs</span></a><a href="basics.html" data-ch="basics"><span class="n">2</span><span>The basics</span></a><a href="values.html" data-ch="values"><span class="n">3</span><span>Values and references</span></a><a href="strings.html" data-ch="strings"><span class="n">4</span><span>Strings</span></a><a href="arrays.html" data-ch="arrays"><span class="n">5</span><span>Arrays</span></a><p class="part">Objects</p><a href="oop.html" data-ch="oop"><span class="n">6</span><span>Classes and objects</span></a><a href="inherit.html" data-ch="inherit"><span class="n">7</span><span>Inheritance and interfaces</span></a><a href="equality.html" aria-current="page" data-ch="equality"><span class="n">8</span><span>Equality and immutability</span></a><a href="data.html" data-ch="data"><span class="n">9</span><span>Records, enums and patterns</span></a><a href="exceptions.html" data-ch="exceptions"><span class="n">10</span><span>Exceptions</span></a><a href="generics.html" data-ch="generics"><span class="n">11</span><span>Generics</span></a><p class="part">The library</p><a href="collections.html" data-ch="collections"><span class="n">12</span><span>Collections</span></a><a href="hashmap.html" data-ch="hashmap"><span class="n">13</span><span>Inside HashMap</span></a><a href="lambdas.html" data-ch="lambdas"><span class="n">14</span><span>Lambdas and Optional</span></a><a href="streams.html" data-ch="streams"><span class="n">15</span><span>Streams</span></a><a href="library.html" data-ch="library"><span class="n">16</span><span>Files, dates and the web</span></a><p class="part">Many things at once</p><a href="threads.html" data-ch="threads"><span class="n">17</span><span>Threads and locks</span></a><a href="concurrency.html" data-ch="concurrency"><span class="n">18</span><span>Pools, futures, virtual threads</span></a><p class="part">Inside the JVM</p><a href="memory.html" data-ch="memory"><span class="n">19</span><span>Memory and garbage collection</span></a><a href="jvm.html" data-ch="jvm"><span class="n">20</span><span>Classes, reflection and tools</span></a><p class="part">Good code</p><a href="design.html" data-ch="design"><span class="n">21</span><span>Clean design</span></a><a href="testing.html" data-ch="testing"><span class="n">22</span><span>Testing</span></a><p class="part">Get ready</p><a href="puzzles.html" data-ch="puzzles"><span class="n">23</span><span>What does it print?</span></a><a href="coding.html" data-ch="coding"><span class="n">24</span><span>The Java coding round</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 8 of 24</p>
+<h1>Equality and immutability</h1>
+<p class="lede">equals, hashCode, and objects that never change.</p>
+
+<p class="jump">On this page: <a href="#the-contract">The contract</a> <a href="#making-a-class-immutable">Making a class immutable</a> <a href="#copying-objects">Copying objects</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Two ₹10 coins are not the same coin, but they are worth the same. By default Java asks “is it the same coin?”. If you want “is it worth the same?”, you must write <code>equals</code>.</p></div><p>And whenever you write <code>equals</code>, you must write <code>hashCode</code> too. Here is what happens when you forget:</p><div class="box" data-run><div class="lbl"><span>Lost in the set</span></div><pre class="java" tabindex="0"><span class="k">class</span> Seat {
+    <span class="k">final</span> <span class="k">int</span> row, no;
+    Seat(<span class="k">int</span> row, <span class="k">int</span> no) { <span class="k">this</span>.row = row; <span class="k">this</span>.no = no; }
+    @Override <span class="k">public</span> <span class="k">boolean</span> equals(Object o) {
+        <span class="k">return</span> o <span class="k">instanceof</span> Seat s &amp;&amp; row == s.row &amp;&amp; no == s.no;
+    }
+    <span class="c">// hashCode is missing</span>
+}
+<span class="k">class</span> GoodSeat <span class="k">extends</span> Seat {
+    GoodSeat(<span class="k">int</span> row, <span class="k">int</span> no) { <span class="k">super</span>(row, no); }
+    @Override <span class="k">public</span> <span class="k">int</span> hashCode() { <span class="k">return</span> Objects.hash(row, no); }
+}
+
+<span class="k">void</span> main() {
+    Set&lt;Seat&gt; bad = <span class="k">new</span> HashSet&lt;&gt;(List.<span class="k">of</span>(<span class="k">new</span> Seat(1, 2)));
+    System.out.println(<span class="k">new</span> Seat(1, 2).equals(<span class="k">new</span> Seat(1, 2)));
+    System.out.println(bad.contains(<span class="k">new</span> Seat(1, 2)));          <span class="c">// looks on the wrong shelf</span>
+
+    Set&lt;Seat&gt; good = <span class="k">new</span> HashSet&lt;&gt;(List.<span class="k">of</span>(<span class="k">new</span> GoodSeat(1, 2)));
+    System.out.println(good.contains(<span class="k">new</span> GoodSeat(1, 2)));
+}</pre><div class="out"><div class="o">true
+false
+true</div></div></div><p>A hash set is like a cloakroom with numbered shelves. <code>hashCode</code> picks the shelf, then <code>equals</code> checks the coats on it. With the wrong shelf number, nobody ever checks your coat.</p><section class="demo" data-demo="shelf"></section><h2 id="the-contract">The contract</h2><ul><li>Equal objects <strong>must</strong> have equal hash codes.</li><li>Unequal objects <strong>may</strong> share a hash code. That is a <strong>collision</strong>; it is allowed, only slower.</li><li><code>equals</code> must be the same in both directions, and <code>x.equals(null)</code> must be false.</li><li>Use the same fields in both methods, and use fields that do not change.</li></ul><div class="box" data-run><div class="lbl"><span>A key that changes gets lost</span></div><pre class="java" tabindex="0">List&lt;Integer&gt; key = <span class="k">new</span> ArrayList&lt;&gt;(List.<span class="k">of</span>(1));
+Map&lt;List&lt;Integer&gt;, String&gt; map = <span class="k">new</span> HashMap&lt;&gt;();
+map.put(key, <span class="s">&quot;found me&quot;</span>);
+key.add(2);                               <span class="c">// the hash code is different now</span>
+System.out.println(map.get(key));
+System.out.println(map.size());           <span class="c">// it is still in there, but unreachable</span></pre><div class="out"><div class="o">null
+1</div></div></div><h2 id="making-a-class-immutable">Making a class immutable</h2><p>An immutable object cannot change after it is built. It is safe to share, safe as a map key and safe between threads. The recipe:</p><ol><li>Make the class <code>final</code>, so no child can add changes.</li><li>Make every field <code>private final</code>.</li><li>Do not write setters.</li><li><strong>Copy</strong> lists, arrays and other changeable things on the way in, and never hand out the original.</li></ol><div class="box" data-run><div class="lbl"><span>Team.java</span></div><pre class="java" tabindex="0"><span class="k">final</span> <span class="k">class</span> Team {
+    <span class="k">private</span> <span class="k">final</span> String name;
+    <span class="k">private</span> <span class="k">final</span> List&lt;String&gt; players;
+    Team(String name, List&lt;String&gt; players) {
+        <span class="k">this</span>.name = name;
+        <span class="k">this</span>.players = List.copyOf(players);        <span class="c">// our own copy, and it cannot be changed</span>
+    }
+    String name()          { <span class="k">return</span> name; }
+    List&lt;String&gt; players() { <span class="k">return</span> players; }
+    Team with(String player) {                      <span class="c">// “changing” means making a new one</span>
+        List&lt;String&gt; more = <span class="k">new</span> ArrayList&lt;&gt;(players);
+        more.add(player);
+        <span class="k">return</span> <span class="k">new</span> Team(name, more);
+    }
+}
+
+<span class="k">void</span> main() {
+    List&lt;String&gt; mine = <span class="k">new</span> ArrayList&lt;&gt;(List.<span class="k">of</span>(<span class="s">&quot;Rhea&quot;</span>));
+    Team t = <span class="k">new</span> Team(<span class="s">&quot;Reds&quot;</span>, mine);
+    mine.add(<span class="s">&quot;Hacker&quot;</span>);
+    System.out.println(t.players());
+    System.out.println(t.with(<span class="s">&quot;Amit&quot;</span>).players() + <span class="s">&quot; &quot;</span> + t.players());
+    <span class="k">try</span> {
+        t.players().add(<span class="s">&quot;Hacker&quot;</span>);
+    } <span class="k">catch</span> (UnsupportedOperationException e) {
+        System.out.println(<span class="s">&quot;Cannot change it&quot;</span>);
+    }
+}</pre><div class="out"><div class="o">[Rhea]
+[Rhea, Amit] [Rhea]
+Cannot change it</div></div></div><h2 id="copying-objects">Copying objects</h2><p>A <strong>shallow copy</strong> copies the notes, so both copies share the same inner objects. A <strong>deep copy</strong> copies the inner objects too.</p><div class="box" data-run><div class="lbl"><span>Shallow and deep</span></div><pre class="java" tabindex="0"><span class="k">int</span>[][] a = { {1, 2}, {3, 4} };
+<span class="k">int</span>[][] shallow = a.clone();
+<span class="k">int</span>[][] deep = <span class="k">new</span> <span class="k">int</span>[a.length][];
+<span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; a.length; i++) deep[i] = a[i].clone();
+a[0][0] = 99;
+System.out.println(shallow[0][0] + <span class="s">&quot; &quot;</span> + deep[0][0]);</pre><div class="out"><div class="o">99 1</div></div></div><p>For your own classes, write a copy constructor such as <code>new Order(other)</code>. <code>Cloneable</code> is awkward and most teams avoid it.</p><h2 id="practice">Practice</h2><div class="task" id="t-seats"><p class="tq"><b>Count the different seats <i class="lv medium">Medium</i></b></p><p>Each pair is a row and a number. Two seats with the same pair are the same seat. The start code counts too many, because <code>Seat</code> can’t say when two seats are equal. Repair <code>Seat</code>.</p><ul class="exs"><li><code>different([[1, 2], [1, 2], [1, 3]])</code> gives <code>2</code></li><li><code>different([[5, 5]])</code> gives <code>1</code></li></ul><noscript><pre><span class="k">class</span> Seat {
+  <span class="k">final</span> <span class="k">int</span> row, no;
+  Seat(<span class="k">int</span> row, <span class="k">int</span> no) { <span class="k">this</span>.row = row; <span class="k">this</span>.no = no; }
+  @Override <span class="k">public</span> <span class="k">boolean</span> equals(Object o) {
+    <span class="k">return</span> o <span class="k">instanceof</span> Seat s &amp;&amp; row == s.row &amp;&amp; no == s.no;
+  }
+  @Override <span class="k">public</span> <span class="k">int</span> hashCode() {
+    <span class="k">return</span> Objects.hash(row, no);
+  }
+}
+
+<span class="k">int</span> different(<span class="k">int</span>[][] pairs) {
+  Set&lt;Seat&gt; seats = <span class="k">new</span> HashSet&lt;&gt;();
+  <span class="k">for</span> (<span class="k">int</span>[] p : pairs) seats.add(<span class="k">new</span> Seat(p[0], p[1]));
+  <span class="k">return</span> seats.size();
+}</pre></noscript><script type="application/json">{"id":"t-seats","title":"Count the different seats","level":"medium","hints":["A HashSet asks for hashCode first, and then for equals. You need both.","Objects.hash(row, no) builds a hash code. Or make Seat a record."],"tests":[[[[[1,2],[1,2],[1,3]]],2],[[[[5,5]]],1],[[[]],0],[[[[1,2],[2,1]]],2]],"sol":"class Seat {\n  final int row, no;\n  Seat(int row, int no) { this.row = row; this.no = no; }\n  @Override public boolean equals(Object o) {\n    return o instanceof Seat s && row == s.row && no == s.no;\n  }\n  @Override public int hashCode() {\n    return Objects.hash(row, no);\n  }\n}\n\nint different(int[][] pairs) {\n  Set\u003cSeat> seats = new HashSet\u003c>();\n  for (int[] p : pairs) seats.add(new Seat(p[0], p[1]));\n  return seats.size();\n}","start":"class Seat {\n  final int row, no;\n  Seat(int row, int no) { this.row = row; this.no = no; }\n}\n\nint different(int[][] pairs) {\n  Set\u003cSeat> seats = new HashSet\u003c>();\n  for (int[] p : pairs) seats.add(new Seat(p[0], p[1]));\n  return seats.size();\n}","fn":"int different(int[][] pairs)","after":"A record would do it in one line: record Seat(int row, int no) {}"}</script></div><div class="task" id="t-copy"><p class="tq"><b>Close the back door <i class="lv medium">Medium</i></b></p><p>A <code>Team</code> should never change. But whoever made it still has the list, and can add a player later. Repair the class, so that the test sees only the players from the beginning.</p><ul class="exs"><li><code>players([&quot;Rhea&quot;])</code> gives <code>[&quot;Rhea&quot;]</code></li><li><code>players([&quot;Rhea&quot;, &quot;Amit&quot;])</code> gives <code>[&quot;Rhea&quot;, &quot;Amit&quot;]</code></li></ul><noscript><pre><span class="k">final</span> <span class="k">class</span> Team {
+  <span class="k">private</span> <span class="k">final</span> List&lt;String&gt; players;
+  Team(List&lt;String&gt; players) { <span class="k">this</span>.players = List.copyOf(players); }
+  List&lt;String&gt; players() { <span class="k">return</span> players; }
+}
+
+List&lt;String&gt; players(List&lt;String&gt; names) {
+  Team team = <span class="k">new</span> Team(names);
+  names.add(<span class="s">&quot;Hacker&quot;</span>);
+  <span class="k">return</span> team.players();
+}</pre></noscript><script type="application/json">{"id":"t-copy","title":"Close the back door","level":"medium","hints":["The field and the caller hold the same list.","List.copyOf(players) makes a copy that nobody can change."],"tests":[[[["Rhea"]],["Rhea"]],[[["Rhea","Amit"]],["Rhea","Amit"]],[[[]],[]]],"sol":"final class Team {\n  private final List\u003cString> players;\n  Team(List\u003cString> players) { this.players = List.copyOf(players); }\n  List\u003cString> players() { return players; }\n}\n\nList\u003cString> players(List\u003cString> names) {\n  Team team = new Team(names);\n  names.add(\"Hacker\");\n  return team.players();\n}","start":"final class Team {\n  private final List\u003cString> players;\n  Team(List\u003cString> players) { this.players = players; }\n  List\u003cString> players() { return players; }\n}\n\nList\u003cString> players(List\u003cString> names) {\n  Team team = new Team(names);\n  names.add(\"Hacker\");\n  return team.players();\n}","fn":"List\u003cString> players(List\u003cString> names)","after":"Copy on the way in. Because the copy can’t be changed, you may hand it out safely."}</script></div><div class="quiz" data-quiz="two-objects-have-the-same-hashcode-are-they-equal"><p class="qz">Two objects have the same hashCode. Are they equal?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. Many different objects can share a hash code.">Maybe. Only equals can tell</button><button type="button" data-ok="0" data-why="&amp;quot;Aa&amp;quot; and &amp;quot;BB&amp;quot; have the same hash code and are different texts.">Yes</button><button type="button" data-ok="0" data-why="There are only about 4 billion hash codes, but endlessly many texts.">No, that never happens</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the contract between equals and hashCode?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>If two objects are equal, their hash codes must be equal. The reverse is not needed. <code>hashCode</code> must also stay the same while the fields used in <code>equals</code> do not change.</p></div></details>
+<details class="qa often"><summary><span class="qt">What happens if you override equals but not hashCode?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Equal objects usually get different hash codes, so <code>HashMap</code> and <code>HashSet</code> look in the wrong bucket. <code>contains</code> returns false and duplicates get in.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you create an immutable class?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Final class, private final fields, no setters, and copies of changeable values on the way in and out. Or use a record, but remember to copy lists in its constructor.</p></div></details>
+<details class="qa often"><summary><span class="qt">Can a mutable object be a HashMap key?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Java allows it, but if a field used in <code>hashCode</code> changes, the entry cannot be found any more. Use immutable keys: String, Integer, records, enums.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between shallow copy and deep copy?</span></summary><div class="ans"><p>A shallow copy shares the inner objects with the original. A deep copy also copies them, so changes on one side never show on the other.</p></div></details>
+<details class="qa "><summary><span class="qt">If two objects have the same hashCode, are they equal?</span></summary><div class="ans"><p>Not always. <code>&quot;Aa&quot;</code> and <code>&quot;BB&quot;</code> both have 2112. Equal hash codes only mean that <code>equals</code> must be checked.</p></div></details>
+<details class="qa "><summary><span class="qt">What does the default toString print?</span></summary><div class="ans"><p>The class name, <code>@</code>, and the identity hash code in hexadecimal, like <code>Seat@1b6d3586</code>. Override it so that logs are readable.</p></div></details>
+<details class="qa "><summary><span class="qt">instanceof or getClass() inside equals?</span></summary><div class="ans"><p><code>instanceof</code> accepts subclasses, <code>getClass()</code> wants exactly the same class. With <code>instanceof</code>, make the class or the method final, or a child that adds fields can break the “same in both directions” rule.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="equality">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="inherit.html"><small>Previous</small>Inheritance and interfaces</a><a rel="next" href="data.html"><small>Next</small>Records, enums and patterns</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="java-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=2"></script>
+<script src="../guide-kit/java/lab.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

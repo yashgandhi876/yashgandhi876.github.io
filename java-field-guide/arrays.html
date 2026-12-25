@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java arrays explained · Java Field Guide</title>
+<meta name="description" content="Arrays, copies, grids, varargs, the Arrays helpers, and array or ArrayList, with tasks.">
+<meta property="og:title" content="Java arrays explained · Java Field Guide">
+<meta property="og:description" content="Arrays, copies, grids, varargs, the Arrays helpers, and array or ArrayList, with tasks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/java-field-guide/arrays">
+<meta property="og:image" content="https://yashgandhi.app/java-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Java Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/java-field-guide/arrays">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Java arrays explained · Java Field Guide","description":"Arrays, copies, grids, varargs, the Arrays helpers, and array or ArrayList, with tasks.","url":"https://yashgandhi.app/java-field-guide/arrays","image":"https://yashgandhi.app/java-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Java Field Guide","item":"https://yashgandhi.app/java-field-guide/"},{"@type":"ListItem","position":3,"name":"Arrays","item":"https://yashgandhi.app/java-field-guide/arrays"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%239a4a14%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJa%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="arrays">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Java Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="run.html" data-ch="run"><span class="n">1</span><span>How Java runs</span></a><a href="basics.html" data-ch="basics"><span class="n">2</span><span>The basics</span></a><a href="values.html" data-ch="values"><span class="n">3</span><span>Values and references</span></a><a href="strings.html" data-ch="strings"><span class="n">4</span><span>Strings</span></a><a href="arrays.html" aria-current="page" data-ch="arrays"><span class="n">5</span><span>Arrays</span></a><p class="part">Objects</p><a href="oop.html" data-ch="oop"><span class="n">6</span><span>Classes and objects</span></a><a href="inherit.html" data-ch="inherit"><span class="n">7</span><span>Inheritance and interfaces</span></a><a href="equality.html" data-ch="equality"><span class="n">8</span><span>Equality and immutability</span></a><a href="data.html" data-ch="data"><span class="n">9</span><span>Records, enums and patterns</span></a><a href="exceptions.html" data-ch="exceptions"><span class="n">10</span><span>Exceptions</span></a><a href="generics.html" data-ch="generics"><span class="n">11</span><span>Generics</span></a><p class="part">The library</p><a href="collections.html" data-ch="collections"><span class="n">12</span><span>Collections</span></a><a href="hashmap.html" data-ch="hashmap"><span class="n">13</span><span>Inside HashMap</span></a><a href="lambdas.html" data-ch="lambdas"><span class="n">14</span><span>Lambdas and Optional</span></a><a href="streams.html" data-ch="streams"><span class="n">15</span><span>Streams</span></a><a href="library.html" data-ch="library"><span class="n">16</span><span>Files, dates and the web</span></a><p class="part">Many things at once</p><a href="threads.html" data-ch="threads"><span class="n">17</span><span>Threads and locks</span></a><a href="concurrency.html" data-ch="concurrency"><span class="n">18</span><span>Pools, futures, virtual threads</span></a><p class="part">Inside the JVM</p><a href="memory.html" data-ch="memory"><span class="n">19</span><span>Memory and garbage collection</span></a><a href="jvm.html" data-ch="jvm"><span class="n">20</span><span>Classes, reflection and tools</span></a><p class="part">Good code</p><a href="design.html" data-ch="design"><span class="n">21</span><span>Clean design</span></a><a href="testing.html" data-ch="testing"><span class="n">22</span><span>Testing</span></a><p class="part">Get ready</p><a href="puzzles.html" data-ch="puzzles"><span class="n">23</span><span>What does it print?</span></a><a href="coding.html" data-ch="coding"><span class="n">24</span><span>The Java coding round</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 5 of 24</p>
+<h1>Arrays</h1>
+<p class="lede">A row of numbered boxes.</p>
+
+<p class="jump">On this page: <a href="#two-names-one-array">Two names, one array</a> <a href="#the-helpers-in-arrays">The helpers in Arrays</a> <a href="#rows-of-rows">Rows of rows</a> <a href="#as-many-as-you-like">As many as you like</a> <a href="#array-or-list">Array or list?</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>An array is a row of numbered boxes, like the seats in a cinema row. All boxes hold the same type. The number of boxes is fixed when you build the row.</p></div><div class="box" data-run><div class="lbl"><span>Build, read, change</span></div><pre class="java" tabindex="0"><span class="k">int</span>[] marks = <span class="k">new</span> <span class="k">int</span>[3];                <span class="c">// three boxes, all 0</span>
+marks[0] = 80;
+marks[2] = 95;
+String[] days = {<span class="s">&quot;Mon&quot;</span>, <span class="s">&quot;Tue&quot;</span>};          <span class="c">// filled at once</span>
+System.out.println(marks[0] + <span class="s">&quot; &quot;</span> + marks[1] + <span class="s">&quot; &quot;</span> + marks.length + <span class="s">&quot; &quot;</span> + days[1]);
+<span class="k">try</span> {
+    marks[3] = 1;                        <span class="c">// the places are 0, 1 and 2</span>
+} <span class="k">catch</span> (ArrayIndexOutOfBoundsException e) {
+    System.out.println(e.getMessage());
+}</pre><div class="out"><div class="o">80 0 3 Tue
+Index 3 out of bounds for length 3</div></div></div><p>New boxes are never random: numbers are 0, <code>boolean</code> is false, and objects are null.</p><p><code>length</code> is a field, without brackets. A <code>String</code> has <code>length()</code>, and a list has <code>size()</code>. Interviewers like to see that you know.</p><h2 id="two-names-one-array">Two names, one array</h2><p>An array is an object. The variable holds only the way to it.</p><section class="demo" data-demo="alias"></section><div class="box" data-run><div class="lbl"><span>Assign or copy</span></div><pre class="java" tabindex="0"><span class="k">int</span>[] a = {1, 2, 3};
+<span class="k">int</span>[] b = a;                             <span class="c">// the same array</span>
+<span class="k">int</span>[] c = a.clone();                     <span class="c">// a new array with the same values</span>
+b[0] = 99;
+System.out.println(a[0] + <span class="s">&quot; &quot;</span> + c[0]);
+<span class="k">int</span>[] longer = Arrays.copyOf(a, 5);      <span class="c">// a copy with two more boxes</span>
+System.out.println(Arrays.toString(longer));
+System.out.println(a == c);
+System.out.println(Arrays.equals(<span class="k">new</span> <span class="k">int</span>[]{1, 2}, <span class="k">new</span> <span class="k">int</span>[]{1, 2}));</pre><div class="out"><div class="o">99 1
+[99, 2, 3, 0, 0]
+false
+true</div></div></div><div class="note warn"><strong>Watch out</strong><p><code>a.equals(b)</code> on arrays works like <code>==</code>. Use <code>Arrays.equals</code>. And <code>System.out.println(a)</code> prints something like <code>[I@1b6d3586</code>. Use <code>Arrays.toString</code>.</p></div><h2 id="the-helpers-in-arrays">The helpers in Arrays</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Method</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><code>Arrays.toString(a)</code></th><td data-l="What it does">text you can read</td></tr><tr><th scope="row"><code>Arrays.sort(a)</code></th><td data-l="What it does">sorts the array itself</td></tr><tr><th scope="row"><code>Arrays.fill(a, 7)</code></th><td data-l="What it does">puts 7 in every box</td></tr><tr><th scope="row"><code>Arrays.copyOfRange(a, 1, 4)</code></th><td data-l="What it does">a copy of the places 1, 2 and 3</td></tr><tr><th scope="row"><code>Arrays.binarySearch(a, x)</code></th><td data-l="What it does">finds x quickly, only in a sorted array</td></tr><tr><th scope="row"><code>Arrays.stream(a).sum()</code></th><td data-l="What it does">an array as a stream</td></tr></tbody></table></div><h2 id="rows-of-rows">Rows of rows</h2><p>Java has no real tables. A <code>int[][]</code> is an array whose boxes hold other arrays. So the rows may have different lengths.</p><div class="box" data-run><div class="lbl"><span>A grid</span></div><pre class="java" tabindex="0"><span class="k">int</span>[][] seats = <span class="k">new</span> <span class="k">int</span>[2][3];           <span class="c">// 2 rows, 3 columns</span>
+seats[1][2] = 7;
+System.out.println(Arrays.deepToString(seats));
+<span class="k">int</span>[][] uneven = {{1}, {2, 3}, {4, 5, 6}};
+<span class="k">int</span> sum = 0;
+<span class="k">for</span> (<span class="k">int</span>[] row : uneven)
+    <span class="k">for</span> (<span class="k">int</span> x : row) sum += x;
+System.out.println(sum + <span class="s">&quot; &quot;</span> + uneven[2].length);</pre><div class="out"><div class="o">[[0, 0, 0], [0, 0, 7]]
+21 3</div></div></div><h2 id="as-many-as-you-like">As many as you like</h2><p>A parameter with three dots takes any number of values. Inside the method it is an array. That is called <strong>varargs</strong>.</p><div class="box" data-run><div class="lbl"><span>Varargs</span></div><pre class="java" tabindex="0"><span class="k">int</span> sum(<span class="k">int</span>... numbers) {
+    <span class="k">int</span> s = 0;
+    <span class="k">for</span> (<span class="k">int</span> n : numbers) s += n;
+    <span class="k">return</span> s;
+}
+
+<span class="k">void</span> main() {
+    System.out.println(sum() + <span class="s">&quot; &quot;</span> + sum(1) + <span class="s">&quot; &quot;</span> + sum(1, 2, 3));
+}</pre><div class="out"><div class="o">0 1 6</div></div></div><h2 id="array-or-list">Array or list?</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Array</th><th scope="col">ArrayList</th></tr></thead><tbody><tr><th scope="row">Size</th><td data-l="Array">fixed</td><td data-l="ArrayList">grows</td></tr><tr><th scope="row">Holds</th><td data-l="Array">primitives and objects</td><td data-l="ArrayList">only objects</td></tr><tr><th scope="row">Add in the middle</th><td data-l="Array">you move everything yourself</td><td data-l="ArrayList"><code>add(i, x)</code></td></tr><tr><th scope="row">Use it when</th><td data-l="Array">the size is known, or speed counts</td><td data-l="ArrayList">nearly always</td></tr></tbody></table></div><div class="note tip"><strong>Remember</strong><p>An array can’t grow. <code>ArrayList</code> hides that: it builds a bigger array and copies everything.</p></div><h2 id="practice">Practice</h2><div class="task" id="t-maxmin"><p class="tq"><b>Biggest and smallest <i class="lv easy">Easy</i></b></p><p>Return the smallest and the biggest number, in this order. The array has at least one number.</p><ul class="exs"><li><code>range([3, 9, 1])</code> gives <code>[1, 9]</code></li><li><code>range([5])</code> gives <code>[5, 5]</code></li></ul><noscript><pre><span class="k">int</span>[] range(<span class="k">int</span>[] a) {
+  <span class="k">int</span> min = a[0], max = a[0];
+  <span class="k">for</span> (<span class="k">int</span> x : a) {
+    min = Math.min(min, x);
+    max = Math.max(max, x);
+  }
+  <span class="k">return</span> <span class="k">new</span> <span class="k">int</span>[]{min, max};
+}</pre></noscript><script type="application/json">{"id":"t-maxmin","title":"Biggest and smallest","level":"easy","hints":["Start with a[0], not with 0. Otherwise an array of negative numbers goes wrong.","One walk is enough for both."],"tests":[[[[3,9,1]],[1,9]],[[[5]],[5,5]],[[[-4,-9]],[-9,-4]]],"sol":"int[] range(int[] a) {\n  int min = a[0], max = a[0];\n  for (int x : a) {\n    min = Math.min(min, x);\n    max = Math.max(max, x);\n  }\n  return new int[]{min, max};\n}","fn":"int[] range(int[] a)","after":"Starting with 0 is the classic mistake. The third test catches it."}</script></div><div class="task" id="t-secondbig"><p class="tq"><b>The second biggest number <i class="lv medium">Medium</i></b></p><p>Return the second biggest different number in one walk, without sorting. If there is none, return -1. All numbers are positive.</p><ul class="exs"><li><code>second([5, 9, 9, 3])</code> gives <code>5</code></li><li><code>second([1, 2])</code> gives <code>1</code></li></ul><noscript><pre><span class="k">int</span> second(<span class="k">int</span>[] a) {
+  <span class="k">int</span> first = -1, second = -1;
+  <span class="k">for</span> (<span class="k">int</span> x : a) {
+    <span class="k">if</span> (x &gt; first) {
+      second = first;
+      first = x;
+    } <span class="k">else</span> <span class="k">if</span> (x &gt; second &amp;&amp; x &lt; first) {
+      second = x;
+    }
+  }
+  <span class="k">return</span> second;
+}</pre></noscript><script type="application/json">{"id":"t-secondbig","title":"The second biggest number","level":"medium","hints":["Keep two variables: first and second.","A new biggest one? The old first becomes second.","Bigger than second and smaller than first? Then only second changes."],"tests":[[[[5,9,9,3]],5],[[[1,2]],1],[[[7,7]],-1],[[[4]],-1],[[[3,8,5]],5]],"sol":"int second(int[] a) {\n  int first = -1, second = -1;\n  for (int x : a) {\n    if (x > first) {\n      second = first;\n      first = x;\n    } else if (x > second && x \u003c first) {\n      second = x;\n    }\n  }\n  return second;\n}","fn":"int second(int[] a)","after":"O(n). Say in the interview why you skip equal numbers."}</script></div><div class="task" id="t-zeros"><p class="tq"><b>Zeros to the end <i class="lv medium">Medium</i></b></p><p>Move all zeros to the end. The others keep their order. Change the array itself.</p><ul class="exs"><li><code>move([0, 1, 0, 3])</code> gives <code>[1, 3, 0, 0]</code></li><li><code>move([1, 2])</code> gives <code>[1, 2]</code></li></ul><noscript><pre><span class="k">void</span> move(<span class="k">int</span>[] a) {
+  <span class="k">int</span> to = 0;
+  <span class="k">for</span> (<span class="k">int</span> x : a) <span class="k">if</span> (x != 0) a[to++] = x;
+  <span class="k">while</span> (to &lt; a.length) a[to++] = 0;
+}</pre></noscript><script type="application/json">{"id":"t-zeros","title":"Zeros to the end","level":"medium","hints":["Keep the place where the next number that isn’t 0 belongs.","At the end, fill the rest with 0."],"tests":[[[[0,1,0,3]],[1,3,0,0]],[[[1,2]],[1,2]],[[[0,0]],[0,0]],[[[]],[]]],"sol":"void move(int[] a) {\n  int to = 0;\n  for (int x : a) if (x != 0) a[to++] = x;\n  while (to \u003c a.length) a[to++] = 0;\n}","fn":"void move(int[] a)","after":"The caller sees the change, because both have the way to the same array."}</script></div><div class="task" id="t-turn"><p class="tq"><b>Swap rows and columns <i class="lv medium">Medium</i></b></p><p>Return a new grid in which the rows of the old one are the columns. All rows have the same length, and there is at least one box.</p><ul class="exs"><li><code>flip([[1, 2, 3], [4, 5, 6]])</code> gives <code>[[1, 4], [2, 5], [3, 6]]</code></li><li><code>flip([[7]])</code> gives <code>[[7]]</code></li></ul><noscript><pre><span class="k">int</span>[][] flip(<span class="k">int</span>[][] g) {
+  <span class="k">int</span>[][] r = <span class="k">new</span> <span class="k">int</span>[g[0].length][g.length];
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; g.length; i++)
+    <span class="k">for</span> (<span class="k">int</span> j = 0; j &lt; g[0].length; j++) r[j][i] = g[i][j];
+  <span class="k">return</span> r;
+}</pre></noscript><script type="application/json">{"id":"t-turn","title":"Swap rows and columns","level":"medium","hints":["The new grid has g[0].length rows and g.length columns.","r[j][i] = g[i][j]"],"tests":[[[[[1,2,3],[4,5,6]]],[[1,4],[2,5],[3,6]]],[[[[7]]],[[7]]],[[[[1],[2]]],[[1,2]]]],"sol":"int[][] flip(int[][] g) {\n  int[][] r = new int[g[0].length][g.length];\n  for (int i = 0; i \u003c g.length; i++)\n    for (int j = 0; j \u003c g[0].length; j++) r[j][i] = g[i][j];\n  return r;\n}","fn":"int[][] flip(int[][] g)","after":"This is called transposing a matrix."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between an array and an ArrayList?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>An array has a fixed size and can hold primitives. An <code>ArrayList</code> grows by itself, holds only objects and has many helpful methods. Inside it uses an array.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you compare two arrays?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>With <code>Arrays.equals(a, b)</code>, or <code>Arrays.deepEquals</code> for arrays in arrays. <code>==</code> and <code>a.equals(b)</code> only ask whether it is the same object.</p></div></details>
+<details class="qa "><summary><span class="qt">What are the default values in a new array?</span></summary><div class="ans"><p>0 for numbers, false for <code>boolean</code>, the character with code 0 for <code>char</code>, and null for objects.</p></div></details>
+<details class="qa "><summary><span class="qt">length, length() and size()?</span></summary><div class="ans"><p><code>array.length</code> is a field. <code>text.length()</code> is a method of <code>String</code>. <code>list.size()</code> is a method of the collections.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you copy an array?</span></summary><div class="ans"><p><code>a.clone()</code>, <code>Arrays.copyOf(a, a.length)</code> or <code>System.arraycopy</code> into an existing array. All of them make a shallow copy: objects inside are shared.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a jagged array?</span></summary><div class="ans"><p>An array of arrays whose rows have different lengths. It works because every row is its own object.</p></div></details>
+<details class="qa next"><summary><span class="qt">Why does Arrays.asList(intArray) not give a list of numbers?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>A generic type can’t be a primitive, so the whole <code>int[]</code> becomes the only item. Use <code>Arrays.stream(a).boxed().toList()</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">Which sort does Arrays.sort use?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>For primitives a quick sort with two pivots, which isn’t stable. For objects TimSort, a merge sort that is stable, so equal items keep their order.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="arrays">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="strings.html"><small>Previous</small>Strings</a><a rel="next" href="oop.html"><small>Next</small>Classes and objects</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="java-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=2"></script>
+<script src="../guide-kit/java/lab.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

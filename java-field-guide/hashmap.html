@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How HashMap works internally in Java · Java Field Guide</title>
+<meta name="description" content="Buckets, collisions, trees, load factor and resize, with a map you can fill yourself.">
+<meta property="og:title" content="How HashMap works internally in Java · Java Field Guide">
+<meta property="og:description" content="Buckets, collisions, trees, load factor and resize, with a map you can fill yourself.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/java-field-guide/hashmap">
+<meta property="og:image" content="https://yashgandhi.app/java-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Java Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/java-field-guide/hashmap">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How HashMap works internally in Java · Java Field Guide","description":"Buckets, collisions, trees, load factor and resize, with a map you can fill yourself.","url":"https://yashgandhi.app/java-field-guide/hashmap","image":"https://yashgandhi.app/java-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Java Field Guide","item":"https://yashgandhi.app/java-field-guide/"},{"@type":"ListItem","position":3,"name":"Inside HashMap","item":"https://yashgandhi.app/java-field-guide/hashmap"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%239a4a14%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJa%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="hashmap">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Java Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="run.html" data-ch="run"><span class="n">1</span><span>How Java runs</span></a><a href="basics.html" data-ch="basics"><span class="n">2</span><span>The basics</span></a><a href="values.html" data-ch="values"><span class="n">3</span><span>Values and references</span></a><a href="strings.html" data-ch="strings"><span class="n">4</span><span>Strings</span></a><a href="arrays.html" data-ch="arrays"><span class="n">5</span><span>Arrays</span></a><p class="part">Objects</p><a href="oop.html" data-ch="oop"><span class="n">6</span><span>Classes and objects</span></a><a href="inherit.html" data-ch="inherit"><span class="n">7</span><span>Inheritance and interfaces</span></a><a href="equality.html" data-ch="equality"><span class="n">8</span><span>Equality and immutability</span></a><a href="data.html" data-ch="data"><span class="n">9</span><span>Records, enums and patterns</span></a><a href="exceptions.html" data-ch="exceptions"><span class="n">10</span><span>Exceptions</span></a><a href="generics.html" data-ch="generics"><span class="n">11</span><span>Generics</span></a><p class="part">The library</p><a href="collections.html" data-ch="collections"><span class="n">12</span><span>Collections</span></a><a href="hashmap.html" aria-current="page" data-ch="hashmap"><span class="n">13</span><span>Inside HashMap</span></a><a href="lambdas.html" data-ch="lambdas"><span class="n">14</span><span>Lambdas and Optional</span></a><a href="streams.html" data-ch="streams"><span class="n">15</span><span>Streams</span></a><a href="library.html" data-ch="library"><span class="n">16</span><span>Files, dates and the web</span></a><p class="part">Many things at once</p><a href="threads.html" data-ch="threads"><span class="n">17</span><span>Threads and locks</span></a><a href="concurrency.html" data-ch="concurrency"><span class="n">18</span><span>Pools, futures, virtual threads</span></a><p class="part">Inside the JVM</p><a href="memory.html" data-ch="memory"><span class="n">19</span><span>Memory and garbage collection</span></a><a href="jvm.html" data-ch="jvm"><span class="n">20</span><span>Classes, reflection and tools</span></a><p class="part">Good code</p><a href="design.html" data-ch="design"><span class="n">21</span><span>Clean design</span></a><a href="testing.html" data-ch="testing"><span class="n">22</span><span>Testing</span></a><p class="part">Get ready</p><a href="puzzles.html" data-ch="puzzles"><span class="n">23</span><span>What does it print?</span></a><a href="coding.html" data-ch="coding"><span class="n">24</span><span>The Java coding round</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 13 of 24</p>
+<h1>Inside HashMap</h1>
+<p class="lede">The most asked question, one step at a time.</p>
+
+<p class="jump">On this page: <a href="#what-put-does">What put does</a> <a href="#numbers-to-remember">Numbers to remember</a> <a href="#why-is-the-size-always-a-power-of-two">Why is the size always a power of two?</a> <a href="#threads">Threads</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A <code>HashMap</code> is a wall of numbered lockers, called <strong>buckets</strong>. The key tells Java which locker to open. There is no searching along the wall. That is why it is fast.</p></div><section class="demo" data-demo="hashmap"></section><h2 id="what-put-does">What put does</h2><ol><li>Take the key’s <code>hashCode()</code>.</li><li>Mix it: <code>h ^ (h &gt;&gt;&gt; 16)</code>. This lets the high bits help too.</li><li>Find the bucket: <code>hash &amp; (n - 1)</code>, where <code>n</code> is the number of buckets.</li><li>Is the bucket empty? Put the entry there.</li><li>Not empty? Compare with each entry. The same hash and <code>equals</code> is true: replace the value. Otherwise add it to the end of the chain. That is a <strong>collision</strong>.</li><li>More entries than <code>capacity × 0.75</code>? Make twice as many buckets and spread the entries again.</li></ol><p><code>get</code> does steps 1 to 3 again, then walks the chain with <code>equals</code>.</p><div class="box" data-run><div class="lbl"><span>The real formula</span></div><pre class="java" tabindex="0"><span class="k">int</span> bucket(Object key, <span class="k">int</span> buckets) {
+    <span class="k">int</span> h = key.hashCode();
+    <span class="k">return</span> (h ^ (h &gt;&gt;&gt; 16)) &amp; (buckets - 1);
+}
+
+<span class="k">void</span> main() {
+    <span class="k">for</span> (String k : <span class="k">new</span> String[]{<span class="s">&quot;tea&quot;</span>, <span class="s">&quot;milk&quot;</span>, <span class="s">&quot;Aa&quot;</span>, <span class="s">&quot;BB&quot;</span>})
+        System.out.println(k + <span class="s">&quot; &quot;</span> + k.hashCode() + <span class="s">&quot; -&gt; bucket &quot;</span> + bucket(k, 16));
+}</pre><div class="out"><div class="o">tea 114704 -&gt; bucket 1
+milk 3351579 -&gt; bucket 8
+Aa 2112 -&gt; bucket 0
+BB 2112 -&gt; bucket 0</div></div></div><p><code>&quot;Aa&quot;</code> and <code>&quot;BB&quot;</code> have the same hash code, so they always meet in one bucket. Both stay in the map, because <code>equals</code> says they are different.</p><h2 id="numbers-to-remember">Numbers to remember</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Number</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row">16</th><td data-l="Meaning">Buckets at the start; they are made at the first <code>put</code></td></tr><tr><th scope="row">0.75</th><td data-l="Meaning">Load factor: grow when it is three quarters full</td></tr><tr><th scope="row">12</th><td data-l="Meaning">So 16 buckets grow to 32 when the 13th entry goes in</td></tr><tr><th scope="row">8</th><td data-l="Meaning">A chain that grows past 8 becomes a red-black tree…</td></tr><tr><th scope="row">64</th><td data-l="Meaning">…but only if there are at least 64 buckets; before that, the table grows instead</td></tr><tr><th scope="row">6</th><td data-l="Meaning">When a resize leaves this few in a tree, it turns back into a chain</td></tr></tbody></table></div><h2 id="why-is-the-size-always-a-power-of-two">Why is the size always a power of two?</h2><p>Because then <code>hash &amp; (n - 1)</code> picks a bucket using one very fast step instead of a division. It also makes growing cheap: when 16 becomes 32, each entry either stays where it is or moves exactly 16 places up.</p><h2 id="threads">Threads</h2><p><code>HashMap</code> is not safe for many threads. Updates get lost, and a loop may throw. <code>ConcurrentHashMap</code> locks only one bucket at a time while writing, and does not lock for reading.</p><div class="box real"><div class="lbl"><span>Check-then-act must be one step</span><i class="tag">Run on a real Java 21</i></div><pre class="java" tabindex="0">Map&lt;String, Integer&gt; hits = <span class="k">new</span> ConcurrentHashMap&lt;&gt;();
+<span class="k">try</span> (<span class="k">var</span> pool = Executors.newFixedThreadPool(4)) {
+    <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 10_000; i++)
+        pool.submit(() -&gt; hits.merge(<span class="s">&quot;home&quot;</span>, 1, Integer::sum));     <span class="c">// one safe step</span>
+}
+System.out.println(hits);</pre><div class="out"><div class="o">{home=10000}</div></div></div><p>With <code>hits.put(&quot;home&quot;, hits.get(&quot;home&quot;) + 1)</code> you would lose counts even in a <code>ConcurrentHashMap</code>, because that is two steps.</p><h2 id="practice">Practice</h2><div class="task" id="t-minimap"><p class="tq"><b>Build your own small HashMap <i class="lv hard">Hard</i></b></p><p>Use 8 buckets, each with a chain of entries. No growing is needed. <code>get</code> returns null if the key is missing. <code>put</code> with a known key replaces the value.</p><ul class="exs ops"><li><code>new MiniMap()
+put(&quot;tea&quot;, 1)
+put(&quot;milk&quot;, 2)
+get(&quot;tea&quot;) → 1
+get(&quot;milk&quot;) → 2
+get(&quot;bun&quot;) → null
+size() → 2</code></li></ul><noscript><pre><span class="k">class</span> MiniMap {
+  <span class="k">class</span> Node {
+    String key;
+    <span class="k">int</span> value;
+    Node next;
+    Node(String key, <span class="k">int</span> value, Node next) { <span class="k">this</span>.key = key; <span class="k">this</span>.value = value; <span class="k">this</span>.next = next; }
+  }
+
+  <span class="k">private</span> <span class="k">final</span> Node[] table = <span class="k">new</span> Node[8];
+  <span class="k">private</span> <span class="k">int</span> size;
+
+  <span class="k">void</span> put(String key, <span class="k">int</span> value) {
+    <span class="k">int</span> i = key.hashCode() &amp; 7;
+    <span class="k">for</span> (Node n = table[i]; n != <span class="k">null</span>; n = n.next) {
+      <span class="k">if</span> (n.key.equals(key)) { n.value = value; <span class="k">return</span>; }
+    }
+    table[i] = <span class="k">new</span> Node(key, value, table[i]);
+    size++;
+  }
+  Integer get(String key) {
+    <span class="k">for</span> (Node n = table[key.hashCode() &amp; 7]; n != <span class="k">null</span>; n = n.next) {
+      <span class="k">if</span> (n.key.equals(key)) <span class="k">return</span> n.value;
+    }
+    <span class="k">return</span> <span class="k">null</span>;
+  }
+  <span class="k">int</span> size() {
+    <span class="k">return</span> size;
+  }
+}</pre></noscript><script type="application/json">{"id":"t-minimap","title":"Build your own small HashMap","level":"hard","ops":["MiniMap()","void put(String key, int value)","Integer get(String key)","int size()"],"hints":["An array of nodes: Node[] table = new Node[8]. A node has key, value and next.","The bucket is key.hashCode() & 7. That is never negative.","Walk the chain with equals. Found? Replace. Otherwise put a new node at the front."],"tests":[[[["MiniMap"],["put","tea",1],["put","milk",2],["get","tea"],["get","milk"],["get","bun"],["size"]],[1,2,null,2]],[[["MiniMap"],["put","Aa",1],["put","BB",2],["get","Aa"],["get","BB"],["size"]],[1,2,2]],[[["MiniMap"],["put","x",1],["put","x",9],["get","x"],["size"]],[9,1]]],"sol":"class MiniMap {\n  class Node {\n    String key;\n    int value;\n    Node next;\n    Node(String key, int value, Node next) { this.key = key; this.value = value; this.next = next; }\n  }\n\n  private final Node[] table = new Node[8];\n  private int size;\n\n  void put(String key, int value) {\n    int i = key.hashCode() & 7;\n    for (Node n = table[i]; n != null; n = n.next) {\n      if (n.key.equals(key)) { n.value = value; return; }\n    }\n    table[i] = new Node(key, value, table[i]);\n    size++;\n  }\n  Integer get(String key) {\n    for (Node n = table[key.hashCode() & 7]; n != null; n = n.next) {\n      if (n.key.equals(key)) return n.value;\n    }\n    return null;\n  }\n  int size() {\n    return size;\n  }\n}","cls":"MiniMap","after":"\"Aa\" and \"BB\" share a bucket. Only equals keeps them apart."}</script></div><div class="task" id="t-hashown"><p class="tq"><b>Calculate a hash code yourself <i class="lv medium">Medium</i></b></p><p>Java builds the hash code of a text like this: start with 0. For each character: multiply by 31 and add the character. Do it without <code>hashCode()</code>.</p><ul class="exs"><li><code>hash(&quot;tea&quot;)</code> gives <code>114704</code></li><li><code>hash(&quot;&quot;)</code> gives <code>0</code></li></ul><noscript><pre><span class="k">int</span> hash(String s) {
+  <span class="k">int</span> h = 0;
+  <span class="k">for</span> (<span class="k">char</span> c : s.toCharArray()) h = 31 * h + c;
+  <span class="k">return</span> h;
+}</pre></noscript><script type="application/json">{"id":"t-hashown","title":"Calculate a hash code yourself","level":"medium","hints":["int h = 0; then for each c: h = 31 * h + c;","Overflow is fine here. It is even part of the plan."],"tests":[[["tea"],114704],[[""],0],[["Aa"],2112],[["a rather long text"],832280288]],"sol":"int hash(String s) {\n  int h = 0;\n  for (char c : s.toCharArray()) h = 31 * h + c;\n  return h;\n}","fn":"int hash(String s)","after":"A long text overflows many times. The same text still always gives the same number."}</script></div><div class="quiz" data-quiz="you-put-13-entries-into-a-new-hashmap-what-happens-at-the-13th"><p class="qz">You put 13 entries into a new HashMap. What happens at the 13th?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. 16 × 0.75 = 12, and 13 is more.">The table grows from 16 to 32 buckets</button><button type="button" data-ok="0" data-why="The map doesn’t wait until it is full. It grows at 75 percent.">Nothing, there are still 3 free buckets</button><button type="button" data-ok="0" data-why="That happens when one chain gets longer than 8, and only with 64 buckets or more.">The bucket becomes a tree</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How does HashMap work internally?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>An array of buckets. The key’s hash code is mixed and turned into an index with <code>hash &amp; (n - 1)</code>. Entries in the same bucket form a chain, compared with <code>equals</code>. A chain past 8 entries becomes a red-black tree if the table has 64 buckets or more. When the size passes 0.75 of the capacity, the table doubles.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a collision, and how does HashMap handle it?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Two different keys land in the same bucket. They are kept together in a chain, or in a tree when there are many, and <code>equals</code> finds the right one.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the time complexity of get and put?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>O(1) on average with good hash codes. In the worst case O(log n), because crowded buckets become trees; before Java 8 it was O(n).</p></div></details>
+<details class="qa often"><summary><span class="qt">HashMap vs Hashtable vs ConcurrentHashMap?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>HashMap</code>: not thread-safe, one null key allowed. <code>Hashtable</code>: old, one lock for everything, no nulls. <code>ConcurrentHashMap</code>: thread-safe, locks per bucket on writes, no locks on reads, no nulls.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the load factor?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>How full the table may get before it doubles. 0.75 is a balance: lower wastes memory, higher causes more collisions.</p></div></details>
+<details class="qa "><summary><span class="qt">Why does ConcurrentHashMap not allow null?</span></summary><div class="ans"><p>With threads, a null from <code>get</code> would be unclear: is the key missing, or is its value null? You could not check safely, because the map may change in between.</p></div></details>
+<details class="qa "><summary><span class="qt">Where does the null key go?</span></summary><div class="ans"><p>In bucket 0, because its hash is taken as 0.</p></div></details>
+<details class="qa "><summary><span class="qt">What if every key returns the same hashCode?</span></summary><div class="ans"><p>It still works, but all entries share one bucket. It becomes a tree, so lookups are about O(log n) if the keys are <code>Comparable</code>, and slower if they are not.</p></div></details>
+<details class="qa "><summary><span class="qt">How would you size a map for 1,000 entries?</span></summary><div class="ans"><p><code>HashMap.newHashMap(1000)</code> since Java 19. <code>new HashMap&lt;&gt;(1000)</code> makes 1,024 buckets and would grow once, after 768 entries.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="hashmap">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="collections.html"><small>Previous</small>Collections</a><a rel="next" href="lambdas.html"><small>Next</small>Lambdas and Optional</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="java-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=2"></script>
+<script src="../guide-kit/java/lab.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

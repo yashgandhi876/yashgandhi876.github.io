@@ -1,0 +1,138 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java pass by value, primitives and references · Java Field Guide</title>
+<meta name="description" content="Why Java is always pass by value, primitives and references, Integer traps, casting, and how to store money.">
+<meta property="og:title" content="Java pass by value, primitives and references · Java Field Guide">
+<meta property="og:description" content="Why Java is always pass by value, primitives and references, Integer traps, casting, and how to store money.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/java-field-guide/values">
+<meta property="og:image" content="https://yashgandhi.app/java-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Java Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/java-field-guide/values">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Java pass by value, primitives and references · Java Field Guide","description":"Why Java is always pass by value, primitives and references, Integer traps, casting, and how to store money.","url":"https://yashgandhi.app/java-field-guide/values","image":"https://yashgandhi.app/java-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Java Field Guide","item":"https://yashgandhi.app/java-field-guide/"},{"@type":"ListItem","position":3,"name":"Values and references","item":"https://yashgandhi.app/java-field-guide/values"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%239a4a14%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJa%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="values">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Java Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="run.html" data-ch="run"><span class="n">1</span><span>How Java runs</span></a><a href="basics.html" data-ch="basics"><span class="n">2</span><span>The basics</span></a><a href="values.html" aria-current="page" data-ch="values"><span class="n">3</span><span>Values and references</span></a><a href="strings.html" data-ch="strings"><span class="n">4</span><span>Strings</span></a><a href="arrays.html" data-ch="arrays"><span class="n">5</span><span>Arrays</span></a><p class="part">Objects</p><a href="oop.html" data-ch="oop"><span class="n">6</span><span>Classes and objects</span></a><a href="inherit.html" data-ch="inherit"><span class="n">7</span><span>Inheritance and interfaces</span></a><a href="equality.html" data-ch="equality"><span class="n">8</span><span>Equality and immutability</span></a><a href="data.html" data-ch="data"><span class="n">9</span><span>Records, enums and patterns</span></a><a href="exceptions.html" data-ch="exceptions"><span class="n">10</span><span>Exceptions</span></a><a href="generics.html" data-ch="generics"><span class="n">11</span><span>Generics</span></a><p class="part">The library</p><a href="collections.html" data-ch="collections"><span class="n">12</span><span>Collections</span></a><a href="hashmap.html" data-ch="hashmap"><span class="n">13</span><span>Inside HashMap</span></a><a href="lambdas.html" data-ch="lambdas"><span class="n">14</span><span>Lambdas and Optional</span></a><a href="streams.html" data-ch="streams"><span class="n">15</span><span>Streams</span></a><a href="library.html" data-ch="library"><span class="n">16</span><span>Files, dates and the web</span></a><p class="part">Many things at once</p><a href="threads.html" data-ch="threads"><span class="n">17</span><span>Threads and locks</span></a><a href="concurrency.html" data-ch="concurrency"><span class="n">18</span><span>Pools, futures, virtual threads</span></a><p class="part">Inside the JVM</p><a href="memory.html" data-ch="memory"><span class="n">19</span><span>Memory and garbage collection</span></a><a href="jvm.html" data-ch="jvm"><span class="n">20</span><span>Classes, reflection and tools</span></a><p class="part">Good code</p><a href="design.html" data-ch="design"><span class="n">21</span><span>Clean design</span></a><a href="testing.html" data-ch="testing"><span class="n">22</span><span>Testing</span></a><p class="part">Get ready</p><a href="puzzles.html" data-ch="puzzles"><span class="n">23</span><span>What does it print?</span></a><a href="coding.html" data-ch="coding"><span class="n">24</span><span>The Java coding round</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 3 of 24</p>
+<h1>Values and references</h1>
+<p class="lede">The idea that explains half of Java’s surprises.</p>
+
+<p class="jump">On this page: <a href="#the-eight-primitives">The eight primitives</a> <a href="#java-always-passes-by-value">Java always passes by value</a> <a href="#numbers-that-surprise-people">Numbers that surprise people</a> <a href="#wrappers-and-boxing">Wrappers and boxing</a> <a href="#widening-casting-and-var">Widening, casting and var</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A variable is a small box. For a <strong>primitive</strong> such as <code>int</code>, the value itself is in the box. For an object, the box holds a <strong>reference</strong>: a note that says where the object lives, like a house address on paper.</p></div><p>Copying the note does not copy the house. Two notes can lead to the same house.</p><section class="demo" data-demo="memory"></section><h2 id="the-eight-primitives">The eight primitives</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Type</th><th scope="col">Size</th><th scope="col">Holds</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row"><code>byte</code></th><td data-l="Size">8 bits</td><td data-l="Holds">−128 to 127</td><td data-l="Example">file data</td></tr><tr><th scope="row"><code>short</code></th><td data-l="Size">16 bits</td><td data-l="Holds">about ±32 thousand</td><td data-l="Example">rarely used</td></tr><tr><th scope="row"><code>int</code></th><td data-l="Size">32 bits</td><td data-l="Holds">about ±2.1 billion</td><td data-l="Example">the usual whole number</td></tr><tr><th scope="row"><code>long</code></th><td data-l="Size">64 bits</td><td data-l="Holds">about ±9.2 quintillion</td><td data-l="Example">ids, milliseconds: <code>5L</code></td></tr><tr><th scope="row"><code>float</code></th><td data-l="Size">32 bits</td><td data-l="Holds">about 7 digits</td><td data-l="Example">graphics: <code>1.5f</code></td></tr><tr><th scope="row"><code>double</code></th><td data-l="Size">64 bits</td><td data-l="Holds">about 15 digits</td><td data-l="Example">the usual decimal number</td></tr><tr><th scope="row"><code>char</code></th><td data-l="Size">16 bits</td><td data-l="Holds">one UTF-16 unit</td><td data-l="Example"><code>'A'</code></td></tr><tr><th scope="row"><code>boolean</code></th><td data-l="Size">not fixed</td><td data-l="Holds"><code>true</code> or <code>false</code></td><td data-l="Example">conditions</td></tr></tbody></table></div><p>Everything else is a reference type: <code>String</code>, arrays, <code>Integer</code>, your own classes. Only references can be <code>null</code>.</p><h2 id="java-always-passes-by-value">Java always passes by value</h2><p>When you call a method, Java copies what is in the box. For an object, the copy is a copy of the address. So the method can change the object you both point to, but it cannot make your variable point somewhere else.</p><div class="box" data-run><div class="lbl"><span>Three calls, three results</span></div><pre class="java" tabindex="0"><span class="k">class</span> Cup { <span class="k">int</span> tea = 1; }
+
+<span class="k">void</span> addOne(<span class="k">int</span> n)    { n = n + 1; }
+<span class="k">void</span> fill(Cup c)      { c.tea = 10; }
+<span class="k">void</span> replace(Cup c)   { c = <span class="k">new</span> Cup(); c.tea = 99; }
+
+<span class="k">void</span> main() {
+    <span class="k">int</span> n = 5;
+    addOne(n);
+    System.out.println(n);          <span class="c">// the method changed its own copy</span>
+
+    Cup cup = <span class="k">new</span> Cup();
+    fill(cup);
+    System.out.println(cup.tea);    <span class="c">// same cup, so we see the change</span>
+    replace(cup);
+    System.out.println(cup.tea);    <span class="c">// only the method's note changed</span>
+}</pre><div class="out"><div class="o">5
+10
+10</div></div></div><div class="note tip"><strong>Remember</strong><p>If anyone says “objects are passed by reference in Java”, the <code>replace</code> example proves them wrong. It is the address that is passed, by value.</p></div><h2 id="numbers-that-surprise-people">Numbers that surprise people</h2><div class="box" data-run><div class="lbl"><span>Overflow, division and decimals</span></div><pre class="java" tabindex="0"><span class="k">int</span> max = Integer.MAX_VALUE;
+System.out.println(max + 1);              <span class="c">// wraps around, no error</span>
+System.out.println(7 / 2);                <span class="c">// whole numbers drop the rest</span>
+System.out.println(7 / 2.0);
+System.out.println(-7 % 3);               <span class="c">// the sign follows the left number</span>
+System.out.println(0.1 + 0.2);            <span class="c">// binary cannot store 0.1 exactly</span>
+System.out.println(1.0 / 0);              <span class="c">// decimals give Infinity; 1 / 0 throws</span></pre><div class="out"><div class="o">-2147483648
+3
+3.5
+-1
+0.30000000000000004
+Infinity</div></div></div><p>Use <code>Math.addExact(a, b)</code> when an overflow must be an error. For money, use <code>BigDecimal</code> made from a <strong>string</strong>, or keep whole paise in a <code>long</code>.</p><section class="demo" data-demo="money"></section><div class="box" data-run><div class="lbl"><span>Money done right</span></div><pre class="java" tabindex="0">System.out.println(<span class="k">new</span> BigDecimal(0.1).equals(<span class="k">new</span> BigDecimal(<span class="s">&quot;0.1&quot;</span>)));   <span class="c">// from a double: already wrong</span>
+BigDecimal total = <span class="k">new</span> BigDecimal(<span class="s">&quot;0.10&quot;</span>).add(<span class="k">new</span> BigDecimal(<span class="s">&quot;0.20&quot;</span>));
+System.out.println(total);
+System.out.println(total.equals(<span class="k">new</span> BigDecimal(<span class="s">&quot;0.3&quot;</span>)));                 <span class="c">// equals also compares 0.30 with 0.3</span>
+System.out.println(total.compareTo(<span class="k">new</span> BigDecimal(<span class="s">&quot;0.3&quot;</span>)) == 0);         <span class="c">// compareTo compares only the value</span></pre><div class="out"><div class="o">false
+0.30
+false
+true</div></div></div><h2 id="wrappers-and-boxing">Wrappers and boxing</h2><p>Collections hold objects, not primitives, so each primitive has a <strong>wrapper</strong>: <code>int</code> has <code>Integer</code>. Java converts for you. That is <strong>autoboxing</strong>, and the way back is <strong>unboxing</strong>.</p><div class="box" data-run><div class="lbl"><span>Two traps with Integer</span></div><pre class="java" tabindex="0">Integer a = 127, b = 127, c = 128, d = 128;
+System.out.println(a == b);        <span class="c">// small values come from a shared cache</span>
+System.out.println(c == d);        <span class="c">// two different objects</span>
+System.out.println(c.equals(d));   <span class="c">// the right way</span>
+
+Integer missing = <span class="k">null</span>;
+<span class="k">try</span> {
+    <span class="k">int</span> n = missing;               <span class="c">// unboxing null</span>
+} <span class="k">catch</span> (NullPointerException e) {
+    System.out.println(<span class="s">&quot;NullPointerException&quot;</span>);
+}</pre><div class="out"><div class="o">true
+false
+true
+NullPointerException</div></div></div><p>Java keeps one shared <code>Integer</code> for each value from −128 to 127. Outside that range you normally get a new object, so <code>==</code> compares addresses and fails.</p><h2 id="widening-casting-and-var">Widening, casting and var</h2><p>Going from a small box to a bigger box is automatic: <code>int</code> to <code>long</code> to <code>double</code>. Going back can lose data, so Java asks you to write a <strong>cast</strong>.</p><div class="box" data-run><div class="lbl"><span>Casting cuts, it does not round</span></div><pre class="java" tabindex="0"><span class="k">double</span> price = 99.99;
+System.out.println((<span class="k">int</span>) price);
+System.out.println(Math.round(price));
+System.out.println((byte) 200);        <span class="c">// too big for a byte, so it wraps</span>
+<span class="k">char</span> letter = <span class="s">'A'</span>;
+System.out.println(letter + 1);        <span class="c">// char becomes int in maths</span>
+System.out.println((<span class="k">char</span>) (letter + 1));
+byte small = 10;
+small += 5;                            <span class="c">// fine: += casts for you</span>
+System.out.println(small);</pre><div class="out"><div class="o">99
+100
+-56
+66
+B
+15</div></div></div><p><code>var</code> lets the compiler work out the type: <code>var names = new ArrayList&lt;String&gt;()</code>. The type is still fixed forever. It works only for local variables that have a starting value.</p><h2 id="practice">Practice</h2><div class="task" id="t-same"><p class="tq"><b>Are the two numbers the same? <i class="lv easy">Easy</i></b></p><p>Two boxed numbers may be null. Return true if both hold the same value, or if both are null. <code>==</code> would be wrong here.</p><ul class="exs"><li><code>same(5, 5)</code> gives <code>true</code></li><li><code>same(1000, 1000)</code> gives <code>true</code></li></ul><noscript><pre><span class="k">boolean</span> same(Integer a, Integer b) {
+  <span class="k">return</span> Objects.equals(a, b);
+}</pre></noscript><script type="application/json">{"id":"t-same","title":"Are the two numbers the same?","level":"easy","hints":["a.equals(b) throws an exception if a is null.","Objects.equals(a, b) looks at null first."],"tests":[[[5,5],true],[[1000,1000],true],[[1000,1001],false],[[null,3],false],[[null,null],true]],"sol":"boolean same(Integer a, Integer b) {\n  return Objects.equals(a, b);\n}","fn":"boolean same(Integer a, Integer b)","after":"Objects.equals handles null on both sides."}</script></div><div class="task" id="t-bill"><p class="tq"><b>Add up a bill <i class="lv medium">Medium</i></b></p><p>The prices are texts such as <code>19.90</code>. Return the exact sum as text. With <code>double</code>, three times 0.10 would already be wrong.</p><ul class="exs"><li><code>bill([&quot;0.10&quot;, &quot;0.10&quot;, &quot;0.10&quot;])</code> gives <code>&quot;0.30&quot;</code></li><li><code>bill([&quot;19.90&quot;, &quot;5.05&quot;])</code> gives <code>&quot;24.95&quot;</code></li></ul><noscript><pre>String bill(List&lt;String&gt; prices) {
+  BigDecimal sum = BigDecimal.ZERO;
+  <span class="k">for</span> (String p : prices) sum = sum.add(<span class="k">new</span> BigDecimal(p));
+  <span class="k">return</span> sum.toString();
+}</pre></noscript><script type="application/json">{"id":"t-bill","title":"Add up a bill","level":"medium","hints":["Start with BigDecimal.ZERO.","add gives back a new object. Keep it: sum = sum.add(…)."],"tests":[[[["0.10","0.10","0.10"]],"0.30"],[[["19.90","5.05"]],"24.95"],[[[]],"0"]],"sol":"String bill(List\u003cString> prices) {\n  BigDecimal sum = BigDecimal.ZERO;\n  for (String p : prices) sum = sum.add(new BigDecimal(p));\n  return sum.toString();\n}","fn":"String bill(List\u003cString> prices)","after":"BigDecimal never changes. That is why you must keep the result of add."}</script></div><div class="task" id="t-safeadd"><p class="tq"><b>Notice the overflow <i class="lv medium">Medium</i></b></p><p>Return <code>a + b</code>. If the result doesn’t fit in an int, return the biggest int, or the smallest one if both numbers are negative.</p><ul class="exs"><li><code>add(2, 3)</code> gives <code>5</code></li><li><code>add(2147483647, 1)</code> gives <code>2147483647</code></li></ul><noscript><pre><span class="k">int</span> add(<span class="k">int</span> a, <span class="k">int</span> b) {
+  <span class="k">long</span> sum = (<span class="k">long</span>) a + b;
+  <span class="k">if</span> (sum &gt; Integer.MAX_VALUE) <span class="k">return</span> Integer.MAX_VALUE;
+  <span class="k">if</span> (sum &lt; Integer.MIN_VALUE) <span class="k">return</span> Integer.MIN_VALUE;
+  <span class="k">return</span> (<span class="k">int</span>) sum;
+}</pre></noscript><script type="application/json">{"id":"t-safeadd","title":"Notice the overflow","level":"medium","hints":["Calculate in a bigger box: (long) a + b.","Then compare with Integer.MAX_VALUE and Integer.MIN_VALUE."],"tests":[[[2,3],5],[[2147483647,1],2147483647],[[-2147483648,-5],-2147483648],[[-7,7],0]],"sol":"int add(int a, int b) {\n  long sum = (long) a + b;\n  if (sum > Integer.MAX_VALUE) return Integer.MAX_VALUE;\n  if (sum \u003c Integer.MIN_VALUE) return Integer.MIN_VALUE;\n  return (int) sum;\n}","fn":"int add(int a, int b)","after":"The cast must stand before the sum. (long) (a + b) would be too late."}</script></div><div class="quiz" data-quiz="a-method-gets-a-list-and-calls-list-add-x-another-one-does-list-new-arraylist-what-does-the-caller-see"><p class="qz">A method gets a list and calls list.add(&quot;x&quot;). Another one does list = new ArrayList&lt;&gt;(). What does the caller see?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. Both methods got a copy of the address. The first one changed the shared list, the second one only its own note.">Only the added &quot;x&quot;</button><button type="button" data-ok="0" data-why="The second method only changed its own variable.">Both changes</button><button type="button" data-ok="0" data-why="The value that is passed is an address. It leads to the same list.">Nothing, because Java passes by value</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">Is Java pass by value or pass by reference?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Always pass by value. For objects, the value copied is the reference. A method can change the object’s contents, but assigning a new object to its parameter does not affect the caller.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between int and Integer?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>int</code> is a primitive: it holds the number, cannot be null, and defaults to 0 in fields. <code>Integer</code> is an object around an int: it can be null and works in collections. Compare <code>Integer</code> values with <code>equals</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What are autoboxing and unboxing? What can go wrong?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Automatic conversion between a primitive and its wrapper. Unboxing <code>null</code> throws a NullPointerException, <code>==</code> compares references, and boxing in a big loop creates many objects.</p></div></details>
+<details class="qa often"><summary><span class="qt">Why does 127 == 127 give true but 128 == 128 give false with Integer?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>Integer.valueOf</code> returns shared objects for −128 to 127. Bigger values usually get new objects, and <code>==</code> checks whether both sides are the same object.</p></div></details>
+<details class="qa often"><summary><span class="qt">Why should you not use double for money?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>It stores binary fractions, so 0.1 is only approximate and small errors add up. Use <code>BigDecimal</code> with string values, or whole paise or cents in a <code>long</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What are the default values of variables?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Fields get defaults: 0, 0.0, false, <code>'\u0000'</code> or null. Local variables get none, and the compiler refuses to let you read one before you set it.</p></div></details>
+<details class="qa "><summary><span class="qt">What happens when an int overflows?</span></summary><div class="ans"><p>It wraps from the biggest value to the smallest, silently. Use <code>long</code>, or <code>Math.addExact</code>, which throws <code>ArithmeticException</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between &amp; and &amp;&amp; ?</span></summary><div class="ans"><p><code>&amp;&amp;</code> stops as soon as the left side decides the answer. <code>&amp;</code> always evaluates both sides; on whole numbers it works bit by bit.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between i++ and ++i?</span></summary><div class="ans"><p>Both add one to <code>i</code>. <code>i++</code> gives back the old value, <code>++i</code> gives back the new one.</p></div></details>
+<details class="qa "><summary><span class="qt">Is var dynamic typing?</span></summary><div class="ans"><p>No. The compiler picks the type once, from the starting value. After that it is as fixed as if you had written it.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="values">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="basics.html"><small>Previous</small>The basics</a><a rel="next" href="strings.html"><small>Next</small>Strings</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="java-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=2"></script>
+<script src="../guide-kit/java/lab.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
