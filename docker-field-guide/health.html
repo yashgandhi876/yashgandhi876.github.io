@@ -1,0 +1,179 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liveness, readiness and startup probes · Docker and Kubernetes Field Guide</title>
+<meta name="description" content="The three Kubernetes probes, what goes wrong with them, and how a pod stops without losing requests.">
+<meta property="og:title" content="Liveness, readiness and startup probes · Docker and Kubernetes Field Guide">
+<meta property="og:description" content="The three Kubernetes probes, what goes wrong with them, and how a pod stops without losing requests.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/docker-field-guide/health">
+<meta property="og:image" content="https://yashgandhi.app/docker-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Docker and Kubernetes Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/docker-field-guide/health">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Liveness, readiness and startup probes · Docker and Kubernetes Field Guide","description":"The three Kubernetes probes, what goes wrong with them, and how a pod stops without losing requests.","url":"https://yashgandhi.app/docker-field-guide/health","image":"https://yashgandhi.app/docker-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Docker and Kubernetes Field Guide","item":"https://yashgandhi.app/docker-field-guide/"},{"@type":"ListItem","position":3,"name":"Health and goodbye","item":"https://yashgandhi.app/docker-field-guide/health"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5394%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDK%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="health">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Docker and Kubernetes Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Docker</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What a container is</span></a><a href="images.html" data-ch="images"><span class="n">2</span><span>Images and layers</span></a><a href="dockerfile.html" data-ch="dockerfile"><span class="n">3</span><span>The Dockerfile</span></a><a href="start.html" data-ch="start"><span class="n">4</span><span>Starting and stopping</span></a><a href="small.html" data-ch="small"><span class="n">5</span><span>Small and safe images</span></a><a href="data.html" data-ch="data"><span class="n">6</span><span>Data that stays</span></a><a href="network.html" data-ch="network"><span class="n">7</span><span>Ports and networks</span></a><a href="compose.html" data-ch="compose"><span class="n">8</span><span>Docker Compose</span></a><p class="part">Kubernetes</p><a href="kubernetes.html" data-ch="kubernetes"><span class="n">9</span><span>What Kubernetes does</span></a><a href="pods.html" data-ch="pods"><span class="n">10</span><span>Pods</span></a><a href="deployments.html" data-ch="deployments"><span class="n">11</span><span>Deployments and updates</span></a><a href="services.html" data-ch="services"><span class="n">12</span><span>Services and the way in</span></a><a href="config.html" data-ch="config"><span class="n">13</span><span>Settings and secrets</span></a><a href="health.html" aria-current="page" data-ch="health"><span class="n">14</span><span>Health and goodbye</span></a><a href="resources.html" data-ch="resources"><span class="n">15</span><span>CPU, memory, scaling</span></a><a href="placing.html" data-ch="placing"><span class="n">16</span><span>Which machine?</span></a><a href="state.html" data-ch="state"><span class="n">17</span><span>Storage and other workers</span></a><a href="safety.html" data-ch="safety"><span class="n">18</span><span>Safety</span></a><p class="part">Get ready</p><a href="trouble.html" data-ch="trouble"><span class="n">19</span><span>Finding mistakes</span></a><a href="problems.html" data-ch="problems"><span class="n">20</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 14 of 20</p>
+<h1>Health and goodbye</h1>
+<p class="lede">Are you alive? Are you ready? Two different questions.</p>
+
+<p class="jump">On this page: <a href="#three-questions">Three questions</a> <a href="#ready-the-door-stays-closed-until-then">Ready? The door stays closed until then</a> <a href="#alive-otherwise-restart">Alive? Otherwise restart</a> <a href="#the-trap-that-brings-down-everything">The trap that brings down everything</a> <a href="#a-clean-goodbye">A clean goodbye</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You call the pizza shop. If nobody ever picks up, somebody should go and wake them. If they say “the oven is still cold”, don't wake anybody, just don't send customers yet. <strong>Alive</strong> and <strong>ready</strong> are two different questions.</p></div><h2 id="three-questions">Three questions</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Probe</th><th scope="col">Question</th><th scope="col">If the answer is no</th></tr></thead><tbody><tr><th scope="row"><strong>liveness</strong></th><td data-l="Question">Is the process stuck for good?</td><td data-l="If the answer is no">container is <strong>restarted</strong></td></tr><tr><th scope="row"><strong>readiness</strong></th><td data-l="Question">Can you take requests now?</td><td data-l="If the answer is no">pod comes <strong>off the list</strong> of the Service, no restart</td></tr><tr><th scope="row"><strong>startup</strong></th><td data-l="Question">Have you finished starting?</td><td data-l="If the answer is no">the other two wait. If it takes too long: restart</td></tr></tbody></table></div><p>Without probes Kubernetes believes: “the process is running, so all is well.” A web server that only answers with errors would stay.</p><section class="demo" data-demo="asks"></section><h2 id="ready-the-door-stays-closed-until-then">Ready? The door stays closed until then</h2><div class="box" data-run><div class="lbl"><span>Slow to start</span></div><pre tabindex="0"><span class="f">=== shop.yaml</span>
+<span class="k">apiVersion:</span> apps/v1
+<span class="k">kind:</span> Deployment
+<span class="k">metadata:</span>
+<span class="k">  name:</span> shop
+<span class="k">spec:</span>
+<span class="k">  replicas:</span> 1
+<span class="k">  selector:</span>
+<span class="k">    matchLabels:</span> { app: shop }
+<span class="k">  template:</span>
+<span class="k">    metadata:</span>
+<span class="k">      labels:</span> { app: shop }
+<span class="k">    spec:</span>
+<span class="k">      containers:</span>
+<span class="k">        - name:</span> shop
+<span class="k">          image:</span> shop:1
+<span class="k">          env:</span>
+            - { name: BOOT, value: <span class="s">&quot;8&quot;</span> }
+<span class="k">          readinessProbe:</span>
+<span class="k">            httpGet:</span> { path: /ready, port: 8080 }
+<span class="k">            periodSeconds:</span> 2
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> shop.yaml
+<span class="k">kubectl</span> expose deployment shop<span class="d"> --port</span>=80<span class="d"> --target-port</span>=8080
+<span class="k">sleep</span> 4
+<span class="k">kubectl</span> get pods<span class="d"> --no-headers</span> | grep<span class="d"> -o</span> <span class="s">&quot;0/1 *Running&quot;</span>
+<span class="k">kubectl</span> describe service shop | grep Endpoints
+<span class="k">kubectl</span> rollout status deployment/shop
+<span class="k">kubectl</span> get pods<span class="d"> --no-headers</span> | grep<span class="d"> -o</span> <span class="s">&quot;1/1 *Running&quot;</span></pre><div class="out"><div class="in file">✎ shop.yaml is saved</div><div class="in">$ kubectl apply -f shop.yaml</div><div class="o">deployment.apps/shop created</div><div class="in">$ kubectl expose deployment shop --port=80 --target-port=8080</div><div class="o">service/shop exposed</div><div class="in">$ sleep 4</div><div class="o"></div><div class="in">$ kubectl get pods --no-headers | grep -o &quot;0/1 *Running&quot;</div><div class="o">0/1     Running</div><div class="in">$ kubectl describe service shop | grep Endpoints</div><div class="o">Endpoints:                </div><div class="in">$ kubectl rollout status deployment/shop</div><div class="o">Waiting for deployment &quot;shop&quot; rollout to finish: 0 of 1 updated replicas are available...
+deployment &quot;shop&quot; successfully rolled out</div><div class="in">$ kubectl get pods --no-headers | grep -o &quot;1/1 *Running&quot;</div><div class="o">1/1     Running</div></div></div><p>The pod is <code>Running</code>, but <code>0/1</code> ready, and the Service has no endpoint. After 8 seconds it opens.</p><h2 id="alive-otherwise-restart">Alive? Otherwise restart</h2><div class="box" data-run><div class="lbl"><span>The app is sick</span></div><pre tabindex="0"><span class="f">=== pod.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Pod
+<span class="k">metadata:</span>
+<span class="k">  name:</span> shop
+<span class="k">spec:</span>
+<span class="k">  containers:</span>
+<span class="k">    - name:</span> shop
+<span class="k">      image:</span> shop:1
+<span class="k">      livenessProbe:</span>
+<span class="k">        httpGet:</span> { path: /health, port: 8080 }
+<span class="k">        periodSeconds:</span> 2
+<span class="k">        failureThreshold:</span> 3
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> pod.yaml
+<span class="k">kubectl</span> wait<span class="d"> --for</span>=condition=Ready pod/shop
+<span class="k">kubectl</span> exec shop -- wget<span class="d"> -qO-</span> localhost:8080/sick
+<span class="k">sleep</span> 12
+<span class="k">kubectl</span> get pod shop
+<span class="k">kubectl</span> events | grep<span class="d"> -o</span> <span class="s">&quot;Liveness probe failed.*&quot;</span> | head -1
+<span class="k">kubectl</span> exec shop -- wget<span class="d"> -qO-</span> localhost:8080/health</pre><div class="out"><div class="in file">✎ pod.yaml is saved</div><div class="in">$ kubectl apply -f pod.yaml</div><div class="o">pod/shop created</div><div class="in">$ kubectl wait --for=condition=Ready pod/shop</div><div class="o">pod/shop condition met</div><div class="in">$ kubectl exec shop -- wget -qO- localhost:8080/sick</div><div class="o">now I am sick</div><div class="in">$ sleep 12</div><div class="o"></div><div class="in">$ kubectl get pod shop</div><div class="o">NAME   READY   STATUS    RESTARTS     AGE
+shop   1/1     Running   1 (7s ago)   12s</div><div class="in">$ kubectl events | grep -o &quot;Liveness probe failed.*&quot; | head -1</div><div class="o">Liveness probe failed: HTTP probe failed with statuscode: 500</div><div class="in">$ kubectl exec shop -- wget -qO- localhost:8080/health</div><div class="o">ok</div></div></div><p>Three failures, two seconds apart, then a restart. Now it is healthy again.</p><h2 id="the-trap-that-brings-down-everything">The trap that brings down everything</h2><p>Suppose <code>/health</code> also asks the database. The database is slow for a minute. All copies of your app say “I am sick”. Kubernetes restarts <strong>all of them at the same time</strong>. Now the database gets hundreds of new connections at once, and nothing works any more. A small problem has become a big one.</p><div class="note tip"><strong>Remember</strong><p><strong>Liveness asks only about yourself</strong>, never about others. Whether the database is there belongs, if at all, into readiness. If in doubt, leave the liveness probe out: if the process crashes, it is restarted anyway.</p></div><p>The second trap: a slow start. If the liveness probe is too impatient, it kills the app before it has finished starting, again and again. This is what the <strong>startup probe</strong> is for: <code>failureThreshold: 30</code> with <code>periodSeconds: 10</code> gives five minutes.</p><h2 id="a-clean-goodbye">A clean goodbye</h2><p>On every update pods go. How does nobody notice?</p><ol><li>The pod is marked for deletion. <strong>At the same time</strong> two things start:</li><li>it is taken off the list of the Services, and</li><li>the container gets <strong>SIGTERM</strong> (if there is a <code>preStop</code> hook, first that).</li><li>After <code>terminationGracePeriodSeconds</code> (30) comes SIGKILL.</li></ol><p>Steps 2 and 3 run side by side. So for a moment requests can still arrive while the app is already closing. The remedy is a short wait:</p><div class="box" data-run><div class="lbl"><span>First wait, then stop</span></div><pre tabindex="0"><span class="f">=== pod.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Pod
+<span class="k">metadata:</span>
+<span class="k">  name:</span> shop
+<span class="k">spec:</span>
+<span class="k">  terminationGracePeriodSeconds:</span> 40
+<span class="k">  containers:</span>
+<span class="k">    - name:</span> shop
+<span class="k">      image:</span> shop:1
+<span class="k">      lifecycle:</span>
+<span class="k">        preStop:</span>
+<span class="k">          exec:</span> { command: [sleep, <span class="s">&quot;5&quot;</span>] }
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> pod.yaml
+<span class="k">kubectl</span> wait<span class="d"> --for</span>=condition=Ready pod/shop
+<span class="k">kubectl</span> delete pod shop<span class="d"> --wait</span>=false
+<span class="k">sleep</span> 2
+<span class="k">kubectl</span> get pod shop<span class="d"> --no-headers</span>
+<span class="k">kubectl</span> exec shop -- wget<span class="d"> -qO-</span> localhost:8080/health
+<span class="k">kubectl</span> wait<span class="d"> --for</span>=delete pod/shop<span class="d"> --timeout</span>=60s
+<span class="k">kubectl</span> get pods</pre><div class="out"><div class="in file">✎ pod.yaml is saved</div><div class="in">$ kubectl apply -f pod.yaml</div><div class="o">pod/shop created</div><div class="in">$ kubectl wait --for=condition=Ready pod/shop</div><div class="o">pod/shop condition met</div><div class="in">$ kubectl delete pod shop --wait=false</div><div class="o">pod &quot;shop&quot; deleted from default namespace</div><div class="in">$ sleep 2</div><div class="o"></div><div class="in">$ kubectl get pod shop --no-headers</div><div class="o">shop   1/1     Terminating   0          2s</div><div class="in">$ kubectl exec shop -- wget -qO- localhost:8080/health</div><div class="o">ok</div><div class="in">$ kubectl wait --for=delete pod/shop --timeout=60s</div><div class="o">pod/shop condition met</div><div class="in">$ kubectl get pods</div><div class="o">No resources found in default namespace.</div></div></div><p>During these five seconds the pod is <code>Terminating</code>, but still answers. Meanwhile the news gets around. After that the app gets SIGTERM and finishes the open requests.</p><section class="demo" data-demo="leave"></section><div class="note say"><strong>Say it in an interview</strong><p>“Readiness decides about traffic, liveness about a restart, startup protects slow starts. Liveness never checks dependencies, otherwise everything restarts at once. For no downtime I also need a preStop wait and a clean end on SIGTERM.”</p></div><div class="task" id="t-h1"><p class="tq"><b>Try it</b> Give the Deployment a readiness probe that asks <code>/ready</code> on port 8080, every 2 seconds.</p><noscript><pre><span class="f">=== shop.yaml</span>
+<span class="k">apiVersion:</span> apps/v1
+<span class="k">kind:</span> Deployment
+<span class="k">metadata:</span>
+<span class="k">  name:</span> shop
+<span class="k">spec:</span>
+<span class="k">  replicas:</span> 2
+<span class="k">  selector:</span>
+<span class="k">    matchLabels:</span> { app: shop }
+<span class="k">  template:</span>
+<span class="k">    metadata:</span>
+<span class="k">      labels:</span> { app: shop }
+<span class="k">    spec:</span>
+<span class="k">      containers:</span>
+<span class="k">        - name:</span> shop
+<span class="k">          image:</span> shop:1
+<span class="k">          readinessProbe:</span>
+<span class="k">            httpGet:</span> { path: /ready, port: 8080 }
+<span class="k">            periodSeconds:</span> 2
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> shop.yaml</pre></noscript><script type="application/json">{"id":"t-h1","q":"Give the Deployment a readiness probe that asks `/ready` on port 8080, every 2 seconds.","sol":"=== shop.yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: shop\nspec:\n  replicas: 2\n  selector:\n    matchLabels: { app: shop }\n  template:\n    metadata:\n      labels: { app: shop }\n    spec:\n      containers:\n        - name: shop\n          image: shop:1\n          readinessProbe:\n            httpGet: { path: /ready, port: 8080 }\n            periodSeconds: 2\n=== run\nkubectl apply -f shop.yaml","hint":"readinessProbe with httpGet and periodSeconds, on the same level as image.","start":"=== shop.yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: shop\nspec:\n  replicas: 2\n  selector:\n    matchLabels: { app: shop }\n  template:\n    metadata:\n      labels: { app: shop }\n    spec:\n      containers:\n        - name: shop\n          image: shop:1\n=== run\nkubectl apply -f shop.yaml"}</script></div><div class="task" id="t-h2"><p class="tq"><b>Try it</b> This app needs 20 seconds to start, but the liveness probe kills it before that, again and again. Add a startup probe that gives it 60 seconds. Leave the liveness probe as it is.</p><noscript><pre><span class="f">=== pod.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Pod
+<span class="k">metadata:</span>
+<span class="k">  name:</span> slow
+<span class="k">spec:</span>
+<span class="k">  containers:</span>
+<span class="k">    - name:</span> slow
+<span class="k">      image:</span> shop:1
+<span class="k">      env:</span>
+        - { name: BOOT, value: <span class="s">&quot;20&quot;</span> }
+<span class="k">      startupProbe:</span>
+<span class="k">        httpGet:</span> { path: /ready, port: 8080 }
+<span class="k">        periodSeconds:</span> 2
+<span class="k">        failureThreshold:</span> 30
+<span class="k">      livenessProbe:</span>
+<span class="k">        httpGet:</span> { path: /ready, port: 8080 }
+<span class="k">        periodSeconds:</span> 2
+<span class="k">        failureThreshold:</span> 3
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> pod.yaml</pre></noscript><script type="application/json">{"id":"t-h2","q":"This app needs 20 seconds to start, but the liveness probe kills it before that, again and again. Add a startup probe that gives it 60 seconds. Leave the liveness probe as it is.","sol":"=== pod.yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: slow\nspec:\n  containers:\n    - name: slow\n      image: shop:1\n      env:\n        - { name: BOOT, value: \"20\" }\n      startupProbe:\n        httpGet: { path: /ready, port: 8080 }\n        periodSeconds: 2\n        failureThreshold: 30\n      livenessProbe:\n        httpGet: { path: /ready, port: 8080 }\n        periodSeconds: 2\n        failureThreshold: 3\n=== run\nkubectl apply -f pod.yaml","hint":"startupProbe with the same httpGet, for example periodSeconds: 2 and failureThreshold: 30.","state":"then","start":"=== pod.yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: slow\nspec:\n  containers:\n    - name: slow\n      image: shop:1\n      env:\n        - { name: BOOT, value: \"20\" }\n      livenessProbe:\n        httpGet: { path: /ready, port: 8080 }\n        periodSeconds: 2\n        failureThreshold: 3\n=== run\nkubectl apply -f pod.yaml\nsleep 15\nkubectl get pod slow","then":"sleep 40 ;; kubectl exec slow -- wget -qO- localhost:8080/ready ;; kubectl get pod slow --no-headers | grep -c \"1/1 *Running *0\" ;; kubectl get pod slow -o jsonpath='{.spec.containers[0].livenessProbe.periodSeconds}'"}</script></div><div class="quiz" data-quiz="the-database-is-down-for-two-minutes-what-should-your-liveness-probe-say"><p class="qz">The database is down for two minutes. What should your liveness probe say?</p><div class="opts"><button type="button" data-ok="1" data-why="A restart of your app doesn't heal the database.">“I am alive”</button><button type="button" data-ok="0" data-why="Then all copies restart together and storm the database.">“I am sick”, so that everything starts fresh</button><button type="button" data-ok="0" data-why="A probe that gets no answer counts as failed.">Nothing, it should wait</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between liveness and readiness?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Liveness fails: the container is restarted. Readiness fails: the pod gets no traffic, but goes on running and can come back.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a startup probe for?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>For apps that start slowly. As long as it hasn't succeeded, the other probes wait.</p></div></details>
+<details class="qa often"><summary><span class="qt">Should a health check test the database?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Not in liveness, otherwise all copies restart when the database is slow. In readiness only with care: then all go off the list, and nobody can show even an error page.</p></div></details>
+<details class="qa often"><summary><span class="qt">What happens when a pod is deleted?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Taken off the Services and, at the same time, preStop and SIGTERM. After the grace period (30 seconds) SIGKILL. A preStop wait covers the moment until all know about it.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you update without losing requests?</span></summary><div class="ans"><p>Several replicas, readiness, preStop wait, finish on SIGTERM, enough grace period.</p></div></details>
+<details class="qa "><summary><span class="qt">What kinds of probes are there?</span></summary><div class="ans"><p>HTTP, TCP, gRPC, or a command in the container.</p></div></details>
+<details class="qa "><summary><span class="qt">The pod is <code>Running</code> but <code>0/1</code>. What does that mean?</span></summary><div class="ans"><p>The readiness probe fails (or the startup probe hasn't succeeded yet). <code>kubectl describe pod</code> shows the answer.</p></div></details>
+<details class="qa "><summary><span class="qt">Why does my app restart again and again without an error in the log?</span></summary><div class="ans"><p>Often an impatient liveness probe. In the events you find <code>Liveness probe failed</code> and <code>Killing</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">Why isn't all traffic gone at once when a pod ends?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Removing it from the EndpointSlice has to reach every node and every load balancer. This takes moments, sometimes seconds.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="health">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="config.html"><small>Previous</small>Settings and secrets</a><a rel="next" href="resources.html"><small>Next</small>CPU, memory, scaling</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="docker-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="shop.js?v=1"></script>
+<script src="yaml.js?v=1"></script>
+<script src="box.js?v=1"></script>
+<script src="docker.js?v=1"></script>
+<script src="kube.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

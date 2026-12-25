@@ -1,0 +1,142 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes Service, Ingress and Gateway API · Docker and Kubernetes Field Guide</title>
+<meta name="description" content="ClusterIP, NodePort and LoadBalancer, names inside the cluster, why endpoints are empty, Ingress and the Gateway API.">
+<meta property="og:title" content="Kubernetes Service, Ingress and Gateway API · Docker and Kubernetes Field Guide">
+<meta property="og:description" content="ClusterIP, NodePort and LoadBalancer, names inside the cluster, why endpoints are empty, Ingress and the Gateway API.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/docker-field-guide/services">
+<meta property="og:image" content="https://yashgandhi.app/docker-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Docker and Kubernetes Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/docker-field-guide/services">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Kubernetes Service, Ingress and Gateway API · Docker and Kubernetes Field Guide","description":"ClusterIP, NodePort and LoadBalancer, names inside the cluster, why endpoints are empty, Ingress and the Gateway API.","url":"https://yashgandhi.app/docker-field-guide/services","image":"https://yashgandhi.app/docker-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Docker and Kubernetes Field Guide","item":"https://yashgandhi.app/docker-field-guide/"},{"@type":"ListItem","position":3,"name":"Services and the way in","item":"https://yashgandhi.app/docker-field-guide/services"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5394%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDK%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="services">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Docker and Kubernetes Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Docker</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What a container is</span></a><a href="images.html" data-ch="images"><span class="n">2</span><span>Images and layers</span></a><a href="dockerfile.html" data-ch="dockerfile"><span class="n">3</span><span>The Dockerfile</span></a><a href="start.html" data-ch="start"><span class="n">4</span><span>Starting and stopping</span></a><a href="small.html" data-ch="small"><span class="n">5</span><span>Small and safe images</span></a><a href="data.html" data-ch="data"><span class="n">6</span><span>Data that stays</span></a><a href="network.html" data-ch="network"><span class="n">7</span><span>Ports and networks</span></a><a href="compose.html" data-ch="compose"><span class="n">8</span><span>Docker Compose</span></a><p class="part">Kubernetes</p><a href="kubernetes.html" data-ch="kubernetes"><span class="n">9</span><span>What Kubernetes does</span></a><a href="pods.html" data-ch="pods"><span class="n">10</span><span>Pods</span></a><a href="deployments.html" data-ch="deployments"><span class="n">11</span><span>Deployments and updates</span></a><a href="services.html" aria-current="page" data-ch="services"><span class="n">12</span><span>Services and the way in</span></a><a href="config.html" data-ch="config"><span class="n">13</span><span>Settings and secrets</span></a><a href="health.html" data-ch="health"><span class="n">14</span><span>Health and goodbye</span></a><a href="resources.html" data-ch="resources"><span class="n">15</span><span>CPU, memory, scaling</span></a><a href="placing.html" data-ch="placing"><span class="n">16</span><span>Which machine?</span></a><a href="state.html" data-ch="state"><span class="n">17</span><span>Storage and other workers</span></a><a href="safety.html" data-ch="safety"><span class="n">18</span><span>Safety</span></a><p class="part">Get ready</p><a href="trouble.html" data-ch="trouble"><span class="n">19</span><span>Finding mistakes</span></a><a href="problems.html" data-ch="problems"><span class="n">20</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 12 of 20</p>
+<h1>Services and the way in</h1>
+<p class="lede">A phone number that stays when people change.</p>
+
+<p class="jump">On this page: <a href="#one-name-for-many-pods">One name for many pods</a> <a href="#names-in-the-cluster">Names in the cluster</a> <a href="#the-most-frequent-mistake">The most frequent mistake</a> <a href="#the-kinds-of-service">The kinds of Service</a> <a href="#ingress-one-door-for-many">Ingress: one door for many</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>People in a team change, but the phone number of the office stays. Whoever is free picks up. Pods come and go, and each has a new address every time. A <strong>Service</strong> is the phone number that stays.</p></div><h2 id="one-name-for-many-pods">One name for many pods</h2><div class="box" data-run><div class="lbl"><span>Three pods, one address</span></div><pre tabindex="0"><span class="k">kubectl</span> create deployment shop<span class="d"> --image</span>=shop:1<span class="d"> --replicas</span>=3
+<span class="k">kubectl</span> expose deployment shop<span class="d"> --port</span>=80<span class="d"> --target-port</span>=8080
+<span class="k">kubectl</span> rollout status deployment/shop
+<span class="k">kubectl</span> get service shop
+<span class="k">kubectl</span> exec deploy/shop -- sh<span class="d"> -c</span> <span class="s">'for i in 1 2 3 4 5 6; do wget -qO- http://shop; done'</span> | cut<span class="d"> -c1-20</span>
+<span class="k">kubectl</span> get endpointslices<span class="d"> -l</span> kubernetes.io/service-name=shop<span class="d"> -o</span> name | wc<span class="d"> -l</span></pre><div class="out"><div class="in">$ kubectl create deployment shop --image=shop:1 --replicas=3</div><div class="o">deployment.apps/shop created</div><div class="in">$ kubectl expose deployment shop --port=80 --target-port=8080</div><div class="o">service/shop exposed</div><div class="in">$ kubectl rollout status deployment/shop</div><div class="o">Waiting for deployment &quot;shop&quot; rollout to finish: 0 of 3 updated replicas are available...
+deployment &quot;shop&quot; successfully rolled out</div><div class="in">$ kubectl get service shop</div><div class="o">NAME   TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+shop   ClusterIP   10.43.120.21   &lt;none&gt;        80/TCP    1s</div><div class="in">$ kubectl exec deploy/shop -- sh -c 'for i in 1 2 3 4 5 6; do wget -qO- http://shop; done' | cut -c1-20</div><div class="o">Hello from shop 1 on
+Hello from shop 1 on
+Hello from shop 1 on
+Hello from shop 1 on
+Hello from shop 1 on
+Hello from shop 1 on</div><div class="in">$ kubectl get endpointslices -l kubernetes.io/service-name=shop -o name | wc -l</div><div class="o">1</div></div></div><p><code>port</code> is the number that others dial. <code>targetPort</code> is the port in the container. The Service has a fixed address, the <strong>ClusterIP</strong>, and a name.</p><p>How does it know its pods? By <strong>labels</strong>. Every pod that carries <code>app=shop</code> and is <strong>ready</strong> gets onto the list, the <strong>EndpointSlice</strong>. Nobody types in addresses.</p><section class="demo" data-demo="phone"></section><h2 id="names-in-the-cluster">Names in the cluster</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">From where</th><th scope="col">Name</th></tr></thead><tbody><tr><th scope="row">same namespace</th><td data-l="Name"><code>shop</code></td></tr><tr><th scope="row">another namespace</th><td data-l="Name"><code>shop.NAMESPACE</code></td></tr><tr><th scope="row">in full</th><td data-l="Name"><code>shop.NAMESPACE.svc.cluster.local</code></td></tr></tbody></table></div><p>An address in the settings of your app thus simply reads <code>http://shop</code>.</p><h2 id="the-most-frequent-mistake">The most frequent mistake</h2><div class="box" data-run><div class="lbl"><span>A Service that finds nobody</span></div><pre tabindex="0"><span class="f">=== svc.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Service
+<span class="k">metadata:</span>
+<span class="k">  name:</span> shop
+<span class="k">spec:</span>
+<span class="k">  selector:</span>
+<span class="k">    app:</span> shopp
+<span class="k">  ports:</span>
+<span class="k">    - port:</span> 80
+<span class="k">      targetPort:</span> 8080
+<span class="f">=== run</span>
+<span class="k">kubectl</span> create deployment shop<span class="d"> --image</span>=shop:1
+<span class="k">kubectl</span> rollout status deployment/shop
+<span class="k">kubectl</span> apply<span class="d"> -f</span> svc.yaml
+<span class="k">kubectl</span> describe service shop | grep<span class="d"> -E</span> <span class="s">&quot;Selector|Endpoints&quot;</span>
+<span class="k">kubectl</span> get pods<span class="d"> --show-labels</span><span class="d"> --no-headers</span> | grep<span class="d"> -o</span> <span class="s">&quot;app=shop&quot;</span></pre><div class="out"><div class="in file">✎ svc.yaml is saved</div><div class="in">$ kubectl create deployment shop --image=shop:1</div><div class="o">deployment.apps/shop created</div><div class="in">$ kubectl rollout status deployment/shop</div><div class="o">Waiting for deployment &quot;shop&quot; rollout to finish: 0 of 1 updated replicas are available...
+deployment &quot;shop&quot; successfully rolled out</div><div class="in">$ kubectl apply -f svc.yaml</div><div class="o">service/shop created</div><div class="in">$ kubectl describe service shop | grep -E &quot;Selector|Endpoints&quot;</div><div class="o">Selector:                 app=shopp
+Endpoints:                </div><div class="in">$ kubectl get pods --show-labels --no-headers | grep -o &quot;app=shop&quot;</div><div class="o">app=shop</div></div></div><p>There is one <code>p</code> too many. No error, no warning, just an empty list. So the first look for “Service doesn't answer” is always: <strong>does it have endpoints?</strong></p><h2 id="the-kinds-of-service">The kinds of Service</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Type</th><th scope="col">Reachable from</th><th scope="col">For</th></tr></thead><tbody><tr><th scope="row"><code>ClusterIP</code></th><td data-l="Reachable from">only inside the cluster</td><td data-l="For">normal, for everything internal</td></tr><tr><th scope="row"><code>NodePort</code></th><td data-l="Reachable from">port 30000 to 32767 on <strong>every</strong> node</td><td data-l="For">tests, own load balancers</td></tr><tr><th scope="row"><code>LoadBalancer</code></th><td data-l="Reachable from">from the internet, the cloud provides an address</td><td data-l="For">one single service to the outside</td></tr><tr><th scope="row"><code>ExternalName</code></th><td data-l="Reachable from">only another name in DNS</td><td data-l="For">a database outside of the cluster</td></tr></tbody></table></div><p>They build on each other: a LoadBalancer has a NodePort, and that has a ClusterIP.</p><p>A Service with <code>clusterIP: None</code> is <strong>headless</strong>. It has no address of its own, and DNS returns the addresses of all pods. You need this for databases, where one certain pod is meant.</p><div class="box" data-run><div class="lbl"><span>Open to the outside through a NodePort</span></div><pre tabindex="0"><span class="k">kubectl</span> create deployment shop<span class="d"> --image</span>=shop:1
+<span class="k">kubectl</span> expose deployment shop<span class="d"> --type</span>=NodePort<span class="d"> --port</span>=8080
+<span class="k">kubectl</span> rollout status deployment/shop
+<span class="k">kubectl</span> get service shop<span class="d"> -o</span> jsonpath=<span class="s">'{.spec.type} {.spec.ports[0].port}'</span></pre><div class="out"><div class="in">$ kubectl create deployment shop --image=shop:1</div><div class="o">deployment.apps/shop created</div><div class="in">$ kubectl expose deployment shop --type=NodePort --port=8080</div><div class="o">service/shop exposed</div><div class="in">$ kubectl rollout status deployment/shop</div><div class="o">Waiting for deployment &quot;shop&quot; rollout to finish: 0 of 1 updated replicas are available...
+deployment &quot;shop&quot; successfully rolled out</div><div class="in">$ kubectl get service shop -o jsonpath='{.spec.type} {.spec.ports[0].port}'</div><div class="o">NodePort 8080</div></div></div><p>For a quick look from your laptop there is <code>kubectl port-forward service/shop 8080:80</code>. That is a tunnel for you alone, not for visitors.</p><h2 id="ingress-one-door-for-many">Ingress: one door for many</h2><p>A cloud load balancer for each service would be expensive. <strong>Ingress</strong> is one doorman for all. He looks at the host and the path of the address, and leads to the right Service. He also takes care of HTTPS.</p><div class="box" data-run><div class="lbl"><span>One door, two services</span></div><pre tabindex="0"><span class="f">=== door.yaml</span>
+<span class="k">apiVersion:</span> networking.k8s.io/v1
+<span class="k">kind:</span> Ingress
+<span class="k">metadata:</span>
+<span class="k">  name:</span> door
+<span class="k">spec:</span>
+<span class="k">  ingressClassName:</span> traefik
+<span class="k">  rules:</span>
+<span class="k">    - host:</span> shop.example
+<span class="k">      http:</span>
+<span class="k">        paths:</span>
+<span class="k">          - path:</span> /static
+<span class="k">            pathType:</span> Prefix
+<span class="k">            backend:</span> { service: { name: files, port: { number: 80 } } }
+<span class="k">          - path:</span> /
+<span class="k">            pathType:</span> Prefix
+<span class="k">            backend:</span> { service: { name: shop, port: { number: 80 } } }
+<span class="f">=== run</span>
+<span class="k">kubectl</span> create deployment shop<span class="d"> --image</span>=shop:1
+<span class="k">kubectl</span> expose deployment shop<span class="d"> --port</span>=80<span class="d"> --target-port</span>=8080
+<span class="k">kubectl</span> create deployment files<span class="d"> --image</span>=nginx:1.29-alpine
+<span class="k">kubectl</span> expose deployment files<span class="d"> --port</span>=80
+<span class="k">kubectl</span> apply<span class="d"> -f</span> door.yaml
+<span class="k">kubectl</span> rollout status deployment/shop
+<span class="k">kubectl</span> rollout status deployment/files
+<span class="k">curl</span><span class="d"> -s</span> http://shop.example/ | cut<span class="d"> -c1-17</span>
+<span class="k">curl</span><span class="d"> -s</span><span class="d"> -o</span> /dev/null<span class="d"> -w</span> <span class="s">'%{http_code}'</span> http://shop.example/static/x</pre><div class="out"><div class="in file">✎ door.yaml is saved</div><div class="in">$ kubectl create deployment shop --image=shop:1</div><div class="o">deployment.apps/shop created</div><div class="in">$ kubectl expose deployment shop --port=80 --target-port=8080</div><div class="o">service/shop exposed</div><div class="in">$ kubectl create deployment files --image=nginx:1.29-alpine</div><div class="o">deployment.apps/files created</div><div class="in">$ kubectl expose deployment files --port=80</div><div class="o">service/files exposed</div><div class="in">$ kubectl apply -f door.yaml</div><div class="o">ingress.networking.k8s.io/door created</div><div class="in">$ kubectl rollout status deployment/shop</div><div class="o">Waiting for deployment &quot;shop&quot; rollout to finish: 0 of 1 updated replicas are available...
+deployment &quot;shop&quot; successfully rolled out</div><div class="in">$ kubectl rollout status deployment/files</div><div class="o">deployment &quot;files&quot; successfully rolled out</div><div class="in">$ curl -s http://shop.example/ | cut -c1-17</div><div class="o">Hello from shop 1</div><div class="in">$ curl -s -o /dev/null -w '%{http_code}' http://shop.example/static/x</div><div class="o">404</div></div></div><div class="note warn"><strong>Watch out</strong><p>The Ingress object alone does nothing. You need a program that reads it, an <strong>ingress controller</strong>: Traefik, HAProxy, or the one of your cloud. The best-known one, <strong>ingress-nginx</strong>, was retired in March 2026. It still runs, but gets no more security fixes.</p></div><p>The Kubernetes project recommends the <strong>Gateway API</strong> for new things. It splits the work: the platform team owns the <code>Gateway</code> (door, certificate), the app team its <code>HTTPRoute</code> (which path leads to me?). It can also share out by percent, for a canary. Ingress stays, but gets no new features.</p><div class="note say"><strong>Say it in an interview</strong><p>“A Service gives a changing group of pods a fixed name and address. It selects by labels, and only ready pods are on the list. ClusterIP inside, LoadBalancer or an Ingress to the outside. If it doesn't answer, I check the endpoints first.”</p></div><div class="task" id="t-se1"><p class="tq"><b>Try it</b> Give the Deployment <code>shop</code> a Service with the same name. Others should reach it on port 80. The app listens on 8080.</p><noscript><pre><span class="k">kubectl</span> expose deployment shop<span class="d"> --port</span>=80<span class="d"> --target-port</span>=8080</pre></noscript><script type="application/json">{"id":"t-se1","q":"Give the Deployment `shop` a Service with the same name. Others should reach it on port 80. The app listens on 8080.","sol":"kubectl expose deployment shop --port=80 --target-port=8080","hint":"kubectl expose deployment … --port --target-port","given":"kubectl create deployment shop --image=shop:1 --replicas=2 ;; kubectl rollout status deployment/shop","then":"kubectl exec deploy/shop -- wget -qO- http://shop/health"}</script></div><div class="task" id="t-se2"><p class="tq"><b>Try it</b> The Service <code>shop</code> doesn't answer, although the pod is running. There are two mistakes in it. Find and correct them.</p><noscript><pre><span class="f">=== svc.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Service
+<span class="k">metadata:</span>
+<span class="k">  name:</span> shop
+<span class="k">spec:</span>
+<span class="k">  selector:</span>
+<span class="k">    app:</span> shop
+<span class="k">  ports:</span>
+<span class="k">    - port:</span> 80
+<span class="k">      targetPort:</span> 8080
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> svc.yaml</pre></noscript><script type="application/json">{"id":"t-se2","q":"The Service `shop` doesn't answer, although the pod is running. There are two mistakes in it. Find and correct them.","sol":"=== svc.yaml\napiVersion: v1\nkind: Service\nmetadata:\n  name: shop\nspec:\n  selector:\n    app: shop\n  ports:\n    - port: 80\n      targetPort: 8080\n=== run\nkubectl apply -f svc.yaml","hint":"First compare the selector with kubectl get pods --show-labels. Then ask yourself on which port the app listens.","state":"then","given":"kubectl create deployment shop --image=shop:1 ;; kubectl rollout status deployment/shop","start":"=== svc.yaml\napiVersion: v1\nkind: Service\nmetadata:\n  name: shop\nspec:\n  selector:\n    app: store\n  ports:\n    - port: 80\n      targetPort: 80\n=== run\nkubectl apply -f svc.yaml\nkubectl describe service shop","then":"sleep 2 ;; kubectl exec deploy/shop -- wget -qO- http://shop/health ;; kubectl get deploy shop -o jsonpath='{.spec.template.metadata.labels.app}'"}</script></div><div class="quiz" data-quiz="a-pod-is-running-but-not-ready-does-it-get-requests-through-the-service"><p class="qz">A pod is running, but not ready. Does it get requests through the Service?</p><div class="opts"><button type="button" data-ok="1" data-why="Only ready pods are on the list of endpoints.">No</button><button type="button" data-ok="0" data-why="Running only says that the process exists.">Yes, Running is enough</button><button type="button" data-ok="0" data-why="The Service leaves it out completely.">Only every second one</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is a Service for?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Pods change and get new addresses. The Service has a fixed name and address and shares out to the ready pods with the right labels.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between ClusterIP, NodePort and LoadBalancer?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>ClusterIP only inside. NodePort opens a high port on every node. LoadBalancer gets an external address from the cloud. Each builds on the one before.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is an Ingress, and how does it differ from a Service?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A Service leads to pods, by address and port. An Ingress leads HTTP requests by host and path to Services, with one entrance and HTTPS for many. It needs a controller.</p></div></details>
+<details class="qa often"><summary><span class="qt">A Service doesn't answer. How do you search?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Endpoints there? If not: labels and readiness. If yes: is targetPort right, does the app listen on 0.0.0.0, does a NetworkPolicy block?</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>port</code>, <code>targetPort</code> and <code>nodePort</code>?</span></summary><div class="ans"><p>port: of the Service. targetPort: in the container. nodePort: on every node.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a headless Service?</span></summary><div class="ans"><p><code>clusterIP: None</code>. DNS returns the addresses of the pods directly. With a StatefulSet every pod gets its own name.</p></div></details>
+<details class="qa "><summary><span class="qt">How do pods find a Service?</span></summary><div class="ans"><p>Through the DNS of the cluster (CoreDNS): <code>name</code>, or <code>name.namespace</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the Gateway API?</span></summary><div class="ans"><p>The successor to Ingress: Gateway and HTTPRoute separated by role, with shares, headers and more protocols.</p></div></details>
+<details class="qa next"><summary><span class="qt">Why isn't the load shared out evenly with gRPC or keep-alive?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The Service chooses per connection, not per request. A long connection always stays with the same pod. A proxy or service mesh shares out per request.</p></div></details>
+<details class="qa next"><summary><span class="qt">Can you ping the ClusterIP?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Usually not. It is no machine but a rule in the network for certain ports. Test with the port.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="services">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="deployments.html"><small>Previous</small>Deployments and updates</a><a rel="next" href="config.html"><small>Next</small>Settings and secrets</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="docker-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="shop.js?v=1"></script>
+<script src="yaml.js?v=1"></script>
+<script src="box.js?v=1"></script>
+<script src="docker.js?v=1"></script>
+<script src="kube.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

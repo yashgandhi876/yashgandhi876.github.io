@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes Deployment: rolling update and rollback · Docker and Kubernetes Field Guide</title>
+<meta name="description" content="Deployments and ReplicaSets, rolling updates with maxSurge and maxUnavailable, rollbacks, blue-green and canary.">
+<meta property="og:title" content="Kubernetes Deployment: rolling update and rollback · Docker and Kubernetes Field Guide">
+<meta property="og:description" content="Deployments and ReplicaSets, rolling updates with maxSurge and maxUnavailable, rollbacks, blue-green and canary.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/docker-field-guide/deployments">
+<meta property="og:image" content="https://yashgandhi.app/docker-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Docker and Kubernetes Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/docker-field-guide/deployments">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Kubernetes Deployment: rolling update and rollback · Docker and Kubernetes Field Guide","description":"Deployments and ReplicaSets, rolling updates with maxSurge and maxUnavailable, rollbacks, blue-green and canary.","url":"https://yashgandhi.app/docker-field-guide/deployments","image":"https://yashgandhi.app/docker-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Docker and Kubernetes Field Guide","item":"https://yashgandhi.app/docker-field-guide/"},{"@type":"ListItem","position":3,"name":"Deployments and updates","item":"https://yashgandhi.app/docker-field-guide/deployments"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5394%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDK%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="deployments">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Docker and Kubernetes Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Docker</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What a container is</span></a><a href="images.html" data-ch="images"><span class="n">2</span><span>Images and layers</span></a><a href="dockerfile.html" data-ch="dockerfile"><span class="n">3</span><span>The Dockerfile</span></a><a href="start.html" data-ch="start"><span class="n">4</span><span>Starting and stopping</span></a><a href="small.html" data-ch="small"><span class="n">5</span><span>Small and safe images</span></a><a href="data.html" data-ch="data"><span class="n">6</span><span>Data that stays</span></a><a href="network.html" data-ch="network"><span class="n">7</span><span>Ports and networks</span></a><a href="compose.html" data-ch="compose"><span class="n">8</span><span>Docker Compose</span></a><p class="part">Kubernetes</p><a href="kubernetes.html" data-ch="kubernetes"><span class="n">9</span><span>What Kubernetes does</span></a><a href="pods.html" data-ch="pods"><span class="n">10</span><span>Pods</span></a><a href="deployments.html" aria-current="page" data-ch="deployments"><span class="n">11</span><span>Deployments and updates</span></a><a href="services.html" data-ch="services"><span class="n">12</span><span>Services and the way in</span></a><a href="config.html" data-ch="config"><span class="n">13</span><span>Settings and secrets</span></a><a href="health.html" data-ch="health"><span class="n">14</span><span>Health and goodbye</span></a><a href="resources.html" data-ch="resources"><span class="n">15</span><span>CPU, memory, scaling</span></a><a href="placing.html" data-ch="placing"><span class="n">16</span><span>Which machine?</span></a><a href="state.html" data-ch="state"><span class="n">17</span><span>Storage and other workers</span></a><a href="safety.html" data-ch="safety"><span class="n">18</span><span>Safety</span></a><p class="part">Get ready</p><a href="trouble.html" data-ch="trouble"><span class="n">19</span><span>Finding mistakes</span></a><a href="problems.html" data-ch="problems"><span class="n">20</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 11 of 20</p>
+<h1>Deployments and updates</h1>
+<p class="lede">Change the tyres while the car is driving.</p>
+
+<p class="jump">On this page: <a href="#three-floors">Three floors</a> <a href="#how-fast-how-careful">How fast, how careful?</a> <a href="#a-bad-version">A bad version</a> <a href="#what-starts-a-rollout">What starts a rollout?</a> <a href="#other-ways-to-update">Other ways to update</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You change the tyres of a car while it is driving: put on one new wheel, check whether it holds, only then take off an old one. A <strong>Deployment</strong> updates your app like this. Nobody on the road notices.</p></div><h2 id="three-floors">Three floors</h2><p>You talk to the <strong>Deployment</strong>. It manages <strong>ReplicaSets</strong>, one for each version. The ReplicaSet makes sure that the right number of <strong>pods</strong> is there.</p><div class="box" data-run><div class="lbl"><span>Update to version 2</span></div><pre tabindex="0"><span class="k">kubectl</span> create deployment shop<span class="d"> --image</span>=shop:1<span class="d"> --replicas</span>=3
+<span class="k">kubectl</span> rollout status deployment/shop
+<span class="k">kubectl</span> set image deployment/shop shop=shop:2
+<span class="k">kubectl</span> rollout status deployment/shop
+<span class="k">kubectl</span> get replicasets
+<span class="k">kubectl</span> get pods<span class="d"> -o</span> jsonpath=<span class="s">'{.items[*].spec.containers[0].image}'</span></pre><div class="out"><div class="in">$ kubectl create deployment shop --image=shop:1 --replicas=3</div><div class="o">deployment.apps/shop created</div><div class="in">$ kubectl rollout status deployment/shop</div><div class="o">Waiting for deployment &quot;shop&quot; rollout to finish: 0 of 3 updated replicas are available...
+deployment &quot;shop&quot; successfully rolled out</div><div class="in">$ kubectl set image deployment/shop shop=shop:2</div><div class="o">deployment.apps/shop image updated</div><div class="in">$ kubectl rollout status deployment/shop</div><div class="o">Waiting for deployment &quot;shop&quot; rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment &quot;shop&quot; rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment &quot;shop&quot; rollout to finish: 1 old replicas are pending termination...
+deployment &quot;shop&quot; successfully rolled out</div><div class="in">$ kubectl get replicasets</div><div class="o">NAME              DESIRED   CURRENT   READY   AGE
+shop-jxgzjz8p4c   3         3         3       2s
+shop-px2ghcsrt2   0         0         0       3s</div><div class="in">$ kubectl get pods -o jsonpath='{.items[*].spec.containers[0].image}'</div><div class="o">shop:2 shop:2 shop:2</div></div></div><p>There are two ReplicaSets: the new one with 3 pods, the old one with 0. The old one isn't thrown away. It is the way back.</p><section class="demo" data-demo="wheels"></section><h2 id="how-fast-how-careful">How fast, how careful?</h2><p>Two numbers control the <strong>rolling update</strong>. Both are 25 % if you say nothing:</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Setting</th><th scope="col">Question</th><th scope="col">Example with 4 pods</th></tr></thead><tbody><tr><th scope="row"><code>maxSurge</code></th><td data-l="Question">How many <strong>more</strong> may there be for a moment?</td><td data-l="Example with 4 pods"><code>1</code>: at most 5</td></tr><tr><th scope="row"><code>maxUnavailable</code></th><td data-l="Question">How many may be <strong>missing</strong>?</td><td data-l="Example with 4 pods"><code>0</code>: always at least 4</td></tr></tbody></table></div><p><code>maxSurge: 1, maxUnavailable: 0</code> is the careful way: first a new one that is ready, only then an old one goes.</p><p>The other strategy is <code>Recreate</code>: all old ones out, then the new ones in. There is a gap, but never two versions at the same time. You need that if the two can't stand each other, for example because of the database.</p><h2 id="a-bad-version">A bad version</h2><p>What if version 3 doesn't even exist?</p><div class="box" data-run><div class="lbl"><span>The update gets stuck, and the shop stays open</span></div><pre tabindex="0"><span class="k">kubectl</span> create deployment shop<span class="d"> --image</span>=shop:1<span class="d"> --replicas</span>=3
+<span class="k">kubectl</span> rollout status deployment/shop
+<span class="k">kubectl</span> set image deployment/shop shop=shop:3
+<span class="k">kubectl</span> rollout status deployment/shop<span class="d"> --timeout</span>=20s
+<span class="k">kubectl</span> get pods<span class="d"> --no-headers</span> | cut<span class="d"> -c1-55</span>
+<span class="k">kubectl</span> get deployment shop
+<span class="k">kubectl</span> rollout undo deployment/shop
+<span class="k">kubectl</span> rollout status deployment/shop
+<span class="k">kubectl</span> get deployment shop<span class="d"> -o</span> wide | cut<span class="d"> -c1-90</span></pre><div class="out"><div class="in">$ kubectl create deployment shop --image=shop:1 --replicas=3</div><div class="o">deployment.apps/shop created</div><div class="in">$ kubectl rollout status deployment/shop</div><div class="o">Waiting for deployment &quot;shop&quot; rollout to finish: 0 of 3 updated replicas are available...
+deployment &quot;shop&quot; successfully rolled out</div><div class="in">$ kubectl set image deployment/shop shop=shop:3</div><div class="o">deployment.apps/shop image updated</div><div class="in">$ kubectl rollout status deployment/shop --timeout=20s</div><div class="o">Waiting for deployment &quot;shop&quot; rollout to finish: 1 out of 3 new replicas have been updated...
+<span class="bad">error: timed out waiting for the condition</span></div><div class="in">$ kubectl get pods --no-headers | cut -c1-55</div><div class="o">shop-hrnsnvblvg-7b695   0/1     ImagePullBackOff   0   
+shop-px2ghcsrt2-j9g48   1/1     Running            0   
+shop-px2ghcsrt2-qs9p8   1/1     Running            0   
+shop-px2ghcsrt2-z76r5   1/1     Running            0   </div><div class="in">$ kubectl get deployment shop</div><div class="o">NAME   READY   UP-TO-DATE   AVAILABLE   AGE
+shop   3/3     1            3           21s</div><div class="in">$ kubectl rollout undo deployment/shop</div><div class="o">deployment.apps/shop rolled back</div><div class="in">$ kubectl rollout status deployment/shop</div><div class="o">deployment &quot;shop&quot; successfully rolled out</div><div class="in">$ kubectl get deployment shop -o wide | cut -c1-90</div><div class="o">NAME   READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES   SELECTOR
+shop   3/3     3            3           21s   shop         shop:1   app=shop</div></div></div><p>The new pod can't fetch its image and never gets ready. So the old ones stay, and the customers notice nothing. <code>rollout undo</code> goes back to the version before.</p><div class="note warn"><strong>Watch out</strong><p>This safety only works if Kubernetes knows when a pod is <strong>ready</strong>. Without a readiness probe, a version that starts but answers with errors would also be rolled out completely.</p></div><h2 id="what-starts-a-rollout">What starts a rollout?</h2><p>Only a change in the <strong>template</strong> of the pod: image, environment, resources. A new number of <code>replicas</code> only scales. <code>kubectl rollout restart</code> renews all pods without another change, for example to read a new secret.</p><div class="box" data-run><div class="lbl"><span>Look back</span></div><pre tabindex="0"><span class="k">kubectl</span> create deployment shop<span class="d"> --image</span>=shop:1
+<span class="k">kubectl</span> rollout status deployment/shop
+<span class="k">kubectl</span> set image deployment/shop shop=shop:2
+<span class="k">kubectl</span> rollout status deployment/shop
+<span class="k">kubectl</span> rollout history deployment/shop</pre><div class="out"><div class="in">$ kubectl create deployment shop --image=shop:1</div><div class="o">deployment.apps/shop created</div><div class="in">$ kubectl rollout status deployment/shop</div><div class="o">Waiting for deployment &quot;shop&quot; rollout to finish: 0 of 1 updated replicas are available...
+deployment &quot;shop&quot; successfully rolled out</div><div class="in">$ kubectl set image deployment/shop shop=shop:2</div><div class="o">deployment.apps/shop image updated</div><div class="in">$ kubectl rollout status deployment/shop</div><div class="o">Waiting for deployment &quot;shop&quot; rollout to finish: 1 old replicas are pending termination...
+deployment &quot;shop&quot; successfully rolled out</div><div class="in">$ kubectl rollout history deployment/shop</div><div class="o">deployment.apps/shop 
+REVISION  CHANGE-CAUSE
+1         &lt;none&gt;
+2         &lt;none&gt;
+</div></div></div><p>Ten old versions are kept (<code>revisionHistoryLimit</code>).</p><div class="note tip"><strong>Remember</strong><p>The way back only changes the pods. It does <strong>not</strong> undo changes in the database. So change databases in small steps that both versions can live with: first add the new column, later delete the old one.</p></div><h2 id="other-ways-to-update">Other ways to update</h2><ul><li><strong>Rolling</strong>: pod by pod. The normal way.</li><li><strong>Blue-green</strong>: the new version stands complete beside the old one. Then you turn the switch (the selector of the Service). Going back is quick, but for a while you need twice the machines.</li><li><strong>Canary</strong>: first 5 % of the visitors get the new version. You look at errors and times, then more. For exact shares you need the Gateway API or a tool such as Argo Rollouts.</li></ul><figure class="fig" role="img" aria-label="Rolling: pod by pod. Blue-green: a complete second set, then switch. Canary: a small part first.">
+<div class="strat"><div><b>Rolling</b><p><i class="n"></i><i class="n"></i><i class="o"></i><i class="o"></i></p><span>pod by pod</span></div><div><b>Blue-green</b><p><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></p><p><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i></p><span>both complete, then the switch</span></div><div><b>Canary</b><p><i class="o"></i><i class="o"></i><i class="o"></i><i class="n s"></i></p><span>a few visitors first</span></div></div>
+<figcaption>Blue is the old version, green the new one.</figcaption></figure>
+<div class="note say"><strong>Say it in an interview</strong><p>“A Deployment manages one ReplicaSet per version. In a rolling update the new one grows and the old one shrinks, controlled by maxSurge and maxUnavailable. Readiness decides when it goes on. With rollout undo I go back, because the old ReplicaSet is still there.”</p></div><div class="task" id="t-de1"><p class="tq"><b>Try it</b> <code>shop</code> runs with version 1. Update it to <code>shop:2</code>. The container in it is called <code>shop</code>.</p><noscript><pre><span class="k">kubectl</span> set image deployment/shop shop=shop:2
+<span class="k">kubectl</span> rollout status deployment/shop</pre></noscript><script type="application/json">{"id":"t-de1","q":"`shop` runs with version 1. Update it to `shop:2`. The container in it is called `shop`.","sol":"kubectl set image deployment/shop shop=shop:2\nkubectl rollout status deployment/shop","hint":"kubectl set image deployment/NAME CONTAINER=IMAGE","given":"kubectl create deployment shop --image=shop:1 --replicas=3 ;; kubectl rollout status deployment/shop"}</script></div><div class="task" id="t-de2"><p class="tq"><b>Try it</b> Somebody rolled out <code>shop:9</code>, and that doesn't exist. Bring the Deployment back to the version that worked.</p><noscript><pre><span class="k">kubectl</span> rollout undo deployment/shop
+<span class="k">kubectl</span> rollout status deployment/shop</pre></noscript><script type="application/json">{"id":"t-de2","q":"Somebody rolled out `shop:9`, and that doesn't exist. Bring the Deployment back to the version that worked.","sol":"kubectl rollout undo deployment/shop\nkubectl rollout status deployment/shop","hint":"kubectl rollout …","state":"then","given":"kubectl create deployment shop --image=shop:1 --replicas=3 ;; kubectl rollout status deployment/shop ;; kubectl set image deployment/shop shop=shop:9 ;; sleep 5","then":"kubectl rollout status deployment/shop ;; kubectl get deployment shop -o jsonpath='{.spec.template.spec.containers[0].image}' ;; kubectl get pods --no-headers | grep -c Running ;; kubectl get pods --no-headers | grep -c shop"}</script></div><div class="task" id="t-de3"><p class="tq"><b>Try it</b> During an update there must never be fewer than 4 pods that are ready, and never more than 5 in total. Complete the Deployment and apply it.</p><noscript><pre><span class="f">=== shop.yaml</span>
+<span class="k">apiVersion:</span> apps/v1
+<span class="k">kind:</span> Deployment
+<span class="k">metadata:</span>
+<span class="k">  name:</span> shop
+<span class="k">spec:</span>
+<span class="k">  replicas:</span> 4
+<span class="k">  strategy:</span>
+<span class="k">    type:</span> RollingUpdate
+<span class="k">    rollingUpdate:</span>
+<span class="k">      maxSurge:</span> 1
+<span class="k">      maxUnavailable:</span> 0
+<span class="k">  selector:</span>
+<span class="k">    matchLabels:</span> { app: shop }
+<span class="k">  template:</span>
+<span class="k">    metadata:</span>
+<span class="k">      labels:</span> { app: shop }
+<span class="k">    spec:</span>
+<span class="k">      containers:</span>
+<span class="k">        - name:</span> shop
+<span class="k">          image:</span> shop:1
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> shop.yaml</pre></noscript><script type="application/json">{"id":"t-de3","q":"During an update there must never be fewer than 4 pods that are ready, and never more than 5 in total. Complete the Deployment and apply it.","sol":"=== shop.yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: shop\nspec:\n  replicas: 4\n  strategy:\n    type: RollingUpdate\n    rollingUpdate:\n      maxSurge: 1\n      maxUnavailable: 0\n  selector:\n    matchLabels: { app: shop }\n  template:\n    metadata:\n      labels: { app: shop }\n    spec:\n      containers:\n        - name: shop\n          image: shop:1\n=== run\nkubectl apply -f shop.yaml","hint":"strategy: with type: RollingUpdate and rollingUpdate: maxSurge / maxUnavailable, on the same level as replicas.","start":"=== shop.yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: shop\nspec:\n  replicas: 4\n  selector:\n    matchLabels: { app: shop }\n  template:\n    metadata:\n      labels: { app: shop }\n    spec:\n      containers:\n        - name: shop\n          image: shop:1\n=== run\nkubectl apply -f shop.yaml"}</script></div><div class="quiz" data-quiz="you-change-replicas-from-3-to-6-is-there-a-new-replicaset"><p class="qz">You change <code>replicas</code> from 3 to 6. Is there a new ReplicaSet?</p><div class="opts"><button type="button" data-ok="1" data-why="Only a change in the pod template makes a new version.">No, the same one gets a higher number</button><button type="button" data-ok="0" data-why="Only changes in the template are.">Yes, every change is a new version</button><button type="button" data-ok="0" data-why="A ReplicaSet has as many pods as needed.">Yes, one for the three new pods</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between a Deployment and a ReplicaSet?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The ReplicaSet keeps the number of equal pods. The Deployment manages ReplicaSets and can thereby update and go back. You nearly always use the Deployment.</p></div></details>
+<details class="qa often"><summary><span class="qt">How does a rolling update work?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A new ReplicaSet grows step by step, the old one shrinks. maxSurge and maxUnavailable set the limits, readiness decides when it goes on.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you go back?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>kubectl rollout undo</code>, if needed with <code>--to-revision</code>. If you work with git, better by undoing the change there.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you get zero downtime?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Several replicas, a readiness probe, <code>maxUnavailable: 0</code>, a clean end on SIGTERM, and database changes that suit both versions.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between blue-green and canary?</span></summary><div class="ans"><p>Blue-green switches all at once between two complete versions. Canary gives a small part of the traffic to the new one first.</p></div></details>
+<details class="qa "><summary><span class="qt">When do you use <code>Recreate</code>?</span></summary><div class="ans"><p>When two versions mustn't run at the same time, or a volume can only be used once. There is a short break.</p></div></details>
+<details class="qa "><summary><span class="qt">How does Kubernetes notice that a rollout is stuck?</span></summary><div class="ans"><p>If there is no progress for 10 minutes (<code>progressDeadlineSeconds</code>), it reports it. It doesn't go back by itself.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you restart all pods without a change?</span></summary><div class="ans"><p><code>kubectl rollout restart deployment/x</code>. They are renewed one after another.</p></div></details>
+<details class="qa next"><summary><span class="qt">How does the Deployment know which ReplicaSet belongs to which version?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>By a hash of the pod template. It is in the name and in the label <code>pod-template-hash</code>.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="deployments">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="pods.html"><small>Previous</small>Pods</a><a rel="next" href="services.html"><small>Next</small>Services and the way in</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="docker-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="shop.js?v=1"></script>
+<script src="yaml.js?v=1"></script>
+<script src="box.js?v=1"></script>
+<script src="docker.js?v=1"></script>
+<script src="kube.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StatefulSet, PVC, DaemonSet, Job and CronJob · Docker and Kubernetes Field Guide</title>
+<meta name="description" content="Persistent volumes and claims, StatefulSets for databases, DaemonSets, Jobs and CronJobs.">
+<meta property="og:title" content="StatefulSet, PVC, DaemonSet, Job and CronJob · Docker and Kubernetes Field Guide">
+<meta property="og:description" content="Persistent volumes and claims, StatefulSets for databases, DaemonSets, Jobs and CronJobs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/docker-field-guide/state">
+<meta property="og:image" content="https://yashgandhi.app/docker-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Docker and Kubernetes Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/docker-field-guide/state">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"StatefulSet, PVC, DaemonSet, Job and CronJob · Docker and Kubernetes Field Guide","description":"Persistent volumes and claims, StatefulSets for databases, DaemonSets, Jobs and CronJobs.","url":"https://yashgandhi.app/docker-field-guide/state","image":"https://yashgandhi.app/docker-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Docker and Kubernetes Field Guide","item":"https://yashgandhi.app/docker-field-guide/"},{"@type":"ListItem","position":3,"name":"Storage and other workers","item":"https://yashgandhi.app/docker-field-guide/state"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5394%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDK%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="state">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Docker and Kubernetes Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Docker</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What a container is</span></a><a href="images.html" data-ch="images"><span class="n">2</span><span>Images and layers</span></a><a href="dockerfile.html" data-ch="dockerfile"><span class="n">3</span><span>The Dockerfile</span></a><a href="start.html" data-ch="start"><span class="n">4</span><span>Starting and stopping</span></a><a href="small.html" data-ch="small"><span class="n">5</span><span>Small and safe images</span></a><a href="data.html" data-ch="data"><span class="n">6</span><span>Data that stays</span></a><a href="network.html" data-ch="network"><span class="n">7</span><span>Ports and networks</span></a><a href="compose.html" data-ch="compose"><span class="n">8</span><span>Docker Compose</span></a><p class="part">Kubernetes</p><a href="kubernetes.html" data-ch="kubernetes"><span class="n">9</span><span>What Kubernetes does</span></a><a href="pods.html" data-ch="pods"><span class="n">10</span><span>Pods</span></a><a href="deployments.html" data-ch="deployments"><span class="n">11</span><span>Deployments and updates</span></a><a href="services.html" data-ch="services"><span class="n">12</span><span>Services and the way in</span></a><a href="config.html" data-ch="config"><span class="n">13</span><span>Settings and secrets</span></a><a href="health.html" data-ch="health"><span class="n">14</span><span>Health and goodbye</span></a><a href="resources.html" data-ch="resources"><span class="n">15</span><span>CPU, memory, scaling</span></a><a href="placing.html" data-ch="placing"><span class="n">16</span><span>Which machine?</span></a><a href="state.html" aria-current="page" data-ch="state"><span class="n">17</span><span>Storage and other workers</span></a><a href="safety.html" data-ch="safety"><span class="n">18</span><span>Safety</span></a><p class="part">Get ready</p><a href="trouble.html" data-ch="trouble"><span class="n">19</span><span>Finding mistakes</span></a><a href="problems.html" data-ch="problems"><span class="n">20</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 17 of 20</p>
+<h1>Storage and other workers</h1>
+<p class="lede">Some workers have a name and a locker.</p>
+
+<p class="jump">On this page: <a href="#storage-order-and-delivery">Storage: order and delivery</a> <a href="#statefulset-with-a-name-on-the-door">StatefulSet: with a name on the door</a> <a href="#daemonset-one-on-every-floor">DaemonSet: one on every floor</a> <a href="#job-and-cronjob-work-that-ends">Job and CronJob: work that ends</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>In a big office most people take any free desk. But the accountant has a fixed room, a name on the door and a locked cupboard. Web servers are the first kind, databases the second. Kubernetes has a different worker for each.</p></div><h2 id="storage-order-and-delivery">Storage: order and delivery</h2><p>A pod shouldn't have to know whose disk it is. So there are two papers:</p><ul><li><strong>PersistentVolumeClaim (PVC)</strong>: the order. “I need 1 GB.”</li><li><strong>PersistentVolume (PV)</strong>: the real disk behind it.</li></ul><p>A <strong>StorageClass</strong> is the supplier: it creates the disk by itself as soon as an order comes.</p><div class="box" data-run><div class="lbl"><span>Data survives the pod</span></div><pre tabindex="0"><span class="f">=== claim.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> PersistentVolumeClaim
+<span class="k">metadata:</span>
+<span class="k">  name:</span> numbers
+<span class="k">spec:</span>
+<span class="k">  accessModes:</span> [ReadWriteOnce]
+<span class="k">  resources:</span>
+<span class="k">    requests:</span> { storage: 1Gi }
+<span class="f">=== pod.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Pod
+<span class="k">metadata:</span>
+<span class="k">  name:</span> shop
+<span class="k">spec:</span>
+<span class="k">  securityContext:</span> { runAsUser: 0 }
+<span class="k">  volumes:</span>
+<span class="k">    - name:</span> data
+<span class="k">      persistentVolumeClaim:</span> { claimName: numbers }
+<span class="k">  containers:</span>
+<span class="k">    - name:</span> shop
+<span class="k">      image:</span> shop:1
+<span class="k">      env:</span>
+        - { name: DATA_FILE, value: /data/visits }
+<span class="k">      volumeMounts:</span>
+        - { name: data, mountPath: /data }
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> claim.yaml
+<span class="k">kubectl</span> apply<span class="d"> -f</span> pod.yaml
+<span class="k">kubectl</span> wait<span class="d"> --for</span>=condition=Ready pod/shop<span class="d"> --timeout</span>=120s
+<span class="k">kubectl</span> exec shop -- wget<span class="d"> -qO-</span> localhost:8080/visit
+<span class="k">kubectl</span> exec shop -- wget<span class="d"> -qO-</span> localhost:8080/visit
+<span class="k">kubectl</span> delete pod shop
+<span class="k">kubectl</span> apply<span class="d"> -f</span> pod.yaml
+<span class="k">kubectl</span> wait<span class="d"> --for</span>=condition=Ready pod/shop
+<span class="k">kubectl</span> exec shop -- wget<span class="d"> -qO-</span> localhost:8080/visit
+<span class="k">kubectl</span> get pvc numbers<span class="d"> -o</span> jsonpath=<span class="s">'{.status.phase}'</span></pre><div class="out"><div class="in file">✎ claim.yaml is saved</div><div class="in file">✎ pod.yaml is saved</div><div class="in">$ kubectl apply -f claim.yaml</div><div class="o">persistentvolumeclaim/numbers created</div><div class="in">$ kubectl apply -f pod.yaml</div><div class="o">pod/shop created</div><div class="in">$ kubectl wait --for=condition=Ready pod/shop --timeout=120s</div><div class="o">pod/shop condition met</div><div class="in">$ kubectl exec shop -- wget -qO- localhost:8080/visit</div><div class="o">visit 1</div><div class="in">$ kubectl exec shop -- wget -qO- localhost:8080/visit</div><div class="o">visit 2</div><div class="in">$ kubectl delete pod shop</div><div class="o">pod &quot;shop&quot; deleted from default namespace</div><div class="in">$ kubectl apply -f pod.yaml</div><div class="o">pod/shop created</div><div class="in">$ kubectl wait --for=condition=Ready pod/shop</div><div class="o">pod/shop condition met</div><div class="in">$ kubectl exec shop -- wget -qO- localhost:8080/visit</div><div class="o">visit 3</div><div class="in">$ kubectl get pvc numbers -o jsonpath='{.status.phase}'</div><div class="o">Bound</div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Access mode</th><th scope="col">Who may mount it for writing</th></tr></thead><tbody><tr><th scope="row"><code>ReadWriteOnce</code> (RWO)</th><td data-l="Who may mount it for writing">one <strong>node</strong> (several pods on it are possible)</td></tr><tr><th scope="row"><code>ReadWriteOncePod</code></th><td data-l="Who may mount it for writing">really only one pod</td></tr><tr><th scope="row"><code>ReadWriteMany</code> (RWX)</th><td data-l="Who may mount it for writing">many nodes. Needs network storage such as NFS or EFS.</td></tr><tr><th scope="row"><code>ReadOnlyMany</code></th><td data-l="Who may mount it for writing">many, only for reading</td></tr></tbody></table></div><div class="note warn"><strong>Watch out</strong><p>What happens to the disk when the PVC is deleted, the <strong>reclaim policy</strong> says. With automatically created disks it is usually <code>Delete</code>: the data are gone. For important data set <code>Retain</code>.</p></div><h2 id="statefulset-with-a-name-on-the-door">StatefulSet: with a name on the door</h2><div class="box" data-run><div class="lbl"><span>Fixed names, one after the other</span></div><pre tabindex="0"><span class="f">=== db.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Service
+<span class="k">metadata:</span>
+<span class="k">  name:</span> db
+<span class="k">spec:</span>
+<span class="k">  clusterIP:</span> None
+<span class="k">  selector:</span> { app: db }
+<span class="k">  ports:</span> [{ port: 6379 }]
+---
+<span class="k">apiVersion:</span> apps/v1
+<span class="k">kind:</span> StatefulSet
+<span class="k">metadata:</span>
+<span class="k">  name:</span> db
+<span class="k">spec:</span>
+<span class="k">  serviceName:</span> db
+<span class="k">  replicas:</span> 3
+<span class="k">  selector:</span>
+<span class="k">    matchLabels:</span> { app: db }
+<span class="k">  template:</span>
+<span class="k">    metadata:</span>
+<span class="k">      labels:</span> { app: db }
+<span class="k">    spec:</span>
+<span class="k">      containers:</span>
+<span class="k">        - name:</span> redis
+<span class="k">          image:</span> redis:8-alpine
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> db.yaml
+<span class="k">kubectl</span> rollout status statefulset/db
+<span class="k">kubectl</span> get pods<span class="d"> -o</span> name
+<span class="k">kubectl</span> exec db-1 -- redis-cli set tea 20
+<span class="k">kubectl</span> exec db-0 -- redis-cli<span class="d"> -h</span> db-1.db get tea
+<span class="k">kubectl</span> delete pod db-1
+<span class="k">kubectl</span> rollout status statefulset/db
+<span class="k">kubectl</span> get pods<span class="d"> -o</span> name</pre><div class="out"><div class="in file">✎ db.yaml is saved</div><div class="in">$ kubectl apply -f db.yaml</div><div class="o">service/db created
+statefulset.apps/db created</div><div class="in">$ kubectl rollout status statefulset/db</div><div class="o">Waiting for 3 pods to be ready...
+Waiting for 2 pods to be ready...
+Waiting for 1 pods to be ready...
+statefulset rolling update complete 3 pods at revision db-r2qcprwtnh...</div><div class="in">$ kubectl get pods -o name</div><div class="o">pod/db-0
+pod/db-1
+pod/db-2</div><div class="in">$ kubectl exec db-1 -- redis-cli set tea 20</div><div class="o">OK</div><div class="in">$ kubectl exec db-0 -- redis-cli -h db-1.db get tea</div><div class="o">20</div><div class="in">$ kubectl delete pod db-1</div><div class="o">pod &quot;db-1&quot; deleted from default namespace</div><div class="in">$ kubectl rollout status statefulset/db</div><div class="o">Waiting for 1 pods to be ready...
+statefulset rolling update complete 3 pods at revision db-r2qcprwtnh...</div><div class="in">$ kubectl get pods -o name</div><div class="o">pod/db-0
+pod/db-1
+pod/db-2</div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Deployment</th><th scope="col">StatefulSet</th></tr></thead><tbody><tr><th scope="row">Names</th><td data-l="Deployment">random, <code>shop-7d9f…-x2k4p</code></td><td data-l="StatefulSet">fixed, <code>db-0</code>, <code>db-1</code></td></tr><tr><th scope="row">Order</th><td data-l="Deployment">all at once</td><td data-l="StatefulSet">one after the other, and back down in reverse</td></tr><tr><th scope="row">Storage</th><td data-l="Deployment">all share the same claim</td><td data-l="StatefulSet"><strong>each its own</strong> (<code>volumeClaimTemplates</code>)</td></tr><tr><th scope="row">Address</th><td data-l="Deployment">one for all</td><td data-l="StatefulSet">each pod its own: <code>db-1.db</code></td></tr><tr><th scope="row">For</th><td data-l="Deployment">web servers, workers</td><td data-l="StatefulSet">databases, Kafka, Elasticsearch</td></tr></tbody></table></div><section class="demo" data-demo="desks"></section><div class="note tip"><strong>Remember</strong><p>A StatefulSet gives names, order and disks. It does <strong>not</strong> know how to copy a database or choose a new leader. This knowledge is in an <strong>operator</strong>, a controller for a certain program. Or you take a managed database from the cloud. Often that is the wisest.</p></div><h2 id="daemonset-one-on-every-floor">DaemonSet: one on every floor</h2><p>One pod on <strong>every</strong> node: for collecting logs, measuring, networks. If a node is added, it gets one by itself.</p><div class="box" data-run><div class="lbl"><span>One per node</span></div><pre tabindex="0"><span class="f">=== agent.yaml</span>
+<span class="k">apiVersion:</span> apps/v1
+<span class="k">kind:</span> DaemonSet
+<span class="k">metadata:</span>
+<span class="k">  name:</span> agent
+<span class="k">spec:</span>
+<span class="k">  selector:</span>
+<span class="k">    matchLabels:</span> { app: agent }
+<span class="k">  template:</span>
+<span class="k">    metadata:</span>
+<span class="k">      labels:</span> { app: agent }
+<span class="k">    spec:</span>
+<span class="k">      containers:</span>
+<span class="k">        - name:</span> agent
+<span class="k">          image:</span> busybox:1.37
+<span class="k">          command:</span> [sleep, <span class="s">&quot;3600&quot;</span>]
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> agent.yaml
+<span class="k">kubectl</span> rollout status daemonset/agent
+<span class="k">kubectl</span> get pods<span class="d"> -o</span> jsonpath=<span class="s">'{range .items[*]}{.spec.nodeName}{&quot;\n&quot;}{end}'</span> | sort</pre><div class="out"><div class="in file">✎ agent.yaml is saved</div><div class="in">$ kubectl apply -f agent.yaml</div><div class="o">daemonset.apps/agent created</div><div class="in">$ kubectl rollout status daemonset/agent</div><div class="o">Waiting for daemon set &quot;agent&quot; rollout to finish: 0 of 2 updated pods are available...
+daemon set &quot;agent&quot; successfully rolled out</div><div class="in">$ kubectl get pods -o jsonpath='{range .items[*]}{.spec.nodeName}{&quot;\n&quot;}{end}' | sort</div><div class="o">node-1
+node-2</div></div></div><p>On <code>control</code> none is running, because of the taint. Real agents bring a toleration.</p><h2 id="job-and-cronjob-work-that-ends">Job and CronJob: work that ends</h2><p>A Deployment would restart a finished program again and again. A <strong>Job</strong> wants the opposite: run until it has <strong>succeeded</strong>, then stop.</p><div class="box" data-run><div class="lbl"><span>Once, and until it works</span></div><pre tabindex="0"><span class="f">=== job.yaml</span>
+<span class="k">apiVersion:</span> batch/v1
+<span class="k">kind:</span> Job
+<span class="k">metadata:</span>
+<span class="k">  name:</span> report
+<span class="k">spec:</span>
+<span class="k">  completions:</span> 3
+<span class="k">  parallelism:</span> 3
+<span class="k">  backoffLimit:</span> 4
+<span class="k">  template:</span>
+<span class="k">    spec:</span>
+<span class="k">      restartPolicy:</span> Never
+<span class="k">      containers:</span>
+<span class="k">        - name:</span> report
+<span class="k">          image:</span> busybox:1.37
+<span class="k">          command:</span> [sh,<span class="d"> -c</span>, <span class="s">&quot;echo report written&quot;</span>]
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> job.yaml
+<span class="k">kubectl</span> wait<span class="d"> --for</span>=condition=Complete job/report
+<span class="k">kubectl</span> get job report<span class="d"> -o</span> jsonpath=<span class="s">'{.status.succeeded}'</span>
+<span class="k">kubectl</span> logs<span class="d"> -l</span> job-name=report</pre><div class="out"><div class="in file">✎ job.yaml is saved</div><div class="in">$ kubectl apply -f job.yaml</div><div class="o">job.batch/report created</div><div class="in">$ kubectl wait --for=condition=Complete job/report</div><div class="o">job.batch/report condition met</div><div class="in">$ kubectl get job report -o jsonpath='{.status.succeeded}'</div><div class="o">3</div><div class="in">$ kubectl logs -l job-name=report</div><div class="o">report written
+report written
+report written</div></div></div><p>A <strong>CronJob</strong> creates a Job on a schedule: <code>0 2 * * *</code> is every night at 2.</p><div class="box" data-run><div class="lbl"><span>Every minute</span></div><pre tabindex="0"><span class="k">kubectl</span> create cronjob tick<span class="d"> --image</span>=busybox:1.37<span class="d"> --schedule</span>=<span class="s">'*/1 * * * *'</span> -- echo tick
+<span class="k">sleep</span> 150
+<span class="k">kubectl</span> get jobs</pre><div class="out"><div class="in">$ kubectl create cronjob tick --image=busybox:1.37 --schedule='*/1 * * * *' -- echo tick</div><div class="o">cronjob.batch/tick created</div><div class="in">$ sleep 150</div><div class="o"></div><div class="in">$ kubectl get jobs</div><div class="o">NAME            STATUS     COMPLETIONS   DURATION   AGE
+tick-29935321   Complete   1/1           0s         90s
+tick-29935322   Complete   1/1           0s         30s</div></div></div><div class="note warn"><strong>Watch out</strong><p>A CronJob can very rarely run twice, or not at all. So the work must be <strong>idempotent</strong>: running it twice does no harm. <code>concurrencyPolicy: Forbid</code> stops a new run from starting while the last one is still going.</p></div><div class="note say"><strong>Say it in an interview</strong><p>“Deployment for apps without state, StatefulSet for fixed names and own disks, DaemonSet for one per node, Job for work that ends, CronJob on a schedule. Storage comes through a PVC, the StorageClass creates the disk.”</p></div><div class="task" id="t-st1"><p class="tq"><b>Try it</b> Order 2Gi of storage with the claim <code>cache-data</code>, and let the pod <code>cache</code> (<code>redis:8-alpine</code>) use it at <code>/data</code>.</p><noscript><pre><span class="f">=== all.yaml</span>
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> PersistentVolumeClaim
+<span class="k">metadata:</span>
+<span class="k">  name:</span> cache-data
+<span class="k">spec:</span>
+<span class="k">  accessModes:</span> [ReadWriteOnce]
+<span class="k">  resources:</span>
+<span class="k">    requests:</span> { storage: 2Gi }
+---
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Pod
+<span class="k">metadata:</span>
+<span class="k">  name:</span> cache
+<span class="k">spec:</span>
+<span class="k">  volumes:</span>
+<span class="k">    - name:</span> data
+<span class="k">      persistentVolumeClaim:</span> { claimName: cache-data }
+<span class="k">  containers:</span>
+<span class="k">    - name:</span> cache
+<span class="k">      image:</span> redis:8-alpine
+<span class="k">      volumeMounts:</span>
+        - { name: data, mountPath: /data }
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> all.yaml</pre></noscript><script type="application/json">{"id":"t-st1","q":"Order 2Gi of storage with the claim `cache-data`, and let the pod `cache` (`redis:8-alpine`) use it at `/data`.","sol":"=== all.yaml\napiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: cache-data\nspec:\n  accessModes: [ReadWriteOnce]\n  resources:\n    requests: { storage: 2Gi }\n---\napiVersion: v1\nkind: Pod\nmetadata:\n  name: cache\nspec:\n  volumes:\n    - name: data\n      persistentVolumeClaim: { claimName: cache-data }\n  containers:\n    - name: cache\n      image: redis:8-alpine\n      volumeMounts:\n        - { name: data, mountPath: /data }\n=== run\nkubectl apply -f all.yaml","hint":"PersistentVolumeClaim with accessModes and resources.requests.storage. In the pod: volumes and volumeMounts.","start":"=== all.yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: cache\nspec:\n  containers:\n    - name: cache\n      image: redis:8-alpine\n=== run\nkubectl apply -f all.yaml"}</script></div><div class="task" id="t-st2"><p class="tq"><b>Try it</b> Create a Job <code>import</code> that runs once with <code>busybox:1.37</code> and prints <code>42 rows</code>. Wait until it is finished.</p><noscript><pre><span class="k">kubectl</span> create job import<span class="d"> --image</span>=busybox:1.37 -- echo <span class="s">&quot;42 rows&quot;</span>
+<span class="k">kubectl</span> wait<span class="d"> --for</span>=condition=Complete job/import</pre></noscript><script type="application/json">{"id":"t-st2","q":"Create a Job `import` that runs once with `busybox:1.37` and prints `42 rows`. Wait until it is finished.","sol":"kubectl create job import --image=busybox:1.37 -- echo \"42 rows\"\nkubectl wait --for=condition=Complete job/import","hint":"kubectl create job NAME --image=… -- echo …, then kubectl wait --for=condition=Complete.","then":"kubectl logs job/import"}</script></div><div class="quiz" data-quiz="you-want-three-copies-of-a-database-each-with-its-own-disk-what-do-you-take"><p class="qz">You want three copies of a database, each with its own disk. What do you take?</p><div class="opts"><button type="button" data-ok="1" data-why="Each gets a fixed name and its own claim, and finds it again after a restart.">StatefulSet with volumeClaimTemplates</button><button type="button" data-ok="0" data-why="All three would share the same disk.">Deployment with a PVC</button><button type="button" data-ok="0" data-why="It runs one per node, without own claims.">DaemonSet</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is the difference between a Deployment and a StatefulSet?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Deployment: interchangeable pods, random names. StatefulSet: fixed names, fixed order, each its own storage and its own DNS name.</p></div></details>
+<details class="qa often"><summary><span class="qt">What are PV, PVC and StorageClass?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>PVC is the request of the app, PV the real storage, StorageClass the description of how it is created automatically.</p></div></details>
+<details class="qa often"><summary><span class="qt">When do you use a DaemonSet?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>If one pod is needed on every node: logs, metrics, network, storage drivers.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between a Job and a Deployment?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A Job ends when the work is done, and repeats only after errors. A Deployment keeps programs running for ever.</p></div></details>
+<details class="qa "><summary><span class="qt">Does the data stay when a StatefulSet is deleted?</span></summary><div class="ans"><p>Yes, by default the claims stay. You delete them yourself, or set <code>persistentVolumeClaimRetentionPolicy</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What does ReadWriteOnce mean?</span></summary><div class="ans"><p>One node may mount it for writing. Several pods on the same node are possible. Only one pod: ReadWriteOncePod.</p></div></details>
+<details class="qa "><summary><span class="qt">A PVC stays <code>Pending</code>. Why?</span></summary><div class="ans"><p>No StorageClass, no fitting volume, or <code>WaitForFirstConsumer</code>: then it only waits until a pod uses it, and that is normal.</p></div></details>
+<details class="qa "><summary><span class="qt">Would you run databases in Kubernetes?</span></summary><div class="ans"><p>Possible with a good operator, backups and experience. Without this team knowledge, a managed database is safer.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is an operator?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>A controller with its own object types (CRDs) that knows how to run a certain program: backups, updates, change of leader.</p></div></details>
+<details class="qa next"><summary><span class="qt">A pod with a RWO disk hangs after its node failed. Why?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The disk still counts as attached to the old node. Only when that is cleared up may another node take it, so that never two write.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="state">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="placing.html"><small>Previous</small>Which machine?</a><a rel="next" href="safety.html"><small>Next</small>Safety</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="docker-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="shop.js?v=1"></script>
+<script src="yaml.js?v=1"></script>
+<script src="box.js?v=1"></script>
+<script src="docker.js?v=1"></script>
+<script src="kube.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

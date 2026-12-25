@@ -1,0 +1,138 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small and safe Docker images: multi-stage builds · Docker and Kubernetes Field Guide</title>
+<meta name="description" content="Multi-stage builds, slim, Alpine and distroless images, running as a normal user, build secrets and scanning.">
+<meta property="og:title" content="Small and safe Docker images: multi-stage builds · Docker and Kubernetes Field Guide">
+<meta property="og:description" content="Multi-stage builds, slim, Alpine and distroless images, running as a normal user, build secrets and scanning.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/docker-field-guide/small">
+<meta property="og:image" content="https://yashgandhi.app/docker-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Docker and Kubernetes Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/docker-field-guide/small">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Small and safe Docker images: multi-stage builds · Docker and Kubernetes Field Guide","description":"Multi-stage builds, slim, Alpine and distroless images, running as a normal user, build secrets and scanning.","url":"https://yashgandhi.app/docker-field-guide/small","image":"https://yashgandhi.app/docker-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Docker and Kubernetes Field Guide","item":"https://yashgandhi.app/docker-field-guide/"},{"@type":"ListItem","position":3,"name":"Small and safe images","item":"https://yashgandhi.app/docker-field-guide/small"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5394%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDK%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="small">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Docker and Kubernetes Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Docker</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What a container is</span></a><a href="images.html" data-ch="images"><span class="n">2</span><span>Images and layers</span></a><a href="dockerfile.html" data-ch="dockerfile"><span class="n">3</span><span>The Dockerfile</span></a><a href="start.html" data-ch="start"><span class="n">4</span><span>Starting and stopping</span></a><a href="small.html" aria-current="page" data-ch="small"><span class="n">5</span><span>Small and safe images</span></a><a href="data.html" data-ch="data"><span class="n">6</span><span>Data that stays</span></a><a href="network.html" data-ch="network"><span class="n">7</span><span>Ports and networks</span></a><a href="compose.html" data-ch="compose"><span class="n">8</span><span>Docker Compose</span></a><p class="part">Kubernetes</p><a href="kubernetes.html" data-ch="kubernetes"><span class="n">9</span><span>What Kubernetes does</span></a><a href="pods.html" data-ch="pods"><span class="n">10</span><span>Pods</span></a><a href="deployments.html" data-ch="deployments"><span class="n">11</span><span>Deployments and updates</span></a><a href="services.html" data-ch="services"><span class="n">12</span><span>Services and the way in</span></a><a href="config.html" data-ch="config"><span class="n">13</span><span>Settings and secrets</span></a><a href="health.html" data-ch="health"><span class="n">14</span><span>Health and goodbye</span></a><a href="resources.html" data-ch="resources"><span class="n">15</span><span>CPU, memory, scaling</span></a><a href="placing.html" data-ch="placing"><span class="n">16</span><span>Which machine?</span></a><a href="state.html" data-ch="state"><span class="n">17</span><span>Storage and other workers</span></a><a href="safety.html" data-ch="safety"><span class="n">18</span><span>Safety</span></a><p class="part">Get ready</p><a href="trouble.html" data-ch="trouble"><span class="n">19</span><span>Finding mistakes</span></a><a href="problems.html" data-ch="problems"><span class="n">20</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 5 of 20</p>
+<h1>Small and safe images</h1>
+<p class="lede">Take the cake to the party, not the kitchen.</p>
+
+<p class="jump">On this page: <a href="#why-small">Why small?</a> <a href="#kitchen-and-plate">Kitchen and plate</a> <a href="#not-as-root">Not as root</a> <a href="#secrets-while-building">Secrets while building</a> <a href="#checklist-for-a-good-image">Checklist for a good image</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You bake a cake for a party. You don't take the oven, the mixer and the flour along. You take only the cake. A <strong>multi-stage build</strong> does the same: one stage is the kitchen, the other is the plate. Only the plate is shipped.</p></div><h2 id="why-small">Why small?</h2><p>Smaller images are fetched faster, so a new server is ready sooner. And what isn't there can't be attacked: without a shell, a compiler and 400 packages there are fewer security holes to fix.</p><div class="box" data-run><div class="lbl"><span>Three times the same Node</span></div><pre tabindex="0"><span class="k">docker</span> pull<span class="d"> -q</span> node:26
+<span class="k">docker</span> pull<span class="d"> -q</span> node:26-slim
+<span class="k">docker</span> images node</pre><div class="out"><div class="in">$ docker pull -q node:26</div><div class="o">docker.io/library/node:26</div><div class="in">$ docker pull -q node:26-slim</div><div class="o">docker.io/library/node:26-slim</div><div class="in">$ docker images node</div><div class="o">IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+node:26          3aa29a9ba8f7   1.82GB       471MB
+node:26-alpine   16c38eb3d4fe   255MB        66.2MB
+node:26-slim     523a39e64b76   366MB        94.9MB</div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Base</th><th scope="col">What is in it</th><th scope="col">Watch out</th></tr></thead><tbody><tr><th scope="row"><code>node:26</code></th><td data-l="What is in it">Debian with compilers and much more</td><td data-l="Watch out">comfortable, but big</td></tr><tr><th scope="row"><code>node:26-slim</code></th><td data-l="What is in it">Debian with only what is needed</td><td data-l="Watch out">a good default</td></tr><tr><th scope="row"><code>node:26-alpine</code></th><td data-l="What is in it">Alpine Linux, very small</td><td data-l="Watch out">another C library (<strong>musl</strong>): some native modules need care</td></tr><tr><th scope="row">distroless, hardened</th><td data-l="What is in it">only the runtime, no shell</td><td data-l="Watch out">looking inside needs other tricks</td></tr><tr><th scope="row"><code>scratch</code></th><td data-l="What is in it">nothing at all</td><td data-l="Watch out">for a single finished binary, for example from Go</td></tr></tbody></table></div><p>Docker has given away its <strong>Hardened Images</strong> for free since December 2025: small, without root, and with a list of ingredients.</p><h2 id="kitchen-and-plate">Kitchen and plate</h2><div class="box" data-run><div class="lbl"><span>Multi-stage build</span></div><pre tabindex="0"><span class="f">=== Dockerfile</span>
+<span class="k">FROM</span> node:26-alpine <span class="k">AS</span> kitchen
+<span class="k">WORKDIR</span> /app
+<span class="k">COPY</span> package*.json ./
+<span class="k">RUN</span> npm ci
+<span class="k">COPY</span> . .
+<span class="k">RUN</span> npm run build
+
+<span class="k">FROM</span> node:26-alpine
+<span class="k">WORKDIR</span> /app
+<span class="k">COPY</span> package*.json ./
+<span class="k">RUN</span> npm ci<span class="d"> --omit</span>=dev
+<span class="k">COPY</span><span class="d"> --from</span>=kitchen /app/dist ./dist
+<span class="k">USER</span> node
+<span class="k">CMD</span> [<span class="s">&quot;node&quot;</span>, <span class="s">&quot;dist/server.js&quot;</span>]
+<span class="f">=== run</span>
+<span class="k">docker</span> build<span class="d"> -t</span> plate .
+<span class="k">docker</span> build<span class="d"> -q</span><span class="d"> --target</span> kitchen<span class="d"> -t</span> kitchen .
+<span class="k">docker</span> run<span class="d"> --rm</span> kitchen ls node_modules
+<span class="k">docker</span> run<span class="d"> --rm</span> plate ls node_modules
+<span class="k">docker</span> images plate
+<span class="k">docker</span> images kitchen</pre><div class="out"><div class="in file">✎ Dockerfile is saved</div><div class="in">$ docker build -t plate .</div><div class="o">[+] Building 30.5s (8/8) FINISHED
+ =&gt; [kitchen 1/6] FROM docker.io/library/node:26-alpine  0.0s
+ =&gt; CACHED [kitchen 2/6] WORKDIR /app                    0.0s
+ =&gt; [kitchen 3/6] COPY package*.json ./                  0.1s
+ =&gt; [kitchen 4/6] RUN npm ci                             12.0s
+ =&gt; [kitchen 5/6] COPY . .                               0.1s
+ =&gt; [kitchen 6/6] RUN npm run build                      6.0s
+ =&gt; [stage-1 4/5] RUN npm ci --omit=dev                  12.0s
+ =&gt; [stage-1 5/5] COPY --from=kitchen /app/dist ./dist   0.1s
+ =&gt; naming to docker.io/library/plate:latest</div><div class="in">$ docker build -q --target kitchen -t kitchen .</div><div class="o">sha256:5fbd9ebd553a91dab023ac9ab3b5234ca2e13e36a1333dbdec01bbf9feea3649</div><div class="in">$ docker run --rm kitchen ls node_modules</div><div class="o">express
+typescript</div><div class="in">$ docker run --rm plate ls node_modules</div><div class="o">express</div><div class="in">$ docker images plate</div><div class="o">IMAGE          ID             DISK USAGE   CONTENT SIZE   EXTRA
+plate:latest   5623c102d2de   261MB        67.6MB</div><div class="in">$ docker images kitchen</div><div class="o">IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+kitchen:latest   5fbd9ebd553a   344MB        89.3MB</div></div></div><p>The kitchen has TypeScript and the sources. The plate has only the finished program and what it needs to run. <code>COPY --from</code> carries it over. Steps 2 and 3 of the plate are missing in the list, because they are the same as in the kitchen. Docker does such steps only once. <code>--target</code> stops at a certain stage, for example for tests.</p><section class="demo" data-demo="stages"></section><h2 id="not-as-root">Not as root</h2><p>Without <code>USER</code>, the program in the container is <strong>root</strong>. If somebody breaks in, they can change everything in the container, and with a hole in the kernel perhaps more. So use a normal user:</p><div class="box" data-run><div class="lbl"><span>A normal user can't break much</span></div><pre tabindex="0"><span class="k">docker</span> run<span class="d"> --rm</span> shop:1 whoami
+<span class="k">docker</span> run<span class="d"> --rm</span> shop:1 sh<span class="d"> -c</span> <span class="s">'echo hacked &gt; /app/server.js'</span>
+<span class="k">docker</span> run<span class="d"> --rm</span><span class="d"> --user</span> root shop:1 whoami
+<span class="k">docker</span> run<span class="d"> --rm</span><span class="d"> --read-only</span> shop:1 sh<span class="d"> -c</span> <span class="s">'echo x &gt; /tmp/x'</span></pre><div class="out"><div class="in">$ docker run --rm shop:1 whoami</div><div class="o">node</div><div class="in">$ docker run --rm shop:1 sh -c 'echo hacked &gt; /app/server.js'</div><div class="o"><span class="bad">sh: line 0: can't create /app/server.js: Permission denied</span></div><div class="in">$ docker run --rm --user root shop:1 whoami</div><div class="o">root</div><div class="in">$ docker run --rm --read-only shop:1 sh -c 'echo x &gt; /tmp/x'</div><div class="o"><span class="bad">sh: line 0: can't create /tmp/x: Read-only file system</span></div></div></div><p>The Node images bring the user <code>node</code>. Elsewhere you create one with <code>adduser</code>. If the app has to write into a folder, give it only this folder: <code>COPY --chown=node</code>, or <code>RUN mkdir data &amp;&amp; chown node data</code> before <code>USER node</code>.</p><h2 id="secrets-while-building">Secrets while building</h2><p>Sometimes the build needs a token, for example for a private package registry. With <code>ARG</code> or <code>COPY</code> it would stay in the image. With a <strong>secret mount</strong> it is only there during this one step:</p><div class="box" data-run><div class="lbl"><span>There, and gone again</span></div><pre tabindex="0"><span class="f">=== token.txt</span>
+abc123
+<span class="f">=== Dockerfile</span>
+<span class="k">FROM</span> busybox:1.37
+<span class="k">RUN</span><span class="d"> --mount</span>=type=secret,id=token sh<span class="d"> -c</span> <span class="s">'wc -c &lt; /run/secrets/token &gt; /length.txt'</span>
+<span class="f">=== run</span>
+<span class="k">docker</span> build<span class="d"> -q</span><span class="d"> -t</span> safe<span class="d"> --secret</span> id=token,src=token.txt .
+<span class="k">docker</span> run<span class="d"> --rm</span> safe cat /length.txt
+<span class="k">docker</span> run<span class="d"> --rm</span> safe ls /run/secrets
+<span class="k">docker</span> history safe<span class="d"> --format</span> <span class="s">'{{.CreatedBy}}'</span> | grep<span class="d"> -c</span> abc123</pre><div class="out"><div class="in file">✎ token.txt is saved</div><div class="in file">✎ Dockerfile is saved</div><div class="in">$ docker build -q -t safe --secret id=token,src=token.txt .</div><div class="o">sha256:a40000d5a5fe7a666c572234bcf95879e28b659d1bc70aa84891ab66d5fa0795</div><div class="in">$ docker run --rm safe cat /length.txt</div><div class="o">7</div><div class="in">$ docker run --rm safe ls /run/secrets</div><div class="o"><span class="bad">ls: /run/secrets: No such file or directory</span></div><div class="in">$ docker history safe --format '{{.CreatedBy}}' | grep -c abc123</div><div class="o">0</div></div></div><h2 id="checklist-for-a-good-image">Checklist for a good image</h2><ul><li>a fixed version of the base, not <code>latest</code></li><li>multi-stage, only what is needed for running</li><li><code>USER</code> that isn't root</li><li>no secrets in layers, <code>ENV</code> or <code>ARG</code></li><li><code>.dockerignore</code></li><li>scan regularly (<code>docker scout</code>, Trivy, Grype) and <strong>build again</strong> often, so that fixes of the base arrive</li><li>if possible, start it with <code>--read-only</code> and without extra rights (<code>--cap-drop ALL</code>)</li></ul><div class="note say"><strong>Say it in an interview</strong><p>“I build in stages: a big one for compiling, a small one for running. I start from slim or a hardened image, run as a normal user, mount secrets only for the build, and scan. That makes deployments quicker and leaves less to attack.”</p></div><div class="task" id="t-m1"><p class="tq"><b>Try it</b> The image <code>app</code> carries TypeScript around, although only <code>dist</code> is needed. Make two stages: the first called <code>build</code> as it is now, the second from <code>node:26-alpine</code> with only <code>/app/dist</code> and nothing else in <code>/app</code>.</p><noscript><pre><span class="f">=== Dockerfile</span>
+<span class="k">FROM</span> node:26-alpine <span class="k">AS</span> build
+<span class="k">WORKDIR</span> /app
+<span class="k">COPY</span> . .
+<span class="k">RUN</span> npm ci
+<span class="k">RUN</span> npm run build
+<span class="k">FROM</span> node:26-alpine
+<span class="k">WORKDIR</span> /app
+<span class="k">COPY</span><span class="d"> --from</span>=build /app/dist ./dist
+<span class="k">CMD</span> [<span class="s">&quot;node&quot;</span>, <span class="s">&quot;dist/server.js&quot;</span>]
+<span class="f">=== run</span>
+<span class="k">docker</span> build<span class="d"> -t</span> app .</pre></noscript><script type="application/json">{"id":"t-m1","q":"The image `app` carries TypeScript around, although only `dist` is needed. Make two stages: the first called `build` as it is now, the second from `node:26-alpine` with only `/app/dist` and nothing else in `/app`.","sol":"=== Dockerfile\nFROM node:26-alpine AS build\nWORKDIR /app\nCOPY . .\nRUN npm ci\nRUN npm run build\nFROM node:26-alpine\nWORKDIR /app\nCOPY --from=build /app/dist ./dist\nCMD [\"node\", \"dist/server.js\"]\n=== run\ndocker build -t app .","hint":"FROM … AS build, then a second FROM, WORKDIR /app and COPY --from=build /app/dist ./dist.","state":"then","start":"=== Dockerfile\nFROM node:26-alpine\nWORKDIR /app\nCOPY . .\nRUN npm ci\nRUN npm run build\nCMD [\"node\", \"dist/server.js\"]\n=== run\ndocker build -t app .","then":"docker run --rm app ls ;; docker run --rm app ls dist ;; docker run -d --name x1 -p 9000:8080 app | wc -l ;; sleep 1 ;; curl -s localhost:9000/health"}</script></div><div class="task" id="t-m2"><p class="tq"><b>Try it</b> <code>/visit</code> counts visitors in the file <code>/app/data/visits</code>. As user <code>node</code> it isn't allowed to write there. Fix the Dockerfile, but the program must still not run as root. Build it as <code>counter</code>.</p><noscript><pre><span class="f">=== Dockerfile</span>
+<span class="k">FROM</span> node:26-alpine
+<span class="k">WORKDIR</span> /app
+<span class="k">COPY</span> server.js .
+<span class="k">RUN</span> mkdir data &amp;&amp; chown node data
+<span class="k">ENV</span> DATA_FILE=/app/data/visits
+<span class="k">USER</span> node
+<span class="k">CMD</span> [<span class="s">&quot;node&quot;</span>, <span class="s">&quot;server.js&quot;</span>]
+<span class="f">=== run</span>
+<span class="k">docker</span> build<span class="d"> -t</span> counter .</pre></noscript><script type="application/json">{"id":"t-m2","q":"`/visit` counts visitors in the file `/app/data/visits`. As user `node` it isn't allowed to write there. Fix the Dockerfile, but the program must still not run as root. Build it as `counter`.","sol":"=== Dockerfile\nFROM node:26-alpine\nWORKDIR /app\nCOPY server.js .\nRUN mkdir data && chown node data\nENV DATA_FILE=/app/data/visits\nUSER node\nCMD [\"node\", \"server.js\"]\n=== run\ndocker build -t counter .","hint":"Create the folder and give it to node, before the line USER node.","state":"then","start":"=== Dockerfile\nFROM node:26-alpine\nWORKDIR /app\nCOPY server.js .\nRUN mkdir data\nENV DATA_FILE=/app/data/visits\nUSER node\nCMD [\"node\", \"server.js\"]\n=== run\ndocker build -t counter .\ndocker run -d --name try -p 8080:8080 counter\nsleep 1\ncurl -s localhost:8080/visit","then":"docker run -d --name x1 -p 9000:8080 counter | wc -l ;; sleep 1 ;; docker exec x1 whoami ;; curl -s localhost:9000/visit ;; curl -s localhost:9000/visit ;; docker run --rm counter sh -c 'echo x > /app/server.js' 2>&1 | grep -c denied"}</script></div><div class="quiz" data-quiz="your-image-has-no-shell-docker-exec-app-sh-fails-is-this-a-mistake"><p class="qz">Your image has no shell. <code>docker exec app sh</code> fails. Is this a mistake?</p><div class="opts"><button type="button" data-ok="1" data-why="Less to attack. For looking inside use docker debug, or docker cp and the logs.">No, this is wanted</button><button type="button" data-ok="0" data-why="A program doesn't need one.">Yes, every image needs a shell</button><button type="button" data-ok="0" data-why="Distroless images are made like this.">Yes, the build was broken off</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is a multi-stage build?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Several <code>FROM</code> in one Dockerfile. In the first stage you compile, in the last you copy only the result. Compilers and sources don't get into the final image.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you make an image smaller?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Smaller base, multi-stage, no development dependencies, clean up in the same RUN, .dockerignore.</p></div></details>
+<details class="qa often"><summary><span class="qt">Why shouldn't a container run as root?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>If somebody breaks in, they would have all rights in the container, and a hole in the kernel or a mounted folder would reach the host. A normal user limits the damage.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you use a secret in a build?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>RUN --mount=type=secret</code>. It is only there for this step. Not with ARG, ENV or COPY, because these stay in the layers or in the history.</p></div></details>
+<details class="qa "><summary><span class="qt">Alpine or slim?</span></summary><div class="ans"><p>Alpine is smaller but uses musl instead of glibc. That can cause trouble with native modules. Slim is a safe default.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a distroless image?</span></summary><div class="ans"><p>Only the runtime and its libraries, without a shell and package manager.</p></div></details>
+<details class="qa "><summary><span class="qt">How do security fixes get into your images?</span></summary><div class="ans"><p>Only by building again with a new base. So build and scan regularly, even if your code doesn't change.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is an SBOM?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>A list of all ingredients of the image. If a library gets a hole, you find out quickly which images contain it.</p></div></details>
+<details class="qa next"><summary><span class="qt">What do capabilities do?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>They split up the power of root. <code>--cap-drop ALL</code> takes everything away, and you give back only what is needed.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="small">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="start.html"><small>Previous</small>Starting and stopping</a><a rel="next" href="data.html"><small>Next</small>Data that stays</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="docker-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="shop.js?v=1"></script>
+<script src="yaml.js?v=1"></script>
+<script src="box.js?v=1"></script>
+<script src="docker.js?v=1"></script>
+<script src="kube.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

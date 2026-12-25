@@ -1,0 +1,4 @@
+<figure class="fig" role="img" aria-label="Visitors go to a load balancer, then to many shop pods with automatic scaling, then to Redis, the database, and a queue with workers.">
+<div class="way"><i>Visitors</i><b>→</b><i>Gateway<small>HTTPS</small></i><b>→</b><i class="m">Shop pods<small>HPA: 4 to 40</small></i><b>→</b><i>Redis<small>sessions, cache</small></i><b>→</b><i>Database<small>managed</small></i></div>
+<div class="way"><i class="m">Shop pods</i><b>→</b><i>Queue</i><b>→</b><i>Workers<small>emails, invoices</small></i></div>
+<figcaption>What has no state is multiplied. What has state is protected.</figcaption></figure>

@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker and Kubernetes practice problems · Docker and Kubernetes Field Guide</title>
+<meta name="description" content="Mixed Docker and Kubernetes tasks that the page checks, and design questions as they come in interviews.">
+<meta property="og:title" content="Docker and Kubernetes practice problems · Docker and Kubernetes Field Guide">
+<meta property="og:description" content="Mixed Docker and Kubernetes tasks that the page checks, and design questions as they come in interviews.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/docker-field-guide/problems">
+<meta property="og:image" content="https://yashgandhi.app/docker-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Docker and Kubernetes Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/docker-field-guide/problems">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Docker and Kubernetes practice problems · Docker and Kubernetes Field Guide","description":"Mixed Docker and Kubernetes tasks that the page checks, and design questions as they come in interviews.","url":"https://yashgandhi.app/docker-field-guide/problems","image":"https://yashgandhi.app/docker-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Docker and Kubernetes Field Guide","item":"https://yashgandhi.app/docker-field-guide/"},{"@type":"ListItem","position":3,"name":"Problems and design","item":"https://yashgandhi.app/docker-field-guide/problems"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5394%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EDK%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="problems">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Docker and Kubernetes Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Docker</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What a container is</span></a><a href="images.html" data-ch="images"><span class="n">2</span><span>Images and layers</span></a><a href="dockerfile.html" data-ch="dockerfile"><span class="n">3</span><span>The Dockerfile</span></a><a href="start.html" data-ch="start"><span class="n">4</span><span>Starting and stopping</span></a><a href="small.html" data-ch="small"><span class="n">5</span><span>Small and safe images</span></a><a href="data.html" data-ch="data"><span class="n">6</span><span>Data that stays</span></a><a href="network.html" data-ch="network"><span class="n">7</span><span>Ports and networks</span></a><a href="compose.html" data-ch="compose"><span class="n">8</span><span>Docker Compose</span></a><p class="part">Kubernetes</p><a href="kubernetes.html" data-ch="kubernetes"><span class="n">9</span><span>What Kubernetes does</span></a><a href="pods.html" data-ch="pods"><span class="n">10</span><span>Pods</span></a><a href="deployments.html" data-ch="deployments"><span class="n">11</span><span>Deployments and updates</span></a><a href="services.html" data-ch="services"><span class="n">12</span><span>Services and the way in</span></a><a href="config.html" data-ch="config"><span class="n">13</span><span>Settings and secrets</span></a><a href="health.html" data-ch="health"><span class="n">14</span><span>Health and goodbye</span></a><a href="resources.html" data-ch="resources"><span class="n">15</span><span>CPU, memory, scaling</span></a><a href="placing.html" data-ch="placing"><span class="n">16</span><span>Which machine?</span></a><a href="state.html" data-ch="state"><span class="n">17</span><span>Storage and other workers</span></a><a href="safety.html" data-ch="safety"><span class="n">18</span><span>Safety</span></a><p class="part">Get ready</p><a href="trouble.html" data-ch="trouble"><span class="n">19</span><span>Finding mistakes</span></a><a href="problems.html" aria-current="page" data-ch="problems"><span class="n">20</span><span>Problems and design</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 20 of 20</p>
+<h1>Problems and design</h1>
+<p class="lede">Put the pieces together.</p>
+
+<p class="jump">On this page: <a href="#mixed-tasks">Mixed tasks</a> <a href="#how-to-answer-a-design-question">How to answer a design question</a> <a href="#design-a-shop-for-ten-times-the-visitors-on-sale-day">Design: a shop for ten times the visitors on sale day</a> <a href="#design-updates-without-anybody-noticing">Design: updates without anybody noticing</a> <a href="#design-from-one-server-to-kubernetes-yes-or-no">Design: from one server to Kubernetes, yes or no?</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You know the single notes. Now you play a whole song. First tasks in which several things come together, then questions as they are asked in interviews: “How would you build this?”</p></div><h2 id="mixed-tasks">Mixed tasks</h2><p>Each task stands alone. The page starts with a clean computer every time.</p><div class="task" id="t-x1"><p class="tq"><b>Try it</b> Shop and cache with plain Docker: a network <code>net</code>, in it <code>cache</code> (<code>redis:8-alpine</code>, data in the volume <code>cache-data</code> at <code>/data</code>), and <code>web</code> (<code>shop:1</code>) reachable on port 8080. <code>cache</code> must not be reachable from outside. Both should come back by themselves after a crash (<code>unless-stopped</code>).</p><noscript><pre><span class="k">docker</span> network create net
+<span class="k">docker</span> run<span class="d"> -d</span><span class="d"> --name</span> cache<span class="d"> --network</span> net<span class="d"> --restart</span> unless-stopped<span class="d"> -v</span> cache-data:/data redis:8-alpine
+<span class="k">docker</span> run<span class="d"> -d</span><span class="d"> --name</span> web<span class="d"> --network</span> net<span class="d"> --restart</span> unless-stopped<span class="d"> -p</span> 8080:8080 shop:1</pre></noscript><script type="application/json">{"id":"t-x1","q":"Shop and cache with plain Docker: a network `net`, in it `cache` (`redis:8-alpine`, data in the volume `cache-data` at `/data`), and `web` (`shop:1`) reachable on port 8080. `cache` must not be reachable from outside. Both should come back by themselves after a crash (`unless-stopped`).","sol":"docker network create net\ndocker run -d --name cache --network net --restart unless-stopped -v cache-data:/data redis:8-alpine\ndocker run -d --name web --network net --restart unless-stopped -p 8080:8080 shop:1","hint":"docker network create, then twice docker run -d with --name, --network, --restart. Only web gets -p."}</script></div><div class="task" id="t-x2"><p class="tq"><b>Try it</b> Improve this Dockerfile: libraries from the cache if only the code changes, no development libraries, not as root, and it should react to <code>docker stop</code>. Build it as <code>best</code>.</p><noscript><pre><span class="f">=== Dockerfile</span>
+<span class="k">FROM</span> node:26-alpine
+<span class="k">WORKDIR</span> /app
+<span class="k">COPY</span> package*.json ./
+<span class="k">RUN</span> npm ci<span class="d"> --omit</span>=dev
+<span class="k">COPY</span> . .
+<span class="k">USER</span> node
+<span class="k">CMD</span> [<span class="s">&quot;node&quot;</span>, <span class="s">&quot;server.js&quot;</span>]
+<span class="f">=== run</span>
+<span class="k">docker</span> build<span class="d"> -t</span> best .</pre></noscript><script type="application/json">{"id":"t-x2","q":"Improve this Dockerfile: libraries from the cache if only the code changes, no development libraries, not as root, and it should react to `docker stop`. Build it as `best`.","sol":"=== Dockerfile\nFROM node:26-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nUSER node\nCMD [\"node\", \"server.js\"]\n=== run\ndocker build -t best .","hint":"First COPY package*.json, then npm ci --omit=dev, then the code. USER node. The form with square brackets for CMD.","state":"then","start":"=== Dockerfile\nFROM node:26-alpine\nWORKDIR /app\nCOPY . .\nRUN npm ci\nCMD node server.js && echo done\n=== run\ndocker build -t best .","then":"echo \"// new\" >> server.js ;; docker build -t best . | grep \"npm ci\" | grep -c CACHED ;; docker run --rm best ls node_modules ;; docker run --rm best whoami ;; docker run -d --name x1 best | wc -l ;; sleep 1 ;; docker stop x1 ;; docker inspect x1 -f '{{.State.ExitCode}}'"}</script></div><div class="task" id="t-x3"><p class="tq"><b>Try it</b> Bring the shop properly into the cluster, all in <code>app.yaml</code>: Deployment <code>shop</code> with 3 replicas of <code>shop:1</code>, readiness probe on <code>/ready</code> (port 8080), request 100m CPU and 64Mi memory, memory limit 64Mi, and a Service <code>shop</code> on port 80.</p><noscript><pre><span class="f">=== app.yaml</span>
+<span class="k">apiVersion:</span> apps/v1
+<span class="k">kind:</span> Deployment
+<span class="k">metadata:</span>
+<span class="k">  name:</span> shop
+<span class="k">spec:</span>
+<span class="k">  replicas:</span> 3
+<span class="k">  selector:</span>
+<span class="k">    matchLabels:</span> { app: shop }
+<span class="k">  template:</span>
+<span class="k">    metadata:</span>
+<span class="k">      labels:</span> { app: shop }
+<span class="k">    spec:</span>
+<span class="k">      containers:</span>
+<span class="k">        - name:</span> shop
+<span class="k">          image:</span> shop:1
+<span class="k">          readinessProbe:</span>
+<span class="k">            httpGet:</span> { path: /ready, port: 8080 }
+<span class="k">          resources:</span>
+<span class="k">            requests:</span> { cpu: 100m, memory: 64Mi }
+<span class="k">            limits:</span> { memory: 64Mi }
+---
+<span class="k">apiVersion:</span> v1
+<span class="k">kind:</span> Service
+<span class="k">metadata:</span>
+<span class="k">  name:</span> shop
+<span class="k">spec:</span>
+<span class="k">  selector:</span> { app: shop }
+<span class="k">  ports:</span>
+<span class="k">    - port:</span> 80
+<span class="k">      targetPort:</span> 8080
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> app.yaml</pre></noscript><script type="application/json">{"id":"t-x3","q":"Bring the shop properly into the cluster, all in `app.yaml`: Deployment `shop` with 3 replicas of `shop:1`, readiness probe on `/ready` (port 8080), request 100m CPU and 64Mi memory, memory limit 64Mi, and a Service `shop` on port 80.","sol":"=== app.yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: shop\nspec:\n  replicas: 3\n  selector:\n    matchLabels: { app: shop }\n  template:\n    metadata:\n      labels: { app: shop }\n    spec:\n      containers:\n        - name: shop\n          image: shop:1\n          readinessProbe:\n            httpGet: { path: /ready, port: 8080 }\n          resources:\n            requests: { cpu: 100m, memory: 64Mi }\n            limits: { memory: 64Mi }\n---\napiVersion: v1\nkind: Service\nmetadata:\n  name: shop\nspec:\n  selector: { app: shop }\n  ports:\n    - port: 80\n      targetPort: 8080\n=== run\nkubectl apply -f app.yaml","hint":"Two objects, separated by ---. Service: port 80, targetPort 8080.","state":"then","start":"=== app.yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: shop\n=== run\nkubectl apply -f app.yaml","then":"kubectl rollout status deployment/shop --timeout=60s | tail -1 ;; sleep 2 ;; kubectl exec deploy/shop -- wget -T 3 -qO- http://shop/health ;; kubectl get deployment shop -o jsonpath='{.status.readyReplicas} {.spec.template.spec.containers[0].resources}' ;; kubectl get deployment shop -o jsonpath='{.spec.template.spec.containers[0].readinessProbe.httpGet.path}'"}</script></div><div class="task" id="t-x4"><p class="tq"><b>Try it</b> Blue-green: the Service <code>shop</code> leads to the pods with <code>version: blue</code>. Next to them <code>green</code> with the new version is already running. Turn the switch to green.</p><noscript><pre><span class="k">kubectl</span> set selector service shop app=shop,version=green</pre></noscript><script type="application/json">{"id":"t-x4","q":"Blue-green: the Service `shop` leads to the pods with `version: blue`. Next to them `green` with the new version is already running. Turn the switch to green.","sol":"kubectl set selector service shop app=shop,version=green","hint":"The switch is the selector of the Service: kubectl set selector service shop app=shop,version=green","state":"then","given":"kubectl run blue --image=shop:1 --labels=app=shop,version=blue ;; kubectl run green --image=shop:2 --labels=app=shop,version=green ;; kubectl expose pod blue --name=shop --port=80 --target-port=8080 ;; kubectl wait --for=condition=Ready pod/blue pod/green","then":"sleep 2 ;; kubectl exec blue -- wget -qO- http://shop | cut -c1-17 ;; kubectl get pods -o name"}</script></div><div class="task" id="t-x5"><p class="tq"><b>Try it</b> Every night at 3 o'clock a report should be written: a CronJob <code>report</code> with <code>busybox:1.37</code> that prints <code>report done</code>. If the last run is still going, no new one may start.</p><noscript><pre><span class="f">=== report.yaml</span>
+<span class="k">apiVersion:</span> batch/v1
+<span class="k">kind:</span> CronJob
+<span class="k">metadata:</span>
+<span class="k">  name:</span> report
+<span class="k">spec:</span>
+<span class="k">  schedule:</span> <span class="s">&quot;0 3 * * *&quot;</span>
+<span class="k">  concurrencyPolicy:</span> Forbid
+<span class="k">  jobTemplate:</span>
+<span class="k">    spec:</span>
+<span class="k">      template:</span>
+<span class="k">        spec:</span>
+<span class="k">          restartPolicy:</span> Never
+<span class="k">          containers:</span>
+<span class="k">            - name:</span> report
+<span class="k">              image:</span> busybox:1.37
+<span class="k">              command:</span> [echo, <span class="s">&quot;report done&quot;</span>]
+<span class="f">=== run</span>
+<span class="k">kubectl</span> apply<span class="d"> -f</span> report.yaml</pre></noscript><script type="application/json">{"id":"t-x5","q":"Every night at 3 o'clock a report should be written: a CronJob `report` with `busybox:1.37` that prints `report done`. If the last run is still going, no new one may start.","sol":"=== report.yaml\napiVersion: batch/v1\nkind: CronJob\nmetadata:\n  name: report\nspec:\n  schedule: \"0 3 * * *\"\n  concurrencyPolicy: Forbid\n  jobTemplate:\n    spec:\n      template:\n        spec:\n          restartPolicy: Never\n          containers:\n            - name: report\n              image: busybox:1.37\n              command: [echo, \"report done\"]\n=== run\nkubectl apply -f report.yaml","hint":"concurrencyPolicy: Forbid. Schedule: minute hour day month weekday.","start":"=== report.yaml\napiVersion: batch/v1\nkind: CronJob\nmetadata:\n  name: report\nspec:\n=== run\nkubectl apply -f report.yaml"}</script></div><h2 id="how-to-answer-a-design-question">How to answer a design question</h2><ol><li><strong>Ask first</strong>: how many visitors, how much downtime is allowed, where is the data, how big is the team?</li><li><strong>Draw the way of a request</strong>: DNS, load balancer, Ingress or Gateway, Service, pods, database.</li><li><strong>Then the bad days</strong>: a pod dies, a node dies, a bad version, ten times the visitors.</li><li><strong>Name the price</strong>: what gets more complicated, what costs more? When would you do it more simply?</li></ol><h2 id="design-a-shop-for-ten-times-the-visitors-on-sale-day">Design: a shop for ten times the visitors on sale day</h2><figure class="fig" role="img" aria-label="Visitors go to a load balancer, then to many shop pods with automatic scaling, then to Redis, the database, and a queue with workers.">
+<div class="way"><i>Visitors</i><b>→</b><i>Gateway<small>HTTPS</small></i><b>→</b><i class="m">Shop pods<small>HPA: 4 to 40</small></i><b>→</b><i>Redis<small>sessions, cache</small></i><b>→</b><i>Database<small>managed</small></i></div>
+<div class="way"><i class="m">Shop pods</i><b>→</b><i>Queue</i><b>→</b><i>Workers<small>emails, invoices</small></i></div>
+<figcaption>What has no state is multiplied. What has state is protected.</figcaption></figure>
+<p>“The web part has no state, sessions lie in Redis. So I can add pods. An <strong>HPA</strong> with a target of 60 % CPU, and a <strong>Cluster Autoscaler</strong> for the nodes. Both need minutes, so before the sale I raise the minimum. Readiness probes keep new pods out until they are warm. The <strong>database</strong> is the real bottleneck: a cache in front, a limit on connections, and slow things such as emails go into a queue. Spread over three zones, and a disruption budget.”</p><h2 id="design-updates-without-anybody-noticing">Design: updates without anybody noticing</h2><p>“Rolling update with <code>maxUnavailable: 0</code>, a readiness probe that is honest, a preStop wait, and a clean end on SIGTERM. Database changes in two steps: first add, both versions run, later remove. For risky changes a canary with 5 %, and automatically back if errors rise.”</p><h2 id="design-from-one-server-to-kubernetes-yes-or-no">Design: from one server to Kubernetes, yes or no?</h2><p>“First: is it worth it? For three services and two people I'd stay with Compose or a platform. If yes: put everything into images, settings out of the image, logs to standard output, health pages. Then move the parts without state first. The database stays outside for the time being, managed. Everything as YAML in git, brought in by Argo CD or Flux (<strong>GitOps</strong>).”</p><section class="demo" data-demo="ideas"></section>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How would you run a web app on Kubernetes for production?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Deployment with several replicas over several zones, probes, requests and limits, HPA, disruption budget, Service and Ingress or Gateway, settings from ConfigMap and Secret, database managed outside, logs and metrics, changes through git.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you bring a change from the laptop to production?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Commit, the build server tests, builds an image with the commit as its tag, scans it, pushes it to the registry. Then the new tag goes into the YAML in git, and the cluster takes it over with a rolling update.</p></div></details>
+<details class="qa often"><summary><span class="qt">Your cluster costs too much. Where do you look?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Requests that are much higher than the real use, nodes half empty, test environments at night, cheap spot machines for work that may be interrupted.</p></div></details>
+<details class="qa "><summary><span class="qt">What is GitOps?</span></summary><div class="ans"><p>The desired state lies in git. A program in the cluster (Argo CD, Flux) compares and adjusts. Going back means undoing a commit.</p></div></details>
+<details class="qa "><summary><span class="qt">One big cluster or many small ones?</span></summary><div class="ans"><p>One is cheaper and simpler. Several separate better: production from test, regions, customers. Many teams have at least two.</p></div></details>
+<details class="qa "><summary><span class="qt">What does a service mesh do?</span></summary><div class="ans"><p>It puts a proxy between all services: encryption, retries, shares, measuring. Useful with many services, too much for a few.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you collect logs?</span></summary><div class="ans"><p>Apps write to standard output. A DaemonSet on every node collects them and sends them to a central store. Not to files in the container.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you update the cluster itself?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>First read what falls away, then the control plane, then the nodes: new nodes beside the old ones, drain the old ones. One minor version at a time.</p></div></details>
+<details class="qa next"><summary><span class="qt">A region fails. What now?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Decide beforehand: how long may it take, how much data may be lost? A second cluster in another region, data copied over, DNS switches. And practise it.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="problems">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="trouble.html"><small>Previous</small>Finding mistakes</a><a rel="next" href="questions.html"><small>Next</small>All interview questions</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="docker-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="shop.js?v=1"></script>
+<script src="yaml.js?v=1"></script>
+<script src="box.js?v=1"></script>
+<script src="docker.js?v=1"></script>
+<script src="kube.js?v=1"></script>
+<script src="lab.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
