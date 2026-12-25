@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Practice app</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}
+body{margin:0;padding:12px 14px;font:15px/1.5 Inter,system-ui,sans-serif;color:#14141f;background:#fff}
+button{font:inherit;padding:6px 12px;border:1px solid #c9ccd8;border-radius:8px;background:#fff;color:inherit;cursor:pointer}button:hover{background:#f3f4f8}button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;padding:6px 10px;border:1px solid #c9ccd8;border-radius:8px;max-width:100%}input[type=checkbox],input[type=radio]{padding:0}
+h1,h2,h3{margin:0 0 6px;font-size:18px}p,ul,ol{margin:6px 0}ul,ol{padding-left:22px}a{color:#a8123e}nav a{margin-right:12px}label{display:block;margin:6px 0}
+table{border-collapse:collapse}td,th{padding:4px 12px 4px 0;text-align:left}.error,.bad{color:#b3261e}.card{border:1px solid #dcdee8;border-radius:10px;padding:10px 12px;margin:8px 0}.on,.active{background:#fde7ed;font-weight:600}
+</style>
+</head>
+<body><app-root></app-root><script>
+/* "crossorigin" lets this page see full error messages. A server that doesn't allow it gets the plain way. */
+const load = (src, plain) => new Promise((ok, no) => { const s = document.createElement('script'); if (!plain) s.crossOrigin = 'anonymous'; s.src = src; s.onload = ok; s.onerror = () => { s.remove(); plain ? no() : load(src, true).then(ok, no); }; document.body.append(s); });
+load('ng.js').then(() => load('stage.js')).catch(() => parent.postMessage({ err: 'Angular could not load. Check your connection and press Run again.', stop: true }, '*'));
+</script></body>
+</html>

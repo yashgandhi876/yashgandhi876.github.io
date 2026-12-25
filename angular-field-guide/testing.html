@@ -1,0 +1,111 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular testing: TestBed, fakes, what to test · Angular Field Guide</title>
+<meta name="description" content="What to test in Angular, how TestBed works, how to replace a service and how to test code that waits.">
+<meta property="og:title" content="Angular testing: TestBed, fakes, what to test · Angular Field Guide">
+<meta property="og:description" content="What to test in Angular, how TestBed works, how to replace a service and how to test code that waits.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/angular-field-guide/testing">
+<meta property="og:image" content="https://yashgandhi.app/angular-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Angular Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/angular-field-guide/testing">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Angular testing: TestBed, fakes, what to test · Angular Field Guide","description":"What to test in Angular, how TestBed works, how to replace a service and how to test code that waits.","url":"https://yashgandhi.app/angular-field-guide/testing","image":"https://yashgandhi.app/angular-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Angular Field Guide","item":"https://yashgandhi.app/angular-field-guide/"},{"@type":"ListItem","position":3,"name":"Testing","item":"https://yashgandhi.app/angular-field-guide/testing"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23a8123e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Eng%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="testing">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Angular Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Angular is</span></a><a href="templates.html" data-ch="templates"><span class="n">2</span><span>Templates</span></a><a href="signals.html" data-ch="signals"><span class="n">3</span><span>Signals</span></a><a href="talking.html" data-ch="talking"><span class="n">4</span><span>Components that talk</span></a><a href="directives.html" data-ch="directives"><span class="n">5</span><span>Directives and pipes</span></a><p class="part">Services and data</p><a href="di.html" data-ch="di"><span class="n">6</span><span>Services and dependency injection</span></a><a href="rxjs.html" data-ch="rxjs"><span class="n">7</span><span>RxJS</span></a><a href="http.html" data-ch="http"><span class="n">8</span><span>Talking to a server</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><a href="forms.html" data-ch="forms"><span class="n">10</span><span>Forms</span></a><p class="part">Under the hood</p><a href="detection.html" data-ch="detection"><span class="n">11</span><span>Change detection</span></a><a href="speed.html" data-ch="speed"><span class="n">12</span><span>Speed</span></a><a href="state.html" data-ch="state"><span class="n">13</span><span>State and structure</span></a><a href="testing.html" aria-current="page" data-ch="testing"><span class="n">14</span><span>Testing</span></a><p class="part">Get ready</p><a href="older.html" data-ch="older"><span class="n">15</span><span>Reading older Angular</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 14 of 16</p>
+<h1>Testing</h1>
+<p class="lede">Prove that it works, and that it still works tomorrow.</p>
+
+<p class="jump">On this page: <a href="#what-to-test">What to test</a> <a href="#a-store-is-the-easiest-thing-to-test">A store is the easiest thing to test</a> <a href="#a-component-on-a-small-stage">A component on a small stage</a> <a href="#a-stand-in-for-the-server">A stand-in for the server</a> <a href="#try-it-you-are-the-test">Try it: you are the test</a> <a href="#things-that-wait">Things that wait</a> <a href="#find-elements-like-a-person-does">Find elements like a person does</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Before a play opens, there is a rehearsal. A stand-in reads the part of the star who is away. In tests, a <strong>fake</strong> service is that stand-in, and <code>TestBed</code> is the small stage.</p></div><h2 id="what-to-test">What to test</h2><p>Test what a user or another part of the code can <strong>notice</strong>: the text on the page, what happens after a click, what a function returns. Don't test how it is done inside. Then you can rebuild the inside, and the tests stay green.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Kind</th><th scope="col">Checks</th><th scope="col">How many</th></tr></thead><tbody><tr><th scope="row">Unit</th><td data-l="Checks">one function, pipe or store, without a page</td><td data-l="How many">many, very fast</td></tr><tr><th scope="row">Component</th><td data-l="Checks">template and class together, with fake services</td><td data-l="How many">many</td></tr><tr><th scope="row">End to end</th><td data-l="Checks">the real app in a real browser (Playwright, Cypress)</td><td data-l="How many">few, for the most important ways: log in, pay</td></tr></tbody></table></div><p>New Angular projects use <strong>Vitest</strong>. In older ones you find Karma with Jasmine. The ideas and most of the words are the same: <code>describe</code>, <code>it</code>, <code>expect</code>.</p><h2 id="a-store-is-the-easiest-thing-to-test">A store is the easiest thing to test</h2><div class="box"><div class="lbl"><span>No page needed</span></div><pre tabindex="0">it(<span class="s">'adds the same product only once, with a higher quantity'</span>, () =&gt; {
+  <span class="k">const</span> cart = TestBed.inject(CartStore);
+  cart.add(tea);
+  cart.add(tea);
+  expect(cart.lines().length).toBe(<span class="n">1</span>);
+  expect(cart.total()).toBe(<span class="n">240</span>);
+});</pre><div class="out"></div></div><p>The pattern has three steps: <strong>arrange</strong> (prepare), <strong>act</strong> (do one thing), <strong>assert</strong> (compare).</p><h2 id="a-component-on-a-small-stage">A component on a small stage</h2><div class="box"><div class="lbl"><span>Click, wait, look</span></div><pre tabindex="0">it(<span class="s">'counts clicks'</span>, <span class="k">async</span> () =&gt; {
+  <span class="k">const</span> fixture = TestBed.createComponent(Counter);
+  <span class="k">const</span> page: HTMLElement = fixture.nativeElement;
+
+  page.querySelector(<span class="s">'button'</span>)!.click();
+  <span class="k">await</span> fixture.whenStable();
+
+  expect(page.textContent).toContain(<span class="s">'1'</span>);
+});</pre><div class="out"></div></div><ul><li><code>TestBed</code> builds a small Angular around your component.</li><li>The <strong>fixture</strong> is the handle: <code>nativeElement</code> is the page, <code>componentInstance</code> the class.</li><li><code>await fixture.whenStable()</code> waits until Angular has drawn. Older tests call <code>fixture.detectChanges()</code> by hand.</li><li>Set an input with <code>fixture.componentRef.setInput('name', 'Tea')</code>.</li></ul><h2 id="a-stand-in-for-the-server">A stand-in for the server</h2><p>A test must not depend on a network. Here dependency injection pays off:</p><div class="box"><div class="lbl"><span>A fake service</span></div><pre tabindex="0">TestBed.configureTestingModule({
+  providers: [{ provide: ProductApi, useValue: { all: () =&gt; <span class="k">of</span>([{ id: <span class="n">1</span>, name: <span class="s">'Tea'</span> }]) } }],
+});</pre><div class="out"></div></div><p>To test the service itself, use <code>provideHttpClientTesting()</code>. With <code>HttpTestingController</code> you say “I expect a GET to this address” and hand out the answer yourself, also an error.</p><h2 id="try-it-you-are-the-test">Try it: you are the test</h2><p>The tasks in this guide are component tests. They click, type and compare, as in this small one. Change <code>* 2</code> to <code>* 3</code> with <strong>Edit</strong> and watch the test fail.</p><div class="box" data-run><div class="lbl"><span>A test that you can watch</span></div><pre tabindex="0"><span class="k">export</span> <span class="k">function</span> price(cups: number) { <span class="k">return</span> cups * <span class="n">2</span>; }
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `<span class="k">@for</span> (r of results; track r.name) { <span class="t">&lt;p</span> <span class="a">[class.error]</span>=<span class="s">"!r.ok"</span><span class="t">&gt;</span><span class="v">{{ r.ok ? '✓' : '✗' }}</span> <span class="v">{{ r.name }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span> }`,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  results: { name: string; ok: boolean }[] = [];
+  constructor() {
+    <span class="k">this</span>.it(<span class="s">'one cup costs 2'</span>, price(<span class="n">1</span>) === <span class="n">2</span>);
+    <span class="k">this</span>.it(<span class="s">'three cups cost 6'</span>, price(<span class="n">3</span>) === <span class="n">6</span>);
+    <span class="k">this</span>.it(<span class="s">'no cups cost nothing'</span>, price(<span class="n">0</span>) === <span class="n">0</span>);
+  }
+  it(name: string, ok: boolean) { <span class="k">this</span>.results.push({ name, ok }); }
+}</pre><div class="out"><div class="shot" inert><p>✓ one cup costs 2</p><p>✓ three cups cost 6</p><p>✓ no cups cost nothing</p></div></div></div><h2 id="things-that-wait">Things that wait</h2><p>Never wait with a real pause. It makes tests slow and unreliable. Use <strong>fake timers</strong> (<code>vi.useFakeTimers()</code>, or <code>fakeAsync</code> with <code>tick(300)</code> in Zone.js projects) and move the clock yourself. For a debounce of 300 ms, move it by 299: nothing yet. One more: now.</p><h2 id="find-elements-like-a-person-does">Find elements like a person does</h2><p>Look for what a user sees: a button with the text “Pay”, a field with the label “Email”. A class name such as <code>.btn-3</code> can change tomorrow. The library Testing Library is built on this idea, and <strong>component harnesses</strong> give you ready-made handles for Angular Material.</p><div class="note warn"><strong>Watch out</strong><p>100 % coverage only says that every line ran. It doesn't say that somebody checked the result.</p></div><div class="task" id="t-q1"><p class="tq"><b>Try it</b> This function has a bug that the listed cases show. Repair <code>initials</code>, so that all lines get a ✓.</p><noscript><pre><span class="k">export</span> <span class="k">function</span> initials(name: string) {
+  <span class="k">return</span> name.split(<span class="s">' '</span>).filter(Boolean).map(w =&gt; w[<span class="n">0</span>].toUpperCase()).join(<span class="s">''</span>);
+}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `<span class="k">@for</span> (c of cases; track $index) { <span class="t">&lt;p</span> <span class="a">[class.error]</span>=<span class="s">"!c"</span><span class="t">&gt;</span><span class="v">{{ c ? '✓' : '✗' }}</span> case <span class="v">{{ $index + 1 }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span> }`,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  same = (a: string, b: string) =&gt; a === b;
+  cases = [
+    <span class="k">this</span>.same(initials(<span class="s">'Asha Rao'</span>), <span class="s">'AR'</span>),
+    <span class="k">this</span>.same(initials(<span class="s">'bilal'</span>), <span class="s">'B'</span>),
+    <span class="k">this</span>.same(initials(<span class="s">'  asha   rao '</span>), <span class="s">'AR'</span>),
+    <span class="k">this</span>.same(initials(<span class="s">''</span>), <span class="s">''</span>),
+  ];
+}</pre></noscript><script type="application/json">{"id":"t-q1","q":"This function has a bug that the listed cases show. Repair `initials`, so that all lines get a ✓.","sol":"export function initials(name: string) {\n  return name.split(' ').filter(Boolean).map(w => w[0].toUpperCase()).join('');\n}\n\n@Component({\n  selector: 'app-root',\n  template: `@for (c of cases; track $index) { \u003cp [class.error]=\"!c\">{{ c ? '✓' : '✗' }} case {{ $index + 1 }}\u003c/p> }`,\n})\nexport class App {\n  same = (a: string, b: string) => a === b;\n  cases = [\n    this.same(initials('Asha Rao'), 'AR'),\n    this.same(initials('bilal'), 'B'),\n    this.same(initials('  asha   rao '), 'AR'),\n    this.same(initials(''), ''),\n  ];\n}","hint":"Empty parts come from double spaces. Take them out before you read the first letters.","test":["eq($$('p').length, 4, 'Number of cases'); eq(texts('p.error'), [], 'Failing cases')","uses(/initials\\('  asha   rao '\\), 'AR'/, 'Leave the cases as they are.')"],"start":"export function initials(name: string) {\n  return name.split(' ').map(w => w[0]).join('');\n}\n\n@Component({\n  selector: 'app-root',\n  template: `@for (c of cases; track $index) { \u003cp [class.error]=\"!c\">{{ c ? '✓' : '✗' }} case {{ $index + 1 }}\u003c/p> }`,\n})\nexport class App {\n  same = (a: string, b: string) => a === b;\n  cases = [\n    this.same(initials('Asha Rao'), 'AR'),\n    this.same(initials('bilal'), 'B'),\n    this.same(initials('  asha   rao '), 'AR'),\n    this.same(initials(''), ''),\n  ];\n}"}</script></div><div class="quiz" data-quiz="a-component-test-fails-after-you-renamed-a-private-method-what-does-that-tell-you"><p class="qz">A component test fails after you renamed a private method. What does that tell you?</p><div class="opts"><button type="button" data-ok="1" data-why="Test what a user can notice, then renaming doesn't matter.">The test knew too much about the inside</button><button type="button" data-ok="0" data-why="It still does the same as before.">The component is broken</button><button type="button" data-ok="0" data-why="More tests of this kind would break even more often.">You need more tests</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What do you test in an Angular app?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Behaviour that somebody can notice. Many fast unit tests for stores, pipes and functions, component tests with fake services, and a few end-to-end tests for the most important paths.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is <code>TestBed</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A small Angular environment for tests. You configure providers, create components and get services from it.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you test a component that uses a service?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Provide a fake with <code>useValue</code> or <code>useClass</code>. Then the test decides what the service returns, also errors.</p></div></details>
+<details class="qa "><summary><span class="qt">What does <code>fixture.detectChanges()</code> do?</span></summary><div class="ans"><p>It runs change detection for the test component, so the template shows the new data. In zoneless tests, <code>await fixture.whenStable()</code> is preferred, because it behaves like the real app.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you test HTTP calls?</span></summary><div class="ans"><p>With <code>provideHttpClientTesting</code> and <code>HttpTestingController</code>: expect a request, answer with <code>flush</code>, and call <code>verify</code> at the end to find forgotten requests.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you test a debounce?</span></summary><div class="ans"><p>With fake timers: enter the text, move the clock by the waiting time, and check that one request was made.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between a stub, a mock and a spy?</span></summary><div class="ans"><p>A stub gives fixed answers. A mock also has expectations about how it is called. A spy records the calls of a function, often a real one.</p></div></details>
+<details class="qa next"><summary><span class="qt">When are end-to-end tests worth it?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>For the few ways that earn money or lock people out. They are slow and break more easily, so don't test every small case there.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you test an effect?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Change the signal, let Angular finish with <code>TestBed.tick()</code> or <code>whenStable</code>, then check what the effect did, for example what is in the storage.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="testing">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="state.html"><small>Previous</small>State and structure</a><a rel="next" href="older.html"><small>Next</small>Reading older Angular</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="angular-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

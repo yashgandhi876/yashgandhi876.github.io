@@ -1,0 +1,180 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular input, output, model and lifecycle · Angular Field Guide</title>
+<meta name="description" content="How Angular components talk: input, output, model, content projection and the lifecycle hooks in order.">
+<meta property="og:title" content="Angular input, output, model and lifecycle · Angular Field Guide">
+<meta property="og:description" content="How Angular components talk: input, output, model, content projection and the lifecycle hooks in order.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/angular-field-guide/talking">
+<meta property="og:image" content="https://yashgandhi.app/angular-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Angular Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/angular-field-guide/talking">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Angular input, output, model and lifecycle · Angular Field Guide","description":"How Angular components talk: input, output, model, content projection and the lifecycle hooks in order.","url":"https://yashgandhi.app/angular-field-guide/talking","image":"https://yashgandhi.app/angular-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Angular Field Guide","item":"https://yashgandhi.app/angular-field-guide/"},{"@type":"ListItem","position":3,"name":"Components that talk","item":"https://yashgandhi.app/angular-field-guide/talking"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23a8123e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Eng%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="talking">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Angular Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Angular is</span></a><a href="templates.html" data-ch="templates"><span class="n">2</span><span>Templates</span></a><a href="signals.html" data-ch="signals"><span class="n">3</span><span>Signals</span></a><a href="talking.html" aria-current="page" data-ch="talking"><span class="n">4</span><span>Components that talk</span></a><a href="directives.html" data-ch="directives"><span class="n">5</span><span>Directives and pipes</span></a><p class="part">Services and data</p><a href="di.html" data-ch="di"><span class="n">6</span><span>Services and dependency injection</span></a><a href="rxjs.html" data-ch="rxjs"><span class="n">7</span><span>RxJS</span></a><a href="http.html" data-ch="http"><span class="n">8</span><span>Talking to a server</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><a href="forms.html" data-ch="forms"><span class="n">10</span><span>Forms</span></a><p class="part">Under the hood</p><a href="detection.html" data-ch="detection"><span class="n">11</span><span>Change detection</span></a><a href="speed.html" data-ch="speed"><span class="n">12</span><span>Speed</span></a><a href="state.html" data-ch="state"><span class="n">13</span><span>State and structure</span></a><a href="testing.html" data-ch="testing"><span class="n">14</span><span>Testing</span></a><p class="part">Get ready</p><a href="older.html" data-ch="older"><span class="n">15</span><span>Reading older Angular</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 4 of 16</p>
+<h1>Components that talk</h1>
+<p class="lede">Data goes down, events go up. And the life of a component from start to end.</p>
+
+<p class="jump">On this page: <a href="#data-down-events-up">Data down, events up</a> <a href="#model-both-ways">model: both ways</a> <a href="#content-a-box-you-can-fill">Content: a box you can fill</a> <a href="#reaching-an-element">Reaching an element</a> <a href="#the-life-of-a-component">The life of a component</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A parent gives a child a lunch box in the morning. That is an <strong>input</strong>. When something happens at school, the child calls home. That is an <strong>output</strong>. The child never walks into the kitchen and changes things there.</p></div><h2 id="data-down-events-up">Data down, events up</h2><div class="box" data-run><div class="lbl"><span>A counter that reports to its parent</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-line'</span>,
+  template: `
+    <span class="t">&lt;div</span> <span class="a">class</span>=<span class="s">"card"</span><span class="t">&gt;</span><span class="v">{{ name() }}</span>, ₹<span class="v">{{ price() }}</span>
+      <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"bought.emit(price())"</span><span class="t">&gt;</span>Buy<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;/div</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> Line {
+  name = input.required&lt;string&gt;();
+  price = input(<span class="n">0</span>);
+  bought = output&lt;number&gt;();
+}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [Line],
+  template: `
+    <span class="t">&lt;app-line</span> <span class="a">name</span>=<span class="s">"Masala Tea"</span> <span class="a">[price]</span>=<span class="s">"120"</span> <span class="a">(bought)</span>=<span class="s">"add($event)"</span> <span class="t">/&gt;</span>
+    <span class="t">&lt;app-line</span> <span class="a">name</span>=<span class="s">"Filter Coffee"</span> <span class="a">[price]</span>=<span class="s">"250"</span> <span class="a">(bought)</span>=<span class="s">"add($event)"</span> <span class="t">/&gt;</span>
+    <span class="t">&lt;p</span><span class="t">&gt;</span>Total: ₹<span class="v">{{ total() }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  total = signal(<span class="n">0</span>);
+  add(price: number) { <span class="k">this</span>.total.update(t =&gt; t + price); }
+}</pre><div class="out"><div class="shot" inert><app-line name="Masala Tea"><div class="card">Masala Tea, ₹120 <button>Buy</button></div></app-line><app-line name="Filter Coffee"><div class="card">Filter Coffee, ₹250 <button>Buy</button></div></app-line><p>Total: ₹0</p></div></div></div><ul><li><code>input(0)</code> has a start value. <code>input.required&lt;string&gt;()</code> must be given, or the build fails.</li><li>An input is a signal that the child can only read. So a <code>computed</code> can use it.</li><li><code>output()</code> sends something up with <code>emit</code>. The parent receives it as <code>$event</code>.</li></ul><p><code>Line</code> doesn't know what happens with the money. So you can use it in a cart, in a wish list or in a test. This is <strong>one-way data flow</strong>, and it answers the question “who changed this?”: always the owner.</p><section class="demo" data-demo="talk"></section><h2 id="model-both-ways">model: both ways</h2><p>For small parts like a switch, a slider or a date picker, the parent and the child want to share one value. <code>model()</code> is an input that the child may also write.</p><div class="box" data-run><div class="lbl"><span>A switch with two-way binding</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-switch'</span>,
+  template: `<span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"on.set(!on())"</span><span class="t">&gt;</span><span class="v">{{ on() ? 'On' : 'Off' }}</span><span class="t">&lt;/button</span><span class="t">&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> Switch { on = model(<span class="k">false</span>); }
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [Switch],
+  template: `Light: <span class="t">&lt;app-switch</span> <span class="a">[(on)]</span>=<span class="s">"light"</span> <span class="t">/&gt;</span> <span class="t">&lt;p</span><span class="t">&gt;</span>The room is <span class="v">{{ light() ? 'bright' : 'dark' }}</span>.<span class="t">&lt;/p</span><span class="t">&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> App { light = signal(<span class="k">false</span>); }</pre><div class="out"><div class="shot" inert>Light: <app-switch><button>Off</button></app-switch><p>The room is dark.</p></div></div></div><h2 id="content-a-box-you-can-fill">Content: a box you can fill</h2><p>A card, a dialog or a tab doesn't know what will be inside. <code>&lt;ng-content /&gt;</code> marks the place. The parent writes the content between the tags. This is <strong>content projection</strong>.</p><div class="box" data-run><div class="lbl"><span>A frame with two places</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-panel'</span>,
+  template: `
+    <span class="t">&lt;div</span> <span class="a">class</span>=<span class="s">"card"</span><span class="t">&gt;</span>
+      <span class="t">&lt;ng-content</span> <span class="a">select</span>=<span class="s">"h3"</span> <span class="t">/&gt;</span>
+      <span class="t">&lt;ng-content</span><span class="t">&gt;</span>Nothing here yet.<span class="t">&lt;/ng-content</span><span class="t">&gt;</span>
+    <span class="t">&lt;/div</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> Panel {}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [Panel],
+  template: `
+    <span class="t">&lt;app-panel</span><span class="t">&gt;</span><span class="t">&lt;h3</span><span class="t">&gt;</span>Offer<span class="t">&lt;/h3</span><span class="t">&gt;</span> Two for one, today only.<span class="t">&lt;/app-panel</span><span class="t">&gt;</span>
+    <span class="t">&lt;app-panel</span><span class="t">&gt;</span><span class="t">&lt;h3</span><span class="t">&gt;</span>News<span class="t">&lt;/h3</span><span class="t">&gt;</span><span class="t">&lt;/app-panel</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {}</pre><div class="out"><div class="shot" inert><app-panel><div class="card"><h3>Offer</h3> Two for one, today only.</div></app-panel><app-panel><div class="card"><h3>News</h3>Nothing here yet.</div></app-panel></div></div></div><p>The text between the tags of <code>&lt;ng-content&gt;</code> is shown when the parent gives nothing.</p><h2 id="reaching-an-element">Reaching an element</h2><p>Sometimes you need the real element, for example to set the focus. <code>viewChild</code> finds something in your own template. <code>contentChild</code> finds something that was projected into you.</p><div class="box" data-run><div class="lbl"><span>Focus the field</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `<span class="t">&lt;input</span> #box <span class="a">aria-label</span>=<span class="s">"Search"</span><span class="t">&gt;</span> <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"go()"</span><span class="t">&gt;</span>Go to the field<span class="t">&lt;/button</span><span class="t">&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  box = viewChild.required&lt;ElementRef&lt;HTMLInputElement&gt;&gt;(<span class="s">'box'</span>);
+  go() { <span class="k">this</span>.box().nativeElement.focus(); }
+}</pre><div class="out"><div class="shot" inert><input aria-label="Search"><button>Go to the field</button></div></div></div><h2 id="the-life-of-a-component">The life of a component</h2><p>Angular creates a component, shows it, checks it when data changes, and destroys it. At some of these moments it calls a method, if you have written one.</p><section class="demo" data-demo="life"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">Hook</th><th scope="col">When</th><th scope="col">Typical use</th></tr></thead><tbody><tr><th scope="row"><code>constructor</code></th><td data-l="When">the object is made, inputs are <strong>not</strong> set yet</td><td data-l="Typical use"><code>inject</code>, <code>effect</code></td></tr><tr><th scope="row"><code>ngOnChanges</code></th><td data-l="When">before <code>ngOnInit</code>, and after each change of an input</td><td data-l="Typical use">older code; today <code>computed</code></td></tr><tr><th scope="row"><code>ngOnInit</code></th><td data-l="When">once, inputs are ready</td><td data-l="Typical use">start loading</td></tr><tr><th scope="row"><code>ngAfterContentInit</code></th><td data-l="When">once, projected content is there</td><td data-l="Typical use"></td></tr><tr><th scope="row"><code>ngAfterViewInit</code></th><td data-l="When">once, own template is there</td><td data-l="Typical use">older code that uses <code>@ViewChild</code></td></tr><tr><th scope="row"><code>ngOnDestroy</code></th><td data-l="When">just before it goes away</td><td data-l="Typical use">stop timers, close connections</td></tr></tbody></table></div><p><code>afterNextRender</code> runs once the page has been drawn, and only in the browser. Use it to measure an element or to start a chart library.</p><div class="box" data-run><div class="lbl"><span>Clean up when it goes</span></div><pre tabindex="0"><span class="d">@Component</span>({ selector: <span class="s">'app-clock'</span>, template: `<span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ n() }}</span> ticks<span class="t">&lt;/p</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> Clock {
+  n = signal(<span class="n">0</span>);
+  constructor() {
+    <span class="k">const</span> timer = setInterval(() =&gt; <span class="k">this</span>.n.update(n =&gt; n + <span class="n">1</span>), <span class="n">500</span>);
+    inject(DestroyRef).onDestroy(() =&gt; { clearInterval(timer); console.log(<span class="s">'timer stopped'</span>); });
+  }
+}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [Clock],
+  template: `<span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"show.set(!show())"</span><span class="t">&gt;</span>Show or hide<span class="t">&lt;/button</span><span class="t">&gt;</span> <span class="k">@if</span> (show()) { <span class="t">&lt;app-clock</span> <span class="t">/&gt;</span> }`,
+})
+<span class="k">export</span> <span class="k">class</span> App { show = signal(<span class="k">true</span>); }</pre><div class="out"><div class="shot" inert><button>Show or hide</button><app-clock><p>0 ticks</p></app-clock></div></div></div><div class="note warn"><strong>Watch out</strong><p>Without the cleanup, the timer keeps running after the component is gone. Every new one adds another timer. That is a <strong>memory leak</strong>.</p></div><div class="task" id="t-c1"><p class="tq"><b>Try it</b> Build <code>Stars</code>. It gets <code>value</code>, a number from 0 to 5. It shows five buttons, filled <code>★</code> up to the value and <code>☆</code> after it. Pressing the third one tells the parent <code>3</code> through the output <code>rated</code>.</p><noscript><pre><span class="d">@Component</span>({
+  selector: <span class="s">'app-stars'</span>,
+  template: `
+    <span class="k">@for</span> (n of [1, 2, 3, 4, 5]; track n) {
+      <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"rated.emit(n)"</span> <span class="a">[attr.aria-label]</span>=<span class="s">"n + ' stars'"</span><span class="t">&gt;</span><span class="v">{{ n &lt;= value() ? '★' : '☆' }}</span><span class="t">&lt;/button</span><span class="t">&gt;</span>
+    }
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> Stars {
+  value = input.required&lt;number&gt;();
+  rated = output&lt;number&gt;();
+}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [Stars],
+  template: `
+    <span class="t">&lt;app-stars</span> <span class="a">[value]</span>=<span class="s">"stars()"</span> <span class="a">(rated)</span>=<span class="s">"stars.set($event)"</span> <span class="t">/&gt;</span>
+    <span class="t">&lt;p</span><span class="t">&gt;</span>You gave <span class="v">{{ stars() }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App { stars = signal(<span class="n">2</span>); }</pre></noscript><script type="application/json">{"id":"t-c1","q":"Build `Stars`. It gets `value`, a number from 0 to 5. It shows five buttons, filled `★` up to the value and `☆` after it. Pressing the third one tells the parent `3` through the output `rated`.","sol":"@Component({\n  selector: 'app-stars',\n  template: `\n    @for (n of [1, 2, 3, 4, 5]; track n) {\n      \u003cbutton (click)=\"rated.emit(n)\" [attr.aria-label]=\"n + ' stars'\">{{ n \u003c= value() ? '★' : '☆' }}\u003c/button>\n    }\n  `,\n})\nexport class Stars {\n  value = input.required\u003cnumber>();\n  rated = output\u003cnumber>();\n}\n\n@Component({\n  selector: 'app-root',\n  imports: [Stars],\n  template: `\n    \u003capp-stars [value]=\"stars()\" (rated)=\"stars.set($event)\" />\n    \u003cp>You gave {{ stars() }}\u003c/p>\n  `,\n})\nexport class App { stars = signal(2); }","hint":"Loop over [1, 2, 3, 4, 5]. A star is filled when its number is not above value().","test":["eq(texts('app-stars button').join(''), '★★☆☆☆', 'With the value 2'); eq(text('p'), 'You gave 2', 'At the start')","await click($$('app-stars button')[3]); eq(texts('app-stars button').join(''), '★★★★☆', 'After pressing the fourth star'); eq(text('p'), 'You gave 4', 'After pressing the fourth star')"],"start":"@Component({\n  selector: 'app-stars',\n  template: `\u003cbutton>★\u003c/button>`,\n})\nexport class Stars {\n}\n\n@Component({\n  selector: 'app-root',\n  imports: [Stars],\n  template: `\n    \u003capp-stars [value]=\"stars()\" (rated)=\"stars.set($event)\" />\n    \u003cp>You gave {{ stars() }}\u003c/p>\n  `,\n})\nexport class App { stars = signal(2); }"}</script></div><div class="task" id="t-c2"><p class="tq"><b>Try it</b> Two steppers share one number with their parent. Make <code>[(value)]</code> work. A stepper never goes below 0.</p><noscript><pre><span class="d">@Component</span>({
+  selector: <span class="s">'app-stepper'</span>,
+  template: `<span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"step(-1)"</span><span class="t">&gt;</span>−<span class="t">&lt;/button</span><span class="t">&gt;</span> <span class="t">&lt;b</span><span class="t">&gt;</span><span class="v">{{ value() }}</span><span class="t">&lt;/b</span><span class="t">&gt;</span> <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"step(1)"</span><span class="t">&gt;</span>+<span class="t">&lt;/button</span><span class="t">&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> Stepper {
+  value = model(<span class="n">0</span>);
+  step(by: number) { <span class="k">this</span>.value.update(v =&gt; Math.max(<span class="n">0</span>, v + by)); }
+}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [Stepper],
+  template: `
+    <span class="t">&lt;app-stepper</span> <span class="a">[(value)]</span>=<span class="s">"guests"</span> <span class="t">/&gt;</span> <span class="t">&lt;app-stepper</span> <span class="a">[(value)]</span>=<span class="s">"guests"</span> <span class="t">/&gt;</span>
+    <span class="t">&lt;p</span><span class="t">&gt;</span>Guests: <span class="v">{{ guests() }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App { guests = signal(<span class="n">3</span>); }</pre></noscript><script type="application/json">{"id":"t-c2","q":"Two steppers share one number with their parent. Make `[(value)]` work. A stepper never goes below 0.","sol":"@Component({\n  selector: 'app-stepper',\n  template: `\u003cbutton (click)=\"step(-1)\">−\u003c/button> \u003cb>{{ value() }}\u003c/b> \u003cbutton (click)=\"step(1)\">+\u003c/button>`,\n})\nexport class Stepper {\n  value = model(0);\n  step(by: number) { this.value.update(v => Math.max(0, v + by)); }\n}\n\n@Component({\n  selector: 'app-root',\n  imports: [Stepper],\n  template: `\n    \u003capp-stepper [(value)]=\"guests\" /> \u003capp-stepper [(value)]=\"guests\" />\n    \u003cp>Guests: {{ guests() }}\u003c/p>\n  `,\n})\nexport class App { guests = signal(3); }","hint":"model() is an input that you can also set.","test":["eq(texts('b'), ['3', '3'], 'At the start'); await click('+'); eq(texts('b'), ['4', '4'], 'After + in the first stepper'); eq(text('p'), 'Guests: 4', 'In the parent')","await click('−', 6); eq(text('p'), 'Guests: 0', 'After pressing − six times')"],"start":"@Component({\n  selector: 'app-stepper',\n  template: `\u003cbutton (click)=\"step(-1)\">−\u003c/button> \u003cb>{{ value() }}\u003c/b> \u003cbutton (click)=\"step(1)\">+\u003c/button>`,\n})\nexport class Stepper {\n  value = signal(0);\n  step(by: number) { }\n}\n\n@Component({\n  selector: 'app-root',\n  imports: [Stepper],\n  template: `\n    \u003capp-stepper [(value)]=\"guests\" /> \u003capp-stepper [(value)]=\"guests\" />\n    \u003cp>Guests: {{ guests() }}\u003c/p>\n  `,\n})\nexport class App { guests = signal(3); }"}</script></div><div class="quiz" data-quiz="where-can-you-read-a-required-input-for-the-first-time"><p class="qz">Where can you read a required input for the first time?</p><div class="opts"><button type="button" data-ok="1" data-why="By then Angular has set the inputs.">In ngOnInit, a computed or the template</button><button type="button" data-ok="0" data-why="Too early: the object is made first, then the inputs are set. Reading it there is an error.">In the constructor</button><button type="button" data-ok="0" data-why="An input is made to be read by the child.">Only in the parent</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do components share data?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Parent to child with an input, child to parent with an output. A shared value in small controls: <code>model</code>. Components that are far apart share a service.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between the constructor and <code>ngOnInit</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The constructor runs when the object is created, before inputs are set. <code>ngOnInit</code> runs once after that. So use the constructor for <code>inject</code> and <code>ngOnInit</code> for work that needs inputs.</p></div></details>
+<details class="qa often"><summary><span class="qt">Name the lifecycle hooks in order.</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>constructor</code>, <code>ngOnChanges</code>, <code>ngOnInit</code>, <code>ngDoCheck</code>, <code>ngAfterContentInit</code>, <code>ngAfterContentChecked</code>, <code>ngAfterViewInit</code>, <code>ngAfterViewChecked</code>, and <code>ngOnDestroy</code> at the end.</p></div></details>
+<details class="qa "><summary><span class="qt">What is content projection?</span></summary><div class="ans"><p>A component leaves a gap with <code>&lt;ng-content&gt;</code>, and the parent fills it. With <code>select</code> you can have several gaps.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>viewChild</code> and <code>contentChild</code>?</span></summary><div class="ans"><p><code>viewChild</code> looks in the component's own template. <code>contentChild</code> looks at what the parent put between the tags.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you clean up?</span></summary><div class="ans"><p><code>ngOnDestroy</code>, or <code>inject(DestroyRef).onDestroy(…)</code> right where you start the thing. For observables, <code>takeUntilDestroyed()</code>. Effects and <code>toSignal</code> stop by themselves.</p></div></details>
+<details class="qa "><summary><span class="qt">Why shouldn't a child change an object it got as an input?</span></summary><div class="ans"><p>The parent wouldn't know who changed it, and signals wouldn't report it. Send an output, and let the owner make a new object.</p></div></details>
+<details class="qa next"><summary><span class="qt">What does <code>ngOnChanges</code> do that a <code>computed</code> can't?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>It gives you the old and the new value of an input. For everything else, a <code>computed</code> over input signals is shorter and always right.</p></div></details>
+<details class="qa next"><summary><span class="qt">How would you pass data through five levels?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Not through five inputs. Put it in a service that these components inject, provided at the top of that part of the tree.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="talking">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="signals.html"><small>Previous</small>Signals</a><a rel="next" href="directives.html"><small>Next</small>Directives and pipes</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="angular-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

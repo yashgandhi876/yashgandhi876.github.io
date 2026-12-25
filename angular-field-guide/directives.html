@@ -1,0 +1,180 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular directives and pipes explained · Angular Field Guide</title>
+<meta name="description" content="Attribute and structural directives, built-in and custom pipes, and the difference between pure and impure pipes.">
+<meta property="og:title" content="Angular directives and pipes explained · Angular Field Guide">
+<meta property="og:description" content="Attribute and structural directives, built-in and custom pipes, and the difference between pure and impure pipes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/angular-field-guide/directives">
+<meta property="og:image" content="https://yashgandhi.app/angular-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Angular Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/angular-field-guide/directives">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Angular directives and pipes explained · Angular Field Guide","description":"Attribute and structural directives, built-in and custom pipes, and the difference between pure and impure pipes.","url":"https://yashgandhi.app/angular-field-guide/directives","image":"https://yashgandhi.app/angular-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Angular Field Guide","item":"https://yashgandhi.app/angular-field-guide/"},{"@type":"ListItem","position":3,"name":"Directives and pipes","item":"https://yashgandhi.app/angular-field-guide/directives"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23a8123e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Eng%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="directives">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Angular Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Angular is</span></a><a href="templates.html" data-ch="templates"><span class="n">2</span><span>Templates</span></a><a href="signals.html" data-ch="signals"><span class="n">3</span><span>Signals</span></a><a href="talking.html" data-ch="talking"><span class="n">4</span><span>Components that talk</span></a><a href="directives.html" aria-current="page" data-ch="directives"><span class="n">5</span><span>Directives and pipes</span></a><p class="part">Services and data</p><a href="di.html" data-ch="di"><span class="n">6</span><span>Services and dependency injection</span></a><a href="rxjs.html" data-ch="rxjs"><span class="n">7</span><span>RxJS</span></a><a href="http.html" data-ch="http"><span class="n">8</span><span>Talking to a server</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><a href="forms.html" data-ch="forms"><span class="n">10</span><span>Forms</span></a><p class="part">Under the hood</p><a href="detection.html" data-ch="detection"><span class="n">11</span><span>Change detection</span></a><a href="speed.html" data-ch="speed"><span class="n">12</span><span>Speed</span></a><a href="state.html" data-ch="state"><span class="n">13</span><span>State and structure</span></a><a href="testing.html" data-ch="testing"><span class="n">14</span><span>Testing</span></a><p class="part">Get ready</p><a href="older.html" data-ch="older"><span class="n">15</span><span>Reading older Angular</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 5 of 16</p>
+<h1>Directives and pipes</h1>
+<p class="lede">Give an element new behaviour, and give a value a new look.</p>
+
+<p class="jump">On this page: <a href="#pipes-how-a-value-looks">Pipes: how a value looks</a> <a href="#your-own-pipe">Your own pipe</a> <a href="#pure-and-impure">Pure and impure</a> <a href="#attribute-directives">Attribute directives</a> <a href="#structural-directives">Structural directives</a> <a href="#directives-on-directives">Directives on directives</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A component is a new thing on the page. A <strong>directive</strong> is a skill that you give to something that is already there: “show a hint when the mouse is over me”. A <strong>pipe</strong> is a pair of glasses: the value stays the same, you only see it differently.</p></div><h2 id="pipes-how-a-value-looks">Pipes: how a value looks</h2><div class="box" data-run><div class="lbl"><span>One price, one date, several looks</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [CurrencyPipe, DatePipe, UpperCasePipe, PercentPipe, JsonPipe],
+  template: `
+    <span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ price | currency:'INR':'symbol':'1.0-0' }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+    <span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ day | date:'d MMMM y' }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+    <span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ 'tea' | uppercase }}</span>, <span class="v">{{ 0.18 | percent }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+    <span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ { id: 1 } | json }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  price = <span class="n">1249.5</span>;
+  day = <span class="k">new</span> Date(<span class="n">2026</span>, <span class="n">11</span>, <span class="n">25</span>);
+}</pre><div class="out"><div class="shot" inert><p>₹1,250</p><p>25 December 2026</p><p>TEA, 18%</p><p>{ "id": 1 }</p></div></div></div><p>After the colon come settings. You can put pipes in a row: <code>{{ day | date | uppercase }}</code>. Like components, pipes must be in <code>imports</code>.</p><h2 id="your-own-pipe">Your own pipe</h2><div class="box" data-run><div class="lbl"><span>How long ago?</span></div><pre tabindex="0"><span class="d">@Pipe</span>({ name: <span class="s">'ago'</span> })
+<span class="k">export</span> <span class="k">class</span> AgoPipe <span class="k">implements</span> PipeTransform {
+  transform(minutes: number): string {
+    <span class="k">if</span> (minutes &lt; <span class="n">1</span>) <span class="k">return</span> <span class="s">'just now'</span>;
+    <span class="k">if</span> (minutes &lt; <span class="n">60</span>) <span class="k">return</span> `${minutes} min ago`;
+    <span class="k">return</span> `${Math.floor(minutes / 60)} h ago`;
+  }
+}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [AgoPipe],
+  template: `<span class="k">@for</span> (m of [0, 12, 150]; track m) { <span class="t">&lt;li</span><span class="t">&gt;</span><span class="v">{{ m | ago }}</span><span class="t">&lt;/li</span><span class="t">&gt;</span> }`,
+})
+<span class="k">export</span> <span class="k">class</span> App {}</pre><div class="out"><div class="shot" inert><li>just now</li><li>12 min ago</li><li>2 h ago</li></div></div></div><h2 id="pure-and-impure">Pure and impure</h2><p>A pipe is <strong>pure</strong> by default: it runs again only when it gets a different value. For arrays and objects, that means another object. So a pure pipe is cheap.</p><div class="box" data-run><div class="lbl"><span>The pipe doesn't notice a push</span></div><pre tabindex="0"><span class="d">@Pipe</span>({ name: <span class="s">'count'</span> })
+<span class="k">export</span> <span class="k">class</span> CountPipe <span class="k">implements</span> PipeTransform {
+  transform(list: string[]) { console.log(<span class="s">'pipe runs'</span>); <span class="k">return</span> list.length; }
+}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [CountPipe],
+  template: `
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"push()"</span><span class="t">&gt;</span>push<span class="t">&lt;/button</span><span class="t">&gt;</span> <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"copy()"</span><span class="t">&gt;</span>new array<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ list | count }}</span> items, <span class="v">{{ clicks() }}</span> clicks<span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  list = [<span class="s">'a'</span>];
+  clicks = signal(<span class="n">0</span>);
+  push() { <span class="k">this</span>.list.push(<span class="s">'b'</span>); <span class="k">this</span>.clicks.update(n =&gt; n + <span class="n">1</span>); }
+  copy() { <span class="k">this</span>.list = [...<span class="k">this</span>.list, <span class="s">'b'</span>]; <span class="k">this</span>.clicks.update(n =&gt; n + <span class="n">1</span>); }
+}</pre><div class="out"><div class="shot" inert><button>push</button><button>new array</button><p>1 items, 0 clicks</p></div><div class="slog"><p>pipe runs</p></div></div></div><p><code>pure: false</code> makes the pipe run at <strong>every</strong> check. That can be hundreds of times, so avoid it for filtering or sorting. The <code>async</code> pipe is a famous impure one: it has to watch for new values.</p><div class="note tip"><strong>Remember</strong><p>For filtering and sorting, use a <code>computed</code>. It is remembered, easy to test, and says what it depends on.</p></div><h2 id="attribute-directives">Attribute directives</h2><p>A directive is a class like a component, but without a template. Its selector often is an attribute.</p><div class="box" data-run><div class="lbl"><span>A border when you move over it</span></div><pre tabindex="0"><span class="d">@Directive</span>({
+  selector: <span class="s">'[appGlow]'</span>,
+  host: {
+    <span class="s">'(mouseenter)'</span>: <span class="s">'on.set(true)'</span>,
+    <span class="s">'(mouseleave)'</span>: <span class="s">'on.set(false)'</span>,
+    <span class="s">'[style.outline]'</span>: <span class="s">'on() ? "3px solid " + color() : "none"'</span>,
+  },
+})
+<span class="k">export</span> <span class="k">class</span> Glow {
+  color = input(<span class="s">'crimson'</span>, { alias: <span class="s">'appGlow'</span> });
+  on = signal(<span class="k">false</span>);
+}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [Glow],
+  template: `<span class="t">&lt;button</span> <span class="a">appGlow</span>=<span class="s">"orange"</span><span class="t">&gt;</span>Move over me<span class="t">&lt;/button</span><span class="t">&gt;</span> <span class="t">&lt;button</span> <span class="a">appGlow</span>=<span class="s">"teal"</span><span class="t">&gt;</span>And me<span class="t">&lt;/button</span><span class="t">&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> App {}</pre><div class="out"><div class="shot" inert><button appglow="orange" style="outline: none;">Move over me</button><button appglow="teal" style="outline: none;">And me</button></div></div></div><p><code>host</code> describes the element the directive sits on: listen with <code>( )</code>, set with <code>[ ]</code>. The same works in a component. In older code you find <code>@HostListener</code> and <code>@HostBinding</code> for this.</p><h2 id="structural-directives">Structural directives</h2><p>Directives with a star, like <code>*ngIf</code> and <code>*ngFor</code>, add and remove elements. The star is a short form: Angular wraps the element in an <code>&lt;ng-template&gt;</code>, a piece of template that isn't shown until somebody asks for it.</p><p>Today <code>@if</code>, <code>@for</code> and <code>@switch</code> do this job and are built into the template language. You write your own structural directive only for special cases, such as “show this only to admins”.</p><div class="box" data-run><div class="lbl"><span>Only for admins</span></div><pre tabindex="0"><span class="d">@Directive</span>({ selector: <span class="s">'[appRole]'</span> })
+<span class="k">export</span> <span class="k">class</span> Role {
+  appRole = input.required&lt;string&gt;();
+  <span class="k">private</span> view = inject(ViewContainerRef);
+  <span class="k">private</span> tpl = inject(TemplateRef);
+  constructor() {
+    effect(() =&gt; {
+      <span class="k">this</span>.view.clear();
+      <span class="k">if</span> (<span class="k">this</span>.appRole() === <span class="s">'admin'</span>) <span class="k">this</span>.view.createEmbeddedView(<span class="k">this</span>.tpl);
+    });
+  }
+}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [Role],
+  template: `
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"role.set(role() === 'admin' ? 'guest' : 'admin')"</span><span class="t">&gt;</span>I am: <span class="v">{{ role() }}</span><span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;p</span> <span class="a">*appRole</span>=<span class="s">"role()"</span><span class="t">&gt;</span>Delete everything<span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App { role = signal(<span class="s">'guest'</span>); }</pre><div class="out"><div class="shot" inert><button>I am: guest</button></div></div></div><div class="note warn"><strong>Watch out</strong><p>Hiding a button is not security. The server must check the role too.</p></div><h2 id="directives-on-directives">Directives on directives</h2><p>With <code>hostDirectives</code>, a component can bring skills with it: a menu that always has “close on Escape”. This is <strong>composition</strong>: small skills put together, instead of one large base class.</p><div class="task" id="t-d1"><p class="tq"><b>Try it</b> Write the pipe <code>short</code>. It cuts a text after <code>max</code> characters and adds <code>…</code>. A text that fits stays as it is. Without a number, the maximum is 10.</p><noscript><pre><span class="d">@Pipe</span>({ name: <span class="s">'short'</span> })
+<span class="k">export</span> <span class="k">class</span> ShortPipe <span class="k">implements</span> PipeTransform {
+  transform(text: string, max = <span class="n">10</span>) {
+    <span class="k">return</span> text.length &gt; max ? text.slice(<span class="n">0</span>, max) + <span class="s">'…'</span> : text;
+  }
+}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [ShortPipe],
+  template: `
+    <span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ 'Masala Tea' | short }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+    <span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ 'Filter Coffee' | short }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+    <span class="t">&lt;p</span><span class="t">&gt;</span><span class="v">{{ 'Filter Coffee' | short:3 }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {}</pre></noscript><script type="application/json">{"id":"t-d1","q":"Write the pipe `short`. It cuts a text after `max` characters and adds `…`. A text that fits stays as it is. Without a number, the maximum is 10.","sol":"@Pipe({ name: 'short' })\nexport class ShortPipe implements PipeTransform {\n  transform(text: string, max = 10) {\n    return text.length > max ? text.slice(0, max) + '…' : text;\n  }\n}\n\n@Component({\n  selector: 'app-root',\n  imports: [ShortPipe],\n  template: `\n    \u003cp>{{ 'Masala Tea' | short }}\u003c/p>\n    \u003cp>{{ 'Filter Coffee' | short }}\u003c/p>\n    \u003cp>{{ 'Filter Coffee' | short:3 }}\u003c/p>\n  `,\n})\nexport class App {}","hint":"transform(text: string, max = 10)","test":["eq(texts('p'), ['Masala Tea', 'Filter Cof…', 'Fil…'], 'The three texts')"],"start":"@Pipe({ name: 'short' })\nexport class ShortPipe implements PipeTransform {\n  transform(text: string) { return text; }\n}\n\n@Component({\n  selector: 'app-root',\n  imports: [ShortPipe],\n  template: `\n    \u003cp>{{ 'Masala Tea' | short }}\u003c/p>\n    \u003cp>{{ 'Filter Coffee' | short }}\u003c/p>\n    \u003cp>{{ 'Filter Coffee' | short:3 }}\u003c/p>\n  `,\n})\nexport class App {}"}</script></div><div class="task" id="t-d2"><p class="tq"><b>Try it</b> Write the directive <code>appDigits</code>. Everything that is not a digit disappears from the field while you type.</p><noscript><pre><span class="d">@Directive</span>({
+  selector: <span class="s">'[appDigits]'</span>,
+  host: { <span class="s">'(input)'</span>: <span class="s">'clean($event)'</span> },
+})
+<span class="k">export</span> <span class="k">class</span> Digits {
+  clean(event: Event) {
+    <span class="k">const</span> box = event.target as HTMLInputElement;
+    box.value = box.value.replace(/\D/g, <span class="s">''</span>);
+  }
+}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [Digits],
+  template: `<span class="t">&lt;input</span> appDigits <span class="a">aria-label</span>=<span class="s">"Phone number"</span><span class="t">&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> App {}</pre></noscript><script type="application/json">{"id":"t-d2","q":"Write the directive `appDigits`. Everything that is not a digit disappears from the field while you type.","sol":"@Directive({\n  selector: '[appDigits]',\n  host: { '(input)': 'clean($event)' },\n})\nexport class Digits {\n  clean(event: Event) {\n    const box = event.target as HTMLInputElement;\n    box.value = box.value.replace(/\\D/g, '');\n  }\n}\n\n@Component({\n  selector: 'app-root',\n  imports: [Digits],\n  template: `\u003cinput appDigits aria-label=\"Phone number\">`,\n})\nexport class App {}","hint":"host: { '(input)': 'clean($event)' }, and set the value of $event.target.","test":["await type('input', '12a3-b'); eq($('input').value, '123', 'After typing 12a3-b'); await type('input', 'abc'); eq($('input').value, '', 'After typing abc')"],"start":"@Directive({\n  selector: '[appDigits]',\n})\nexport class Digits {\n}\n\n@Component({\n  selector: 'app-root',\n  imports: [Digits],\n  template: `\u003cinput appDigits aria-label=\"Phone number\">`,\n})\nexport class App {}"}</script></div><div class="quiz" data-quiz="a-list-is-sorted-by-a-pure-pipe-you-push-a-new-item-into-the-same-array-what-do-you-see"><p class="qz">A list is sorted by a pure pipe. You push a new item into the same array. What do you see?</p><div class="opts"><button type="button" data-ok="1" data-why="Same array, so the pipe doesn't run again.">The old, sorted list</button><button type="button" data-ok="0" data-why="Only if you give the pipe a new array.">The new item at the right place</button><button type="button" data-ok="0" data-why="The template shows what the pipe returned last time.">The new item at the end</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is a directive, and which kinds are there?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A class that adds behaviour to elements. Components are directives with a template. Attribute directives change how an element looks or acts. Structural directives add and remove elements.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between a pure and an impure pipe?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A pure pipe runs only when its input value is a different one. An impure pipe runs at every check. Pure is the default and the fast choice.</p></div></details>
+<details class="qa "><summary><span class="qt">Component or directive: how do you choose?</span></summary><div class="ans"><p>Something new with its own look is a component. A behaviour for elements that already exist, such as a tooltip or an input mask, is a directive.</p></div></details>
+<details class="qa "><summary><span class="qt">What does the star in <code>*ngIf</code> mean?</span></summary><div class="ans"><p>It is short for wrapping the element in an <code>&lt;ng-template&gt;</code> with the directive on it. The directive decides if and how often the template is shown.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>ng-template</code>, <code>ng-container</code> and <code>ng-content</code>?</span></summary><div class="ans"><p><code>ng-template</code> holds a piece that isn't shown until used. <code>ng-container</code> groups elements without adding one to the page. <code>ng-content</code> is the place for projected content.</p></div></details>
+<details class="qa often"><summary><span class="qt">Why does Angular have no filter pipe for lists?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Filtering with a pipe was either slow (impure) or surprising (pure, doesn't notice a push). Do it in the class, with a <code>computed</code>.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is the <code>async</code> pipe?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>It subscribes to an observable or promise, shows the latest value, and unsubscribes when the component goes away.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is <code>hostDirectives</code> for?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>It applies directives to a component's own element, so behaviour can be reused without inheritance.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="directives">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="talking.html"><small>Previous</small>Components that talk</a><a rel="next" href="di.html"><small>Next</small>Services and dependency injection</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="angular-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

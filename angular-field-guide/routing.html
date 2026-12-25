@@ -1,0 +1,151 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular router: guards, params, lazy loading · Angular Field Guide</title>
+<meta name="description" content="How the Angular router chooses a page, reads parameters, guards a route and loads code only when it is needed.">
+<meta property="og:title" content="Angular router: guards, params, lazy loading · Angular Field Guide">
+<meta property="og:description" content="How the Angular router chooses a page, reads parameters, guards a route and loads code only when it is needed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/angular-field-guide/routing">
+<meta property="og:image" content="https://yashgandhi.app/angular-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Angular Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/angular-field-guide/routing">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Angular router: guards, params, lazy loading · Angular Field Guide","description":"How the Angular router chooses a page, reads parameters, guards a route and loads code only when it is needed.","url":"https://yashgandhi.app/angular-field-guide/routing","image":"https://yashgandhi.app/angular-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Angular Field Guide","item":"https://yashgandhi.app/angular-field-guide/"},{"@type":"ListItem","position":3,"name":"Routing","item":"https://yashgandhi.app/angular-field-guide/routing"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23a8123e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Eng%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="routing">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Angular Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Angular is</span></a><a href="templates.html" data-ch="templates"><span class="n">2</span><span>Templates</span></a><a href="signals.html" data-ch="signals"><span class="n">3</span><span>Signals</span></a><a href="talking.html" data-ch="talking"><span class="n">4</span><span>Components that talk</span></a><a href="directives.html" data-ch="directives"><span class="n">5</span><span>Directives and pipes</span></a><p class="part">Services and data</p><a href="di.html" data-ch="di"><span class="n">6</span><span>Services and dependency injection</span></a><a href="rxjs.html" data-ch="rxjs"><span class="n">7</span><span>RxJS</span></a><a href="http.html" data-ch="http"><span class="n">8</span><span>Talking to a server</span></a><a href="routing.html" aria-current="page" data-ch="routing"><span class="n">9</span><span>Routing</span></a><a href="forms.html" data-ch="forms"><span class="n">10</span><span>Forms</span></a><p class="part">Under the hood</p><a href="detection.html" data-ch="detection"><span class="n">11</span><span>Change detection</span></a><a href="speed.html" data-ch="speed"><span class="n">12</span><span>Speed</span></a><a href="state.html" data-ch="state"><span class="n">13</span><span>State and structure</span></a><a href="testing.html" data-ch="testing"><span class="n">14</span><span>Testing</span></a><p class="part">Get ready</p><a href="older.html" data-ch="older"><span class="n">15</span><span>Reading older Angular</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 9 of 16</p>
+<h1>Routing</h1>
+<p class="lede">Many pages in one app, each with its own address.</p>
+
+<p class="jump">On this page: <a href="#routes-links-and-a-place-to-show-them">Routes, links and a place to show them</a> <a href="#three-kinds-of-extra-information">Three kinds of extra information</a> <a href="#pages-inside-pages">Pages inside pages</a> <a href="#guards-may-you-go-in">Guards: may you go in?</a> <a href="#load-a-page-only-when-it-is-needed">Load a page only when it is needed</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A house with many rooms and one front door. The address on the envelope says which room. The <strong>router</strong> reads the address in the browser and puts the right component in place, without loading the whole page again.</p></div><h2 id="routes-links-and-a-place-to-show-them">Routes, links and a place to show them</h2><div class="box" data-run><div class="lbl"><span>A small shop with three addresses</span></div><pre tabindex="0"><span class="d">@Component</span>({ template: `<span class="t">&lt;h3</span><span class="t">&gt;</span>Welcome<span class="t">&lt;/h3</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> Home {}
+
+<span class="d">@Component</span>({ template: `<span class="t">&lt;h3</span><span class="t">&gt;</span>Product <span class="v">{{ id() }}</span><span class="t">&lt;/h3</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> Product { id = input.required&lt;string&gt;(); }
+
+<span class="d">@Component</span>({ template: `<span class="t">&lt;h3</span><span class="t">&gt;</span>There is nothing here<span class="t">&lt;/h3</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> NotFound {}
+
+<span class="k">export</span> <span class="k">const</span> appConfig: ApplicationConfig = {
+  providers: [provideRouter([
+    { path: <span class="s">''</span>, component: Home },
+    { path: <span class="s">'product/:id'</span>, component: Product },
+    { path: <span class="s">'**'</span>, component: NotFound },
+  ], withComponentInputBinding())],
+};
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  template: `
+    <span class="t">&lt;nav</span><span class="t">&gt;</span>
+      <span class="t">&lt;a</span> <span class="a">routerLink</span>=<span class="s">"/"</span> <span class="a">routerLinkActive</span>=<span class="s">"on"</span> <span class="a">[routerLinkActiveOptions]</span>=<span class="s">"{ exact: true }"</span><span class="t">&gt;</span>Home<span class="t">&lt;/a</span><span class="t">&gt;</span>
+      <span class="t">&lt;a</span> <span class="a">[routerLink]</span>=<span class="s">"['/product', 7]"</span> <span class="a">routerLinkActive</span>=<span class="s">"on"</span><span class="t">&gt;</span>Product 7<span class="t">&lt;/a</span><span class="t">&gt;</span>
+      <span class="t">&lt;a</span> <span class="a">routerLink</span>=<span class="s">"/hello"</span> <span class="a">routerLinkActive</span>=<span class="s">"on"</span><span class="t">&gt;</span>Somewhere<span class="t">&lt;/a</span><span class="t">&gt;</span>
+    <span class="t">&lt;/nav</span><span class="t">&gt;</span>
+    <span class="t">&lt;router-outlet</span> <span class="t">/&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {}</pre><div class="out"><div class="shot" inert><nav><a routerlink="/" routerlinkactive="on" href="/" class="on">Home</a><a routerlinkactive="on" href="/product/7">Product 7</a><a routerlink="/hello" routerlinkactive="on" href="/hello">Somewhere</a></nav><router-outlet></router-outlet><ng-component><h3>Welcome</h3></ng-component></div></div></div><ul><li><code>:id</code> is a gap in the address. With <code>withComponentInputBinding()</code>, it arrives as an input with the same name.</li><li><code>routerLink</code> changes the page inside the app. A normal <code>href</code> would load everything again.</li><li><code>&lt;router-outlet /&gt;</code> is the place where the component appears.</li><li><code>**</code> fits everything, so it stands last.</li></ul><p>The router goes through the list <strong>from top to bottom and takes the first that fits</strong>. Order matters.</p><section class="demo" data-demo="routes"></section><h2 id="three-kinds-of-extra-information">Three kinds of extra information</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Kind</th><th scope="col">Example</th><th scope="col">For</th></tr></thead><tbody><tr><th scope="row">path parameter</th><td data-l="Example"><code>/product/7</code></td><td data-l="For">which thing: it is part of the address</td></tr><tr><th scope="row">query parameter</th><td data-l="Example"><code>/products?sort=price</code></td><td data-l="For">options: sorting, filter, page number</td></tr><tr><th scope="row">fragment</th><td data-l="Example"><code>/help#returns</code></td><td data-l="For">a place on the page</td></tr></tbody></table></div><p>Keep filters and page numbers in the address. Then Back works, a reload keeps them, and people can send each other the link.</p><div class="note warn"><strong>Watch out</strong><p>From <code>/product/7</code> to <code>/product/8</code>, Angular <strong>keeps</strong> the component and only changes the parameter. <code>ngOnInit</code> doesn't run again. With an input signal and <code>httpResource</code>, the new product loads by itself. With <code>route.snapshot</code>, you would still show number 7.</p></div><h2 id="pages-inside-pages">Pages inside pages</h2><p>Routes can have <code>children</code>. The parent stays, with its own <code>&lt;router-outlet /&gt;</code>, and only the inner part changes: settings with a menu on the left, for example.</p><h2 id="guards-may-you-go-in">Guards: may you go in?</h2><p>A <strong>guard</strong> is a function that runs before the change. It answers with <code>true</code>, <code>false</code>, or with another address.</p><div class="box" data-run><div class="lbl"><span>Only with a ticket</span></div><pre tabindex="0"><span class="d">@Service</span>()
+<span class="k">export</span> <span class="k">class</span> Session { user = signal&lt;string | <span class="k">null</span>&gt;(<span class="k">null</span>); }
+
+<span class="k">export</span> <span class="k">const</span> loggedIn: CanActivateFn = () =&gt; inject(Session).user() ? <span class="k">true</span> : inject(Router).parseUrl(<span class="s">'/login'</span>);
+
+<span class="d">@Component</span>({ template: `<span class="t">&lt;h3</span><span class="t">&gt;</span>Your orders<span class="t">&lt;/h3</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> Orders {}
+
+<span class="d">@Component</span>({ template: `<span class="t">&lt;h3</span><span class="t">&gt;</span>Please log in<span class="t">&lt;/h3</span><span class="t">&gt;</span><span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"s.user.set('Asha')"</span><span class="t">&gt;</span>Log in<span class="t">&lt;/button</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> Login { s = inject(Session); }
+
+<span class="k">export</span> <span class="k">const</span> appConfig: ApplicationConfig = {
+  providers: [provideRouter([
+    { path: <span class="s">'login'</span>, component: Login },
+    { path: <span class="s">'orders'</span>, component: Orders, canActivate: [loggedIn] },
+  ])],
+};
+
+<span class="d">@Component</span>({ selector: <span class="s">'app-root'</span>, imports: [RouterOutlet, RouterLink], template: `<span class="t">&lt;nav</span><span class="t">&gt;</span><span class="t">&lt;a</span> <span class="a">routerLink</span>=<span class="s">"/orders"</span><span class="t">&gt;</span>My orders<span class="t">&lt;/a</span><span class="t">&gt;</span><span class="t">&lt;/nav</span><span class="t">&gt;</span><span class="t">&lt;router-outlet</span> <span class="t">/&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> App {}</pre><div class="out"><div class="shot" inert><nav><a routerlink="/orders" href="/orders">My orders</a></nav><router-outlet></router-outlet></div></div></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Guard</th><th scope="col">Asks</th></tr></thead><tbody><tr><th scope="row"><code>canActivate</code></th><td data-l="Asks">may this page open?</td></tr><tr><th scope="row"><code>canActivateChild</code></th><td data-l="Asks">may its child pages open?</td></tr><tr><th scope="row"><code>canDeactivate</code></th><td data-l="Asks">may you leave? “You have unsaved changes”</td></tr><tr><th scope="row"><code>canMatch</code></th><td data-l="Asks">does this route count at all? If not, the router tries the next one</td></tr></tbody></table></div><p>A <strong>resolver</strong> loads data before the page opens. The user then waits on the old page. Often it is nicer to open the page at once and show “Loading…” there.</p><div class="note warn"><strong>Watch out</strong><p>A guard is not protection. The code is in the browser, and anybody can change it. The server has to check every request.</p></div><h2 id="load-a-page-only-when-it-is-needed">Load a page only when it is needed</h2><p>Without lazy loading, a visitor of the start page also downloads the admin area. With <code>loadComponent</code> or <code>loadChildren</code> that part becomes its own file. It loads at the first visit.</p><div class="box"><div class="lbl"><span>The import is a function, so it runs later</span></div><pre tabindex="0"><span class="k">export</span> <span class="k">const</span> routes: Routes = [
+  { path: <span class="s">''</span>, component: Home },
+  { path: <span class="s">'admin'</span>, loadChildren: () =&gt; <span class="k">import</span>(<span class="s">'./admin/admin.routes'</span>) },
+  { path: <span class="s">'help'</span>, loadComponent: () =&gt; <span class="k">import</span>(<span class="s">'./help'</span>) },
+];</pre><div class="out"></div></div><p><code>withPreloading(PreloadAllModules)</code> fetches the other parts quietly after the start. The first page is still fast, and later clicks are too.</p><div class="task" id="t-n1"><p class="tq"><b>Try it</b> Add the page <code>About</code> at <code>/about</code>, a link with the text <code>About</code>, and send the empty address to <code>/about</code>.</p><noscript><pre><span class="d">@Component</span>({ template: `<span class="t">&lt;h3</span><span class="t">&gt;</span>About us<span class="t">&lt;/h3</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> About {}
+
+<span class="d">@Component</span>({ template: `<span class="t">&lt;h3</span><span class="t">&gt;</span>Write to us<span class="t">&lt;/h3</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> Contact {}
+
+<span class="k">export</span> <span class="k">const</span> appConfig: ApplicationConfig = {
+  providers: [provideRouter([
+    { path: <span class="s">''</span>, redirectTo: <span class="s">'about'</span>, pathMatch: <span class="s">'full'</span> },
+    { path: <span class="s">'about'</span>, component: About },
+    { path: <span class="s">'contact'</span>, component: Contact },
+  ])],
+};
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [RouterOutlet, RouterLink],
+  template: `<span class="t">&lt;nav</span><span class="t">&gt;</span><span class="t">&lt;a</span> <span class="a">routerLink</span>=<span class="s">"/about"</span><span class="t">&gt;</span>About<span class="t">&lt;/a</span><span class="t">&gt;</span><span class="t">&lt;a</span> <span class="a">routerLink</span>=<span class="s">"/contact"</span><span class="t">&gt;</span>Contact<span class="t">&lt;/a</span><span class="t">&gt;</span><span class="t">&lt;/nav</span><span class="t">&gt;</span><span class="t">&lt;router-outlet</span> <span class="t">/&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> App {}</pre></noscript><script type="application/json">{"id":"t-n1","q":"Add the page `About` at `/about`, a link with the text `About`, and send the empty address to `/about`.","sol":"@Component({ template: `\u003ch3>About us\u003c/h3>` })\nexport class About {}\n\n@Component({ template: `\u003ch3>Write to us\u003c/h3>` })\nexport class Contact {}\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideRouter([\n    { path: '', redirectTo: 'about', pathMatch: 'full' },\n    { path: 'about', component: About },\n    { path: 'contact', component: Contact },\n  ])],\n};\n\n@Component({\n  selector: 'app-root',\n  imports: [RouterOutlet, RouterLink],\n  template: `\u003cnav>\u003ca routerLink=\"/about\">About\u003c/a>\u003ca routerLink=\"/contact\">Contact\u003c/a>\u003c/nav>\u003crouter-outlet />`,\n})\nexport class App {}","hint":"A redirect is { path: '', redirectTo: 'about', pathMatch: 'full' }.","test":["await sleep(50); eq(text('h3'), 'About us', 'At the start, after the redirect'); await click('Contact'); await sleep(50); eq(text('h3'), 'Write to us', 'After pressing Contact'); await click('About'); await sleep(50); eq(text('h3'), 'About us', 'After pressing About')"],"start":"@Component({ template: `\u003ch3>About us\u003c/h3>` })\nexport class About {}\n\n@Component({ template: `\u003ch3>Write to us\u003c/h3>` })\nexport class Contact {}\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideRouter([\n    { path: 'contact', component: Contact },\n  ])],\n};\n\n@Component({\n  selector: 'app-root',\n  imports: [RouterOutlet, RouterLink],\n  template: `\u003cnav>\u003ca routerLink=\"/contact\">Contact\u003c/a>\u003c/nav>\u003crouter-outlet />`,\n})\nexport class App {}"}</script></div><div class="task" id="t-n2"><p class="tq"><b>Try it</b> Load the product for the address. When you go from product 1 to product 2, the name must change.</p><noscript><pre><span class="d">@Component</span>({ template: `<span class="t">&lt;h3</span><span class="t">&gt;</span><span class="v">{{ product.value()?.name }}</span><span class="t">&lt;/h3</span><span class="t">&gt;</span>` })
+<span class="k">export</span> <span class="k">class</span> Product {
+  id = input.required&lt;string&gt;();
+  product = httpResource&lt;{ name: string }&gt;(() =&gt; `/api/products/${this.id()}`);
+}
+
+<span class="k">export</span> <span class="k">const</span> appConfig: ApplicationConfig = {
+  providers: [provideRouter([{ path: <span class="s">'product/:id'</span>, component: Product }], withComponentInputBinding())],
+};
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [RouterOutlet, RouterLink],
+  template: `<span class="t">&lt;nav</span><span class="t">&gt;</span><span class="t">&lt;a</span> <span class="a">routerLink</span>=<span class="s">"/product/1"</span><span class="t">&gt;</span>One<span class="t">&lt;/a</span><span class="t">&gt;</span><span class="t">&lt;a</span> <span class="a">routerLink</span>=<span class="s">"/product/2"</span><span class="t">&gt;</span>Two<span class="t">&lt;/a</span><span class="t">&gt;</span><span class="t">&lt;/nav</span><span class="t">&gt;</span><span class="t">&lt;router-outlet</span> <span class="t">/&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> App {}</pre></noscript><script type="application/json">{"id":"t-n2","q":"Load the product for the address. When you go from product 1 to product 2, the name must change.","sol":"@Component({ template: `\u003ch3>{{ product.value()?.name }}\u003c/h3>` })\nexport class Product {\n  id = input.required\u003cstring>();\n  product = httpResource\u003c{ name: string }>(() => `/api/products/${this.id()}`);\n}\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideRouter([{ path: 'product/:id', component: Product }], withComponentInputBinding())],\n};\n\n@Component({\n  selector: 'app-root',\n  imports: [RouterOutlet, RouterLink],\n  template: `\u003cnav>\u003ca routerLink=\"/product/1\">One\u003c/a>\u003ca routerLink=\"/product/2\">Two\u003c/a>\u003c/nav>\u003crouter-outlet />`,\n})\nexport class App {}","hint":"The id comes in as an input. Use it inside httpResource.","test":["await click('One'); await sleep(300); eq(text('h3'), 'Masala Tea', 'Product 1'); await click('Two'); await sleep(300); eq(text('h3'), 'Filter Coffee', 'Product 2')"],"start":"@Component({ template: `\u003ch3>?\u003c/h3>` })\nexport class Product {\n  id = input.required\u003cstring>();\n}\n\nexport const appConfig: ApplicationConfig = {\n  providers: [provideRouter([{ path: 'product/:id', component: Product }], withComponentInputBinding())],\n};\n\n@Component({\n  selector: 'app-root',\n  imports: [RouterOutlet, RouterLink],\n  template: `\u003cnav>\u003ca routerLink=\"/product/1\">One\u003c/a>\u003ca routerLink=\"/product/2\">Two\u003c/a>\u003c/nav>\u003crouter-outlet />`,\n})\nexport class App {}"}</script></div><div class="quiz" data-quiz="the-list-has-product-id-first-and-product-new-second-what-opens-at-product-new"><p class="qz">The list has product/:id first and product/new second. What opens at /product/new?</p><div class="opts"><button type="button" data-ok="1" data-why="The first match wins. Put the exact address first.">The page for :id, with the id “new”</button><button type="button" data-ok="0" data-why="The router doesn't look for the best match, only for the first.">The page for new, because it fits better</button><button type="button" data-ok="0" data-why="That one is only reached if nothing before it fits.">The page for **</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How does lazy loading work?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The route has a function with <code>import()</code>. The build tool puts that part in its own file, and the browser fetches it at the first visit. So the start gets faster.</p></div></details>
+<details class="qa often"><summary><span class="qt">What are route guards?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Functions that run before a navigation: <code>canActivate</code>, <code>canActivateChild</code>, <code>canDeactivate</code>, <code>canMatch</code>. They return true, false, or a URL to go to. They make the app nicer to use, they are not security.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you read a route parameter?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>With <code>withComponentInputBinding()</code> it arrives as an input with the same name. Or with <code>ActivatedRoute</code>: <code>snapshot</code> for one look, <code>paramMap</code> as an observable if it can change.</p></div></details>
+<details class="qa often"><summary><span class="qt">The URL goes from <code>/user/1</code> to <code>/user/2</code>, but the page stays the same. Why?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Angular reuses the component, so <code>ngOnInit</code> and the snapshot don't run again. Use the input signal or the <code>paramMap</code> observable.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between <code>canActivate</code> and <code>canMatch</code>?</span></summary><div class="ans"><p><code>canMatch</code> decides if the route counts at all. If it says no, the router looks further, and lazy code isn't loaded. <code>canActivate</code> runs after the route was chosen.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a resolver?</span></summary><div class="ans"><p>A function that loads data before the route opens. Good if the page makes no sense without the data. The price: the user waits without seeing the new page.</p></div></details>
+<details class="qa "><summary><span class="qt">What does <code>pathMatch: 'full'</code> do?</span></summary><div class="ans"><p>The whole rest of the address has to fit. An empty path is the beginning of every address, so a redirect without <code>full</code> would catch them all.</p></div></details>
+<details class="qa next"><summary><span class="qt">A reload at <code>/orders</code> gives a 404 from the server. Why?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>The server looks for a file with that name. It must send <code>index.html</code> for all addresses of the app, and then the router takes over.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you warn about unsaved changes?</span><span class="tag">Follow-up</span></summary><div class="ans"><p><code>canDeactivate</code> for navigation inside the app, and the browser event <code>beforeunload</code> for closing the tab.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="routing">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="http.html"><small>Previous</small>Talking to a server</a><a rel="next" href="forms.html"><small>Next</small>Forms</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="angular-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

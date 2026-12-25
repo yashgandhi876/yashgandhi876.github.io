@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular state management and architecture · Angular Field Guide</title>
+<meta name="description" content="Where state belongs in an Angular app: component, service, URL or store, with a small signal store you can run.">
+<meta property="og:title" content="Angular state management and architecture · Angular Field Guide">
+<meta property="og:description" content="Where state belongs in an Angular app: component, service, URL or store, with a small signal store you can run.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/angular-field-guide/state">
+<meta property="og:image" content="https://yashgandhi.app/angular-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Angular Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/angular-field-guide/state">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Angular state management and architecture · Angular Field Guide","description":"Where state belongs in an Angular app: component, service, URL or store, with a small signal store you can run.","url":"https://yashgandhi.app/angular-field-guide/state","image":"https://yashgandhi.app/angular-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Angular Field Guide","item":"https://yashgandhi.app/angular-field-guide/"},{"@type":"ListItem","position":3,"name":"State and structure","item":"https://yashgandhi.app/angular-field-guide/state"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23a8123e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Eng%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="state">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Angular Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Angular is</span></a><a href="templates.html" data-ch="templates"><span class="n">2</span><span>Templates</span></a><a href="signals.html" data-ch="signals"><span class="n">3</span><span>Signals</span></a><a href="talking.html" data-ch="talking"><span class="n">4</span><span>Components that talk</span></a><a href="directives.html" data-ch="directives"><span class="n">5</span><span>Directives and pipes</span></a><p class="part">Services and data</p><a href="di.html" data-ch="di"><span class="n">6</span><span>Services and dependency injection</span></a><a href="rxjs.html" data-ch="rxjs"><span class="n">7</span><span>RxJS</span></a><a href="http.html" data-ch="http"><span class="n">8</span><span>Talking to a server</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><a href="forms.html" data-ch="forms"><span class="n">10</span><span>Forms</span></a><p class="part">Under the hood</p><a href="detection.html" data-ch="detection"><span class="n">11</span><span>Change detection</span></a><a href="speed.html" data-ch="speed"><span class="n">12</span><span>Speed</span></a><a href="state.html" aria-current="page" data-ch="state"><span class="n">13</span><span>State and structure</span></a><a href="testing.html" data-ch="testing"><span class="n">14</span><span>Testing</span></a><p class="part">Get ready</p><a href="older.html" data-ch="older"><span class="n">15</span><span>Reading older Angular</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 13 of 16</p>
+<h1>State and structure</h1>
+<p class="lede">Where data lives, and how a big app stays easy to change.</p>
+
+<p class="jump">On this page: <a href="#where-does-a-value-live">Where does a value live?</a> <a href="#a-small-store">A small store</a> <a href="#when-a-library-helps">When a library helps</a> <a href="#two-kinds-of-components">Two kinds of components</a> <a href="#folders-by-feature">Folders by feature</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>In a shared kitchen, everybody has their own cup, but there is only one shopping list on the fridge. If each person kept a private copy of the list, you would come home with four bottles of milk.</p></div><h2 id="where-does-a-value-live">Where does a value live?</h2><p><strong>State</strong> is everything your app has to remember. The first question is not “which library?” but “who needs this value?”.</p><section class="demo" data-demo="place"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">The value</th><th scope="col">Lives in</th></tr></thead><tbody><tr><th scope="row">needed by one component</th><td data-l="Lives in">a signal in that component</td></tr><tr><th scope="row">needed by a few close ones</th><td data-l="Lives in">their common parent, passed down</td></tr><tr><th scope="row">needed by far away parts</th><td data-l="Lives in">a service</td></tr><tr><th scope="row">should survive a reload or be in a link</th><td data-l="Lives in">the address (URL)</td></tr><tr><th scope="row">belongs to the server</th><td data-l="Lives in">the server; you only hold a copy, for example with <code>httpResource</code></td></tr></tbody></table></div><div class="note tip"><strong>Remember</strong><p>Keep state as low as possible, and write each fact down once. Everything that can be calculated is a <code>computed</code>, not a second signal.</p></div><h2 id="a-small-store">A small store</h2><p>A service with signals is a <strong>store</strong>. Three rules make it a good one: the signal is private, outside code can only read, and every change has a name.</p><div class="box" data-run><div class="lbl"><span>A cart store</span></div><pre tabindex="0"><span class="k">interface</span> Line { id: number; name: string; price: number; qty: number }
+
+<span class="d">@Service</span>()
+<span class="k">export</span> <span class="k">class</span> CartStore {
+  <span class="k">private</span> <span class="k">readonly</span> _lines = signal&lt;Line[]&gt;([]);
+  <span class="k">readonly</span> lines = <span class="k">this</span>._lines.asReadonly();
+  <span class="k">readonly</span> total = computed(() =&gt; <span class="k">this</span>._lines().reduce((s, l) =&gt; s + l.price * l.qty, <span class="n">0</span>));
+
+  add(p: { id: number; name: string; price: number }) {
+    <span class="k">this</span>._lines.update(ls =&gt; ls.some(l =&gt; l.id === p.id)
+      ? ls.map(l =&gt; l.id === p.id ? { ...l, qty: l.qty + <span class="n">1</span> } : l)
+      : [...ls, { ...p, qty: <span class="n">1</span> }]);
+  }
+  remove(id: number) { <span class="k">this</span>._lines.update(ls =&gt; ls.filter(l =&gt; l.id !== id)); }
+}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="k">@for</span> (p of products; track p.id) { <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"cart.add(p)"</span><span class="t">&gt;</span>+ <span class="v">{{ p.name }}</span><span class="t">&lt;/button</span><span class="t">&gt;</span> }
+    <span class="k">@for</span> (l of cart.lines(); track l.id) {
+      <span class="t">&lt;li</span><span class="t">&gt;</span><span class="v">{{ l.qty }}</span> × <span class="v">{{ l.name }}</span> <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"cart.remove(l.id)"</span><span class="t">&gt;</span>Remove<span class="t">&lt;/button</span><span class="t">&gt;</span><span class="t">&lt;/li</span><span class="t">&gt;</span>
+    }
+    <span class="t">&lt;p</span><span class="t">&gt;</span>Total: ₹<span class="v">{{ cart.total() }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  cart = inject(CartStore);
+  products = [{ id: <span class="n">1</span>, name: <span class="s">'Tea'</span>, price: <span class="n">120</span> }, { id: <span class="n">2</span>, name: <span class="s">'Coffee'</span>, price: <span class="n">250</span> }];
+}</pre><div class="out"><div class="shot" inert><button>+ Tea</button><button>+ Coffee</button><p>Total: ₹0</p></div></div></div><p>If the total is ever wrong, you look in one file. Nobody else can change the lines.</p><h2 id="when-a-library-helps">When a library helps</h2><p><strong>NgRx</strong> follows the <strong>Redux</strong> idea: the whole state is one object, components send <strong>actions</strong> (“item added”), and pure functions, the <strong>reducers</strong>, make the next state. <strong>Selectors</strong> read from it, and <strong>effects</strong> talk to the server. Every step can be recorded and replayed.</p><p>That is a lot of structure. It pays off when many people work on state that many screens change. For most apps, services with signals are enough. <strong>NgRx SignalStore</strong> is a middle way: signals, with ready-made parts.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">Service with signals</th><th scope="col">NgRx store</th></tr></thead><tbody><tr><th scope="row">To write</th><td data-l="Service with signals">little</td><td data-l="NgRx store">much more</td></tr><tr><th scope="row">Who changed what?</th><td data-l="Service with signals">search for the method</td><td data-l="NgRx store">a log of all actions</td></tr><tr><th scope="row">Fits</th><td data-l="Service with signals">most apps</td><td data-l="NgRx store">large teams, complicated flows</td></tr></tbody></table></div><h2 id="two-kinds-of-components">Two kinds of components</h2><ul><li><strong>Container</strong> (smart): knows services, loads data, decides.</li><li><strong>Presentational</strong> (dumb): gets inputs, sends outputs, knows nothing about the app.</li></ul><p>Most components should be of the second kind. They are easy to test and to use again.</p><h2 id="folders-by-feature">Folders by feature</h2><div class="box"><div class="lbl"><span>Everything about orders is in one place</span></div><pre tabindex="0">src/app/
+  core/       one-time things: login, interceptors, layout
+  shared/     small parts without knowledge <span class="k">of</span> the shop: button, dialog, pipes
+  orders/     pages, components, store and routes <span class="k">of</span> orders
+  products/</pre><div class="out"></div></div><p>Sorting by feature beats sorting by type (<code>components/</code>, <code>services/</code>). You change orders in one folder, and it can be loaded lazily as one piece. A simple rule keeps it clean: features don't import from each other. What both need moves to <code>shared</code> or <code>core</code>.</p><p>For very large companies there are <strong>micro frontends</strong>: several apps, built and released separately, that look like one. They solve a problem of teams, not of code, and they cost speed and effort.</p><div class="task" id="t-a1"><p class="tq"><b>Try it</b> Close the store. From outside, <code>count</code> can be read but not set. Add the methods <code>increase()</code> and <code>reset()</code>, and let the component use them.</p><noscript><pre><span class="d">@Service</span>()
+<span class="k">export</span> <span class="k">class</span> CounterStore {
+  <span class="k">private</span> <span class="k">readonly</span> _count = signal(<span class="n">0</span>);
+  <span class="k">readonly</span> count = <span class="k">this</span>._count.asReadonly();
+  increase() { <span class="k">this</span>._count.update(n =&gt; n + <span class="n">1</span>); }
+  reset() { <span class="k">this</span>._count.set(<span class="n">0</span>); }
+}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="t">&lt;b</span><span class="t">&gt;</span><span class="v">{{ store.count() }}</span><span class="t">&lt;/b</span><span class="t">&gt;</span>
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"store.increase()"</span><span class="t">&gt;</span>+<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"store.reset()"</span><span class="t">&gt;</span>Reset<span class="t">&lt;/button</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App { store = inject(CounterStore); }</pre></noscript><script type="application/json">{"id":"t-a1","q":"Close the store. From outside, `count` can be read but not set. Add the methods `increase()` and `reset()`, and let the component use them.","sol":"@Service()\nexport class CounterStore {\n  private readonly _count = signal(0);\n  readonly count = this._count.asReadonly();\n  increase() { this._count.update(n => n + 1); }\n  reset() { this._count.set(0); }\n}\n\n@Component({\n  selector: 'app-root',\n  template: `\n    \u003cb>{{ store.count() }}\u003c/b>\n    \u003cbutton (click)=\"store.increase()\">+\u003c/button>\n    \u003cbutton (click)=\"store.reset()\">Reset\u003c/button>\n  `,\n})\nexport class App { store = inject(CounterStore); }","hint":"private readonly _count = signal(0); readonly count = this._count.asReadonly();","test":["await click('+', 3); eq(text('b'), '3', 'After pressing + three times'); await click('Reset'); eq(text('b'), '0', 'After Reset')","uses(/asReadonly\\(\\)|computed\\(\\(\\)\\s*=>\\s*this\\.\\S+\\(\\)\\)/, 'Give out a read-only signal, for example with asReadonly().'); not(/store\\.count\\.(set|update)/, 'The component should call the methods of the store.'); uses(/store\\.increase\\(\\)/, 'Use store.increase() in the component.')"],"start":"@Service()\nexport class CounterStore {\n  count = signal(0);\n}\n\n@Component({\n  selector: 'app-root',\n  template: `\n    \u003cb>{{ store.count() }}\u003c/b>\n    \u003cbutton (click)=\"store.count.set(store.count() + 1)\">+\u003c/button>\n    \u003cbutton (click)=\"store.count.set(0)\">Reset\u003c/button>\n  `,\n})\nexport class App { store = inject(CounterStore); }"}</script></div><div class="task" id="t-a2"><p class="tq"><b>Try it</b> One fact is stored twice, so <code>Selected</code> shows the old price after a price change. Store only the id, and calculate the rest.</p><noscript><pre><span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  template: `
+    <span class="k">@for</span> (p of products(); track p.id) { <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"selectedId.set(p.id)"</span><span class="t">&gt;</span><span class="v">{{ p.name }}</span><span class="t">&lt;/button</span><span class="t">&gt;</span> }
+    <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"up()"</span><span class="t">&gt;</span>Prices up<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;p</span><span class="t">&gt;</span>Selected: <span class="v">{{ selected()?.name }}</span> ₹<span class="v">{{ selected()?.price }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  products = signal([{ id: <span class="n">1</span>, name: <span class="s">'Tea'</span>, price: <span class="n">120</span> }, { id: <span class="n">2</span>, name: <span class="s">'Coffee'</span>, price: <span class="n">250</span> }]);
+  selectedId = signal(<span class="n">0</span>);
+  selected = computed(() =&gt; <span class="k">this</span>.products().find(p =&gt; p.id === <span class="k">this</span>.selectedId()));
+  up() { <span class="k">this</span>.products.update(l =&gt; l.map(p =&gt; ({ ...p, price: p.price + <span class="n">10</span> }))); }
+}</pre></noscript><script type="application/json">{"id":"t-a2","q":"One fact is stored twice, so `Selected` shows the old price after a price change. Store only the id, and calculate the rest.","sol":"@Component({\n  selector: 'app-root',\n  template: `\n    @for (p of products(); track p.id) { \u003cbutton (click)=\"selectedId.set(p.id)\">{{ p.name }}\u003c/button> }\n    \u003cbutton (click)=\"up()\">Prices up\u003c/button>\n    \u003cp>Selected: {{ selected()?.name }} ₹{{ selected()?.price }}\u003c/p>\n  `,\n})\nexport class App {\n  products = signal([{ id: 1, name: 'Tea', price: 120 }, { id: 2, name: 'Coffee', price: 250 }]);\n  selectedId = signal(0);\n  selected = computed(() => this.products().find(p => p.id === this.selectedId()));\n  up() { this.products.update(l => l.map(p => ({ ...p, price: p.price + 10 }))); }\n}","hint":"selectedId is a signal, selected is a computed that searches the products.","test":["await click('Tea'); eq(text('p'), 'Selected: Tea ₹120', 'After choosing tea'); await click('Prices up'); eq(text('p'), 'Selected: Tea ₹130', 'After the price change'); await click('Coffee'); eq(text('p'), 'Selected: Coffee ₹260', 'After choosing coffee')"],"start":"@Component({\n  selector: 'app-root',\n  template: `\n    @for (p of products(); track p.id) { \u003cbutton (click)=\"selected.set(p)\">{{ p.name }}\u003c/button> }\n    \u003cbutton (click)=\"up()\">Prices up\u003c/button>\n    \u003cp>Selected: {{ selected()?.name }} ₹{{ selected()?.price }}\u003c/p>\n  `,\n})\nexport class App {\n  products = signal([{ id: 1, name: 'Tea', price: 120 }, { id: 2, name: 'Coffee', price: 250 }]);\n  selected = signal\u003c{ id: number; name: string; price: number } | undefined>(undefined);\n  up() { this.products.update(l => l.map(p => ({ ...p, price: p.price + 10 }))); }\n}"}</script></div><div class="quiz" data-quiz="the-search-word-and-the-page-number-of-a-product-list-where-do-they-belong"><p class="qz">The search word and the page number of a product list: where do they belong?</p><div class="opts"><button type="button" data-ok="1" data-why="Back, reload and sharing the link all work by themselves.">In the address</button><button type="button" data-ok="0" data-why="It is lost at a reload, and a link can't carry it.">In a service</button><button type="button" data-ok="0" data-why="Two tabs would disturb each other, and a link still doesn't carry it.">In localStorage</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do you manage state in Angular?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>As close as possible to where it is needed: component, parent, service, URL. Shared state goes into a service with private signals, read-only outputs and named methods. A library only when the flows get complicated.</p></div></details>
+<details class="qa often"><summary><span class="qt">When would you use NgRx?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>When many screens change the same state, several teams work on it, and a record of every change is worth the extra code. For a simple app it is too much.</p></div></details>
+<details class="qa "><summary><span class="qt">Explain the Redux pattern.</span></summary><div class="ans"><p>One state object that can only be read. Actions describe what happened, reducers calculate the next state without side effects, and components read through selectors.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between smart and dumb components?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Smart ones know services and load data. Dumb ones only have inputs and outputs. Dumb ones are easy to test and reuse.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you structure a large Angular app?</span></summary><div class="ans"><p>By feature, each with lazy routes. Shared parts know nothing about features. Features don't import each other. Often a monorepo tool such as Nx checks these rules.</p></div></details>
+<details class="qa "><summary><span class="qt">Why should derived data not be stored?</span></summary><div class="ans"><p>Two copies of one fact will differ one day. A <code>computed</code> is always right.</p></div></details>
+<details class="qa "><summary><span class="qt">How do two components without a common parent nearby talk to each other?</span></summary><div class="ans"><p>Through a service that both inject, with a signal for state or a Subject for events.</p></div></details>
+<details class="qa next"><summary><span class="qt">What is an optimistic update?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>You show the change at once and send it afterwards. If the server refuses, you take it back and tell the user. The app feels fast, but you have to handle the way back.</p></div></details>
+<details class="qa next"><summary><span class="qt">What are micro frontends, and what do they cost?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Separately built and released parts of one app. Teams become independent, but you pay with bigger downloads, version conflicts and a harder job to keep the look the same.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="state">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="speed.html"><small>Previous</small>Speed</a><a rel="next" href="testing.html"><small>Next</small>Testing</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="angular-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

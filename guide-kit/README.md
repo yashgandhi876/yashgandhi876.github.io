@@ -30,3 +30,5 @@ After a change here, rebuild and test every guide that uses the kit.
 - `practice.js` gives Run buttons and tasks that check themselves. Put `@practice.js` first in the guide's `scripts` (`@` means this folder), and call `KIT.practice({ label, tint, html, run, grade, placeholder })`. `kit.mjs` has `readTask`, `taskHtml` and `boxHtml` for the build.
 - `kit.js` gives demos `KIT.head`, `KIT.pick` and `KIT.stepper`.
 - `node guide-kit/test/browser.cjs <guide folder> [folder for screenshots]` tests a guide in a real browser.
+- `stage.js` runs the reader's code in an iframe of its own (`KIT.stage('stage.html')`), for guides whose code draws something. Then give `KIT.practice` a `mount(box, text)` in place of `run`. `../angular-field-guide` is the example.
+- For longer code, a task can have a `start:` part (the code to begin with) and several `test:` lines.

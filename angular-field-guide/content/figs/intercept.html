@@ -1,0 +1,3 @@
+<figure class="fig flow" role="img" aria-label="A request goes from the app through the token interceptor and the logging interceptor to the server. The answer comes back in the opposite order.">
+<div><b>App</b><span>http.get(…)</span></div><i>⇄</i><div class="hot"><b>Interceptor 1</b><span>adds the token</span></div><i>⇄</i><div class="hot"><b>Interceptor 2</b><span>writes a log</span></div><i>⇄</i><div class="ok"><b>Server</b><span>answers</span></div>
+<figcaption>The request goes from left to right, the answer from right to left, through the same people.</figcaption></figure>

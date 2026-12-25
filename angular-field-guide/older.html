@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NgModules, *ngIf, Zone.js: old and new Angular · Angular Field Guide</title>
+<meta name="description" content="Read older Angular code: NgModules, *ngIf, @Input, constructor injection and Zone.js next to their modern form.">
+<meta property="og:title" content="NgModules, *ngIf, Zone.js: old and new Angular · Angular Field Guide">
+<meta property="og:description" content="Read older Angular code: NgModules, *ngIf, @Input, constructor injection and Zone.js next to their modern form.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/angular-field-guide/older">
+<meta property="og:image" content="https://yashgandhi.app/angular-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Angular Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/angular-field-guide/older">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"NgModules, *ngIf, Zone.js: old and new Angular · Angular Field Guide","description":"Read older Angular code: NgModules, *ngIf, @Input, constructor injection and Zone.js next to their modern form.","url":"https://yashgandhi.app/angular-field-guide/older","image":"https://yashgandhi.app/angular-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Angular Field Guide","item":"https://yashgandhi.app/angular-field-guide/"},{"@type":"ListItem","position":3,"name":"Reading older Angular","item":"https://yashgandhi.app/angular-field-guide/older"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23a8123e%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3Eng%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="older">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Angular Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Building a page</p><a href="basics.html" data-ch="basics"><span class="n">1</span><span>What Angular is</span></a><a href="templates.html" data-ch="templates"><span class="n">2</span><span>Templates</span></a><a href="signals.html" data-ch="signals"><span class="n">3</span><span>Signals</span></a><a href="talking.html" data-ch="talking"><span class="n">4</span><span>Components that talk</span></a><a href="directives.html" data-ch="directives"><span class="n">5</span><span>Directives and pipes</span></a><p class="part">Services and data</p><a href="di.html" data-ch="di"><span class="n">6</span><span>Services and dependency injection</span></a><a href="rxjs.html" data-ch="rxjs"><span class="n">7</span><span>RxJS</span></a><a href="http.html" data-ch="http"><span class="n">8</span><span>Talking to a server</span></a><a href="routing.html" data-ch="routing"><span class="n">9</span><span>Routing</span></a><a href="forms.html" data-ch="forms"><span class="n">10</span><span>Forms</span></a><p class="part">Under the hood</p><a href="detection.html" data-ch="detection"><span class="n">11</span><span>Change detection</span></a><a href="speed.html" data-ch="speed"><span class="n">12</span><span>Speed</span></a><a href="state.html" data-ch="state"><span class="n">13</span><span>State and structure</span></a><a href="testing.html" data-ch="testing"><span class="n">14</span><span>Testing</span></a><p class="part">Get ready</p><a href="older.html" aria-current="page" data-ch="older"><span class="n">15</span><span>Reading older Angular</span></a><a href="problems.html" data-ch="problems"><span class="n">16</span><span>Coding round problems</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 15 of 16</p>
+<h1>Reading older Angular</h1>
+<p class="lede">Most companies have code from before signals. Learn to read both.</p>
+
+<p class="jump">On this page: <a href="#the-dictionary">The dictionary</a> <a href="#the-same-component-twice">The same component, twice</a> <a href="#ngmodules">NgModules</a> <a href="#bring-an-old-app-forward">Bring an old app forward</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Your grandmother's recipe says “one glass of flour”. It is a good recipe, you only have to know how big the glass was. Older Angular code is like that. It works. You need the dictionary.</p></div><h2 id="the-dictionary">The dictionary</h2><p>Most companies have code from before 2023. In interviews they often ask about the old form, because that is what you will work on.</p><section class="demo" data-demo="era"></section><div class="tbl"><table class="stack"><thead><tr><th scope="col">Older</th><th scope="col">Today</th><th scope="col">Since</th></tr></thead><tbody><tr><th scope="row"><code>*ngIf</code>, <code>*ngFor</code>, <code>[ngSwitch]</code></th><td data-l="Today"><code>@if</code>, <code>@for</code>, <code>@switch</code></td><td data-l="Since">17</td></tr><tr><th scope="row"><code>@NgModule</code> with <code>declarations</code></th><td data-l="Today">standalone components with <code>imports</code></td><td data-l="Since">default since 19</td></tr><tr><th scope="row"><code>@Input()</code>, <code>@Output()</code> with <code>EventEmitter</code></th><td data-l="Today"><code>input()</code>, <code>output()</code>, <code>model()</code></td><td data-l="Since">17</td></tr><tr><th scope="row"><code>@ViewChild()</code></th><td data-l="Today"><code>viewChild()</code></td><td data-l="Since">17</td></tr><tr><th scope="row"><code>constructor(private api: Api)</code></th><td data-l="Today"><code>api = inject(Api)</code></td><td data-l="Since">14</td></tr><tr><th scope="row"><code>@HostListener</code>, <code>@HostBinding</code></th><td data-l="Today"><code>host: { … }</code></td><td data-l="Since">always there</td></tr><tr><th scope="row">fields with Zone.js</th><td data-l="Today">signals, zoneless</td><td data-l="Since">zoneless default since 21</td></tr><tr><th scope="row"><code>ChangeDetectionStrategy.Default</code></th><td data-l="Today"><code>OnPush</code> is the default</td><td data-l="Since">22</td></tr><tr><th scope="row"><code>@Injectable({ providedIn: 'root' })</code></th><td data-l="Today"><code>@Service()</code></td><td data-l="Since">22</td></tr><tr><th scope="row">class guards and interceptors</th><td data-l="Today">functions</td><td data-l="Since">15</td></tr><tr><th scope="row">Karma</th><td data-l="Today">Vitest</td><td data-l="Since">21</td></tr></tbody></table></div><p>The right column has shown up step by step, and the left one still works in most cases. <code>*ngIf</code> and <code>*ngFor</code> are deprecated: they work, but they are going to be removed one day.</p><h2 id="the-same-component-twice">The same component, twice</h2><div class="box" data-run><div class="lbl"><span>Written like in 2020</span></div><pre tabindex="0"><span class="d">@Component</span>({
+  selector: <span class="s">'app-line'</span>,
+  imports: [NgIf],
+  template: `
+    <span class="t">&lt;div</span> <span class="a">class</span>=<span class="s">"card"</span><span class="t">&gt;</span>
+      <span class="v">{{ name }}</span> <span class="t">&lt;b</span> <span class="a">*ngIf</span>=<span class="s">"price &gt; 200; else cheap"</span><span class="t">&gt;</span>special<span class="t">&lt;/b</span><span class="t">&gt;</span>
+      <span class="t">&lt;ng-template</span> #cheap<span class="t">&gt;</span>everyday<span class="t">&lt;/ng-template</span><span class="t">&gt;</span>
+      <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"buy()"</span><span class="t">&gt;</span>Buy<span class="t">&lt;/button</span><span class="t">&gt;</span>
+    <span class="t">&lt;/div</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> Line {
+  <span class="d">@Input</span>() name = <span class="s">''</span>;
+  <span class="d">@Input</span>() price = <span class="n">0</span>;
+  <span class="d">@Output</span>() bought = <span class="k">new</span> EventEmitter&lt;string&gt;();
+  buy() { <span class="k">this</span>.bought.emit(<span class="k">this</span>.name); }
+}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [Line, NgFor],
+  template: `
+    <span class="t">&lt;app-line</span> <span class="a">*ngFor</span>=<span class="s">"let p of products"</span> <span class="a">[name]</span>=<span class="s">"p.name"</span> <span class="a">[price]</span>=<span class="s">"p.price"</span> <span class="a">(bought)</span>=<span class="s">"last.set($event)"</span><span class="t">&gt;</span><span class="t">&lt;/app-line</span><span class="t">&gt;</span>
+    <span class="t">&lt;p</span><span class="t">&gt;</span>Last: <span class="v">{{ last() }}</span><span class="t">&lt;/p</span><span class="t">&gt;</span>
+  `,
+})
+<span class="k">export</span> <span class="k">class</span> App {
+  last = signal(<span class="s">'nothing'</span>);
+  products = [{ name: <span class="s">'Tea'</span>, price: <span class="n">120</span> }, { name: <span class="s">'Coffee'</span>, price: <span class="n">250</span> }];
+}</pre><div class="out"><div class="shot" inert><app-line><div class="card"> Tea everyday<button>Buy</button></div></app-line><app-line><div class="card"> Coffee <b>special</b><button>Buy</button></div></app-line><p>Last: nothing</p></div></div></div><p>You can still run it: old and new live together in one app. That is why companies can change step by step.</p><h2 id="ngmodules">NgModules</h2><p>Before standalone components, every component belonged to exactly one <strong>NgModule</strong>, and the module said what its templates may use.</p><div class="box"><div class="lbl"><span>A module from an older project</span></div><pre tabindex="0"><span class="d">@NgModule</span>({
+  declarations: [AppComponent, ProductComponent],   <span class="c">// what belongs to me</span>
+  imports: [BrowserModule, FormsModule],            <span class="c">// what I use</span>
+  exports: [ProductComponent],                      <span class="c">// what others may use</span>
+  providers: [CartService],                         <span class="c">// services</span>
+  bootstrap: [AppComponent],                        <span class="c">// where the app starts</span>
+})
+<span class="k">export</span> <span class="k">class</span> AppModule {}</pre><div class="out"></div></div><p>Typical questions about it: <code>BrowserModule</code> is only imported in the first module, <code>CommonModule</code> in all others. <code>forRoot()</code> gives a module <strong>with</strong> its services, once, at the top. <code>forChild()</code> gives it without them.</p><p>Why it went away: you never saw in a component where its parts come from, and moving a component meant repairing two modules.</p><h2 id="bring-an-old-app-forward">Bring an old app forward</h2><p><code>ng update</code> moves one major version at a time and rewrites code for you. After that there are commands that convert parts:</p><ol><li>Update version by version, with green tests after each step.</li><li>Run the migrations: standalone, control flow (<code>@if</code>), <code>inject</code>, signal inputs.</li><li>Move state into signals, and components to OnPush.</li><li>Last: remove Zone.js.</li></ol><p>Until version 22, a new major version came about every six months. Since then the plan is <strong>one a year, in June</strong>. Each gets twelve months of active support and twelve more months of security fixes.</p><div class="note warn"><strong>Watch out</strong><p><strong>AngularJS</strong> (version 1, with <code>$scope</code>) is a different framework, and its support ended in January 2022. “Angular” without JS means version 2 and later.</p></div><div class="task" id="t-o1"><p class="tq"><b>Try it</b> Translate this component to today's style: <code>input</code>, <code>output</code>, <code>@if</code>, and no <code>NgIf</code>.</p><noscript><pre><span class="d">@Component</span>({
+  selector: <span class="s">'app-hello'</span>,
+  template: `<span class="k">@if</span> (name()) { <span class="t">&lt;b</span><span class="t">&gt;</span>Hello, <span class="v">{{ name() }}</span><span class="t">&lt;/b</span><span class="t">&gt;</span> } <span class="t">&lt;button</span> <span class="a">(click)</span>=<span class="s">"closed.emit()"</span><span class="t">&gt;</span>Close<span class="t">&lt;/button</span><span class="t">&gt;</span>`,
+})
+<span class="k">export</span> <span class="k">class</span> Hello {
+  name = input(<span class="s">''</span>);
+  closed = output&lt;void&gt;();
+}
+
+<span class="d">@Component</span>({
+  selector: <span class="s">'app-root'</span>,
+  imports: [Hello],
+  template: `<span class="k">@if</span> (open()) { <span class="t">&lt;app-hello</span> <span class="a">name</span>=<span class="s">"Asha"</span> <span class="a">(closed)</span>=<span class="s">"open.set(false)"</span> <span class="t">/&gt;</span> }`,
+})
+<span class="k">export</span> <span class="k">class</span> App { open = signal(<span class="k">true</span>); }</pre></noscript><script type="application/json">{"id":"t-o1","q":"Translate this component to today's style: `input`, `output`, `@if`, and no `NgIf`.","sol":"@Component({\n  selector: 'app-hello',\n  template: `@if (name()) { \u003cb>Hello, {{ name() }}\u003c/b> } \u003cbutton (click)=\"closed.emit()\">Close\u003c/button>`,\n})\nexport class Hello {\n  name = input('');\n  closed = output\u003cvoid>();\n}\n\n@Component({\n  selector: 'app-root',\n  imports: [Hello],\n  template: `@if (open()) { \u003capp-hello name=\"Asha\" (closed)=\"open.set(false)\" /> }`,\n})\nexport class App { open = signal(true); }","hint":"name = input(''); closed = output\u003cvoid>(); and in the template name().","test":["eq(text('b'), 'Hello, Asha', 'The text'); await click('Close'); ok(!$('app-hello'), 'After Close, the box should be gone.')","not(/@Input|@Output|EventEmitter|\\*ngIf|NgIf/, 'There are still old parts: @Input, @Output, EventEmitter or *ngIf.')"],"start":"@Component({\n  selector: 'app-hello',\n  imports: [NgIf],\n  template: `\u003cb *ngIf=\"name\">Hello, {{ name }}\u003c/b> \u003cbutton (click)=\"closed.emit()\">Close\u003c/button>`,\n})\nexport class Hello {\n  @Input() name = '';\n  @Output() closed = new EventEmitter\u003cvoid>();\n}\n\n@Component({\n  selector: 'app-root',\n  imports: [Hello],\n  template: `@if (open()) { \u003capp-hello name=\"Asha\" (closed)=\"open.set(false)\" /> }`,\n})\nexport class App { open = signal(true); }"}</script></div><div class="quiz" data-quiz="you-add-a-standalone-component-to-declarations-of-an-ngmodule-what-happens"><p class="qz">You add a standalone component to declarations of an NgModule. What happens?</p><div class="opts"><button type="button" data-ok="1" data-why="Standalone components go into &lt;code&gt;imports&lt;/code&gt;, also in a module.">An error</button><button type="button" data-ok="0" data-why="Only non-standalone components may be declared.">It works, both ways are the same</button><button type="button" data-ok="0" data-why="It doesn't get that far.">It is loaded twice</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is an NgModule?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A class that groups components, directives and pipes, and says what they may use and share. Standalone components made it unnecessary, but older projects are full of them.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between <code>declarations</code>, <code>imports</code> and <code>exports</code>?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>declarations</code>: what belongs to this module. <code>imports</code>: other modules whose parts it uses. <code>exports</code>: what others may use when they import it.</p></div></details>
+<details class="qa often"><summary><span class="qt">What are the advantages of standalone components?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>You see in the component itself what it uses. Less code, simpler lazy loading and tests, and nothing to repair in a module when you move it.</p></div></details>
+<details class="qa "><summary><span class="qt">What do <code>forRoot</code> and <code>forChild</code> mean?</span></summary><div class="ans"><p><code>forRoot</code> brings a module's services and is called once at the top. <code>forChild</code> brings only the components. It prevents a second instance of the services.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between AngularJS and Angular?</span></summary><div class="ans"><p>AngularJS is the first version in JavaScript, with controllers and <code>$scope</code>. Angular, from version 2, was rewritten in TypeScript with components. AngularJS is no longer supported.</p></div></details>
+<details class="qa "><summary><span class="qt">How would you update an app from version 14 to today?</span></summary><div class="ans"><p>One major version at a time with <code>ng update</code>, tests after each step. Then the migrations for standalone, control flow and signals. OnPush and zoneless come last.</p></div></details>
+<details class="qa "><summary><span class="qt">What replaced <code>ngOnChanges</code> in new code?</span></summary><div class="ans"><p>A <code>computed</code> over input signals, or an <code>effect</code> if something outside Angular has to happen.</p></div></details>
+<details class="qa next"><summary><span class="qt">Can old and new style be mixed?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Yes. A standalone component can be imported in a module, a component can import a module, and signal inputs work with old parents. So teams can change file by file.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you convince a team to modernise?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>With reasons they can feel: a slow start, bugs from change detection, versions without security fixes. And with a small first step instead of a stop of all work.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="older">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="testing.html"><small>Previous</small>Testing</a><a rel="next" href="problems.html"><small>Next</small>Coding round problems</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="angular-field-guide"></script>
+<script src="../guide-kit/practice.js?v=1"></script>
+<script src="../guide-kit/stage.js?v=1"></script>
+<script src="tint.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
