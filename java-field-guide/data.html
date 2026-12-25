@@ -1,0 +1,162 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java records, enums, sealed classes and pattern matching · Java Field Guide</title>
+<meta name="description" content="Records, enums, switch expressions, sealed types and patterns, and what came in which Java version.">
+<meta property="og:title" content="Java records, enums, sealed classes and pattern matching · Java Field Guide">
+<meta property="og:description" content="Records, enums, switch expressions, sealed types and patterns, and what came in which Java version.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/java-field-guide/data">
+<meta property="og:image" content="https://yashgandhi.app/java-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Java Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/java-field-guide/data">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Java records, enums, sealed classes and pattern matching · Java Field Guide","description":"Records, enums, switch expressions, sealed types and patterns, and what came in which Java version.","url":"https://yashgandhi.app/java-field-guide/data","image":"https://yashgandhi.app/java-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Java Field Guide","item":"https://yashgandhi.app/java-field-guide/"},{"@type":"ListItem","position":3,"name":"Records, enums and patterns","item":"https://yashgandhi.app/java-field-guide/data"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%239a4a14%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJa%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="data">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Java Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="run.html" data-ch="run"><span class="n">1</span><span>How Java runs</span></a><a href="basics.html" data-ch="basics"><span class="n">2</span><span>The basics</span></a><a href="values.html" data-ch="values"><span class="n">3</span><span>Values and references</span></a><a href="strings.html" data-ch="strings"><span class="n">4</span><span>Strings</span></a><a href="arrays.html" data-ch="arrays"><span class="n">5</span><span>Arrays</span></a><p class="part">Objects</p><a href="oop.html" data-ch="oop"><span class="n">6</span><span>Classes and objects</span></a><a href="inherit.html" data-ch="inherit"><span class="n">7</span><span>Inheritance and interfaces</span></a><a href="equality.html" data-ch="equality"><span class="n">8</span><span>Equality and immutability</span></a><a href="data.html" aria-current="page" data-ch="data"><span class="n">9</span><span>Records, enums and patterns</span></a><a href="exceptions.html" data-ch="exceptions"><span class="n">10</span><span>Exceptions</span></a><a href="generics.html" data-ch="generics"><span class="n">11</span><span>Generics</span></a><p class="part">The library</p><a href="collections.html" data-ch="collections"><span class="n">12</span><span>Collections</span></a><a href="hashmap.html" data-ch="hashmap"><span class="n">13</span><span>Inside HashMap</span></a><a href="lambdas.html" data-ch="lambdas"><span class="n">14</span><span>Lambdas and Optional</span></a><a href="streams.html" data-ch="streams"><span class="n">15</span><span>Streams</span></a><a href="library.html" data-ch="library"><span class="n">16</span><span>Files, dates and the web</span></a><p class="part">Many things at once</p><a href="threads.html" data-ch="threads"><span class="n">17</span><span>Threads and locks</span></a><a href="concurrency.html" data-ch="concurrency"><span class="n">18</span><span>Pools, futures, virtual threads</span></a><p class="part">Inside the JVM</p><a href="memory.html" data-ch="memory"><span class="n">19</span><span>Memory and garbage collection</span></a><a href="jvm.html" data-ch="jvm"><span class="n">20</span><span>Classes, reflection and tools</span></a><p class="part">Good code</p><a href="design.html" data-ch="design"><span class="n">21</span><span>Clean design</span></a><a href="testing.html" data-ch="testing"><span class="n">22</span><span>Testing</span></a><p class="part">Get ready</p><a href="puzzles.html" data-ch="puzzles"><span class="n">23</span><span>What does it print?</span></a><a href="coding.html" data-ch="coding"><span class="n">24</span><span>The Java coding round</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 9 of 24</p>
+<h1>Records, enums and patterns</h1>
+<p class="lede">Say more with less code.</p>
+
+<p class="jump">On this page: <a href="#enums-are-real-classes">Enums are real classes</a> <a href="#switch-that-gives-an-answer">Switch that gives an answer</a> <a href="#sealed-types-and-patterns">Sealed types and patterns</a> <a href="#what-came-in-which-version">What came in which version</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Much of old Java code is boxes that only carry data. A <strong>record</strong> (Java 16) writes the constructor, the getters, <code>equals</code>, <code>hashCode</code> and <code>toString</code> for you.</p></div><div class="box" data-run><div class="lbl"><span>One line instead of forty</span></div><pre class="java" tabindex="0"><span class="k">record</span> Point(<span class="k">int</span> x, <span class="k">int</span> y) {
+    Point {                                       <span class="c">// runs before the fields are set</span>
+        <span class="k">if</span> (x &lt; 0 || y &lt; 0) <span class="k">throw</span> <span class="k">new</span> IllegalArgumentException(<span class="s">&quot;No negatives&quot;</span>);
+    }
+    <span class="k">double</span> distance() { <span class="k">return</span> Math.sqrt(x * x + y * y); }
+}
+
+<span class="k">void</span> main() {
+    Point p = <span class="k">new</span> Point(3, 4);
+    System.out.println(p);
+    System.out.println(p.x() + <span class="s">&quot; &quot;</span> + p.distance());
+    System.out.println(p.equals(<span class="k">new</span> Point(3, 4)));
+}</pre><div class="out"><div class="o">Point[x=3, y=4]
+3 5.0
+true</div></div></div><p>A record is <strong>shallowly</strong> immutable. Its fields cannot be set again, but a list inside can still change. Copy it in the constructor: <code>items = List.copyOf(items);</code>.</p><h2 id="enums-are-real-classes">Enums are real classes</h2><p>An <strong>enum</strong> is a fixed set of named objects. Each one can have fields and methods. That removes many <code>if</code> chains.</p><div class="box" data-run><div class="lbl"><span>Each size knows its price</span></div><pre class="java" tabindex="0"><span class="k">enum</span> Size {
+    SMALL(20), MEDIUM(30), LARGE(40);
+    <span class="k">private</span> <span class="k">final</span> <span class="k">int</span> rupees;
+    Size(<span class="k">int</span> rupees) { <span class="k">this</span>.rupees = rupees; }
+    <span class="k">int</span> priceFor(<span class="k">int</span> cups) { <span class="k">return</span> rupees * cups; }
+}
+
+<span class="k">void</span> main() {
+    System.out.println(Size.LARGE.priceFor(3));
+    System.out.println(Size.valueOf(<span class="s">&quot;SMALL&quot;</span>).ordinal());
+    <span class="k">for</span> (Size s : Size.values()) System.out.print(s + <span class="s">&quot; &quot;</span>);
+}</pre><div class="out"><div class="o">120
+0
+SMALL MEDIUM LARGE </div></div></div><p>Compare enums with <code>==</code>: there is only one object for each constant. For maps and sets of enums, use <code>EnumMap</code> and <code>EnumSet</code>, which are small and fast. Never save <code>ordinal()</code> in a database, because adding a constant in the middle shifts the numbers.</p><h2 id="switch-that-gives-an-answer">Switch that gives an answer</h2><p>The arrow form (Java 14) has no fall-through and returns a value.</p><div class="box" data-run><div class="lbl"><span>Old and new switch</span></div><pre class="java" tabindex="0"><span class="k">int</span> day = 6;
+<span class="k">switch</span> (day) {
+    <span class="k">case</span> 6: System.out.print(<span class="s">&quot;Saturday &quot;</span>);       <span class="c">// no break, so it keeps falling</span>
+    <span class="k">case</span> 7: System.out.print(<span class="s">&quot;Sunday &quot;</span>);
+    default: System.out.println(<span class="s">&quot;Weekday&quot;</span>);
+}
+String kind = <span class="k">switch</span> (day) {
+    <span class="k">case</span> 6, 7 -&gt; <span class="s">&quot;Weekend&quot;</span>;
+    <span class="k">default</span> -&gt; <span class="s">&quot;Weekday&quot;</span>;
+};
+System.out.println(kind);</pre><div class="out"><div class="o">Saturday Sunday Weekday
+Weekend</div></div></div><h2 id="sealed-types-and-patterns">Sealed types and patterns</h2><p>A <strong>sealed</strong> interface (Java 17) lists who may implement it. The compiler then knows every case. With pattern matching (Java 21) a switch can check the type and take the record apart in one step.</p><div class="box" data-run><div class="lbl"><span>The compiler checks that you covered everything</span></div><pre class="java" tabindex="0">sealed <span class="k">interface</span> Shape permits Circle, Rect {}
+<span class="k">record</span> Circle(<span class="k">double</span> r) <span class="k">implements</span> Shape {}
+<span class="k">record</span> Rect(<span class="k">double</span> w, <span class="k">double</span> h) <span class="k">implements</span> Shape {}
+
+String describe(Shape s) {
+    <span class="k">return</span> <span class="k">switch</span> (s) {
+        <span class="k">case</span> Circle(<span class="k">double</span> r) when r &gt; 100 -&gt; <span class="s">&quot;huge circle&quot;</span>;
+        <span class="k">case</span> Circle(<span class="k">double</span> r)              -&gt; <span class="s">&quot;circle, area &quot;</span> + Math.round(Math.PI * r * r);
+        <span class="k">case</span> Rect(<span class="k">double</span> w, <span class="k">double</span> h)      -&gt; <span class="s">&quot;rectangle, area &quot;</span> + Math.round(w * h);
+    };                                      <span class="c">// no default needed</span>
+}
+
+<span class="k">void</span> main() {
+    System.out.println(describe(<span class="k">new</span> Circle(2)));
+    System.out.println(describe(<span class="k">new</span> Rect(3, 4)));
+    System.out.println(describe(<span class="k">new</span> Circle(500)));
+}</pre><div class="out"><div class="o">circle, area 13
+rectangle, area 12
+huge circle</div></div></div><p>Add a <code>Triangle</code> later and every such switch stops compiling until you handle it. That is a gift: the compiler makes your to-do list. If you write <code>default</code>, you lose it.</p><h2 id="what-came-in-which-version">What came in which version</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Version</th><th scope="col">What people use from it</th></tr></thead><tbody><tr><th scope="row">8 (LTS)</th><td data-l="What people use from it">Lambdas, streams, <code>Optional</code>, <code>java.time</code>, default methods</td></tr><tr><th scope="row">9 to 11 (LTS)</th><td data-l="What people use from it"><code>List.of</code>, <code>var</code>, <code>HttpClient</code>, <code>isBlank</code>, <code>java Main.java</code></td></tr><tr><th scope="row">12 to 17 (LTS)</th><td data-l="What people use from it">Switch expressions, text blocks, records, <code>instanceof</code> patterns, sealed types</td></tr><tr><th scope="row">18 to 21 (LTS)</th><td data-l="What people use from it">Virtual threads, switch patterns, record patterns, <code>getFirst</code> and <code>getLast</code></td></tr><tr><th scope="row">22 to 25 (LTS)</th><td data-l="What people use from it"><code>_</code> for unused variables, stream gatherers, short <code>main</code>, scoped values, no more pinning in <code>synchronized</code></td></tr><tr><th scope="row">26 and 27</th><td data-l="What people use from it">Small steps between LTS versions. Structured concurrency is still a preview</td></tr></tbody></table></div><p>A <strong>preview</strong> feature may still change, and needs <code>--enable-preview</code>. Do not build your product on it.</p><h2 id="practice">Practice</h2><div class="task" id="t-money"><p class="tq"><b>A record that checks itself <i class="lv easy">Easy</i></b></p><p>Write a record <code>Price</code> with <code>int rupees</code> and <code>int paise</code>. Paise from 0 to 99 are allowed, and rupees may not be negative. Otherwise throw an <code>IllegalArgumentException</code>. Then <code>price(5, 50)</code> gives the text <code>Price[rupees=5, paise=50]</code>, and wrong values give <code>wrong</code>.</p><ul class="exs"><li><code>price(5, 50)</code> gives <code>&quot;Price[rupees=5, paise=50]&quot;</code></li><li><code>price(0, 0)</code> gives <code>&quot;Price[rupees=0, paise=0]&quot;</code></li></ul><noscript><pre><span class="k">record</span> Price(<span class="k">int</span> rupees, <span class="k">int</span> paise) {
+  Price {
+    <span class="k">if</span> (rupees &lt; 0 || paise &lt; 0 || paise &gt; 99) <span class="k">throw</span> <span class="k">new</span> IllegalArgumentException(<span class="s">&quot;Not a price&quot;</span>);
+  }
+}
+
+String price(<span class="k">int</span> rupees, <span class="k">int</span> paise) {
+  <span class="k">try</span> {
+    <span class="k">return</span> <span class="k">new</span> Price(rupees, paise).toString();
+  } <span class="k">catch</span> (IllegalArgumentException e) {
+    <span class="k">return</span> <span class="s">&quot;wrong&quot;</span>;
+  }
+}</pre></noscript><script type="application/json">{"id":"t-money","title":"A record that checks itself","level":"easy","hints":["The check goes into the compact constructor: Price { … }","Records already have a good toString()."],"tests":[[[5,50],"Price[rupees=5, paise=50]"],[[0,0],"Price[rupees=0, paise=0]"],[[5,100],"wrong"],[[-1,0],"wrong"]],"sol":"record Price(int rupees, int paise) {\n  Price {\n    if (rupees \u003c 0 || paise \u003c 0 || paise > 99) throw new IllegalArgumentException(\"Not a price\");\n  }\n}\n\nString price(int rupees, int paise) {\n  try {\n    return new Price(rupees, paise).toString();\n  } catch (IllegalArgumentException e) {\n    return \"wrong\";\n  }\n}","start":"// write the record here\n\nString price(int rupees, int paise) {\n  try {\n    return new Price(rupees, paise).toString();\n  } catch (IllegalArgumentException e) {\n    return \"wrong\";\n  }\n}","fn":"String price(int rupees, int paise)","after":"No wrong price can ever exist, because every way to make one goes through the check."}</script></div><div class="task" id="t-light"><p class="tq"><b>Traffic light <i class="lv easy">Easy</i></b></p><p>Make an enum <code>Light</code> with <code>RED</code>, <code>GREEN</code> and <code>YELLOW</code>, and a method <code>next()</code>. After red comes green, then yellow, then red again. <code>after(start, steps)</code> returns the name after so many steps.</p><ul class="exs"><li><code>after(&quot;RED&quot;, 1)</code> gives <code>&quot;GREEN&quot;</code></li><li><code>after(&quot;GREEN&quot;, 1)</code> gives <code>&quot;YELLOW&quot;</code></li></ul><noscript><pre><span class="k">enum</span> Light {
+  RED, GREEN, YELLOW;
+  Light next() {
+    <span class="k">return</span> <span class="k">switch</span> (<span class="k">this</span>) {
+      <span class="k">case</span> RED -&gt; GREEN;
+      <span class="k">case</span> GREEN -&gt; YELLOW;
+      <span class="k">case</span> YELLOW -&gt; RED;
+    };
+  }
+}
+
+String after(String start, <span class="k">int</span> steps) {
+  Light light = Light.valueOf(start);
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; steps; i++) light = light.next();
+  <span class="k">return</span> light.name();
+}</pre></noscript><script type="application/json">{"id":"t-light","title":"Traffic light","level":"easy","hints":["Light.valueOf(\"RED\") gives the constant for a text.","In next(): switch (this) { case RED -> GREEN; … }"],"tests":[[["RED",1],"GREEN"],[["GREEN",1],"YELLOW"],[["YELLOW",1],"RED"],[["RED",7],"GREEN"]],"sol":"enum Light {\n  RED, GREEN, YELLOW;\n  Light next() {\n    return switch (this) {\n      case RED -> GREEN;\n      case GREEN -> YELLOW;\n      case YELLOW -> RED;\n    };\n  }\n}\n\nString after(String start, int steps) {\n  Light light = Light.valueOf(start);\n  for (int i = 0; i \u003c steps; i++) light = light.next();\n  return light.name();\n}","fn":"String after(String start, int steps)","after":"The switch needs no default, because the compiler knows all three lights."}</script></div><div class="task" id="t-parcel"><p class="tq"><b>Three kinds of delivery <i class="lv medium">Medium</i></b></p><p>Finish <code>cost</code>. A <code>Letter</code> costs 10. A <code>Box</code> costs 20 per kilo, and 50 more if it is heavier than 10 kilos. A <code>Pickup</code> costs nothing. Use a switch with patterns.</p><ul class="exs"><li><code>price(&quot;letter&quot;, 0)</code> gives <code>10</code></li><li><code>price(&quot;box&quot;, 3)</code> gives <code>60</code></li></ul><noscript><pre>sealed <span class="k">interface</span> Parcel permits Letter, Box, Pickup {}
+<span class="k">record</span> Letter() <span class="k">implements</span> Parcel {}
+<span class="k">record</span> Box(<span class="k">int</span> kilos) <span class="k">implements</span> Parcel {}
+<span class="k">record</span> Pickup() <span class="k">implements</span> Parcel {}
+
+<span class="k">int</span> cost(Parcel p) {
+  <span class="k">return</span> <span class="k">switch</span> (p) {
+    <span class="k">case</span> Letter l -&gt; 10;
+    <span class="k">case</span> Box(<span class="k">int</span> kilos) when kilos &gt; 10 -&gt; kilos * 20 + 50;
+    <span class="k">case</span> Box(<span class="k">int</span> kilos) -&gt; kilos * 20;
+    <span class="k">case</span> Pickup x -&gt; 0;
+  };
+}
+
+<span class="k">int</span> price(String kind, <span class="k">int</span> kilos) {
+  <span class="k">return</span> cost(kind.equals(<span class="s">&quot;letter&quot;</span>) ? <span class="k">new</span> Letter() : kind.equals(<span class="s">&quot;box&quot;</span>) ? <span class="k">new</span> Box(kilos) : <span class="k">new</span> Pickup());
+}</pre></noscript><script type="application/json">{"id":"t-parcel","title":"Three kinds of delivery","level":"medium","hints":["case Box(int kilos) when kilos > 10 -> …","The case with when must stand before the general case."],"tests":[[["letter",0],10],[["box",3],60],[["box",11],270],[["pickup",5],0]],"sol":"sealed interface Parcel permits Letter, Box, Pickup {}\nrecord Letter() implements Parcel {}\nrecord Box(int kilos) implements Parcel {}\nrecord Pickup() implements Parcel {}\n\nint cost(Parcel p) {\n  return switch (p) {\n    case Letter l -> 10;\n    case Box(int kilos) when kilos > 10 -> kilos * 20 + 50;\n    case Box(int kilos) -> kilos * 20;\n    case Pickup x -> 0;\n  };\n}\n\nint price(String kind, int kilos) {\n  return cost(kind.equals(\"letter\") ? new Letter() : kind.equals(\"box\") ? new Box(kilos) : new Pickup());\n}","start":"sealed interface Parcel permits Letter, Box, Pickup {}\nrecord Letter() implements Parcel {}\nrecord Box(int kilos) implements Parcel {}\nrecord Pickup() implements Parcel {}\n\nint cost(Parcel p) {\n  return 0; // your switch\n}\n\nint price(String kind, int kilos) {\n  return cost(kind.equals(\"letter\") ? new Letter() : kind.equals(\"box\") ? new Box(kilos) : new Pickup());\n}","fn":"int price(String kind, int kilos)","after":"Because Parcel is sealed, a new kind of parcel would stop this switch from compiling until you handle it."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is a record? When would you not use one?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A short way to write an immutable data class. Do not use one when the object must change, must extend a class, or must hide its fields. JPA entities are a common example: they need a no-argument constructor and changeable fields.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is an enum? Can it have methods and constructors?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A class with a fixed set of instances. Yes: fields, methods, constructors (always private) and even a different method body for each constant. It can implement interfaces but cannot extend a class.</p></div></details>
+<details class="qa often"><summary><span class="qt">What are sealed classes?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Classes or interfaces that name which types may extend them, using <code>permits</code>. Each child must be <code>final</code>, <code>sealed</code> or <code>non-sealed</code>. They model a closed list of choices, and make a switch complete without <code>default</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is new in Java 17 and 21?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>17 brought sealed types, and it was the first LTS with records, text blocks and <code>instanceof</code> patterns. 21 brought virtual threads, pattern matching for switch, record patterns and sequenced collections. Say which one you have really used.</p></div></details>
+<details class="qa "><summary><span class="qt">What is pattern matching for instanceof?</span></summary><div class="ans"><p><code>if (o instanceof String s)</code> checks the type and gives you the variable <code>s</code> in one step, so no cast is needed.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a compact constructor?</span></summary><div class="ans"><p>A record constructor without a parameter list. You check or tidy the values there; the fields are set for you at the end.</p></div></details>
+<details class="qa "><summary><span class="qt">Why is an enum a good singleton?</span></summary><div class="ans"><p>The JVM creates each constant exactly once, safely with threads, and neither serialization nor reflection can make a second one.</p></div></details>
+<details class="qa "><summary><span class="qt">What does yield do?</span></summary><div class="ans"><p>It returns a value from a block inside a switch expression: <code>case 1 -&gt; { log(); yield &quot;one&quot;; }</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a preview feature?</span></summary><div class="ans"><p>A finished but not yet permanent feature, released to collect opinions. It is off by default and may change or disappear in the next version.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="data">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="equality.html"><small>Previous</small>Equality and immutability</a><a rel="next" href="exceptions.html"><small>Next</small>Exceptions</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="java-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=2"></script>
+<script src="../guide-kit/java/lab.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

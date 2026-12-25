@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit testing in Java: JUnit and Mockito ideas · Java Field Guide</title>
+<meta name="description" content="What makes a good test, edge cases, fakes, stubs and mocks, and code that is easy to test.">
+<meta property="og:title" content="Unit testing in Java: JUnit and Mockito ideas · Java Field Guide">
+<meta property="og:description" content="What makes a good test, edge cases, fakes, stubs and mocks, and code that is easy to test.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/java-field-guide/testing">
+<meta property="og:image" content="https://yashgandhi.app/java-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Java Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/java-field-guide/testing">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Unit testing in Java: JUnit and Mockito ideas · Java Field Guide","description":"What makes a good test, edge cases, fakes, stubs and mocks, and code that is easy to test.","url":"https://yashgandhi.app/java-field-guide/testing","image":"https://yashgandhi.app/java-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Java Field Guide","item":"https://yashgandhi.app/java-field-guide/"},{"@type":"ListItem","position":3,"name":"Testing","item":"https://yashgandhi.app/java-field-guide/testing"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%239a4a14%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJa%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="testing">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Java Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="run.html" data-ch="run"><span class="n">1</span><span>How Java runs</span></a><a href="basics.html" data-ch="basics"><span class="n">2</span><span>The basics</span></a><a href="values.html" data-ch="values"><span class="n">3</span><span>Values and references</span></a><a href="strings.html" data-ch="strings"><span class="n">4</span><span>Strings</span></a><a href="arrays.html" data-ch="arrays"><span class="n">5</span><span>Arrays</span></a><p class="part">Objects</p><a href="oop.html" data-ch="oop"><span class="n">6</span><span>Classes and objects</span></a><a href="inherit.html" data-ch="inherit"><span class="n">7</span><span>Inheritance and interfaces</span></a><a href="equality.html" data-ch="equality"><span class="n">8</span><span>Equality and immutability</span></a><a href="data.html" data-ch="data"><span class="n">9</span><span>Records, enums and patterns</span></a><a href="exceptions.html" data-ch="exceptions"><span class="n">10</span><span>Exceptions</span></a><a href="generics.html" data-ch="generics"><span class="n">11</span><span>Generics</span></a><p class="part">The library</p><a href="collections.html" data-ch="collections"><span class="n">12</span><span>Collections</span></a><a href="hashmap.html" data-ch="hashmap"><span class="n">13</span><span>Inside HashMap</span></a><a href="lambdas.html" data-ch="lambdas"><span class="n">14</span><span>Lambdas and Optional</span></a><a href="streams.html" data-ch="streams"><span class="n">15</span><span>Streams</span></a><a href="library.html" data-ch="library"><span class="n">16</span><span>Files, dates and the web</span></a><p class="part">Many things at once</p><a href="threads.html" data-ch="threads"><span class="n">17</span><span>Threads and locks</span></a><a href="concurrency.html" data-ch="concurrency"><span class="n">18</span><span>Pools, futures, virtual threads</span></a><p class="part">Inside the JVM</p><a href="memory.html" data-ch="memory"><span class="n">19</span><span>Memory and garbage collection</span></a><a href="jvm.html" data-ch="jvm"><span class="n">20</span><span>Classes, reflection and tools</span></a><p class="part">Good code</p><a href="design.html" data-ch="design"><span class="n">21</span><span>Clean design</span></a><a href="testing.html" aria-current="page" data-ch="testing"><span class="n">22</span><span>Testing</span></a><p class="part">Get ready</p><a href="puzzles.html" data-ch="puzzles"><span class="n">23</span><span>What does it print?</span></a><a href="coding.html" data-ch="coding"><span class="n">24</span><span>The Java coding round</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 22 of 24</p>
+<h1>Testing</h1>
+<p class="lede">Taste the soup before the guests do.</p>
+
+<p class="jump">On this page: <a href="#three-parts">Three parts</a> <a href="#which-cases">Which cases?</a> <a href="#give-in-what-you-need">Give in what you need</a> <a href="#many-small-few-big">Many small, few big</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Before a restaurant opens, somebody tastes the soup. A test tastes your code, every day, in milliseconds. It tells you at once when a change breaks something.</p></div><h2 id="three-parts">Three parts</h2><p>A good test has three parts: <strong>prepare</strong>, <strong>do</strong>, <strong>check</strong>. Its name says what should happen: <code>withdrawFailsIfTooLittleMoney</code>.</p><div class="box" data-run><div class="lbl"><span>A test without any library</span></div><pre class="java" tabindex="0"><span class="k">int</span> half(<span class="k">int</span> n) {
+    <span class="k">return</span> n / 2;
+}
+
+<span class="k">void</span> check(String name, <span class="k">int</span> want, <span class="k">int</span> got) {
+    System.out.println((want == got ? <span class="s">&quot;PASS &quot;</span> : <span class="s">&quot;FAIL &quot;</span>) + name + (want == got ? <span class="s">&quot;&quot;</span> : <span class="s">&quot;: should be &quot;</span> + want + <span class="s">&quot;, was &quot;</span> + got));
+}
+
+<span class="k">void</span> main() {
+    check(<span class="s">&quot;half of 10&quot;</span>, 5, half(10));
+    check(<span class="s">&quot;half of 0&quot;</span>, 0, half(0));
+    check(<span class="s">&quot;half of 7 is rounded up&quot;</span>, 4, half(7));
+}</pre><div class="out"><div class="o">PASS half of 10
+PASS half of 0
+FAIL half of 7 is rounded up: should be 4, was 3</div></div></div><p>Is the code wrong, or the test? The test makes you answer that question before your users ask it.</p><p>In a project <strong>JUnit</strong> finds methods with <code>@Test</code> and runs them. <code>assertEquals(5, half(10))</code> replaces our <code>check</code>.</p><h2 id="which-cases">Which cases?</h2><p>Not every number, but every <strong>kind</strong> of case:</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Kind</th><th scope="col">For “withdraw money”</th></tr></thead><tbody><tr><th scope="row">Normal</th><td data-l="For “withdraw money”">30 from 100</td></tr><tr><th scope="row">Edge</th><td data-l="For “withdraw money”">all 100 from 100</td></tr><tr><th scope="row">Just over it</th><td data-l="For “withdraw money”">101 from 100</td></tr><tr><th scope="row">Empty</th><td data-l="For “withdraw money”">0, or an empty account</td></tr><tr><th scope="row">Wrong</th><td data-l="For “withdraw money”">−5, or null</td></tr></tbody></table></div><p>Most bugs live at the edges. A test with 30 from 100 would never find <code>&lt;</code> instead of <code>&lt;=</code>.</p><section class="demo" data-demo="edges"></section><h2 id="give-in-what-you-need">Give in what you need</h2><p>This class makes its own mailer inside. A test would send real mails:</p><div class="box" data-run><div class="lbl"><span>Hard to test</span></div><pre class="java" tabindex="0"><span class="k">class</span> SignUp {
+    <span class="k">private</span> <span class="k">final</span> Mailer mailer = <span class="k">new</span> Mailer();      <span class="c">// made inside: nobody can replace it</span>
+    <span class="k">void</span> register(String email) { mailer.send(email); }
+}
+<span class="k">class</span> Mailer { <span class="k">void</span> send(String to) { System.out.println(<span class="s">&quot;a real mail to &quot;</span> + to); } }
+
+<span class="k">void</span> main() {
+    <span class="k">new</span> SignUp().register(<span class="s">&quot;rhea@tea.example&quot;</span>);
+}</pre><div class="out"><div class="o">a real mail to rhea@tea.example</div></div></div><p>Now it gets the mailer from outside. The test hands in a <strong>fake</strong> that only writes down the address:</p><div class="box" data-run><div class="lbl"><span>Easy to test</span></div><pre class="java" tabindex="0"><span class="k">interface</span> Mailer { <span class="k">void</span> send(String to); }
+<span class="k">class</span> SignUp {
+    <span class="k">private</span> <span class="k">final</span> Mailer mailer;
+    SignUp(Mailer mailer) { <span class="k">this</span>.mailer = mailer; }        <span class="c">// given from outside: easy to test</span>
+    <span class="k">void</span> register(String email) {
+        <span class="k">if</span> (!email.contains(<span class="s">&quot;@&quot;</span>)) <span class="k">throw</span> <span class="k">new</span> IllegalArgumentException(<span class="s">&quot;Bad email&quot;</span>);
+        mailer.send(email);
+    }
+}
+
+<span class="k">void</span> main() {
+    List&lt;String&gt; sent = <span class="k">new</span> ArrayList&lt;&gt;();                     <span class="c">// prepare: a fake mailer</span>
+    SignUp signUp = <span class="k">new</span> SignUp(sent::add);
+    signUp.register(<span class="s">&quot;rhea@tea.example&quot;</span>);                       <span class="c">// do</span>
+    System.out.println(sent.equals(List.<span class="k">of</span>(<span class="s">&quot;rhea@tea.example&quot;</span>)) ? <span class="s">&quot;PASS&quot;</span> : <span class="s">&quot;FAIL&quot;</span>);   <span class="c">// check</span>
+}</pre><div class="out"><div class="o">PASS</div></div></div><p>This is <strong>dependency injection</strong>. It needs no framework, only a constructor parameter. The same trick works for the clock: pass in a <code>Clock</code> instead of calling <code>Instant.now()</code>.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Stand-in</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Stub</th><td data-l="What it does">gives prepared answers</td></tr><tr><th scope="row">Fake</th><td data-l="What it does">works, but simply. For example a map instead of a database</td></tr><tr><th scope="row">Mock</th><td data-l="What it does">remembers the calls, and the test asks for them</td></tr></tbody></table></div><p><strong>Mockito</strong> builds stubs and mocks for you: <code>when(repo.find(1)).thenReturn(tea)</code> and <code>verify(mailer).send(&quot;rhea@tea.example&quot;)</code>.</p><h2 id="many-small-few-big">Many small, few big</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Level</th><th scope="col">Tests</th><th scope="col">How many</th></tr></thead><tbody><tr><th scope="row">Unit</th><td data-l="Tests">one class, no network, no database</td><td data-l="How many">many, they take milliseconds</td></tr><tr><th scope="row">Integration</th><td data-l="Tests">your code with a real database</td><td data-l="How many">some</td></tr><tr><th scope="row">End to end</th><td data-l="Tests">the whole app, like a user</td><td data-l="How many">few, they are slow and fragile</td></tr></tbody></table></div><div class="note tip"><strong>Remember</strong><p>A bug came back from a user? First write a test that fails because of it. Then repair the code. That bug will never come back unseen.</p></div><h2 id="practice">Practice</h2><div class="task" id="t-greet"><p class="tq"><b>Pass in the clock <i class="lv medium">Medium</i></b></p><p><code>Greeter</code> looks at the real clock, so its test would give another result each hour. Change it: it gets a <code>Supplier&lt;Integer&gt;</code> that says the hour. Before 12 it says <code>Good morning</code>, otherwise <code>Hello</code>.</p><ul class="exs"><li><code>greetAt(9)</code> gives <code>&quot;Good morning&quot;</code></li><li><code>greetAt(11)</code> gives <code>&quot;Good morning&quot;</code></li></ul><noscript><pre><span class="k">class</span> Greeter {
+  <span class="k">private</span> <span class="k">final</span> Supplier&lt;Integer&gt; hour;
+  Greeter(Supplier&lt;Integer&gt; hour) { <span class="k">this</span>.hour = hour; }
+  String greet() {
+    <span class="k">return</span> hour.get() &lt; 12 ? <span class="s">&quot;Good morning&quot;</span> : <span class="s">&quot;Hello&quot;</span>;
+  }
+}
+
+String greetAt(<span class="k">int</span> hour) {
+  Greeter g = <span class="k">new</span> Greeter(() -&gt; hour);
+  <span class="k">return</span> g.greet();
+}</pre></noscript><script type="application/json">{"id":"t-greet","title":"Pass in the clock","level":"medium","hints":["A field private final Supplier\u003cInteger> hour, set in the constructor.","hour.get() asks for the hour."],"tests":[[[9],"Good morning"],[[11],"Good morning"],[[12],"Hello"],[[23],"Hello"]],"sol":"class Greeter {\n  private final Supplier\u003cInteger> hour;\n  Greeter(Supplier\u003cInteger> hour) { this.hour = hour; }\n  String greet() {\n    return hour.get() \u003c 12 ? \"Good morning\" : \"Hello\";\n  }\n}\n\nString greetAt(int hour) {\n  Greeter g = new Greeter(() -> hour);\n  return g.greet();\n}","start":"class Greeter {\n  String greet() {\n    int hour = (int) (System.currentTimeMillis() / 3_600_000 % 24);\n    return hour \u003c 12 ? \"Good morning\" : \"Hello\";\n  }\n}\n\nString greetAt(int hour) {\n  Greeter g = new Greeter(() -> hour);\n  return g.greet();\n}","fn":"String greetAt(int hour)","after":"In production you pass a supplier that asks the real clock. In real projects, use java.time.Clock."}</script></div><div class="task" id="t-findbug"><p class="tq"><b>Find the bug at the edge <i class="lv easy">Easy</i></b></p><p>Tickets cost 100. Children under 6 are free, and people from 60 on pay half. A user complains: “I am exactly 60 and paid 100.” Repair it. Look at the other edge too.</p><ul class="exs"><li><code>price(5)</code> gives <code>0</code></li><li><code>price(6)</code> gives <code>100</code></li></ul><noscript><pre><span class="k">int</span> price(<span class="k">int</span> age) {
+  <span class="k">if</span> (age &lt; 6) <span class="k">return</span> 0;
+  <span class="k">if</span> (age &gt;= 60) <span class="k">return</span> 50;
+  <span class="k">return</span> 100;
+}</pre></noscript><script type="application/json">{"id":"t-findbug","title":"Find the bug at the edge","level":"easy","hints":["“Under 6” doesn’t include 6. “From 60 on” includes 60.","Only two signs are wrong."],"tests":[[[5],0],[[6],100],[[59],100],[[60],50],[[80],50]],"sol":"int price(int age) {\n  if (age \u003c 6) return 0;\n  if (age >= 60) return 50;\n  return 100;\n}","start":"int price(int age) {\n  if (age \u003c= 6) return 0;\n  if (age > 60) return 50;\n  return 100;\n}","fn":"int price(int age)","after":"Test the numbers right at the edge and next to it: 5, 6, 59, 60."}</script></div><div class="quiz" data-quiz="all-tests-are-green-and-100-percent-of-the-lines-are-covered-is-the-code-free-of-bugs"><p class="qz">All tests are green and 100 percent of the lines are covered. Is the code free of bugs?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. A test without a check covers lines too, and finds nothing.">No. Coverage only says which lines ran</button><button type="button" data-ok="0" data-why="Every line ran. Whether the result was checked is another question.">Yes, every line was tested</button><button type="button" data-ok="0" data-why="Speed says nothing about correctness.">Yes, if the tests are fast</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What makes a good unit test?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>It is fast, checks one behaviour, doesn’t depend on other tests, the clock or the network, and its name says what should happen.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between a mock and a stub?</span></summary><div class="ans"><p>A stub gives prepared answers. A mock also checks that it was called in the way you expected.</p></div></details>
+<details class="qa "><summary><span class="qt">What makes code hard to test?</span></summary><div class="ans"><p>Creating dependencies inside with <code>new</code>, static calls, hidden clocks and randomness, and methods that do many things. Pass these in instead: for time, pass a <code>Clock</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What do JUnit and Mockito do?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>JUnit finds and runs tests and has the checks, such as <code>assertEquals</code> and <code>assertThrows</code>. Mockito makes stand-ins for the things a class depends on.</p></div></details>
+<details class="qa "><summary><span class="qt">What is the difference between unit and integration tests?</span></summary><div class="ans"><p>A unit test checks one class alone, with stand-ins. An integration test checks that several real parts work together, for example your code and a real database.</p></div></details>
+<details class="qa "><summary><span class="qt">How do you test that a method throws an exception?</span></summary><div class="ans"><p>With JUnit: <code>assertThrows(IllegalArgumentException.class, () -&gt; account.deposit(-1))</code>. It also returns the exception, so you can check the message.</p></div></details>
+<details class="qa "><summary><span class="qt">What is test-driven development?</span></summary><div class="ans"><p>Write a test that fails, write just enough code to make it pass, then tidy up. The tests lead the design.</p></div></details>
+<details class="qa next"><summary><span class="qt">Should you test private methods?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Not directly. Test them through the public ones. If a private method is so complicated that it needs its own test, it may want to be its own class.</p></div></details>
+<details class="qa next"><summary><span class="qt">When do mocks hurt?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>When a test repeats every call of the code. Then each small change breaks the test although the result is right. Check results where you can, calls only where you must.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="testing">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="design.html"><small>Previous</small>Clean design</a><a rel="next" href="puzzles.html"><small>Next</small>What does it print?</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="java-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=2"></script>
+<script src="../guide-kit/java/lab.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

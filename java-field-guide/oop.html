@@ -1,0 +1,132 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java classes, objects and encapsulation · Java Field Guide</title>
+<meta name="description" content="Classes and objects, the four pillars, private fields, static, access modifiers, with tasks.">
+<meta property="og:title" content="Java classes, objects and encapsulation · Java Field Guide">
+<meta property="og:description" content="Classes and objects, the four pillars, private fields, static, access modifiers, with tasks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/java-field-guide/oop">
+<meta property="og:image" content="https://yashgandhi.app/java-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Java Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/java-field-guide/oop">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Java classes, objects and encapsulation · Java Field Guide","description":"Classes and objects, the four pillars, private fields, static, access modifiers, with tasks.","url":"https://yashgandhi.app/java-field-guide/oop","image":"https://yashgandhi.app/java-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Java Field Guide","item":"https://yashgandhi.app/java-field-guide/"},{"@type":"ListItem","position":3,"name":"Classes and objects","item":"https://yashgandhi.app/java-field-guide/oop"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%239a4a14%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJa%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="oop">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Java Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="run.html" data-ch="run"><span class="n">1</span><span>How Java runs</span></a><a href="basics.html" data-ch="basics"><span class="n">2</span><span>The basics</span></a><a href="values.html" data-ch="values"><span class="n">3</span><span>Values and references</span></a><a href="strings.html" data-ch="strings"><span class="n">4</span><span>Strings</span></a><a href="arrays.html" data-ch="arrays"><span class="n">5</span><span>Arrays</span></a><p class="part">Objects</p><a href="oop.html" aria-current="page" data-ch="oop"><span class="n">6</span><span>Classes and objects</span></a><a href="inherit.html" data-ch="inherit"><span class="n">7</span><span>Inheritance and interfaces</span></a><a href="equality.html" data-ch="equality"><span class="n">8</span><span>Equality and immutability</span></a><a href="data.html" data-ch="data"><span class="n">9</span><span>Records, enums and patterns</span></a><a href="exceptions.html" data-ch="exceptions"><span class="n">10</span><span>Exceptions</span></a><a href="generics.html" data-ch="generics"><span class="n">11</span><span>Generics</span></a><p class="part">The library</p><a href="collections.html" data-ch="collections"><span class="n">12</span><span>Collections</span></a><a href="hashmap.html" data-ch="hashmap"><span class="n">13</span><span>Inside HashMap</span></a><a href="lambdas.html" data-ch="lambdas"><span class="n">14</span><span>Lambdas and Optional</span></a><a href="streams.html" data-ch="streams"><span class="n">15</span><span>Streams</span></a><a href="library.html" data-ch="library"><span class="n">16</span><span>Files, dates and the web</span></a><p class="part">Many things at once</p><a href="threads.html" data-ch="threads"><span class="n">17</span><span>Threads and locks</span></a><a href="concurrency.html" data-ch="concurrency"><span class="n">18</span><span>Pools, futures, virtual threads</span></a><p class="part">Inside the JVM</p><a href="memory.html" data-ch="memory"><span class="n">19</span><span>Memory and garbage collection</span></a><a href="jvm.html" data-ch="jvm"><span class="n">20</span><span>Classes, reflection and tools</span></a><p class="part">Good code</p><a href="design.html" data-ch="design"><span class="n">21</span><span>Clean design</span></a><a href="testing.html" data-ch="testing"><span class="n">22</span><span>Testing</span></a><p class="part">Get ready</p><a href="puzzles.html" data-ch="puzzles"><span class="n">23</span><span>What does it print?</span></a><a href="coding.html" data-ch="coding"><span class="n">24</span><span>The Java coding round</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 6 of 24</p>
+<h1>Classes and objects</h1>
+<p class="lede">One drawing, many houses.</p>
+
+<p class="jump">On this page: <a href="#a-class-that-protects-itself">A class that protects itself</a> <a href="#who-can-see-what">Who can see what</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A <strong>class</strong> is a drawing of a house. An <strong>object</strong> is a house built from it. One drawing, many houses, and each house has its own furniture.</p></div><div class="tbl"><table class="stack"><thead><tr><th scope="col">Pillar</th><th scope="col">Plain words</th><th scope="col">In code</th></tr></thead><tbody><tr><th scope="row">Encapsulation</th><td data-l="Plain words">Keep your things in a locked drawer; offer a counter for requests</td><td data-l="In code"><code>private</code> fields, public methods that check</td></tr><tr><th scope="row">Abstraction</th><td data-l="Plain words">Drive a car without knowing the engine</td><td data-l="In code">An interface or a simple method that hides hard work</td></tr><tr><th scope="row">Inheritance</th><td data-l="Plain words">A child gets the parent’s traits</td><td data-l="In code"><code>class Dog extends Animal</code></td></tr><tr><th scope="row">Polymorphism</th><td data-l="Plain words">Say “speak” and each animal answers in its own way</td><td data-l="In code">One call, and the object decides what happens</td></tr></tbody></table></div><h2 id="a-class-that-protects-itself">A class that protects itself</h2><div class="box" data-run><div class="lbl"><span>Account.java</span></div><pre class="java" tabindex="0"><span class="k">class</span> Account {
+    <span class="k">private</span> <span class="k">static</span> <span class="k">int</span> opened = 0;      <span class="c">// one box shared by all accounts</span>
+    <span class="k">private</span> <span class="k">final</span> String owner;         <span class="c">// set once, never changes</span>
+    <span class="k">private</span> <span class="k">long</span> paise;                 <span class="c">// only this class can touch it</span>
+
+    Account(String owner) {
+        <span class="k">this</span>.owner = owner;
+        opened++;
+    }
+    <span class="k">void</span> deposit(<span class="k">long</span> amount) {
+        <span class="k">if</span> (amount &lt;= 0) <span class="k">throw</span> <span class="k">new</span> IllegalArgumentException(<span class="s">&quot;Amount must be positive&quot;</span>);
+        paise += amount;
+    }
+    <span class="k">long</span> balance()       { <span class="k">return</span> paise; }
+    <span class="k">static</span> <span class="k">int</span> opened()  { <span class="k">return</span> opened; }
+}
+
+<span class="k">void</span> main() {
+    Account a = <span class="k">new</span> Account(<span class="s">&quot;Rhea&quot;</span>);
+    Account b = <span class="k">new</span> Account(<span class="s">&quot;Amit&quot;</span>);
+    a.deposit(50_000);
+    System.out.println(a.balance() + <span class="s">&quot; &quot;</span> + b.balance() + <span class="s">&quot; &quot;</span> + Account.opened());
+    <span class="k">try</span> {
+        a.deposit(-1);
+    } <span class="k">catch</span> (IllegalArgumentException e) {
+        System.out.println(e.getMessage());
+    }
+}</pre><div class="out"><div class="o">50000 0 2
+Amount must be positive</div></div></div><p>Because <code>paise</code> is private, no other code can make the balance wrong. That is the real point of encapsulation. A setter for every field would throw it away.</p><h2 id="who-can-see-what">Who can see what</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Modifier</th><th scope="col">Same class</th><th scope="col">Same package</th><th scope="col">Subclass elsewhere</th><th scope="col">Everyone</th></tr></thead><tbody><tr><th scope="row"><code>private</code></th><td data-l="Same class">Yes</td><td data-l="Same package">No</td><td data-l="Subclass elsewhere">No</td><td data-l="Everyone">No</td></tr><tr><th scope="row">none (package-private)</th><td data-l="Same class">Yes</td><td data-l="Same package">Yes</td><td data-l="Subclass elsewhere">No</td><td data-l="Everyone">No</td></tr><tr><th scope="row"><code>protected</code></th><td data-l="Same class">Yes</td><td data-l="Same package">Yes</td><td data-l="Subclass elsewhere">Yes</td><td data-l="Everyone">No</td></tr><tr><th scope="row"><code>public</code></th><td data-l="Same class">Yes</td><td data-l="Same package">Yes</td><td data-l="Subclass elsewhere">Yes</td><td data-l="Everyone">Yes</td></tr></tbody></table></div><h2 id="practice">Practice</h2><div class="task" id="t-account"><p class="tq"><b>An account that can’t go wrong <i class="lv medium">Medium</i></b></p><p>Write the class. <code>deposit</code> ignores amounts that aren’t positive. <code>withdraw</code> returns false and changes nothing if the amount isn’t positive or there is too little money.</p><ul class="exs ops"><li><code>new Account(&quot;Rhea&quot;)
+deposit(100)
+withdraw(30) → true
+balance() → 70
+withdraw(100) → false
+balance() → 70</code></li></ul><noscript><pre><span class="k">class</span> Account {
+  <span class="k">private</span> <span class="k">final</span> String owner;
+  <span class="k">private</span> <span class="k">int</span> balance;
+
+  Account(String owner) {
+    <span class="k">this</span>.owner = owner;
+  }
+  <span class="k">void</span> deposit(<span class="k">int</span> amount) {
+    <span class="k">if</span> (amount &gt; 0) balance += amount;
+  }
+  <span class="k">boolean</span> withdraw(<span class="k">int</span> amount) {
+    <span class="k">if</span> (amount &lt;= 0 || amount &gt; balance) <span class="k">return</span> <span class="k">false</span>;
+    balance -= amount;
+    <span class="k">return</span> <span class="k">true</span>;
+  }
+  <span class="k">int</span> balance() {
+    <span class="k">return</span> balance;
+  }
+  String owner() {
+    <span class="k">return</span> owner;
+  }
+}</pre></noscript><script type="application/json">{"id":"t-account","title":"An account that can’t go wrong","level":"medium","ops":["Account(String owner)","void deposit(int amount)","boolean withdraw(int amount)","int balance()","String owner()"],"hints":["Two private fields: owner and balance.","In withdraw, check first. Change the balance only at the end."],"tests":[[[["Account","Rhea"],["deposit",100],["withdraw",30],["balance"],["withdraw",100],["balance"]],[true,70,false,70]],[[["Account","Amit"],["deposit",-5],["balance"],["owner"]],[0,"Amit"]],[[["Account","Zoya"],["deposit",10],["withdraw",-10],["balance"],["withdraw",10],["balance"]],[false,10,true,0]]],"sol":"class Account {\n  private final String owner;\n  private int balance;\n\n  Account(String owner) {\n    this.owner = owner;\n  }\n  void deposit(int amount) {\n    if (amount > 0) balance += amount;\n  }\n  boolean withdraw(int amount) {\n    if (amount \u003c= 0 || amount > balance) return false;\n    balance -= amount;\n    return true;\n  }\n  int balance() {\n    return balance;\n  }\n  String owner() {\n    return owner;\n  }\n}","cls":"Account","after":"Nobody can set the balance from outside. Every way in checks first. That is encapsulation."}</script></div><div class="task" id="t-ticket"><p class="tq"><b>Give every ticket its number <i class="lv medium">Medium</i></b></p><p><code>make(n)</code> creates n tickets and returns their numbers. The first ticket ever has number 1, the next one 2, and so on. The start code gives every ticket the number 1. Repair it.</p><ul class="exs"><li><code>make(3)</code> gives <code>[1, 2, 3]</code></li><li><code>make(1)</code> gives <code>[1]</code></li></ul><noscript><pre><span class="k">class</span> Ticket {
+  <span class="k">private</span> <span class="k">static</span> <span class="k">int</span> next = 1;
+  <span class="k">private</span> <span class="k">final</span> <span class="k">int</span> number;
+  Ticket() {
+    number = next++;
+  }
+  <span class="k">static</span> <span class="k">void</span> reset() { next = 1; }
+  <span class="k">int</span> number() { <span class="k">return</span> number; }
+}
+
+List&lt;Integer&gt; make(<span class="k">int</span> n) {
+  Ticket.reset();
+  List&lt;Integer&gt; r = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++) r.add(<span class="k">new</span> Ticket().number());
+  <span class="k">return</span> r;
+}</pre></noscript><script type="application/json">{"id":"t-ticket","title":"Give every ticket its number","level":"medium","hints":["The start code also calls Ticket.reset(), which doesn’t exist yet. It sets the counter back to 1.","The counter must belong to the class, not to each ticket: static."],"tests":[[[3],[1,2,3]],[[1],[1]],[[0],[]]],"sol":"class Ticket {\n  private static int next = 1;\n  private final int number;\n  Ticket() {\n    number = next++;\n  }\n  static void reset() { next = 1; }\n  int number() { return number; }\n}\n\nList\u003cInteger> make(int n) {\n  Ticket.reset();\n  List\u003cInteger> r = new ArrayList\u003c>();\n  for (int i = 0; i \u003c n; i++) r.add(new Ticket().number());\n  return r;\n}","start":"class Ticket {\n  private int next = 1;\n  private final int number;\n  Ticket() {\n    number = next++;\n  }\n  int number() { return number; }\n}\n\nList\u003cInteger> make(int n) {\n  Ticket.reset();\n  List\u003cInteger> r = new ArrayList\u003c>();\n  for (int i = 0; i \u003c n; i++) r.add(new Ticket().number());\n  return r;\n}","fn":"List\u003cInteger> make(int n)","after":"A static field exists once for the whole class, so all tickets share the counter."}</script></div><div class="quiz" data-quiz="a-static-method-wants-to-read-an-instance-field-what-happens"><p class="qz">A static method wants to read an instance field. What happens?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. A static method belongs to the class. It has no object, so whose field should it read?">The compiler refuses</button><button type="button" data-ok="0" data-why="There is no such rule. Without an object there is no field.">It reads the field of the first object</button><button type="button" data-ok="0" data-why="That would be a silent bug. Java stops you while compiling.">It gets 0 or null</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">Explain the four pillars of OOP.</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Encapsulation keeps data private behind methods that protect it. Abstraction shows what something does and hides how. Inheritance reuses and extends a parent class. Polymorphism lets one call behave differently for different objects. Give one example from your own project for each.</p></div></details>
+<details class="qa often"><summary><span class="qt">What does final mean on a variable, a method and a class?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A final variable is assigned once. A final method cannot be overridden. A final class cannot be extended, like <code>String</code>. A final reference can still point to an object whose contents change.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the difference between this and super?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>this</code> is the current object; <code>this(...)</code> calls another constructor of the same class. <code>super</code> reaches the parent’s methods and fields; <code>super(...)</code> calls the parent’s constructor.</p></div></details>
+<details class="qa often"><summary><span class="qt">What does static mean?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>It belongs to the class, not to one object. There is one copy, and you can use it without an object. A static method cannot use <code>this</code> or instance fields directly.</p></div></details>
+<details class="qa "><summary><span class="qt">Can a constructor be private? Why would you do that?</span></summary><div class="ans"><p>Yes. It stops others from calling <code>new</code>. It is used for singletons, for classes with only static helpers, and when you offer factory methods such as <code>Money.of(...)</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">What is coupling, and what is cohesion?</span></summary><div class="ans"><p>Coupling is how much classes depend on each other; keep it low. Cohesion is how well the parts of one class belong together; keep it high.</p></div></details>
+<details class="qa "><summary><span class="qt">What are the kinds of nested class?</span></summary><div class="ans"><p>Static nested (no link to an outer object), inner (holds a link to its outer object), local (inside a method) and anonymous (no name, made on the spot). Prefer static nested unless you need the outer object.</p></div></details>
+<details class="qa next"><summary><span class="qt">When is a getter for every field a bad idea?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>When it gives away the inside. If callers read the balance, calculate and set it again, the rules are spread over the whole program. Offer <code>deposit</code> and <code>withdraw</code> instead.</p></div></details>
+<details class="qa next"><summary><span class="qt">Can you call a static method on a null reference?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Yes, <code>Account a = null; a.opened();</code> works, because the compiler uses only the type. It is confusing, so always write <code>Account.opened()</code>.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="oop">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="arrays.html"><small>Previous</small>Arrays</a><a rel="next" href="inherit.html"><small>Next</small>Inheritance and interfaces</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="java-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=2"></script>
+<script src="../guide-kit/java/lab.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

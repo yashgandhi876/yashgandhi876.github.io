@@ -1,0 +1,16 @@
+<header class="cover"><div class="wrap">
+<div>
+<h1>Java Field Guide</h1>
+<p class="lede">Java from the first line to the interview: the language, its collections, threads, and what happens inside the machine. In plain words, with pictures you can step through. Change the examples and solve the tasks here in the page.</p>
+<p class="facts">{{chapters}} chapters, {{tasks}} tasks that check your code, {{demos}} visual demos and {{q}} interview questions.</p>
+<a class="start" href="run.html">Start with chapter 1</a>
+</div>
+<div class="hero" id="hero"></div>
+</div></header>
+<main class="wrap" id="chapters">
+<div class="paths"><p><b>New to Java?</b> Go from top to bottom, one chapter a day. Run each example, change it, and do the tasks. You need no installation.</p><p><b>You write Java already?</b> Begin with <a href="equality.html">equals and hashCode</a>, <a href="hashmap.html">inside a HashMap</a> and <a href="concurrency.html">working with many threads</a>.</p><p><b>Interview this week?</b> Read the <a href="summary.html">one-page summary</a>, guess the <a href="puzzles.html">output puzzles</a>, and say your answers to the <a href="questions.html">questions</a> out loud. For algorithms, see <a href="../coding-field-guide/">Coding Problems</a>. For Spring, see <a href="../spring-boot-field-guide/">Spring Boot</a>.</p></div>
+<div class="progress"><div class="bar" aria-hidden="true"><span id="bar"></span></div><span id="ptext"></span><button id="reset" type="button">Clear my progress</button></div>
+<div class="toc">[[toc]]</div>
+<p class="sub" style="margin-top:30px">Then: <a href="questions.html">all interview questions and a mock interview</a>, and the <a href="summary.html">one-page summary</a>.</p>
+</main>
+<script>/* links to the old one-page guide */(() => { const h = location.hash.slice(1), old = 'run values strings oop equality data exceptions generics collections hashmap lambdas streams threads concurrency memory jvm library design coding puzzles'.split(' '); if (old.includes(h)) location.replace(h + '.html'); else if (h === 'interview') location.replace('questions.html'); })();</script>

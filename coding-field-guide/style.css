@@ -4,6 +4,7 @@
 [data-lang=js] .java,:root:not([data-lang=js]) .js{display:none}.editing pre.java,.editing pre.js{display:none}
 .langbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 18px;font-size:.93rem;color:var(--muted)}
 .langs{display:inline-flex;border:1px solid var(--edge);border-radius:10px;overflow:hidden}.langs button{border:0;border-radius:0;min-height:36px;padding:4px 13px;font-size:.86rem;background:var(--surface)}.langs button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+pre,code,textarea,.cell b{font-variant-ligatures:none}
 /* problems */
 .task>p{margin:0 0 10px}.task .tq b{font-size:1.12rem;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.lv{font:600 .78rem var(--fb);border-radius:99px;padding:2px 11px}.lv.easy{background:var(--c3b);color:var(--c3)}.lv.medium{background:var(--c4b);color:var(--c4)}.lv.hard{background:var(--c2b);color:var(--c2)}
 .exs{list-style:none;padding:0;margin:0 0 14px}.exs li{margin:0 0 5px;font-size:.93rem}.exs code{overflow-wrap:anywhere;white-space:pre-wrap}.exs.ops code{display:block;padding:9px 13px;border-radius:10px;line-height:1.7}

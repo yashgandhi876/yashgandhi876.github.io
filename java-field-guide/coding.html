@@ -1,0 +1,135 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java coding interview programs · Java Field Guide</title>
+<meta name="description" content="Programs that are asked in Java rounds: Fibonacci, duplicates, LRU cache, producer and consumer, and more.">
+<meta property="og:title" content="Java coding interview programs · Java Field Guide">
+<meta property="og:description" content="Programs that are asked in Java rounds: Fibonacci, duplicates, LRU cache, producer and consumer, and more.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/java-field-guide/coding">
+<meta property="og:image" content="https://yashgandhi.app/java-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Java Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/java-field-guide/coding">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Java coding interview programs · Java Field Guide","description":"Programs that are asked in Java rounds: Fibonacci, duplicates, LRU cache, producer and consumer, and more.","url":"https://yashgandhi.app/java-field-guide/coding","image":"https://yashgandhi.app/java-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Java Field Guide","item":"https://yashgandhi.app/java-field-guide/"},{"@type":"ListItem","position":3,"name":"The Java coding round","item":"https://yashgandhi.app/java-field-guide/coding"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%239a4a14%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJa%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="coding">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Java Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="run.html" data-ch="run"><span class="n">1</span><span>How Java runs</span></a><a href="basics.html" data-ch="basics"><span class="n">2</span><span>The basics</span></a><a href="values.html" data-ch="values"><span class="n">3</span><span>Values and references</span></a><a href="strings.html" data-ch="strings"><span class="n">4</span><span>Strings</span></a><a href="arrays.html" data-ch="arrays"><span class="n">5</span><span>Arrays</span></a><p class="part">Objects</p><a href="oop.html" data-ch="oop"><span class="n">6</span><span>Classes and objects</span></a><a href="inherit.html" data-ch="inherit"><span class="n">7</span><span>Inheritance and interfaces</span></a><a href="equality.html" data-ch="equality"><span class="n">8</span><span>Equality and immutability</span></a><a href="data.html" data-ch="data"><span class="n">9</span><span>Records, enums and patterns</span></a><a href="exceptions.html" data-ch="exceptions"><span class="n">10</span><span>Exceptions</span></a><a href="generics.html" data-ch="generics"><span class="n">11</span><span>Generics</span></a><p class="part">The library</p><a href="collections.html" data-ch="collections"><span class="n">12</span><span>Collections</span></a><a href="hashmap.html" data-ch="hashmap"><span class="n">13</span><span>Inside HashMap</span></a><a href="lambdas.html" data-ch="lambdas"><span class="n">14</span><span>Lambdas and Optional</span></a><a href="streams.html" data-ch="streams"><span class="n">15</span><span>Streams</span></a><a href="library.html" data-ch="library"><span class="n">16</span><span>Files, dates and the web</span></a><p class="part">Many things at once</p><a href="threads.html" data-ch="threads"><span class="n">17</span><span>Threads and locks</span></a><a href="concurrency.html" data-ch="concurrency"><span class="n">18</span><span>Pools, futures, virtual threads</span></a><p class="part">Inside the JVM</p><a href="memory.html" data-ch="memory"><span class="n">19</span><span>Memory and garbage collection</span></a><a href="jvm.html" data-ch="jvm"><span class="n">20</span><span>Classes, reflection and tools</span></a><p class="part">Good code</p><a href="design.html" data-ch="design"><span class="n">21</span><span>Clean design</span></a><a href="testing.html" data-ch="testing"><span class="n">22</span><span>Testing</span></a><p class="part">Get ready</p><a href="puzzles.html" data-ch="puzzles"><span class="n">23</span><span>What does it print?</span></a><a href="coding.html" aria-current="page" data-ch="coding"><span class="n">24</span><span>The Java coding round</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 24 of 24</p>
+<h1>The Java coding round</h1>
+<p class="lede">Everyday programs, written well.</p>
+
+<p class="jump">On this page: <a href="#before-you-type">Before you type</a> <a href="#a-cache-that-forgets-the-oldest">A cache that forgets the oldest</a> <a href="#producer-and-consumer">Producer and consumer</a> <a href="#two-threads-take-turns">Two threads take turns</a> <a href="#warm-ups">Warm-ups</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>In a Java round you rarely get a riddle. You get a small everyday program, and they watch how you write Java: names, the right collection, edge cases. Talk while you type.</p></div><p>Data structures and algorithms have their own guide with 99 problems that you solve in the page: <a href="../coding-field-guide/">Coding Problems</a>. Here are the programs that are typical for Java interviews.</p><h2 id="before-you-type">Before you type</h2><ol><li>Say the problem in your own words.</li><li>Ask: can it be empty, null, negative? How big?</li><li>Say the simple way first, then the better one.</li><li>Write it, then test it by hand with one normal and one edge case.</li></ol><h2 id="a-cache-that-forgets-the-oldest">A cache that forgets the oldest</h2><p>“Least recently used” goes out first. <code>LinkedHashMap</code> can keep entries in the order they were last used.</p><div class="box" data-run><div class="lbl"><span>LRU in a few lines</span></div><pre class="java" tabindex="0"><span class="k">class</span> Lru&lt;K, V&gt; <span class="k">extends</span> LinkedHashMap&lt;K, V&gt; {
+    <span class="k">private</span> <span class="k">final</span> <span class="k">int</span> max;
+    Lru(<span class="k">int</span> max) { <span class="k">super</span>(16, 0.75f, <span class="k">true</span>); <span class="k">this</span>.max = max; }       <span class="c">// true: order by last use</span>
+    @Override protected <span class="k">boolean</span> removeEldestEntry(Map.Entry&lt;K, V&gt; e) { <span class="k">return</span> size() &gt; max; }
+}
+
+<span class="k">void</span> main() {
+    Lru&lt;String, Integer&gt; cache = <span class="k">new</span> Lru&lt;&gt;(2);
+    cache.put(<span class="s">&quot;a&quot;</span>, 1); cache.put(<span class="s">&quot;b&quot;</span>, 2);
+    cache.get(<span class="s">&quot;a&quot;</span>);                 <span class="c">// now b is the oldest</span>
+    cache.put(<span class="s">&quot;c&quot;</span>, 3);
+    System.out.println(cache.keySet());
+}</pre><div class="out"><div class="o">[a, c]</div></div></div><p>If they want it by hand: a <code>HashMap</code> for finding, and a doubly linked list for the order. You can build it in <a href="../coding-field-guide/design.html">Build your own structure</a>.</p><h2 id="producer-and-consumer">Producer and consumer</h2><p>One thread makes things, another one takes them. The shelf between them has limited space. <code>BlockingQueue</code> does all the waiting.</p><div class="box real"><div class="lbl"><span>With a BlockingQueue</span><i class="tag">Run on a real Java 21</i></div><pre class="java" tabindex="0">BlockingQueue&lt;String&gt; shelf = <span class="k">new</span> ArrayBlockingQueue&lt;&gt;(2);
+Thread baker = <span class="k">new</span> Thread(() -&gt; {
+    <span class="k">try</span> {
+        <span class="k">for</span> (<span class="k">int</span> i = 1; i &lt;= 4; i++) shelf.put(<span class="s">&quot;bun &quot;</span> + i);        <span class="c">// waits when the shelf is full</span>
+        shelf.put(<span class="s">&quot;END&quot;</span>);
+    } <span class="k">catch</span> (InterruptedException e) { Thread.currentThread().interrupt(); }
+});
+baker.start();
+<span class="k">for</span> (String item; !(item = shelf.take()).equals(<span class="s">&quot;END&quot;</span>); ) System.out.print(item + <span class="s">&quot;, &quot;</span>);</pre><div class="out"><div class="o">bun 1, bun 2, bun 3, bun 4, </div></div></div><h2 id="two-threads-take-turns">Two threads take turns</h2><p>One prints the odd numbers, the other one the even ones, but in the right order. This shows whether you understand <code>wait</code> and <code>notifyAll</code>.</p><div class="box real"><div class="lbl"><span>Taking turns with wait and notifyAll</span><i class="tag">Run on a real Java 21</i></div><pre class="java" tabindex="0"><span class="k">class</span> Turns {
+    <span class="k">private</span> <span class="k">int</span> next = 1;
+    synchronized <span class="k">void</span> print(<span class="k">int</span> remainder, <span class="k">int</span> last) <span class="k">throws</span> InterruptedException {
+        <span class="k">while</span> (next &lt;= last) {
+            <span class="k">if</span> (next % 2 == remainder) {
+                System.out.print(next++ + <span class="s">&quot; &quot;</span>);
+                notifyAll();
+            } <span class="k">else</span> wait();
+        }
+        notifyAll();
+    }
+}
+
+<span class="k">void</span> main() <span class="k">throws</span> Exception {
+    Turns t = <span class="k">new</span> Turns();
+    Thread odd = <span class="k">new</span> Thread(() -&gt; { <span class="k">try</span> { t.print(1, 6); } <span class="k">catch</span> (InterruptedException e) { } });
+    Thread even = <span class="k">new</span> Thread(() -&gt; { <span class="k">try</span> { t.print(0, 6); } <span class="k">catch</span> (InterruptedException e) { } });
+    odd.start(); even.start();
+    odd.join(); even.join();
+}</pre><div class="out"><div class="o">1 2 3 4 5 6 </div></div></div><h2 id="warm-ups">Warm-ups</h2><p>These are asked again and again, above all for a first job. Can you write each one in under five minutes?</p><div class="task" id="t-fib"><p class="tq"><b>Fibonacci <i class="lv easy">Easy</i></b></p><p>0, 1, 1, 2, 3, 5, 8, … Each number is the sum of the two before it. Return number n, counted from 0.</p><ul class="exs"><li><code>fib(0)</code> gives <code>0</code></li><li><code>fib(1)</code> gives <code>1</code></li></ul><noscript><pre><span class="k">long</span> fib(<span class="k">int</span> n) {
+  <span class="k">long</span> a = 0, b = 1;
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++) {
+    <span class="k">long</span> next = a + b;
+    a = b;
+    b = next;
+  }
+  <span class="k">return</span> a;
+}</pre></noscript><script type="application/json">{"id":"t-fib","title":"Fibonacci","level":"easy","hints":["You only need the last two numbers.","With plain recursion, fib(50) would need billions of calls."],"tests":[[[0],0],[[1],1],[[10],55],[[50],12586269025]],"sol":"long fib(int n) {\n  long a = 0, b = 1;\n  for (int i = 0; i \u003c n; i++) {\n    long next = a + b;\n    a = b;\n    b = next;\n  }\n  return a;\n}","fn":"long fib(int n)","after":"O(n) time and O(1) space. Use long: fib(47) doesn’t fit in an int."}</script></div><div class="task" id="t-leap"><p class="tq"><b>Leap year <i class="lv easy">Easy</i></b></p><p>A year is a leap year if 4 divides it. But not if 100 divides it, unless 400 divides it too.</p><ul class="exs"><li><code>leap(2024)</code> gives <code>true</code></li><li><code>leap(1900)</code> gives <code>false</code></li></ul><noscript><pre><span class="k">boolean</span> leap(<span class="k">int</span> year) {
+  <span class="k">return</span> year % 400 == 0 || (year % 4 == 0 &amp;&amp; year % 100 != 0);
+}</pre></noscript><script type="application/json">{"id":"t-leap","title":"Leap year","level":"easy","hints":["Two ways to be true: divided by 400, or by 4 and not by 100.","year % 400 == 0 || (year % 4 == 0 && year % 100 != 0)"],"tests":[[[2024],true],[[1900],false],[[2000],true],[[2027],false]],"sol":"boolean leap(int year) {\n  return year % 400 == 0 || (year % 4 == 0 && year % 100 != 0);\n}","fn":"boolean leap(int year)","after":"In a project you would write Year.isLeap(year)."}</script></div><div class="task" id="t-armstrong"><p class="tq"><b>Armstrong number <i class="lv medium">Medium</i></b></p><p>153 has three digits, and 1³ + 5³ + 3³ = 153. Such a number is an Armstrong number. The power is the number of digits.</p><ul class="exs"><li><code>armstrong(153)</code> gives <code>true</code></li><li><code>armstrong(154)</code> gives <code>false</code></li></ul><noscript><pre><span class="k">boolean</span> armstrong(<span class="k">int</span> n) {
+  <span class="k">int</span> digits = String.valueOf(n).length(), sum = 0;
+  <span class="k">for</span> (<span class="k">int</span> rest = n; rest &gt; 0; rest /= 10) {
+    <span class="k">int</span> power = 1;
+    <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; digits; i++) power *= rest % 10;
+    sum += power;
+  }
+  <span class="k">return</span> sum == n;
+}</pre></noscript><script type="application/json">{"id":"t-armstrong","title":"Armstrong number","level":"medium","hints":["String.valueOf(n).length() gives the number of digits.","Take the digits apart with % 10 and / 10. Multiply in a small loop."],"tests":[[[153],true],[[154],false],[[9474],true],[[7],true],[[10],false]],"sol":"boolean armstrong(int n) {\n  int digits = String.valueOf(n).length(), sum = 0;\n  for (int rest = n; rest > 0; rest /= 10) {\n    int power = 1;\n    for (int i = 0; i \u003c digits; i++) power *= rest % 10;\n    sum += power;\n  }\n  return sum == n;\n}","fn":"boolean armstrong(int n)","after":"Math.pow works too, but it calculates with double. A loop with int stays exact."}</script></div><div class="task" id="t-letters"><p class="tq"><b>How often is each letter? <i class="lv easy">Easy</i></b></p><p>Count the letters, ignoring big and small. Skip everything that isn’t a letter. The map is sorted by letter.</p><ul class="exs"><li><code>letters(&quot;Tea at 8&quot;)</code> gives <code>&quot;{a=2, e=1, t=2}&quot;</code></li><li><code>letters(&quot;&quot;)</code> gives <code>&quot;{}&quot;</code></li></ul><noscript><pre>Map&lt;Character, Integer&gt; letters(String s) {
+  Map&lt;Character, Integer&gt; map = <span class="k">new</span> TreeMap&lt;&gt;();
+  <span class="k">for</span> (<span class="k">char</span> c : s.toLowerCase().toCharArray()) {
+    <span class="k">if</span> (Character.isLetter(c)) map.merge(c, 1, Integer::sum);
+  }
+  <span class="k">return</span> map;
+}</pre></noscript><script type="application/json">{"id":"t-letters","title":"How often is each letter?","level":"easy","hints":["for (char c : s.toLowerCase().toCharArray())","Character.isLetter(c), and merge on a TreeMap."],"tests":[[["Tea at 8"],"{a=2, e=1, t=2}"],[[""],"{}"],[["Zz!"],"{z=2}"]],"sol":"Map\u003cCharacter, Integer> letters(String s) {\n  Map\u003cCharacter, Integer> map = new TreeMap\u003c>();\n  for (char c : s.toLowerCase().toCharArray()) {\n    if (Character.isLetter(c)) map.merge(c, 1, Integer::sum);\n  }\n  return map;\n}","fn":"Map\u003cCharacter, Integer> letters(String s)","after":"Ask in the interview: does the order matter? HashMap, LinkedHashMap or TreeMap depends on it."}</script></div><div class="task" id="t-firstonce"><p class="tq"><b>First letter that comes only once <i class="lv medium">Medium</i></b></p><p>Return it as text, or <code>-</code> if there is none.</p><ul class="exs"><li><code>firstOnce(&quot;swiss&quot;)</code> gives <code>&quot;w&quot;</code></li><li><code>firstOnce(&quot;aabb&quot;)</code> gives <code>&quot;-&quot;</code></li></ul><noscript><pre>String firstOnce(String s) {
+  Map&lt;Character, Integer&gt; count = <span class="k">new</span> HashMap&lt;&gt;();
+  <span class="k">for</span> (<span class="k">char</span> c : s.toCharArray()) count.merge(c, 1, Integer::sum);
+  <span class="k">for</span> (<span class="k">char</span> c : s.toCharArray()) {
+    <span class="k">if</span> (count.get(c) == 1) <span class="k">return</span> String.valueOf(c);
+  }
+  <span class="k">return</span> <span class="s">&quot;-&quot;</span>;
+}</pre></noscript><script type="application/json">{"id":"t-firstonce","title":"First letter that comes only once","level":"medium","hints":["Two walks: first count, then look for the first letter with the count 1.","For the second walk, go over the text, not over the map."],"tests":[[["swiss"],"w"],[["aabb"],"-"],[[""],"-"],[["java"],"j"]],"sol":"String firstOnce(String s) {\n  Map\u003cCharacter, Integer> count = new HashMap\u003c>();\n  for (char c : s.toCharArray()) count.merge(c, 1, Integer::sum);\n  for (char c : s.toCharArray()) {\n    if (count.get(c) == 1) return String.valueOf(c);\n  }\n  return \"-\";\n}","fn":"String firstOnce(String s)","after":"O(n). With a LinkedHashMap you could also walk over the map, because it remembers the order."}</script></div><div class="task" id="t-dups"><p class="tq"><b>Which ones come twice? <i class="lv easy">Easy</i></b></p><p>Return all numbers that come more than once. Each only once in the answer, in the order in which the repeat is noticed.</p><ul class="exs"><li><code>repeats([1, 2, 1, 3, 2, 1])</code> gives <code>[1, 2]</code></li><li><code>repeats([1, 2, 3])</code> gives <code>[]</code></li></ul><noscript><pre>List&lt;Integer&gt; repeats(<span class="k">int</span>[] a) {
+  Set&lt;Integer&gt; seen = <span class="k">new</span> HashSet&lt;&gt;(), twice = <span class="k">new</span> LinkedHashSet&lt;&gt;();
+  <span class="k">for</span> (<span class="k">int</span> x : a) <span class="k">if</span> (!seen.add(x)) twice.add(x);
+  <span class="k">return</span> <span class="k">new</span> ArrayList&lt;&gt;(twice);
+}</pre></noscript><script type="application/json">{"id":"t-dups","title":"Which ones come twice?","level":"easy","hints":["set.add(x) returns false if x was already there.","Use a second set that remembers the order for the answer."],"tests":[[[[1,2,1,3,2,1]],[1,2]],[[[1,2,3]],[]],[[[5,5,5]],[5]]],"sol":"List\u003cInteger> repeats(int[] a) {\n  Set\u003cInteger> seen = new HashSet\u003c>(), twice = new LinkedHashSet\u003c>();\n  for (int x : a) if (!seen.add(x)) twice.add(x);\n  return new ArrayList\u003c>(twice);\n}","fn":"List\u003cInteger> repeats(int[] a)","after":"The return value of add saves you a call of contains."}</script></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">How do you swap two numbers without a third variable?</span><span class="tag star">Asked often</span></summary><div class="ans"><p><code>a = a + b; b = a - b; a = a - b;</code> or three times XOR. Add that nobody should do this in a real project: a third variable is clearer and just as fast.</p></div></details>
+<details class="qa often"><summary><span class="qt">How do you find duplicates in a list?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Walk over it and add each item to a <code>HashSet</code>. If <code>add</code> returns false, the item was there before. O(n) time and O(n) space.</p></div></details>
+<details class="qa often"><summary><span class="qt">How would you make an LRU cache in Java?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The short way is a <code>LinkedHashMap</code> with access order and <code>removeEldestEntry</code>. By hand it is a <code>HashMap</code> plus a doubly linked list, so that both <code>get</code> and <code>put</code> are O(1).</p></div></details>
+<details class="qa "><summary><span class="qt">How do you solve producer and consumer?</span></summary><div class="ans"><p>With a <code>BlockingQueue</code> of limited size: <code>put</code> waits when it is full, <code>take</code> waits when it is empty. By hand it is <code>synchronized</code>, <code>wait</code> in a loop and <code>notifyAll</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">Why do you write List on the left and ArrayList on the right?</span></summary><div class="ans"><p>The rest of the code then depends only on the interface. You can choose another list later by changing one place.</p></div></details>
+<details class="qa next"><summary><span class="qt">How would you test this method?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Name the cases: normal, empty, one item, all the same, very large, null if it is allowed. Naming them without being asked makes a good impression.</p></div></details>
+<details class="qa next"><summary><span class="qt">Your solution works. What would you improve?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Talk about names, time and space, and what happens with a million items. Say what you would leave as it is, and why.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="coding">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="puzzles.html"><small>Previous</small>What does it print?</a><a rel="next" href="questions.html"><small>Next</small>All interview questions</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="java-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=2"></script>
+<script src="../guide-kit/java/lab.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

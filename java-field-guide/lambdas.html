@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java lambdas, functional interfaces and Optional · Java Field Guide</title>
+<meta name="description" content="Lambdas, method references, functional interfaces, effectively final, and Optional done well.">
+<meta property="og:title" content="Java lambdas, functional interfaces and Optional · Java Field Guide">
+<meta property="og:description" content="Lambdas, method references, functional interfaces, effectively final, and Optional done well.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/java-field-guide/lambdas">
+<meta property="og:image" content="https://yashgandhi.app/java-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Java Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/java-field-guide/lambdas">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Java lambdas, functional interfaces and Optional · Java Field Guide","description":"Lambdas, method references, functional interfaces, effectively final, and Optional done well.","url":"https://yashgandhi.app/java-field-guide/lambdas","image":"https://yashgandhi.app/java-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"Java Field Guide","item":"https://yashgandhi.app/java-field-guide/"},{"@type":"ListItem","position":3,"name":"Lambdas and Optional","item":"https://yashgandhi.app/java-field-guide/lambdas"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%239a4a14%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EJa%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="lambdas">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">Java Field Guide</a><a class="more" href="https://yashgandhi.app/#learn">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">First steps</p><a href="run.html" data-ch="run"><span class="n">1</span><span>How Java runs</span></a><a href="basics.html" data-ch="basics"><span class="n">2</span><span>The basics</span></a><a href="values.html" data-ch="values"><span class="n">3</span><span>Values and references</span></a><a href="strings.html" data-ch="strings"><span class="n">4</span><span>Strings</span></a><a href="arrays.html" data-ch="arrays"><span class="n">5</span><span>Arrays</span></a><p class="part">Objects</p><a href="oop.html" data-ch="oop"><span class="n">6</span><span>Classes and objects</span></a><a href="inherit.html" data-ch="inherit"><span class="n">7</span><span>Inheritance and interfaces</span></a><a href="equality.html" data-ch="equality"><span class="n">8</span><span>Equality and immutability</span></a><a href="data.html" data-ch="data"><span class="n">9</span><span>Records, enums and patterns</span></a><a href="exceptions.html" data-ch="exceptions"><span class="n">10</span><span>Exceptions</span></a><a href="generics.html" data-ch="generics"><span class="n">11</span><span>Generics</span></a><p class="part">The library</p><a href="collections.html" data-ch="collections"><span class="n">12</span><span>Collections</span></a><a href="hashmap.html" data-ch="hashmap"><span class="n">13</span><span>Inside HashMap</span></a><a href="lambdas.html" aria-current="page" data-ch="lambdas"><span class="n">14</span><span>Lambdas and Optional</span></a><a href="streams.html" data-ch="streams"><span class="n">15</span><span>Streams</span></a><a href="library.html" data-ch="library"><span class="n">16</span><span>Files, dates and the web</span></a><p class="part">Many things at once</p><a href="threads.html" data-ch="threads"><span class="n">17</span><span>Threads and locks</span></a><a href="concurrency.html" data-ch="concurrency"><span class="n">18</span><span>Pools, futures, virtual threads</span></a><p class="part">Inside the JVM</p><a href="memory.html" data-ch="memory"><span class="n">19</span><span>Memory and garbage collection</span></a><a href="jvm.html" data-ch="jvm"><span class="n">20</span><span>Classes, reflection and tools</span></a><p class="part">Good code</p><a href="design.html" data-ch="design"><span class="n">21</span><span>Clean design</span></a><a href="testing.html" data-ch="testing"><span class="n">22</span><span>Testing</span></a><p class="part">Get ready</p><a href="puzzles.html" data-ch="puzzles"><span class="n">23</span><span>What does it print?</span></a><a href="coding.html" data-ch="coding"><span class="n">24</span><span>The Java coding round</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 14 of 24</p>
+<h1>Lambdas and Optional</h1>
+<p class="lede">Passing behaviour around like a value.</p>
+
+<p class="jump">On this page: <a href="#functional-interfaces">Functional interfaces</a> <a href="#the-effectively-final-rule">The “effectively final” rule</a> <a href="#this-inside-a-lambda">this inside a lambda</a> <a href="#optional-a-box-that-may-be-empty">Optional: a box that may be empty</a> <a href="#practice">Practice</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>Sometimes you want to hand someone <strong>instructions</strong> instead of data: “sort them like this”, “do this when it is done”. A <strong>lambda</strong> is a short way to write such instructions.</p></div><div class="box" data-run><div class="lbl"><span>Four ways to say the same thing</span></div><pre class="java" tabindex="0">List&lt;String&gt; names = <span class="k">new</span> ArrayList&lt;&gt;(List.<span class="k">of</span>(<span class="s">&quot;Zoya&quot;</span>, <span class="s">&quot;Li&quot;</span>, <span class="s">&quot;Amit&quot;</span>));
+
+names.sort(<span class="k">new</span> Comparator&lt;String&gt;() {                                  <span class="c">// 1. the old way</span>
+    @Override <span class="k">public</span> <span class="k">int</span> compare(String a, String b) { <span class="k">return</span> Integer.compare(a.length(), b.length()); }
+});
+names.sort((String a, String b) -&gt; Integer.compare(a.length(), b.length()));   <span class="c">// 2. a lambda</span>
+names.sort((a, b) -&gt; Integer.compare(a.length(), b.length()));                 <span class="c">// 3. types worked out for you</span>
+names.sort(Comparator.comparingInt(String::length));                           <span class="c">// 4. a method reference</span>
+System.out.println(names);</pre><div class="out"><div class="o">[Li, Zoya, Amit]</div></div></div><h2 id="functional-interfaces">Functional interfaces</h2><p>A lambda needs a type. That type is any interface with exactly <strong>one abstract method</strong>. Java already has the common ones:</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Interface</th><th scope="col">Takes</th><th scope="col">Gives</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row"><code>Predicate&lt;T&gt;</code></th><td data-l="Takes">T</td><td data-l="Gives">boolean</td><td data-l="Example"><code>s -&gt; s.isEmpty()</code></td></tr><tr><th scope="row"><code>Function&lt;T, R&gt;</code></th><td data-l="Takes">T</td><td data-l="Gives">R</td><td data-l="Example"><code>s -&gt; s.length()</code></td></tr><tr><th scope="row"><code>Consumer&lt;T&gt;</code></th><td data-l="Takes">T</td><td data-l="Gives">nothing</td><td data-l="Example"><code>s -&gt; System.out.println(s)</code></td></tr><tr><th scope="row"><code>Supplier&lt;T&gt;</code></th><td data-l="Takes">nothing</td><td data-l="Gives">T</td><td data-l="Example"><code>() -&gt; new ArrayList&lt;&gt;()</code></td></tr><tr><th scope="row"><code>UnaryOperator&lt;T&gt;</code></th><td data-l="Takes">T</td><td data-l="Gives">T</td><td data-l="Example"><code>s -&gt; s.trim()</code></td></tr><tr><th scope="row"><code>BinaryOperator&lt;T&gt;</code></th><td data-l="Takes">two T</td><td data-l="Gives">T</td><td data-l="Example"><code>(a, b) -&gt; a + b</code></td></tr></tbody></table></div><div class="box" data-run><div class="lbl"><span>Small functions fit together</span></div><pre class="java" tabindex="0">Function&lt;Integer, Integer&gt; plusTax = p -&gt; p + p * 18 / 100;
+Function&lt;Integer, String&gt; label = p -&gt; <span class="s">&quot;₹&quot;</span> + p;
+System.out.println(plusTax.andThen(label).apply(100));
+
+Predicate&lt;String&gt; empty = String::isBlank;
+System.out.println(empty.negate().or(s -&gt; s == <span class="k">null</span>).test(<span class="s">&quot;tea&quot;</span>));</pre><div class="out"><div class="o">₹118
+true</div></div></div><h2 id="the-effectively-final-rule">The “effectively final” rule</h2><p>A lambda may use a local variable only if it never changes after it is set.</p><div class="box bad"><div class="lbl"><span>This does not compile</span><i class="tag">Does not compile</i></div><pre class="java" tabindex="0"><span class="k">int</span> count = 0;
+Runnable r = () -&gt; count++;      <span class="c">// error: must be final or effectively final</span></pre></div><p>Why? The lambda may run later, even in another thread, when the method is long gone. So it keeps a <strong>copy</strong> of the variable. If either side could change its copy, they would disagree. Fields may change, because they live on the heap.</p><h2 id="this-inside-a-lambda">this inside a lambda</h2><p>In a lambda, <code>this</code> is the object around it. In an anonymous class, <code>this</code> is the anonymous object itself.</p><h2 id="optional-a-box-that-may-be-empty">Optional: a box that may be empty</h2><p>An <code>Optional</code> in a return type says “there may be no answer”, and the caller has to think about it. It replaces returning <code>null</code>.</p><div class="box" data-run><div class="lbl"><span>Using Optional well</span></div><pre class="java" tabindex="0"><span class="k">record</span> User(String name, String email) {}
+
+Optional&lt;User&gt; find(String name) {
+    <span class="k">return</span> <span class="s">&quot;Rhea&quot;</span>.equals(name) ? Optional.<span class="k">of</span>(<span class="k">new</span> User(<span class="s">&quot;Rhea&quot;</span>, <span class="s">&quot;rhea@tea.example&quot;</span>)) : Optional.empty();
+}
+
+<span class="k">void</span> main() {
+    System.out.println(find(<span class="s">&quot;Rhea&quot;</span>).map(User::email).orElse(<span class="s">&quot;no email&quot;</span>));
+    System.out.println(find(<span class="s">&quot;Zed&quot;</span>).map(User::email).orElse(<span class="s">&quot;no email&quot;</span>));
+    find(<span class="s">&quot;Rhea&quot;</span>).ifPresentOrElse(u -&gt; System.out.println(<span class="s">&quot;Hi &quot;</span> + u.name()), () -&gt; System.out.println(<span class="s">&quot;Who?&quot;</span>));
+    <span class="k">try</span> {
+        find(<span class="s">&quot;Zed&quot;</span>).orElseThrow(() -&gt; <span class="k">new</span> NoSuchElementException(<span class="s">&quot;No user Zed&quot;</span>));
+    } <span class="k">catch</span> (NoSuchElementException e) {
+        System.out.println(e.getMessage());
+    }
+}</pre><div class="out"><div class="o">rhea@tea.example
+no email
+Hi Rhea
+No user Zed</div></div></div><ul><li>Use it for return values. Not for fields, parameters or lists: return an empty list instead.</li><li>Do not call <code>get()</code> without checking. It is the same trap as null.</li><li><code>orElse(make())</code> always runs <code>make()</code>. <code>orElseGet(() -&gt; make())</code> runs it only when the box is empty.</li></ul><h2 id="practice">Practice</h2><div class="task" id="t-rules"><p class="tq"><b>Rules in a map <i class="lv medium">Medium</i></b></p><p>Return the numbers that fit the rule. The rules are <code>even</code>, <code>positive</code> and <code>big</code> (more than 100). An unknown rule keeps everything. Put the rules in a map of <code>Predicate&lt;Integer&gt;</code>, without <code>if</code>.</p><ul class="exs"><li><code>keep([1, 2, 3, 4], &quot;even&quot;)</code> gives <code>[2, 4]</code></li><li><code>keep([-1, 0, 5], &quot;positive&quot;)</code> gives <code>[5]</code></li></ul><noscript><pre>List&lt;Integer&gt; keep(List&lt;Integer&gt; numbers, String rule) {
+  Map&lt;String, Predicate&lt;Integer&gt;&gt; rules = Map.<span class="k">of</span>(
+      <span class="s">&quot;even&quot;</span>, n -&gt; n % 2 == 0,
+      <span class="s">&quot;positive&quot;</span>, n -&gt; n &gt; 0,
+      <span class="s">&quot;big&quot;</span>, n -&gt; n &gt; 100);
+  Predicate&lt;Integer&gt; p = rules.getOrDefault(rule, n -&gt; <span class="k">true</span>);
+  List&lt;Integer&gt; result = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">for</span> (<span class="k">int</span> n : numbers) <span class="k">if</span> (p.test(n)) result.add(n);
+  <span class="k">return</span> result;
+}</pre></noscript><script type="application/json">{"id":"t-rules","title":"Rules in a map","level":"medium","hints":["Map.of(\"even\", n -> n % 2 == 0, …)","getOrDefault(rule, n -> true) gives the rule or “keep all”."],"tests":[[[[1,2,3,4],"even"],[2,4]],[[[-1,0,5],"positive"],[5]],[[[100,101],"big"],[101]],[[[1,2],"tasty"],[1,2]]],"sol":"List\u003cInteger> keep(List\u003cInteger> numbers, String rule) {\n  Map\u003cString, Predicate\u003cInteger>> rules = Map.of(\n      \"even\", n -> n % 2 == 0,\n      \"positive\", n -> n > 0,\n      \"big\", n -> n > 100);\n  Predicate\u003cInteger> p = rules.getOrDefault(rule, n -> true);\n  List\u003cInteger> result = new ArrayList\u003c>();\n  for (int n : numbers) if (p.test(n)) result.add(n);\n  return result;\n}","fn":"List\u003cInteger> keep(List\u003cInteger> numbers, String rule)","after":"A new rule is one more line in the map. Nothing else changes."}</script></div><div class="task" id="t-optmail"><p class="tq"><b>Without a single null check <i class="lv medium">Medium</i></b></p><p><code>find</code> gives an <code>Optional&lt;User&gt;</code>. The mail of a user may be null. Return the mail in capital letters, or <code>NO MAIL</code>. Don’t use <code>if</code> or <code>get()</code>.</p><ul class="exs"><li><code>mail(&quot;Rhea&quot;)</code> gives <code>&quot;RHEA@TEA.EXAMPLE&quot;</code></li><li><code>mail(&quot;Amit&quot;)</code> gives <code>&quot;NO MAIL&quot;</code></li></ul><noscript><pre><span class="k">record</span> User(String name, String mail) {}
+
+Optional&lt;User&gt; find(String name) {
+  <span class="k">return</span> Stream.<span class="k">of</span>(<span class="k">new</span> User(<span class="s">&quot;Rhea&quot;</span>, <span class="s">&quot;rhea@tea.example&quot;</span>), <span class="k">new</span> User(<span class="s">&quot;Amit&quot;</span>, <span class="k">null</span>))
+      .filter(u -&gt; u.name().equals(name)).findFirst();
+}
+
+String mail(String name) {
+  <span class="k">return</span> find(name).map(User::mail).map(String::toUpperCase).orElse(<span class="s">&quot;NO MAIL&quot;</span>);
+}</pre></noscript><script type="application/json">{"id":"t-optmail","title":"Without a single null check","level":"medium","hints":["map(User::mail) turns the user into a mail. If it returns null, the Optional is empty.","Then map(String::toUpperCase), then orElse."],"tests":[[["Rhea"],"RHEA@TEA.EXAMPLE"],[["Amit"],"NO MAIL"],[["Nobody"],"NO MAIL"]],"sol":"record User(String name, String mail) {}\n\nOptional\u003cUser> find(String name) {\n  return Stream.of(new User(\"Rhea\", \"rhea@tea.example\"), new User(\"Amit\", null))\n      .filter(u -> u.name().equals(name)).findFirst();\n}\n\nString mail(String name) {\n  return find(name).map(User::mail).map(String::toUpperCase).orElse(\"NO MAIL\");\n}","start":"record User(String name, String mail) {}\n\nOptional\u003cUser> find(String name) {\n  return Stream.of(new User(\"Rhea\", \"rhea@tea.example\"), new User(\"Amit\", null))\n      .filter(u -> u.name().equals(name)).findFirst();\n}\n\nString mail(String name) {\n  return \"\"; // your code\n}","fn":"String mail(String name)","after":"Each map runs only if something is there. An empty box goes through all of them."}</script></div><div class="quiz" data-quiz="price-cache-find-id-orelse-loadfromserver-id-the-price-is-in-the-cache-what-happens"><p class="qz">price = cache.find(id).orElse(loadFromServer(id)). The price is in the cache. What happens?</p><div class="opts"><button type="button" data-ok="1" data-why="Right. Java works out the argument before it calls orElse. Use orElseGet(() -&amp;gt; loadFromServer(id)).">loadFromServer runs anyway</button><button type="button" data-ok="0" data-why="You get the cached price, but the slow call ran too.">Only the cache is used</button><button type="button" data-ok="0" data-why="It compiles and works. It is only slow, and that is hard to notice.">It does not compile</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What is a lambda expression?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A short way to write a function that can be passed around. Its type is a functional interface, and its body becomes that interface’s one abstract method.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is a functional interface?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>An interface with exactly one abstract method. It may also have default and static methods. <code>@FunctionalInterface</code> makes the compiler check it. Examples: <code>Runnable</code>, <code>Comparator</code>, <code>Predicate</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is Optional, and how should it be used?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A container that holds one value or nothing. Use it as a return type to make “nothing found” visible. Prefer <code>map</code>, <code>orElse</code> and <code>orElseThrow</code> over <code>isPresent</code> with <code>get</code>.</p></div></details>
+<details class="qa often"><summary><span class="qt">What does effectively final mean?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>The variable is never given a second value, even if you did not write <code>final</code>. Lambdas and inner classes can only use such local variables, because they keep a copy.</p></div></details>
+<details class="qa "><summary><span class="qt">Lambda vs anonymous class?</span></summary><div class="ans"><p>A lambda works only for functional interfaces, has no <code>this</code> of its own and makes no extra class file. An anonymous class can have fields and several methods.</p></div></details>
+<details class="qa "><summary><span class="qt">What kinds of method reference are there?</span></summary><div class="ans"><p>Static <code>Integer::parseInt</code>, on one object <code>System.out::println</code>, on whichever object comes in <code>String::length</code>, and constructor <code>ArrayList::new</code>.</p></div></details>
+<details class="qa "><summary><span class="qt">orElse vs orElseGet?</span></summary><div class="ans"><p>The argument of <code>orElse</code> is always worked out, even when the value is there. <code>orElseGet</code> takes a supplier that runs only when needed. It matters when the fallback is slow or changes something.</p></div></details>
+<details class="qa "><summary><span class="qt">Why were default methods added to interfaces?</span></summary><div class="ans"><p>So that interfaces such as <code>List</code> could get new methods like <code>forEach</code> without breaking every class that already implemented them.</p></div></details>
+<details class="qa "><summary><span class="qt">Can a lambda throw a checked exception?</span></summary><div class="ans"><p>Only if the interface’s method declares it. <code>Callable</code> does, <code>Function</code> does not. Otherwise catch it inside and wrap it in an unchecked exception.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="lambdas">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="hashmap.html"><small>Previous</small>Inside HashMap</a><a rel="next" href="streams.html"><small>Next</small>Streams</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=2" data-guide="java-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=2"></script>
+<script src="../guide-kit/java/lab.js?v=2"></script>
+<script src="demos.js?v=2"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

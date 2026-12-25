@@ -1,21 +1,13 @@
 /* Live demos for the Java Field Guide. Plain JavaScript that imitates what the JVM does; no build step. */
 (() => {
-const KEY = 'javafg-demos';
-let S = {};
-try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-
-/* ---------- small helpers ---------- */
+const { btn, row, head, pick, stepper } = KIT;
 const el = (tag, props = {}, ...kids) => {
   const n = document.createElement(tag);
   for (const [k, v] of Object.entries(props)) k in n ? n[k] = v : n.setAttribute(k, v);
-  n.append(...kids.flat().filter(x => x != null && x !== false));
+  n.append(...kids.flat().filter(x => x != null && x !== false && x !== undefined));
   return n;
 };
-const btn = (text, onclick, className = '') => el('button', { type: 'button', textContent: text, onclick, className });
-const row = (...k) => el('div', { className: 'lrow' }, ...k);
-const head = (title, sub) => [el('h4', { textContent: title }), el('p', { className: 'lsub', textContent: sub })];
-const pick = (label, options, onchange) => {
+const choose = (label, options, onchange) => {
   const s = el('select', { onchange: () => onchange?.(), ariaLabel: label }, options.map(([v, t]) => el('option', { value: v, textContent: t })));
   return s;
 };
@@ -65,7 +57,7 @@ demos.memory = root => story(root, 'See it: stack and heap', 'Press Next and fol
 demos.pool = root => {
   const ways = [['"java"', 1], ['"ja" + "va"', 1], ['new String("java")', 0], ['part + "va"', 0], ['new String("java").intern()', 1]];
   const why = { 0: 'A literal comes from the pool.', 1: 'The compiler joins two literals into one literal, so it comes from the pool.', 2: 'new always makes a separate object.', 3: 'part is a variable, so the text is joined while running and gives a new object.', 4: 'intern() gives back the copy from the pool.' };
-  const opts = ways.map((w, i) => [i, w[0]]), a = pick('First string', opts, draw), b = pick('Second string', opts, draw), view = el('div', { className: 'lrow' }), out = msg();
+  const opts = ways.map((w, i) => [i, w[0]]), a = choose('First string', opts, draw), b = choose('Second string', opts, draw), view = el('div', { className: 'row' }), out = msg();
   b.value = 2;
   function draw() {
     const i = +a.value, j = +b.value, same = ways[i][1] && ways[j][1];
@@ -80,14 +72,14 @@ demos.pool = root => {
 /* ---------- 3. which method runs ---------- */
 demos.dispatch = root => {
   const src = code(['class Animal {', '    String name = "animal";', '    void speak()        { print("..."); }', '    static void kind()  { print("Animal"); }', '}', 'class Dog extends Animal {', '    String name = "dog";', '    @Override void speak() { print("Woof"); }', '    static void kind()  { print("Dog"); }', '}', 'void meet(Animal a) { print("meet an animal"); }', 'void meet(Dog d)    { print("meet a dog"); }']);
-  const type = pick('Type of the variable', [['Animal', 'Animal'], ['Dog', 'Dog']], ask);
+  const type = choose('Type of the variable', [['Animal', 'Animal'], ['Dog', 'Dog']], ask);
   const calls = {
     'x.speak();': [['...', 'Woof'], () => ['Woof', 'speak is overridden, so the object decides. The object is a Dog.', 7]],
     'x.name': [['animal', 'dog'], t => t === 'Dog' ? ['dog', 'A field is chosen by the variable’s type, Dog.', 6] : ['animal', 'Fields are not overridden. The variable’s type is Animal, so you get Animal’s field.', 1]],
     'x.kind();': [['Animal', 'Dog'], t => t === 'Dog' ? ['Dog', 'A static method belongs to the class. The variable’s type is Dog.', 8] : ['Animal', 'A static method is hidden, not overridden. The variable’s type decides.', 3]],
     'meet(x);': [['meet an animal', 'meet a dog'], t => t === 'Dog' ? ['meet a dog', 'The compiler chooses the overload from the variable’s type, Dog.', 11] : ['meet an animal', 'The compiler chooses the overload. It only knows that x is an Animal.', 10]],
   };
-  const call = pick('What you do with it', Object.keys(calls).map(c => [c, c]), ask), choices = el('div', { className: 'opts' }), out = msg();
+  const call = choose('What you do with it', Object.keys(calls).map(c => [c, c]), ask), choices = el('div', { className: 'opts' }), out = msg();
   function ask() {
     src.at(-1);
     out.textContent = 'What do you get? Choose an answer.';
@@ -118,8 +110,8 @@ demos.finally = root => {
 
 /* ---------- 5. choose a collection ---------- */
 demos.chooser = root => {
-  const need = pick('What do you store?', [['list', 'Items in a line, repeats are fine'], ['set', 'Items without repeats'], ['map', 'A value for each key'], ['ends', 'Items I take from the front or back'], ['prio', 'Items where the most important goes first']], draw);
-  const order = pick('Which order?', [['none', 'Any order'], ['insert', 'The order I added them'], ['sorted', 'Always sorted']], draw);
+  const need = choose('What do you store?', [['list', 'Items in a line, repeats are fine'], ['set', 'Items without repeats'], ['map', 'A value for each key'], ['ends', 'Items I take from the front or back'], ['prio', 'Items where the most important goes first']], draw);
+  const order = choose('Which order?', [['none', 'Any order'], ['insert', 'The order I added them'], ['sorted', 'Always sorted']], draw);
   const share = check('Many threads change it', draw), name = el('p', { className: 'big' }), why = msg();
   const T = {
     list: { any: ['ArrayList', 'Fast by index and small in memory. The right answer most of the time. To keep it sorted, call sort after adding.'], threads: ['CopyOnWriteArrayList', 'Good when you read often and change rarely. If you change it often, use Collections.synchronizedList.'] },
@@ -311,69 +303,91 @@ demos.gc = root => {
   function reset() { O = []; id = 0; surv = 's1'; out.textContent = 'Press “Handle a request” a few times.'; draw(); }
   root.append(...head('Try it: be the garbage collector', 'Coloured objects are still used. Grey ones are garbage. The number is how many collections they survived.'), view, out,
     row(btn('Handle a request', make, 'go'), btn('Minor GC', () => { minor(); draw(); }), btn('Stop using the old ones', () => { const k = area('old').filter(o => o.live); k.forEach(o => { o.live = false; }); out.textContent = k.length ? `${k.length} old objects are garbage now, but a minor GC will not look there.` : 'There is nothing in use in the old generation yet.'; draw(); }), btn('Old GC', () => { const d = area('old').filter(o => !o.live).length; O = O.filter(o => o.where !== 'old' || o.live); out.textContent = `Old generation cleaned: ${d} removed. ` + (d ? '' : 'Objects still in use stay. If this area only ever grows, you have a leak.'); draw(); }), btn('Start again', reset)),
-    el('p', { className: 'lsub', textContent: 'Simplified: a real JVM often waits up to 15 rounds, and G1 splits the heap into many small regions that play these roles.' }));
+    el('p', { className: 'sub', textContent: 'Simplified: a real JVM often waits up to 15 rounds, and G1 splits the heap into many small regions that play these roles.' }));
   reset();
 };
 
-/* ---------- 12. output puzzles ---------- */
-demos.puzzles = root => {
-  const P = window.PUZZLES || [];
-  let i = 0;
-  const chips = el('div', { className: 'chips' }), title = el('p', { className: 'mq' }), src = el('pre', { tabIndex: 0 }), opts = el('div', { className: 'opts' }), out = msg(), score = el('span', { className: 'ptext' });
-  const next = btn('Next puzzle', () => go((i + 1) % P.length), 'go');
-  S.puz ||= {};
-  /* a fixed shuffle, so the right answer is not always first and does not move */
-  const order = p => [p.right, ...p.wrong].map((t, k) => [hashOf(p.title + k), t]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-  const marks = () => {
-    chips.replaceChildren(...P.map((p, k) => { const b = btn(k + 1, () => go(k), (k === i ? 'on ' : '') + (S.puz[k] ? 'ok' : '')); b.setAttribute('aria-label', `Puzzle ${k + 1}${S.puz[k] ? ', solved' : ''}`); if (k === i) b.setAttribute('aria-current', 'true'); return b; }));
-    score.textContent = `${Object.values(S.puz).filter(Boolean).length} of ${P.length} solved`;
-  };
-  function go(k) {
-    i = k;
-    const p = P[i];
-    title.textContent = p.title; src.textContent = p.code; out.hidden = true;
-    opts.replaceChildren(...order(p).map(t => btn(t, e => {
-      [...opts.children].forEach(b => { b.disabled = true; if (b.textContent === p.right) b.classList.add('right'); });
-      const ok = t === p.right;
-      if (!ok) e.currentTarget.classList.add('wrong');
-      S.puz[i] = ok || S.puz[i]; save(); marks();
-      out.hidden = false; out.textContent = (ok ? 'Right. ' : 'No. ') + p.why.replace(/[`*]/g, '');
-    })));
-    marks();
-  }
-  root.append(row(score), chips, title, src, opts, out, row(next));
-  go(0);
-  addEventListener('javafg:reset', () => { S.puz = {}; save(); go(0); });
+
+/* ---------- a loop, line by line ---------- */
+demos.loop = root => {
+  const lines = ['int sum = 0;', 'for (int i = 1; i <= 3; i++) {', '    sum = sum + i;', '}', 'System.out.println(sum);'], F = [{ line: 0, sum: 0, say: 'A box for the result. It starts at 0.' }];
+  let sum = 0; for (let i = 1; i <= 4; i++) { F.push({ line: 1, i, sum, say: i > 3 ? 'i is 4. Is 4 <= 3? No. The loop ends.' : `${i === 1 ? 'i starts at 1' : `i++ makes i ${i}`}. Is ${i} <= 3? Yes, so the body runs.` }); if (i < 4) { F.push({ line: 2, i, sum: sum + i, say: `${sum} + ${i} = ${sum + i}. That goes into sum.` }); sum += i; } }
+  F.push({ line: 4, sum, out: sum, say: 'The box i is gone: it lived only inside the loop. We print 6.' });
+  story(root, 'See it: what a loop does', 'Look at the condition. It is asked one more time than the body runs.', lines, F, (f, k) => el('div', { className: 'cols' }, pane('Boxes', cell('sum', f.sum, f.line === 2 || f.line === 0 ? 'new' : ''), f.i && cell('i', f.i, f.line === 1 ? 'new' : '')), pane('Printed', cell('', f.out ?? 'nothing yet'))));
 };
 
-/* ---------- 13. mock interview ---------- */
-demos.mock = root => {
-  const all = [...document.querySelectorAll('details.qa')].map(d => ({ q: d.querySelector('.qt'), a: d.querySelector('div'), hot: d.classList.contains('hot'), ch: d.closest('details.week') }));
-  const chapters = [...new Set(all.map(x => x.ch))];
-  const which = pick('Topic', [['hot', 'All ★ questions'], ['all', 'All questions'], ...chapters.map(c => [c.id, c.querySelector('.wtitle [role=heading]').textContent])]);
-  const len = pick('How many', [[5, '5 questions'], [10, '10 questions'], [20, '20 questions']]);
-  const box = el('div');
-  let list, at, good, weak;
-  function start() {
-    list = all.filter(x => which.value === 'all' || (which.value === 'hot' ? x.hot : x.ch.id === which.value));
-    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
-    list = list.slice(0, +len.value); at = 0; good = 0; weak = []; ask();
-  }
-  function ask() {
-    if (at === list.length) return finish();
-    const x = list[at], q = el('p', { className: 'mq' }), a = el('div', { className: 'msg', hidden: true }), acts = row();
-    q.innerHTML = x.q.innerHTML; a.innerHTML = x.a.innerHTML;
-    const done = ok => { ok ? good++ : weak.push(x); at++; ask(); };
-    acts.append(btn('Show the answer', () => { a.hidden = false; acts.replaceChildren(btn('I knew it', () => done(true), 'go'), btn('Not yet', () => done(false))); acts.firstChild.focus(); }, 'go'));
-    box.replaceChildren(el('p', { className: 'ptext', textContent: `Question ${at + 1} of ${list.length} · ${x.ch.querySelector('.wtitle [role=heading]').textContent}` }), q, a, acts);
-  }
-  function finish() {
-    box.replaceChildren(el('p', { className: 'mq', textContent: `You knew ${good} of ${list.length}.` }), el('p', { textContent: weak.length ? 'Read these again:' : 'Nothing to repeat. Try another topic.' }),
-      el('ul', {}, weak.map(x => { const t = el('a', { href: '#' + x.ch.id }); t.innerHTML = x.q.innerHTML; return el('li', {}, t, ' '); })));
-  }
-  box.append(el('p', { className: 'lsub', textContent: 'Aim for about one minute for each answer: first one clear sentence, then an example.' }));
-  root.append(row(which, len, btn('Start', start, 'go')), box);
+/* ---------- two names for one array ---------- */
+demos.alias = root => {
+  let A, note, last; const view = el('div'), out = msg();
+  const reset = () => { A = { a: [1, 2, 3] }; A.b = A.a; A.c = [...A.a]; last = null; note = 'b = a copies only the way to the array. c = a.clone() makes a new one.'; draw(); };
+  const set = (n, i, v) => { A[n][i] = v; last = [A[n], i]; note = `${n}[${i}] = ${v};  ` + (n === 'c' ? 'Only c changes. It is an array of its own.' : `a and b both show ${v}, because there is only one array.`); draw(); };
+  const line = (names, arr) => el('div', { className: 'arr' }, el('b', { textContent: names }), el('i', { textContent: '→' }), el('div', { className: 'boxes' }, arr.map((v, i) => el('span', { className: last && last[0] === arr && last[1] === i ? 'new' : '', textContent: v }))));
+  function draw() { view.replaceChildren(...(A.a === A.b ? [line('a, b', A.a)] : [line('a', A.a), line('b', A.b)]), line('c', A.c)); out.textContent = note; }
+  root.append(...head('Try it: who sees the change?', 'a = {1, 2, 3}, b = a, c = a.clone()'), view, out, row(btn('b[0] = 99', () => set('b', 0, 99), 'go'), btn('a[2] = 7', () => set('a', 2, 7)), btn('c[1] = 50', () => set('c', 1, 50)), btn('b = new int[]{8, 9}', () => { A.b = [8, 9]; last = null; note = 'b now leads to a new array. a still leads to the old one.'; draw(); }), btn('Start again', reset)));
+  reset();
 };
 
-document.querySelectorAll('[data-demo]').forEach(r => demos[r.dataset.demo](r));
+/* ---------- start order ---------- */
+demos.initorder = root => {
+  const L = ['new Child();', 'class Parent {', '    static { … }', '    { … }', '    Parent() { … }', '}', 'class Child extends Parent {', '    int n = 7;', '    static { … }', '    { … }', '    Child() { … }', '}'], log = [], F = [], add = (line, t, say) => { if (t) log.push(t); F.push({ line, log: [...log], say }); };
+  add(0, '', 'The class Child is needed for the first time. Java loads its parent first.'); add(2, 'parent static', 'Static parts of the parent. They run once in the life of the program.'); add(8, 'child static', 'Static parts of the child.'); add(0, '', 'Now the object is made. All its fields are 0 or null at this moment, also n.'); add(3, 'parent block', 'Fields and blocks of the parent.'); add(4, 'parent constructor', 'The constructor of the parent. If it called a method of the child now, n would still be 0.'); add(7, 'n = 7', 'Only now the fields of the child get their values, …'); add(9, 'child block', '… and its blocks run, from top to bottom.'); add(10, 'child constructor', 'At last the constructor of the child.'); add(0, '', 'A second new Child() begins at “parent block”. The static parts don’t run again.');
+  story(root, 'See it: the order', 'Two rules: static before object, parent before child.', L, F, f => pane('What ran so far', f.log.length ? f.log.map((t, i) => cell(`${i + 1}`, t, i === f.log.length - 1 ? 'new' : '')) : 'nothing yet'));
+};
+
+/* ---------- equals without hashCode ---------- */
+demos.shelf = root => {
+  let withHash = false, had = false; const view = el('div', { className: 'buckets' }), out = msg();
+  const draw = (hit, text) => { view.replaceChildren(...Array.from({ length: 8 }, (_, i) => el('div', { className: 'bucket' + (i === hit ? ' hit' : '') }, el('small', { textContent: `shelf ${i}` }), had && i === 3 && el('span', { textContent: 'Seat 1, 2' })))); out.textContent = text; };
+  const reset = () => { had = false; draw(-1, withHash ? 'Seat calculates its hash code from row and number.' : 'Seat has equals, but no hashCode. Then every object gets its own number, more or less random.'); };
+  root.append(...head('Try it: the lost seat', 'A HashSet first asks for the shelf, and only then compares.'), pick('hashCode', [['', 'only equals'], ['1', 'equals and hashCode']], v => { withHash = !!v; reset(); }), view, out, row(btn('add(new Seat(1, 2))', () => { had = true; draw(3, 'The first object says 3. It goes on shelf 3.'); }, 'go'), btn('contains(new Seat(1, 2))', () => { if (!had) return draw(-1, 'The set is still empty. Add a seat first.'); withHash ? draw(3, 'The second object has the same row and number, so it says 3 too. On shelf 3, equals finds it: true.') : draw(6, 'The second object is a new one and says 6. Shelf 6 is empty, so the answer is false. Nobody ever asked equals.'); }))); reset();
+};
+
+/* ---------- money ---------- */
+demos.money = root => {
+  const n = el('input', { type: 'range', min: 1, max: 100, value: 3, ariaLabel: 'How many', oninput: draw }), nt = el('span', { className: 'ptext' }), view = el('div', { className: 'cols' }), out = msg();
+  function draw() { const k = +n.value; let d = 0; for (let i = 0; i < k; i++) d += .1; const right = (k / 10).toFixed(2), bad = String(d) !== String(k / 10); nt.textContent = `${k} times 0.10`; view.replaceChildren(pane('double', cell('sum', String(Number.isInteger(d) ? d.toFixed(1) : d), bad ? 'new' : '')), pane('BigDecimal', cell('sum', right)), pane('long, in paise', cell('sum', String(k * 10)))); out.textContent = bad ? 'The double is a tiny bit wrong. In a sum of a million bills you would see it.' : 'Lucky: here the small errors cancel out. Move on.'; }
+  root.append(...head('Try it: add 0.10 again and again', 'A double stores numbers in binary. 0.1 has no exact form there, like 1/3 in our numbers.'), row(n, nt), view, out); draw();
+};
+
+/* ---------- an exception goes up ---------- */
+demos.travel = root => {
+  let at = 'none'; const CALLS = ['main()', 'order()', 'pay()', 'readCard()'], view = el('div'), slot = el('div');
+  function build() { const F = [], c = CALLS.indexOf(at); CALLS.forEach((x, i) => F.push({ top: i, say: i ? `${CALLS[i - 1]} calls ${x}.` : 'The program starts.' })); F.push({ top: 3, boom: 3, say: 'readCard() throws an exception. The rest of this method is skipped.' }); for (let i = 3; i >= 0; i--) { if (i === c) { F.push({ top: i, ok: i, say: `${CALLS[i]} has a catch that fits. It handles the problem, and the program goes on from here.` }); break; } F.push({ top: i - 1, boom: i - 1, say: i ? `${CALLS[i]} has no catch. It ends, and the exception goes up to ${CALLS[i - 1]}.` : 'main() has no catch either. The thread ends, and Java prints the stack trace.' }); }
+    slot.replaceChildren(stepper(F.length, k => { const f = F[k]; view.replaceChildren(el('div', { className: 'stack' }, CALLS.map((x, i) => el('div', { className: `fr${i > f.top ? ' off' : ''}${f.boom === i ? ' boom' : ''}${f.ok === i ? ' ok' : ''}` }, el('b', { textContent: x }), i === c && el('small', { textContent: 'try … catch' })))), el('p', { className: 'note-line', textContent: f.say })); return f.say; })); }
+  root.append(...head('See it: up through the calls', 'Choose who has a catch block.'), pick('catch in', [['none', 'nobody'], ['order()', 'order()'], ['main()', 'main()']], v => { at = v; build(); }), view, slot); build();
+};
+
+/* ---------- thread pool ---------- */
+demos.poolq = root => {
+  const CORE = 2, Q = 3, MAX = 4; let T, W, no, n; const view = el('div', { className: 'cols' }), out = msg();
+  const reset = () => { T = []; W = []; no = 0; n = 0; out.textContent = 'Give the pool tasks, one after the other. Before each click, guess where it goes.'; draw(); };
+  const draw = () => view.replaceChildren(pane(`Threads (${T.length}; core ${CORE}, maximum ${MAX})`, el('div', { className: 'boxes' }, T.map((t, i) => el('span', { className: i >= CORE ? 'extra' : 'new', textContent: t ? `task ${t}` : 'free' })))), pane(`Queue (${W.length} of ${Q})`, el('div', { className: 'boxes' }, W.map(t => el('span', { textContent: `task ${t}` })))), pane('Rejected', cell('tasks', no)));
+  const add = () => { n++; const free = T.indexOf(0); if (T.length < CORE) { T.push(n); out.textContent = `Task ${n}: fewer than ${CORE} threads, so a new thread starts.`; } else if (free >= 0) { T[free] = n; out.textContent = `Task ${n}: a thread is free and takes it.`; } else if (W.length < Q) { W.push(n); out.textContent = `Task ${n}: the core threads are busy, so it waits in the queue. No new thread, although ${MAX} are allowed!`; } else if (T.length < MAX) { T.push(n); out.textContent = `Task ${n}: the queue is full. Only now an extra thread starts, and it takes this new task.`; } else { no++; out.textContent = `Task ${n}: everything is full. RejectedExecutionException.`; } draw(); };
+  const done = () => { const i = T.findIndex(t => t); if (i < 0) { out.textContent = 'No thread is working.'; return; } const t = T[i]; T[i] = W.shift() || 0; out.textContent = `Task ${t} is done. ` + (T[i] ? `The thread takes task ${T[i]} from the queue.` : 'The queue is empty, so the thread is free.'); draw(); };
+  root.append(...head('Try it: where does the task go?', 'Core size 2, a queue with 3 places, maximum 4.'), view, out, row(btn('New task', add, 'go'), btn('Finish a task', done), btn('Start again', reset))); reset();
+};
+
+/* ---------- one moment, many clocks ---------- */
+demos.zones = root => {
+  const n = el('input', { type: 'range', min: 0, max: 47, value: 26, ariaLabel: 'Time in UTC', oninput: draw }), view = el('div', { className: 'cols' }), out = msg(), Z = [['Asia/Kolkata', 5.5], ['Europe/London', 0], ['America/New_York', -5], ['Asia/Tokyo', 9]];
+  const at = h => { const d = Math.floor(h / 24), m = Math.round((h - d * 24) * 60); return `${['4 Jan', '5 Jan', '6 Jan'][d + 1]} ${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+  function draw() { const u = n.value / 2; view.replaceChildren(pane('Instant', cell('UTC', at(u), 'new')), pane('The same moment on the wall', Z.map(([z, o]) => cell(z, at(u + o))))); const days = new Set(Z.map(([, o]) => at(u + o).slice(0, 5))); out.textContent = days.size > 1 ? 'Look: it is not even the same day everywhere. A date without a zone can mean two different days.' : 'One moment, four clocks. That is why you store the Instant and show local time.'; }
+  root.append(...head('Try it: one moment, many clocks', 'Move the moment. In January London is at UTC, and New York five hours behind.'), row(n), view, out); draw();
+};
+
+/* ---------- edges ---------- */
+demos.edges = root => {
+  let sign = '<='; const N = [5, 30, 59, 60, 61, 80], want = a => a >= 60, code = el('p', { className: 'big' }), view = el('div', { className: 'cols' }), on = new Set([30, 80]), out = msg();
+  const f = a => sign === '<' ? !(a < 60) : sign === '<=' ? !(a <= 60) : !(a < 61 && a !== 60);
+  const draw = () => { code.textContent = `if (age ${sign} 60) price = 100; else price = 50;`; const picked = N.filter(a => on.has(a)), fails = picked.filter(a => f(a) !== want(a)); view.replaceChildren(pane('Your tests', el('div', { className: 'boxes' }, N.map(a => { const b = btn(`age ${a}`, () => { on.has(a) ? on.delete(a) : on.add(a); draw(); }, on.has(a) ? f(a) === want(a) ? 'pass' : 'fail' : ''); b.setAttribute('aria-pressed', on.has(a)); return b; })))); const bug = N.some(a => f(a) !== want(a)); out.textContent = !picked.length ? 'No test, no answer.' : fails.length ? `Red: age ${fails.join(', ')} gets the wrong price. Your tests found the bug.` : bug ? 'All green, but the code is wrong! Which age is missing in your tests?' : 'All green, and the code is right.'; };
+  root.append(...head('Try it: which test finds the bug?', 'From 60 on you pay half. Choose the code, then choose your tests.'), pick('Code', [['<=', 'age <= 60'], ['<', 'age < 60']], v => { sign = v; draw(); }), code, view, out); draw();
+};
+
+/* ---------- start page ---------- */
+const hero = document.getElementById('hero');
+if (hero) {
+  const Q = [['Integer a = 127, b = 127;\nInteger c = 128, d = 128;\nprint((a == b) + " " + (c == d));', ['true true', 'true false', 'false false'], 1, 'Java shares one object for each number from −128 to 127. 128 gives two objects, and == compares objects.'], ['String s = "tea";\ns.toUpperCase();\nprint(s);', ['TEA', 'tea', 'an error'], 1, 'A String never changes. toUpperCase() returns a new one, and here nobody keeps it.'], ['print(1 + 2 + "3" + 4 + 5);', ['12345', '3345', '339'], 1, 'Java goes from left to right. After the first text, everything is text.'], ['int f() {\n    try { return 1; }\n    finally { print("bye "); }\n}\nprint(f());', ['1', 'bye 1', '1 bye'], 1, 'finally always gets its turn before the method really returns.']]; let i = 0;
+  const show = () => { const [src, opts, right, why] = Q[i], w = el('p', { className: 'hw', role: 'status', textContent: 'What does it print?' }); const b = opts.map((o, k) => btn(o, () => { b.forEach((x, j) => { x.className = j === right ? 'right' : j === k ? 'wrong' : ''; }); w.textContent = (k === right ? 'Right. ' : 'No. ') + why; })); hero.replaceChildren(el('pre', { textContent: src }), row(...b), w, btn('Next one', () => { i = (i + 1) % Q.length; show(); }, 'next')); }; show();
+}
+KIT.start(demos);
 })();
