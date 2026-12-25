@@ -1,7 +1,7 @@
 export const guide = {
-  slug: 'sql-field-guide', title: 'SQL Field Guide', short: 'SQL', tagline: 'learn SQL on a real database in your browser', v: '1', color: '#1638a8', icon: 'SQL', updated: 'December 2026',
+  slug: 'sql-field-guide', title: 'SQL Field Guide', short: 'SQL', tagline: 'learn SQL on a real database in your browser', v: '2', color: '#1638a8', icon: 'SQL', updated: 'December 2026',
   description: 'SQL in plain words: {{chapters}} chapters, {{demos}} visual demos, {{tasks}} tasks on a real database in your browser and {{q}} interview questions with answers.',
-  scripts: ['db.js', 'practice.js', 'demos.js'],
+  scripts: ['@practice.js', 'db.js', 'practice.js', 'demos.js'],
   chapters: [
     { id: 'tables', part: 'Asking questions', title: 'Tables and your first query', sub: 'What a database is, why it exists, and how you ask it for something.' },
     { id: 'filtering', title: 'Choosing and sorting rows', sub: 'Keep the rows you want, in the order you want, without surprises.' },
