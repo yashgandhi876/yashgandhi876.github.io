@@ -474,7 +474,7 @@ h2 { font-size: clamp(28px, 3.6vw, 40px); }
 .page h1 { font-size: clamp(34px, 5vw, 52px); margin-bottom: 10px; }
 .page .head p { font-size: 18px; }
 .nav-cta[aria-current] { outline: 2px solid var(--accent); outline-offset: 2px; }
-.doors { margin-top: 24px; }
+.grid.doors { margin-top: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .doors a { color: var(--ink); transition: transform .2s, box-shadow .2s, background-color .25s; }
 .doors a:hover { text-decoration: none; transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .page .col-title { margin: 0 0 14px; font-size: 13px; letter-spacing: .06em; }
@@ -503,7 +503,7 @@ h2 { font-size: clamp(28px, 3.6vw, 40px); }
   .compact .app > .app-shot, .compact .tags { display: none; }
 }
 @media (max-width: 680px) {
-  .doors { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .grid.doors { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .doors .hl { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; row-gap: 0; align-items: center; padding: 18px; }
   .doors .hl-icon { grid-row: 1 / 3; margin: 0; }
   .doors b { font-size: 19px; }
