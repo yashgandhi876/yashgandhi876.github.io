@@ -1,5 +1,5 @@
 export const guide = {
-  slug: 'ai-field-guide', title: 'AI Field Guide', short: 'AI', summarySeo: 'AI and LLM cheat sheet for interviews', summaryDesc: 'AI on one page: how language models work, the words to explain, the habits that save time and one-line interview answers.', tagline: 'learn how AI works and how to work with it, with a small language model in your browser', v: '2', color: '#b81d54', icon: 'AI', updated: 'December 2026',
+  slug: 'ai-field-guide', title: 'AI Field Guide', short: 'AI', summarySeo: 'AI and LLM cheat sheet for interviews', summaryDesc: 'AI on one page: how language models work, the words to explain, the habits that save time and one-line interview answers.', tagline: 'learn how AI works and how to work with it, with a small language model in your browser', v: '3', color: '#b81d54', icon: 'AI', updated: 'December 2026',
   description: 'AI in plain words: {{chapters}} chapters on how language models work and how to work with them, {{demos}} visual demos, {{tasks}} tasks and {{q}} interview questions with answers.',
   scripts: ['@practice.js', 'pieces.js', 'lab.js', 'practice.js', 'demos.js'],
   chapters: [

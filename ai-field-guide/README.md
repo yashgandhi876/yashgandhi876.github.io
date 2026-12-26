@@ -1,6 +1,6 @@
 # AI Field Guide
 
-How AI works and how to work with it, in plain words: 23 chapters, visual demos, three short videos, a small language model inside the page, and interview questions.
+How AI works and how to work with it, in plain words: 23 chapters, visual demos, three short videos with a voice, a small language model inside the page, and interview questions.
 
 **Use it here: https://yashgandhi.app/ai-field-guide/**
 
@@ -26,7 +26,7 @@ Tool names, commands, models and prices were checked on 24 December 2026. They c
 
 ## Videos
 
-`video/scenes.js` draws them, `node video/render.mjs` makes the files in `media/`. It needs `playwright` and `ffmpeg`.
+The words are in `content/videos.json`. `video/voice.py` speaks them into `video/voice/` (its first lines say what it needs), always with the same voice: `af_heart` from the free Kokoro model. `video/scenes.js` draws the pictures, and `node video/render.mjs` puts both together in `media/`. It needs `playwright` and `ffmpeg`. After changing words, run `voice.py`, then `render.mjs`, then the build.
 
 ## Tests
 

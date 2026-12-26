@@ -1,4 +1,5 @@
-/* Makes media/*.mp4 and the poster pictures. Needs playwright and ffmpeg.
+/* Makes media/*.mp4 with the voice from video/voice/ and the poster pictures. Needs playwright and ffmpeg.
+   If the words in content/videos.json change, run video/voice.py first.
    node video/render.mjs            all videos
    node video/render.mjs loop       one video
    node video/render.mjs loop poster  only its poster picture
@@ -21,8 +22,8 @@ for (const id of only ? [only] : Object.keys(videos)) {
   console.log(id, 'done');
 }
 async function film(id) {
-  const out = new URL(`../media/${id}.mp4`, here).pathname;
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', FPS, '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const out = new URL(`../media/${id}.mp4`, here).pathname, voice = new URL(`voice/${id}.m4a`, here).pathname;
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', FPS, '-i', '-', '-i', voice, '-map', '0:v', '-map', '1:a', '-c:a', 'copy', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const n = videos[id].length * FPS;
   for (let i = 0; i < n; i += 15) for (const b of await shot(id, Array.from({ length: Math.min(15, n - i) }, (_, k) => (i + k) / FPS))) if (!ff.stdin.write(b)) await once(ff.stdin, 'drain');
   ff.stdin.end(); await once(ff, 'close');

@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=3">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body data-page="lanes">
 <a class="skip" href="#main">Skip to the text</a>
@@ -36,7 +36,7 @@
 <p class="lede">Three pots, two hands.</p>
 
 <p class="jump">On this page: <a href="#give-each-one-its-own-copy">Give each one its own copy</a> <a href="#or-let-one-agent-have-helpers">Or let one agent have helpers</a> <a href="#what-to-run-side-by-side">What to run side by side</a> <a href="#asked">Interview questions</a></p>
-<div class="note plain"><strong>In plain words</strong><p>One pot on the stove, and you stand and wait for it to boil. A cook has three pots going, and only two hands.</p></div><p>While one agent works, you wait. So start a second one. This is the biggest jump in this guide, and it has a limit: <strong>you</strong> are still only one person who explains and checks.</p><section class="vid" data-cues="[0,5,14,23,29,35]"><h3>Watch: one job at a time, or three</h3><video controls playsinline preload="none" poster="media/lanes.jpg?v=2" src="media/lanes.mp4?v=2" aria-label="Watch: one job at a time, or three. No sound. The words are written below."></video><details class="how"><summary>Read it instead (40 seconds, no sound)</summary><ol><li>Three jobs. For each one you explain, the AI works, and you check.</li><li>One at a time, you spend most of the day waiting.</li><li>Now start the next job while the first one is running.</li><li>The same three jobs are done in less than half the time.</li><li>But you are one person. With too many jobs, finished work waits for you.</li><li>So add a second job first. Then make explaining and checking shorter.</li></ol></details></section><section class="demo" data-demo="lanes"></section><h2 id="give-each-one-its-own-copy">Give each one its own copy</h2><p>Two agents in the same folder overwrite each other. A <strong>worktree</strong> is a second copy of your project on its own branch, and both tools make one for you:</p><div class="pair"><div class="code bash" data-tool="claude"><div class="lbl"><span class="which" aria-hidden="true"></span>Two jobs side by side</div><pre tabindex="0">claude --worktree login-fix     <span class="c"># terminal 1</span>
+<div class="note plain"><strong>In plain words</strong><p>One pot on the stove, and you stand and wait for it to boil. A cook has three pots going, and only two hands.</p></div><p>While one agent works, you wait. So start a second one. This is the biggest jump in this guide, and it has a limit: <strong>you</strong> are still only one person who explains and checks.</p><section class="vid"><h3>Watch: one job at a time, or three</h3><video controls playsinline preload="none" poster="media/lanes.jpg?v=3" src="media/lanes.mp4?v=3" aria-label="Watch: one job at a time, or three. With a voice. The words are written below."></video><details class="how"><summary>Read it instead (40 seconds)</summary><ol><li>You have three jobs. You explain each one, the AI works, and you check.</li><li>If you do them one at a time, you spend most of the day just waiting.</li><li>Now, let's start the next job while the first one is still running.</li><li>The same three jobs are done in less than half the time.</li><li>But remember, you're only one person. With too many jobs, finished work waits for you.</li><li>So add a second job first. Then make explaining and checking shorter.</li></ol></details></section><section class="demo" data-demo="lanes"></section><h2 id="give-each-one-its-own-copy">Give each one its own copy</h2><p>Two agents in the same folder overwrite each other. A <strong>worktree</strong> is a second copy of your project on its own branch, and both tools make one for you:</p><div class="pair"><div class="code bash" data-tool="claude"><div class="lbl"><span class="which" aria-hidden="true"></span>Two jobs side by side</div><pre tabindex="0">claude --worktree login-fix     <span class="c"># terminal 1</span>
 claude --worktree new-report    <span class="c"># terminal 2</span>
 claude agents                   <span class="c"># see them all on one screen</span></pre></div><div class="code bash" data-tool="codex"><div class="lbl"><span class="which" aria-hidden="true"></span>Two jobs side by side</div><pre tabindex="0">codex --worktree     <span class="c"># terminal 1</span>
 codex --worktree     <span class="c"># terminal 2</span>
@@ -59,12 +59,12 @@ edge cases have tests. Report only gaps that break something. Skip style.</pre><
 </main>
 </div>
 <footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
-<script src="../guide-kit/kit.js?v=2" data-guide="ai-field-guide"></script>
-<script src="../guide-kit/practice.js?v=2"></script>
-<script src="pieces.js?v=2"></script>
-<script src="lab.js?v=2"></script>
-<script src="practice.js?v=2"></script>
-<script src="demos.js?v=2"></script>
+<script src="../guide-kit/kit.js?v=3" data-guide="ai-field-guide"></script>
+<script src="../guide-kit/practice.js?v=3"></script>
+<script src="pieces.js?v=3"></script>
+<script src="lab.js?v=3"></script>
+<script src="practice.js?v=3"></script>
+<script src="demos.js?v=3"></script>
 <!-- Cloudflare Web Analytics: cookieless page-view counts -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
 </body>
