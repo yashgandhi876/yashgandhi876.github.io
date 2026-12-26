@@ -49,9 +49,6 @@ footer{background:#040817b3;font-size:15px;color:var(--q)}footer .w{display:flex
 @media(max-width:380px){.go{gap:8px}.go a{padding:0 14px;font-size:15px}.lead{font-size:16.5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pane::before{animation:none!important}.air .hero,.air .moment,.air .moment.sunny{height:auto}.hero .pin,.moment .pin{position:relative}.cloud,.air .cloud{height:20vh}.gap{height:10vh}.air .land{height:90svh}}
 
-/* Under the ZOSH card on the home page */
-.shelf .old{grid-column:1/-1;margin:-4px 0 6px;color:var(--q)}.old a{color:#fff;font-weight:650;text-decoration:underline;text-underline-offset:.2em;padding:10px 0}
-
 /* Every page */
 #contact{scroll-margin-top:34vh;outline:0}
 .skip{position:fixed;z-index:9;left:12px;top:-80px;background:#fff;color:#0c1a45;padding:12px 18px;border-radius:99px;font-weight:650}.skip:focus{top:9px}
