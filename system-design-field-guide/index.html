@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Design Field Guide: high-level design, low-level design and architecture in plain words</title>
+<meta name="description" content="High-level design, low-level design and software architecture in plain words: 28 chapters, 23 live demos, 61 tasks that check your answers and code, and 217 interview questions.">
+<meta property="og:title" content="System Design Field Guide: high-level design, low-level design and architecture in plain words">
+<meta property="og:description" content="High-level design, low-level design and software architecture in plain words: 28 chapters, 23 live demos, 61 tasks that check your answers and code, and 217 interview questions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/system-design-field-guide/">
+<meta property="og:image" content="https://yashgandhi.app/system-design-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="System Design Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/system-design-field-guide/">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"System Design Field Guide: high-level design, low-level design and architecture in plain words","description":"High-level design, low-level design and software architecture in plain words: 28 chapters, 23 live demos, 61 tasks that check your answers and code, and 217 interview questions.","url":"https://yashgandhi.app/system-design-field-guide/","image":"https://yashgandhi.app/system-design-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"System Design Field Guide","item":"https://yashgandhi.app/system-design-field-guide/"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5f63%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESd%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="index">
+<a class="skip" href="#chapters">Skip to the chapters</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">System Design Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<header class="cover"><div class="wrap">
+<div>
+<h1>System Design Field Guide</h1>
+<p class="lede">High-level design, low-level design and the architecture around them. From “what is a load balancer?” to a chat app for millions and a parking lot in clean classes. In plain words, with drawings you can play with.</p>
+<p class="facts">28 chapters, 61 tasks that check your answers and code, 23 live demos and 217 interview questions.</p>
+<a class="start" href="start.html">Start with chapter 1</a>
+</div>
+<div class="hero" id="hero"></div>
+</div></header>
+<main class="wrap" id="chapters">
+<div class="paths"><p><b>New to design?</b> Read chapters 1 to 4, then <a href="shortener.html">one complete design</a>. After that everything else has a place to go.</p><p><b>High-level round this week?</b> Practise <a href="numbers.html">rough numbers</a> and <a href="fail.html">what breaks</a>, then the <a href="feed.html">worked designs</a>. How to lead the talk is in the <a href="../interview-tips/design.html">Interview Tips</a>.</p><p><b>Low-level or machine coding round?</b> Begin with <a href="words.html">from words to classes</a>, then write the <a href="parking.html">parking lot</a> yourself. The code is Java and runs here in the page.</p></div>
+<div class="progress"><div class="bar" aria-hidden="true"><span id="bar"></span></div><span id="ptext"></span><button id="reset" type="button">Clear my progress</button></div>
+<div class="toc"><h3>Start here</h3><ol start="1"><li data-ch="start"><a href="start.html"><b>Three zoom levels</b><span>The city, the building and the room.</span></a><small>1 task, 6 questions</small></li><li data-ch="needs"><a href="needs.html"><b>From wish to plan</b><span>What must it do, how well, and in which order do you think?</span></a><small>2 tasks, 7 questions</small></li><li data-ch="numbers"><a href="numbers.html"><b>Rough numbers</b><span>From “a million users” to “three servers”.</span></a><small>3 tasks, 6 questions</small></li></ol><h3>High-level design</h3><ol start="4"><li data-ch="path"><a href="path.html"><b>The path of a request</b><span>Every box on the whiteboard, met on one journey.</span></a><small>1 task, 7 questions</small></li><li data-ch="scale"><a href="scale.html"><b>Scaling and balancing</b><span>One big cook, or many cooks and somebody at the door.</span></a><small>1 task, 8 questions</small></li><li data-ch="talk"><a href="talk.html"><b>How the parts talk</b><span>A phone call, a letter or an open line.</span></a><small>3 tasks, 8 questions</small></li><li data-ch="store"><a href="store.html"><b>Where the data lives</b><span>Eight kinds of cupboard, and how to choose.</span></a><small>1 task, 8 questions</small></li><li data-ch="copies"><a href="copies.html"><b>Copies near the reader</b><span>What a cache buys you, in numbers.</span></a><small>3 tasks, 7 questions</small></li><li data-ch="split"><a href="split.html"><b>Many machines, one dataset</b><span>Copy it, cut it, and still find everything.</span></a><small>2 tasks, 9 questions</small></li><li data-ch="truth"><a href="truth.html"><b>Who knows the truth?</b><span>Consistency, CAP and votes.</span></a><small>3 tasks, 9 questions</small></li><li data-ch="fail"><a href="fail.html"><b>When things break</b><span>Plan for the bad day.</span></a><small>3 tasks, 10 questions</small></li><li data-ch="watch"><a href="watch.html"><b>Watching and guarding</b><span>Know that it is well, and keep strangers out.</span></a><small>3 tasks, 9 questions</small></li></ol><h3>Architecture</h3><ol start="13"><li data-ch="styles"><a href="styles.html"><b>Styles of architecture</b><span>One big shop, a market hall, or a street of small shops.</span></a><small>1 task, 8 questions</small></li><li data-ch="borders"><a href="borders.html"><b>Where to cut</b><span>Good borders make good neighbours.</span></a><small>2 tasks, 9 questions</small></li><li data-ch="steps"><a href="steps.html"><b>One action, many services</b><span>Book the flight, the hotel and the taxi, or none of them.</span></a><small>1 task, 8 questions</small></li><li data-ch="inside"><a href="inside.html"><b>Inside one service</b><span>Keep the rules in the middle and the tools outside.</span></a><small>1 task, 7 questions</small></li></ol><h3>Low-level design</h3><ol start="17"><li data-ch="words"><a href="words.html"><b>From words to classes</b><span>Nouns, verbs and who is responsible.</span></a><small>3 tasks, 8 questions</small></li><li data-ch="good"><a href="good.html"><b>What makes a design good</b><span>Easy to change is the whole secret.</span></a><small>3 tasks, 8 questions</small></li><li data-ch="shape"><a href="shape.html"><b>Patterns that build</b><span>Wrap it, translate it, or put it in a tree.</span></a><small>3 tasks, 7 questions</small></li><li data-ch="behave"><a href="behave.html"><b>Patterns that act</b><span>Who does what, when, and can it be undone?</span></a><small>4 tasks, 7 questions</small></li></ol><h3>Worked low-level designs</h3><ol start="21"><li data-ch="parking"><a href="parking.html"><b>The parking lot</b><span>The classic, from the first question to running code.</span></a><small>2 tasks, 6 questions</small></li><li data-ch="booking"><a href="booking.html"><b>Movie tickets</b><span>Two people, one seat.</span></a><small>1 task, 8 questions</small></li><li data-ch="classics"><a href="classics.html"><b>More classics</b><span>Elevator, Splitwise, vending machine and friends.</span></a><small>4 tasks, 8 questions</small></li></ol><h3>Worked high-level designs</h3><ol start="24"><li data-ch="shortener"><a href="shortener.html"><b>A URL shortener</b><span>One small idea, every step of a design.</span></a><small>3 tasks, 8 questions</small></li><li data-ch="feed"><a href="feed.html"><b>A news feed</b><span>Do the work when somebody posts, or when somebody looks?</span></a><small>2 tasks, 8 questions</small></li><li data-ch="chat"><a href="chat.html"><b>A chat app</b><span>Deliver it once, in order, even to a phone that sleeps.</span></a><small>2 tasks, 8 questions</small></li><li data-ch="more"><a href="more.html"><b>Eight more designs</b><span>The heart of each one, and the trap.</span></a><small>2 tasks, 9 questions</small></li></ol><h3>Get ready</h3><ol start="28"><li data-ch="faults"><a href="faults.html"><b>Find the weak point</b><span>Drawings that look fine, until something happens.</span></a><small>1 task, 6 questions</small></li></ol></div>
+<p class="sub" style="margin-top:30px">Then: <a href="questions.html">all interview questions and a mock interview</a>, and the <a href="summary.html">one-page summary</a>.</p>
+</main>
+
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="system-design-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=1"></script>
+<script src="../guide-kit/java/lab.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>

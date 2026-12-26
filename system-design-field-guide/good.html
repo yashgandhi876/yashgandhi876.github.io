@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cohesion, coupling and clean code principles · System Design Field Guide</title>
+<meta name="description" content="Cohesion, coupling, tell don’t ask, composition over inheritance, DRY, KISS and YAGNI, with code to repair.">
+<meta property="og:title" content="Cohesion, coupling and clean code principles · System Design Field Guide">
+<meta property="og:description" content="Cohesion, coupling, tell don’t ask, composition over inheritance, DRY, KISS and YAGNI, with code to repair.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/system-design-field-guide/good">
+<meta property="og:image" content="https://yashgandhi.app/system-design-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="System Design Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/system-design-field-guide/good">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Cohesion, coupling and clean code principles · System Design Field Guide","description":"Cohesion, coupling, tell don’t ask, composition over inheritance, DRY, KISS and YAGNI, with code to repair.","url":"https://yashgandhi.app/system-design-field-guide/good","image":"https://yashgandhi.app/system-design-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"System Design Field Guide","item":"https://yashgandhi.app/system-design-field-guide/"},{"@type":"ListItem","position":3,"name":"What makes a design good","item":"https://yashgandhi.app/system-design-field-guide/good"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5f63%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESd%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="good">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">System Design Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Start here</p><a href="start.html" data-ch="start"><span class="n">1</span><span>Three zoom levels</span></a><a href="needs.html" data-ch="needs"><span class="n">2</span><span>From wish to plan</span></a><a href="numbers.html" data-ch="numbers"><span class="n">3</span><span>Rough numbers</span></a><p class="part">High-level design</p><a href="path.html" data-ch="path"><span class="n">4</span><span>The path of a request</span></a><a href="scale.html" data-ch="scale"><span class="n">5</span><span>Scaling and balancing</span></a><a href="talk.html" data-ch="talk"><span class="n">6</span><span>How the parts talk</span></a><a href="store.html" data-ch="store"><span class="n">7</span><span>Where the data lives</span></a><a href="copies.html" data-ch="copies"><span class="n">8</span><span>Copies near the reader</span></a><a href="split.html" data-ch="split"><span class="n">9</span><span>Many machines, one dataset</span></a><a href="truth.html" data-ch="truth"><span class="n">10</span><span>Who knows the truth?</span></a><a href="fail.html" data-ch="fail"><span class="n">11</span><span>When things break</span></a><a href="watch.html" data-ch="watch"><span class="n">12</span><span>Watching and guarding</span></a><p class="part">Architecture</p><a href="styles.html" data-ch="styles"><span class="n">13</span><span>Styles of architecture</span></a><a href="borders.html" data-ch="borders"><span class="n">14</span><span>Where to cut</span></a><a href="steps.html" data-ch="steps"><span class="n">15</span><span>One action, many services</span></a><a href="inside.html" data-ch="inside"><span class="n">16</span><span>Inside one service</span></a><p class="part">Low-level design</p><a href="words.html" data-ch="words"><span class="n">17</span><span>From words to classes</span></a><a href="good.html" aria-current="page" data-ch="good"><span class="n">18</span><span>What makes a design good</span></a><a href="shape.html" data-ch="shape"><span class="n">19</span><span>Patterns that build</span></a><a href="behave.html" data-ch="behave"><span class="n">20</span><span>Patterns that act</span></a><p class="part">Worked low-level designs</p><a href="parking.html" data-ch="parking"><span class="n">21</span><span>The parking lot</span></a><a href="booking.html" data-ch="booking"><span class="n">22</span><span>Movie tickets</span></a><a href="classics.html" data-ch="classics"><span class="n">23</span><span>More classics</span></a><p class="part">Worked high-level designs</p><a href="shortener.html" data-ch="shortener"><span class="n">24</span><span>A URL shortener</span></a><a href="feed.html" data-ch="feed"><span class="n">25</span><span>A news feed</span></a><a href="chat.html" data-ch="chat"><span class="n">26</span><span>A chat app</span></a><a href="more.html" data-ch="more"><span class="n">27</span><span>Eight more designs</span></a><p class="part">Get ready</p><a href="faults.html" data-ch="faults"><span class="n">28</span><span>Find the weak point</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 18 of 28</p>
+<h1>What makes a design good</h1>
+<p class="lede">Easy to change is the whole secret.</p>
+
+<p class="jump">On this page: <a href="#two-words-for-everything">Two words for everything</a> <a href="#tell-don-t-ask">Tell, don't ask</a> <a href="#talk-only-to-your-friends">Talk only to your friends</a> <a href="#has-a-rather-than-is-a">Has a, rather than is a</a> <a href="#three-short-words-and-where-they-go-wrong">Three short words, and where they go wrong</a> <a href="#smells">Smells</a> <a href="#make-wrong-states-impossible">Make wrong states impossible</a> <a href="#repair-it">Repair it</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>You want to change the bulb of a lamp. In a good lamp you unscrew it. In a bad one you have to open the wall, because the bulb is soldered to the cable. Both give light today. The difference shows on the day something has to change. That is all “good design” means.</p></div><h2 id="two-words-for-everything">Two words for everything</h2><p><strong>Cohesion</strong>: things inside one class belong together. You want a lot of it. A kitchen drawer with only cutlery.</p><p><strong>Coupling</strong>: how much one class has to know about another. You want little of it. The lamp knows only the socket.</p><div class="tbl"><table class="stack"><thead><tr><th scope="col"></th><th scope="col">High cohesion, low coupling</th><th scope="col">The opposite</th></tr></thead><tbody><tr><th scope="row">A small wish</th><td data-l="High cohesion, low coupling">one class changes</td><td data-l="The opposite">seven files change</td></tr><tr><th scope="row">Read it</th><td data-l="High cohesion, low coupling">the name says it all</td><td data-l="The opposite">“… and it also does …”</td></tr><tr><th scope="row">Test it</th><td data-l="High cohesion, low coupling">create, call, compare</td><td data-l="The opposite">first build half the system</td></tr></tbody></table></div><p>The famous five SOLID rules are ways to get there. They are explained in the <a href="../java-field-guide/design.html">Java guide</a>. Here are the ideas that people forget besides them.</p><h2 id="tell-don-t-ask">Tell, don't ask</h2><p>Don't take the data out of an object, decide, and put it back. Tell the object what you want.</p><div class="box" data-run><div class="lbl"><span>First ask, then tell</span></div><pre class="java" tabindex="0"><span class="k">class</span> Account {
+  <span class="k">private</span> <span class="k">int</span> balance;
+  Account(<span class="k">int</span> start) { balance = start; }
+  <span class="k">int</span> getBalance() { <span class="k">return</span> balance; }
+  <span class="k">void</span> setBalance(<span class="k">int</span> b) { balance = b; }
+  <span class="c">// better: the rule lives where the data lives</span>
+  <span class="k">boolean</span> withdraw(<span class="k">int</span> amount) {
+    <span class="k">if</span> (amount &lt;= 0 || amount &gt; balance) <span class="k">return</span> <span class="k">false</span>;
+    balance -= amount;
+    <span class="k">return</span> <span class="k">true</span>;
+  }
+}
+
+<span class="k">void</span> main() {
+  Account a = <span class="k">new</span> Account(100);
+  <span class="c">// ask: every caller must know the rule. This one forgot it.</span>
+  a.setBalance(a.getBalance() - 150);
+  System.out.println(<span class="s">&quot;asked: &quot;</span> + a.getBalance());
+
+  Account b = <span class="k">new</span> Account(100);
+  System.out.println(<span class="s">&quot;told: &quot;</span> + b.withdraw(150) + <span class="s">&quot;, still &quot;</span> + b.getBalance());
+}</pre><div class="out"><div class="o">asked: -50
+told: false, still 100</div></div></div><p>If you write <code>getX()</code>, then an <code>if</code>, then <code>setX()</code>, the <code>if</code> is in the wrong class.</p><h2 id="talk-only-to-your-friends">Talk only to your friends</h2><p><code>order.getCustomer().getAddress().getCity().getZip()</code> knows four classes. If one of them changes, this line breaks. Better: <code>order.deliveryZip()</code>. This is the <strong>law of Demeter</strong>: only talk to your direct neighbours, and don't reach through them.</p><h2 id="has-a-rather-than-is-a">Has a, rather than is a</h2><p>Inheritance looks handy: <code>Robot extends Dog</code>, because both walk. Then comes a robot on wheels. And a dog that barks but is a toy. Soon you have <code>BarkingWheeledToyRobot</code>.</p><p><strong>Composition over inheritance</strong>: build things from exchangeable parts.</p><div class="box" data-run><div class="lbl"><span>Parts instead of a family tree</span></div><pre class="java" tabindex="0"><span class="k">interface</span> Moves { String move(); }
+<span class="k">interface</span> Speaks { String speak(); }
+
+<span class="k">record</span> Toy(String name, Moves legs, Speaks voice) {
+  String play() { <span class="k">return</span> name + <span class="s">&quot; &quot;</span> + legs.move() + <span class="s">&quot; and &quot;</span> + voice.speak(); }
+}
+
+<span class="k">void</span> main() {
+  Moves walk = () -&gt; <span class="s">&quot;walks&quot;</span>, roll = () -&gt; <span class="s">&quot;rolls&quot;</span>;
+  Speaks bark = () -&gt; <span class="s">&quot;barks&quot;</span>, beep = () -&gt; <span class="s">&quot;beeps&quot;</span>;
+  System.out.println(<span class="k">new</span> Toy(<span class="s">&quot;Rex&quot;</span>, walk, bark).play());
+  System.out.println(<span class="k">new</span> Toy(<span class="s">&quot;R2&quot;</span>, roll, beep).play());
+  System.out.println(<span class="k">new</span> Toy(<span class="s">&quot;RoboDog&quot;</span>, roll, bark).play());
+}</pre><div class="out"><div class="o">Rex walks and barks
+R2 rolls and beeps
+RoboDog rolls and barks</div></div></div><p>Two ways to move and two voices make four toys, with four small pieces. With inheritance you need a class for each combination. Take inheritance only if the child is <strong>really always</strong> a kind of the parent.</p><h2 id="three-short-words-and-where-they-go-wrong">Three short words, and where they go wrong</h2><div class="tbl"><table class="stack"><thead><tr><th scope="col">Word</th><th scope="col">Means</th><th scope="col">Taken too far</th></tr></thead><tbody><tr><th scope="row"><strong>DRY</strong></th><td data-l="Means">don't repeat yourself: each <strong>rule</strong> lives in one place</td><td data-l="Taken too far">two things that look alike by chance are glued together, and later need twelve <code>if</code>s</td></tr><tr><th scope="row"><strong>KISS</strong></th><td data-l="Means">keep it simple</td><td data-l="Taken too far">“simple” becomes “everything in one method”</td></tr><tr><th scope="row"><strong>YAGNI</strong></th><td data-l="Means">you aren't gonna need it: don't build for a maybe</td><td data-l="Taken too far">needed borders are left out as well</td></tr></tbody></table></div><div class="note tip"><strong>Remember</strong><p>Two equal lines are fine. Three times the same <strong>rule</strong> is a class or a method. Wait for the third time. Then you know what is really common.</p></div><h2 id="smells">Smells</h2><p>You can't always say at once what is wrong. But you can smell it.</p><div class="exer" id="x-smell"><p class="tq"><b>Try it</b> What is the name of the smell?</p><script type="application/json">{"id":"x-smell","q":"What is the name of the smell?","rows":[{"t":"A class with 60 methods and the name \u003ccode>OrderManager\u003c/code>","a":"God class","why":"It knows and does everything. Cut it by responsibility."},{"t":"\u003ccode>send(true, false, true, null)\u003c/code>","a":"Boolean trap","why":"Nobody can read what is meant. Use an enum, a builder or separate methods."},{"t":"The same \u003ccode>switch (type)\u003c/code> in seven places","a":"Missing polymorphism","why":"A new type means seven changes. Let each type be a class."},{"t":"A phone number is a \u003ccode>String\u003c/code> everywhere, checked in nine places","a":"Primitive obsession","why":"A small class \u003ccode>PhoneNumber\u003c/code> checks once, when it is made."},{"t":"A method that uses only getters of another class","a":"Feature envy","why":"It wants to live over there. Move it."}],"boxes":["Boolean trap","Feature envy","God class","Missing polymorphism","Primitive obsession"],"kind":"sort"}</script><noscript><p>This exercise needs JavaScript.</p></noscript></div><h2 id="make-wrong-states-impossible">Make wrong states impossible</h2><p>The best check is the one that you don't need. If a <code>Seat</code> can only be created by a <code>Hall</code>, there is no seat without a hall. If <code>Money</code> holds amount <strong>and</strong> currency, nobody adds rupees to dollars by mistake.</p><div class="task" id="t-money"><p class="tq"><b>Money that can't be mixed up <i class="lv medium">Medium</i></b></p><p>Finish the record <code>Money</code>. A negative amount throws an <code>IllegalArgumentException</code>. <code>plus</code> adds two amounts of the same currency. For different ones it throws an <code>IllegalArgumentException</code> too. The method <code>sum</code> below shows how it is used.</p><ul class="exs"><li><code>sum([&quot;100 INR&quot;, &quot;50 INR&quot;])</code> gives <code>&quot;150 INR&quot;</code></li><li><code>sum([&quot;100 INR&quot;, &quot;5 USD&quot;])</code> gives <code>&quot;not possible&quot;</code></li></ul><noscript><pre><span class="k">record</span> Money(<span class="k">int</span> amount, String currency) {
+  Money {
+    <span class="k">if</span> (amount &lt; 0) <span class="k">throw</span> <span class="k">new</span> IllegalArgumentException(<span class="s">&quot;negative&quot;</span>);
+  }
+  Money plus(Money other) {
+    <span class="k">if</span> (!currency.equals(other.currency)) <span class="k">throw</span> <span class="k">new</span> IllegalArgumentException(<span class="s">&quot;different currencies&quot;</span>);
+    <span class="k">return</span> <span class="k">new</span> Money(amount + other.amount, currency);
+  }
+}
+
+String sum(List&lt;String&gt; parts) {
+  <span class="k">try</span> {
+    Money total = <span class="k">null</span>;
+    <span class="k">for</span> (String p : parts) {
+      String[] a = p.split(<span class="s">&quot; &quot;</span>);
+      Money m = <span class="k">new</span> Money(Integer.parseInt(a[0]), a[1]);
+      total = total == <span class="k">null</span> ? m : total.plus(m);
+    }
+    <span class="k">return</span> total.amount() + <span class="s">&quot; &quot;</span> + total.currency();
+  } <span class="k">catch</span> (IllegalArgumentException e) { <span class="k">return</span> <span class="s">&quot;not possible&quot;</span>; }
+}</pre></noscript><script type="application/json">{"id":"t-money","title":"Money that can't be mixed up","level":"medium","hints":["In a record you can write a compact constructor: Money { if (…) throw …; }","plus returns a new Money. Nothing is changed."],"tests":[[[["100 INR","50 INR"]],"150 INR"],[[["100 INR","5 USD"]],"not possible"],[[["100 INR","-5 INR"]],"not possible"],[[["7 EUR"]],"7 EUR"]],"sol":"record Money(int amount, String currency) {\n  Money {\n    if (amount \u003c 0) throw new IllegalArgumentException(\"negative\");\n  }\n  Money plus(Money other) {\n    if (!currency.equals(other.currency)) throw new IllegalArgumentException(\"different currencies\");\n    return new Money(amount + other.amount, currency);\n  }\n}\n\nString sum(List\u003cString> parts) {\n  try {\n    Money total = null;\n    for (String p : parts) {\n      String[] a = p.split(\" \");\n      Money m = new Money(Integer.parseInt(a[0]), a[1]);\n      total = total == null ? m : total.plus(m);\n    }\n    return total.amount() + \" \" + total.currency();\n  } catch (IllegalArgumentException e) { return \"not possible\"; }\n}","start":"record Money(int amount, String currency) {\n  Money plus(Money other) { return new Money(amount + other.amount, currency); }\n}\n\nString sum(List\u003cString> parts) {\n  try {\n    Money total = null;\n    for (String p : parts) {\n      String[] a = p.split(\" \");\n      Money m = new Money(Integer.parseInt(a[0]), a[1]);\n      total = total == null ? m : total.plus(m);\n    }\n    return total.amount() + \" \" + total.currency();\n  } catch (IllegalArgumentException e) { return \"not possible\"; }\n}","fn":"String sum(List\u003cString> parts)","after":"Now the check stands in one place, and no part of the program can get around it."}</script></div><h2 id="repair-it">Repair it</h2><div class="task" id="t-polite"><p class="tq"><b>From getters to a method <i class="lv medium">Medium</i></b></p><p><code>checkout</code> does everything itself, and <code>Cart</code> is only a bag of data. Move the rules into <code>Cart</code>, so that <code>checkout</code> only says <code>cart.add(…)</code> and <code>cart.total()</code>. The rules: from 3 pieces of the same thing on, that line costs 10% less. The result is in whole rupees, cut off. An amount of 0 or less is ignored.</p><ul class="exs"><li><code>checkout([100, 50], [1, 2])</code> gives <code>200</code></li><li><code>checkout([100], [3])</code> gives <code>270</code></li></ul><noscript><pre><span class="k">class</span> Cart {
+  <span class="k">private</span> <span class="k">record</span> Line(<span class="k">int</span> price, <span class="k">int</span> count) {
+    <span class="k">int</span> hundredths() { <span class="k">return</span> price * count * (count &gt;= 3 ? 90 : 100); }
+  }
+  <span class="k">private</span> <span class="k">final</span> List&lt;Line&gt; lines = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">void</span> add(<span class="k">int</span> price, <span class="k">int</span> count) {
+    <span class="k">if</span> (count &gt; 0) lines.add(<span class="k">new</span> Line(price, count));
+  }
+  <span class="k">int</span> total() {
+    <span class="k">int</span> sum = 0;
+    <span class="k">for</span> (Line l : lines) sum += l.hundredths();
+    <span class="k">return</span> sum / 100;
+  }
+}
+
+<span class="k">int</span> checkout(<span class="k">int</span>[] prices, <span class="k">int</span>[] counts) {
+  Cart cart = <span class="k">new</span> Cart();
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; prices.length; i++) cart.add(prices[i], counts[i]);
+  <span class="k">return</span> cart.total();
+}</pre></noscript><script type="application/json">{"id":"t-polite","title":"From getters to a method","level":"medium","hints":["Cart can have an inner record Line(int price, int count) with a method cost().","Work in tenths or percent: price * count * 90 / 100. Cut off only at the end: add up hundredths first."],"tests":[[[[100,50],[1,2]],200],[[[100],[3]],270],[[[100,10],[0,1]],10],[[[99,5],[3,3]],280]],"sol":"class Cart {\n  private record Line(int price, int count) {\n    int hundredths() { return price * count * (count >= 3 ? 90 : 100); }\n  }\n  private final List\u003cLine> lines = new ArrayList\u003c>();\n  void add(int price, int count) {\n    if (count > 0) lines.add(new Line(price, count));\n  }\n  int total() {\n    int sum = 0;\n    for (Line l : lines) sum += l.hundredths();\n    return sum / 100;\n  }\n}\n\nint checkout(int[] prices, int[] counts) {\n  Cart cart = new Cart();\n  for (int i = 0; i \u003c prices.length; i++) cart.add(prices[i], counts[i]);\n  return cart.total();\n}","start":"class Cart {\n  List\u003cint[]> lines = new ArrayList\u003c>();\n}\n\nint checkout(int[] prices, int[] counts) {\n  Cart cart = new Cart();\n  // use cart.add(price, count) and cart.total()\n  return 0;\n}","fn":"int checkout(int[] prices, int[] counts)","after":"The discount now belongs to the line, the sum to the cart. The next rule has an obvious place."}</script></div><div class="quiz" data-quiz="two-classes-both-have-a-method-with-the-same-five-lines-one-calculates-the-age-of-a-user-one-the-age-of-a-machine-a-colleague-wants-a-common-parent-class-hasage-good"><p class="qz">Two classes both have a method with the same five lines: one calculates the age of a user, one the age of a machine. A colleague wants a common parent class <code>HasAge</code>. Good?</p><div class="opts"><button type="button" data-ok="0" data-why="DRY is about knowledge in one place. A helper does that without a family tree.">Yes, DRY demands it</button><button type="button" data-ok="0" data-why="It is the strongest coupling there is.">Yes, inheritance is always better than copying</button><button type="button" data-ok="1" data-why="A user and a machine have nothing in common. A shared parent would tie them together for ever.">Better a small helper method, or leave it</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">What are cohesion and coupling?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Cohesion: how well the things inside a class belong together, high is good. Coupling: how much classes depend on each other, low is good. Together they decide how many places I have to touch for one change.</p></div></details>
+<details class="qa often"><summary><span class="qt">Why prefer composition over inheritance?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Inheritance ties the child to all details of the parent, can't be changed while running, and combinations need more and more classes. With composition I put exchangeable parts together. I use inheritance only for a real “is a” that holds in every case.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is the law of Demeter?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>Talk only to direct neighbours. No chains such as <code>a.getB().getC().doIt()</code>, because then I depend on the inside of B too.</p></div></details>
+<details class="qa "><summary><span class="qt">What does “tell, don't ask” mean?</span></summary><div class="ans"><p>Give the order to the object that has the data, instead of fetching the data and deciding outside. So a rule stands in one place and can't be forgotten.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a code smell? Name some.</span></summary><div class="ans"><p>A sign that something may be wrong in the design: god class, long method, the same switch in many places, long lists of parameters, primitive values where a small class belongs, a method that only uses another class.</p></div></details>
+<details class="qa "><summary><span class="qt">When is repeating code better?</span></summary><div class="ans"><p>When two places are only alike by chance and will change for different reasons. A wrong abstraction costs more than two copies.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you improve old code without breaking it?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>First tests that hold on to today's behaviour. Then small steps, each with green tests: rename, extract, move. Never new features and rebuilding in the same step.</p></div></details>
+<details class="qa next"><summary><span class="qt">How do you know that a design is over-engineered?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Interfaces with a single implementation, layers that only pass on, settings nobody uses, and a simple wish that needs many files. I ask: which change is made easier by this? If nobody can name one, it goes.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="good">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="words.html"><small>Previous</small>From words to classes</a><a rel="next" href="shape.html"><small>Next</small>Patterns that build</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="system-design-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=1"></script>
+<script src="../guide-kit/java/lab.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
