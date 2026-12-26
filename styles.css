@@ -474,7 +474,7 @@ h2 { font-size: clamp(28px, 3.6vw, 40px); }
 .page h1 { font-size: clamp(34px, 5vw, 52px); margin-bottom: 10px; }
 .page .head p { font-size: 18px; }
 .nav-cta[aria-current] { outline: 2px solid var(--accent); outline-offset: 2px; }
-.grid.doors { margin-top: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .doors a { color: var(--ink); transition: transform .2s, box-shadow .2s, background-color .25s; }
 .doors a:hover { text-decoration: none; transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .page .col-title { margin: 0 0 14px; font-size: 13px; letter-spacing: .06em; }
