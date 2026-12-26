@@ -5,26 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found · Yash Gandhi</title>
   <meta name="robots" content="noindex">
-  <meta name="color-scheme" content="light">
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('theme');
-        if (t !== 'dark') t = 'light'; // light by default; dark only when the visitor picked it
-        document.documentElement.dataset.theme = t;
-      } catch (e) { document.documentElement.dataset.theme = 'light'; }
-    })();
-  </script>
+  <meta name="color-scheme" content="dark">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=40">
+  <link rel="preload" href="/assets/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=41">
 </head>
-<body>
-  <main class="wrap" style="padding:120px 0;text-align:center">
-    <h1 style="font-size:40px">This page moved.</h1>
-    <p class="lede" style="margin:0 auto 28px">The page you were looking for isn't here any more. Try the home page, or the list of guides.</p>
-    <a class="btn" href="/">Go to yashgandhi.app</a> <a class="btn ghost" href="/guides/">See all guides</a>
-  </main>
-  <!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<body class="page" data-sky="8.6">
+  <a class="skip" href="#top">Skip to content</a>
+  <span id="newtab-note" hidden>Opens in a new tab</span>
+<canvas id="sky" aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div>
+<header><div class="w"><a class="name" href="/">Yash Gandhi</a><nav class="stops" aria-label="Main"><a href="/#highlights">Highlights</a><a href="/apps/">Apps</a><a href="/guides/">Guides</a><a href="/#experience">Experience</a><a href="/#skills">Skills</a><a href="/#writing">Writing</a><a href="/#about">About</a><a href="/#contact">Let's talk</a></nav><a class="cv" href="/assets/Yash_Gandhi_Resume.pdf" target="_blank" rel="noopener" aria-describedby="newtab-note">Resume</a></div></header>
+<main id="top" tabindex="-1" class="lost"><div class="w">
+<h1>This page moved.</h1>
+<p class="q">The page you were looking for isn't here any more. Try the home page, or the list of guides.</p>
+<p class="links"><a href="/">Go to yashgandhi.app</a><a href="/guides/">See all guides</a></p>
+</div></main>
+<footer><div class="w"><span>© 2026 Yash Gandhi</span><nav aria-label="Footer"><a href="/apps/">Apps</a><a href="/guides/">Guides</a><a href="#top">Back to top</a></nav></div></footer>
+<script src="/main.js?v=25" defer></script>
+<script type="module" src="/flight/page-sky.js?v=1"></script>
+  <!-- Cloudflare Web Analytics: privacy-first, no cookies -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
 </body>
 </html>

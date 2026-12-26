@@ -21,18 +21,8 @@
   <meta name="twitter:description" content="Software Engineer building high-volume payment systems with Java, Spring Boot and Kafka, plus my own apps and free learning guides.">
   <meta name="twitter:image" content="https://yashgandhi.app/assets/og.png">
   <meta name="twitter:image:alt" content="Yash Gandhi, Software Engineer. Java, Spring Boot, Kafka and React.">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f7f7f4">
-  <script>
-    // Apply the saved theme (light by default) before the page paints, so it never flashes.
-    (function () {
-      try {
-        var t = localStorage.getItem('theme');
-        if (t !== 'dark') t = 'light'; // light by default; dark only when the visitor picked it
-        document.documentElement.dataset.theme = t;
-      } catch (e) { document.documentElement.dataset.theme = 'light'; }
-    })();
-  </script>
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c1a45">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -93,305 +83,49 @@
     })();
   </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=40">
   <link rel="preload" href="assets/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=1">
+  <link rel="stylesheet" href="styles.css?v=41">
 </head>
-<body class="home">
-  <a class="skip" href="#main">Skip to content</a>
+<body>
+  <a class="skip" href="#highlights">Skip to content</a>
   <span id="newtab-note" hidden>Opens in a new tab</span>
-
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
-    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l11.7 16H20L8.3 4z"/><path d="M4 20l6.8-7.3M20 4l-6.6 7.1"/></symbol>
-    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><path d="M9.75 15.02l5.75-3.27-5.75-3.27z"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2M12 20.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M1.5 12h2M20.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
-    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
-  </svg>
-
-  <header class="nav">
-    <div class="wrap nav-in">
-      <a class="logo" href="#top" aria-label="Yash Gandhi, back to top"><span class="mono" aria-hidden="true">YG</span> Yash Gandhi</a>
-      <nav class="nav-links" aria-label="Main">
-        <a href="#highlights">Highlights</a>
-        <a href="apps/">Apps</a>
-        <a href="guides/">Guides</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#writing">Writing</a>
-        <a href="#about">About</a>
-      </nav>
-      <div class="nav-actions">
-        <button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
-          <svg class="t-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-          <svg class="t-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-        </button>
-        <a href="#contact" class="nav-cta">Contact</a>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="sky" id="top">
-      <div class="sky-pin">
-        <div class="stars" aria-hidden="true"></div>
-        <svg class="cloud far" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 420V250c60-60 150-52 190 2 40-92 190-104 236-8 56-34 122-14 140 34 60-60 160-56 206 4 34-110 208-150 280-34 66-44 150-18 172 44 40-70 160-76 206-10 40-56 120-60 170-20v158z"/></svg>
-        <div class="flyer" aria-hidden="true">
-          <svg class="loop" viewBox="0 0 700 400"><path d="M0 372C150 392 300 352 344 262c34-72-34-126-82-88-52 42-6 134 92 122 70-8 122-46 166-94"/></svg>
-          <svg viewBox="0 0 400 300" aria-hidden="true"><path class="p-far" d="M390 20 205 212 306 262z"/><path class="p-wing" d="M390 20 8 128l134 56z"/><path class="p-stripe" d="M390 20 62 143l34 14z"/><path class="p-fold" d="M390 20 142 184l24 102z"/><path class="p-under" d="M390 20 166 286l45-71z"/></svg>
-        </div>
-        <svg class="cloud near" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 420V330c70-52 150-40 186 6 44-66 150-70 196-6 50-40 130-30 160 18 60-74 190-74 236 0 54-46 140-38 172 10 52-96 214-112 270-14 60-46 140-34 172 16 50-48 150-52 208-10v70z"/></svg>
-        <div class="wrap sky-copy">
-          <h1>Hi, I'm Yash&nbsp;Gandhi.</h1>
-          <p class="lede">I like taking an idea all the way to something people use. I won Airbus Aerothon 3.0, ranked 626th in the world in the Credit Suisse Global Coding Challenge, and on the side I ship my own apps and write free learning guides.</p>
-          <div class="cta">
-            <a class="btn" href="#explore">See what I've made</a>
-            <a class="btn ghost" href="assets/Yash_Gandhi_Resume.pdf" download="Yash_Gandhi_Resume.pdf"><svg class="btn-ic" aria-hidden="true"><use href="#i-download"/></svg>Download resume</a>
-          </div>
-          <ul class="hero-social" aria-label="Social links">
-            <li><a href="https://github.com/yashgandhi876" target="_blank" rel="noopener" aria-label="GitHub" aria-describedby="newtab-note"><svg aria-hidden="true"><use href="#i-github"/></svg></a></li>
-            <li><a href="https://www.linkedin.com/in/yashgandhi876" target="_blank" rel="noopener" aria-label="LinkedIn" aria-describedby="newtab-note"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
-            <li><a href="https://x.com/yashgandhi876" target="_blank" rel="noopener" aria-label="X (Twitter)" aria-describedby="newtab-note"><svg aria-hidden="true"><use href="#i-x"/></svg></a></li>
-            <li><a href="mailto:hello@yashgandhi.app" aria-label="Email"><svg aria-hidden="true"><use href="#i-mail"/></svg></a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <div class="route">
-    <section class="part wrap" id="highlights" aria-labelledby="more-h">
-      <h2 id="more-h">Highlights</h2>
-      <div class="feat">
-        <p class="big">1st</p>
-        <div><h3>Airbus Aerothon 3.0</h3><p>First place among more than 1,000 participants.</p></div>
-      </div>
-      <div class="feat flip">
-        <p class="big">626th</p>
-        <div><h3>Credit Suisse Global Coding Challenge</h3><p>My rank in the world in the 2020 edition.</p></div>
-      </div>
-      <ul class="facts">
-        <li><b data-exp-since="2021-10-25" data-count="5.1" data-decimals="1" data-suffix="+">5.1+</b><span>years of experience</span></li>
-        <li><b data-count="350" data-suffix="+">350+</b><span>LeetCode problems solved</span></li>
-        <li><b>Co-author</b><span>of a developer's guide to backpressure</span></li>
-      </ul>
-    </section>
-
-    <section class="part wrap" id="explore" aria-label="Apps and guides">
-      <div class="pair">
-        <div class="made">
-          <h2><a href="apps/">Apps</a></h2>
-          <p class="intro">Three I designed, built and shipped on my own.</p>
-          <div class="fan" aria-hidden="true">
-            <img src="assets/spring-ai-starter-kit-screen.webp" alt="" width="1200" height="750" decoding="async">
-            <img src="assets/unearth-screen.webp" alt="" width="1200" height="750" decoding="async">
-            <img src="assets/zosh-screen.webp" alt="" width="1200" height="750" decoding="async">
-          </div>
-          <ul class="apps-list">
-            <li><a href="https://yashgandhi.app/zosh/" target="_blank" rel="noopener" aria-describedby="newtab-note">ZOSH</a><span>Markets and money, private by design</span></li>
-            <li><a href="https://yashgandhi.app/unearth/" target="_blank" rel="noopener" aria-describedby="newtab-note">Unearth</a><span>Find any file on your Mac by what's in it</span></li>
-            <li><a href="https://yashgandhi.app/spring-ai-starter-kit/" target="_blank" rel="noopener" aria-describedby="newtab-note">Spring AI Starter Kit</a><span>An open-source start for AI apps</span></li>
-          </ul>
-          <a class="more" href="apps/">See all apps <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="made">
-          <h2><a href="guides/">Guides</a></h2>
-          <p class="intro">Sixteen, free, in plain words. Pull one off the pile.</p>
-          <ul class="books">
-            <li><a href="https://yashgandhi.app/javascript-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">JavaScript</a></li>
-            <li><a href="https://yashgandhi.app/react-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">React</a></li>
-            <li><a href="https://yashgandhi.app/angular-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Angular</a></li>
-            <li><a href="https://yashgandhi.app/java-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Java</a></li>
-            <li><a href="https://yashgandhi.app/spring-boot-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Spring Boot</a></li>
-            <li><a href="https://yashgandhi.app/node-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Node.js</a></li>
-            <li><a href="https://yashgandhi.app/kafka-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Kafka</a></li>
-            <li><a href="https://yashgandhi.app/jwt-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">JWT</a></li>
-            <li><a href="https://yashgandhi.app/sql-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">SQL</a></li>
-            <li><a href="https://yashgandhi.app/mongodb-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">MongoDB</a></li>
-            <li><a href="https://yashgandhi.app/redis-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Redis</a></li>
-            <li><a href="https://yashgandhi.app/s3-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">AWS S3</a></li>
-            <li><a href="https://yashgandhi.app/docker-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Docker and Kubernetes</a></li>
-            <li><a href="https://yashgandhi.app/ai-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">AI</a></li>
-            <li><a href="https://yashgandhi.app/coding-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">Coding Problems</a></li>
-            <li><a href="https://yashgandhi.app/interview-tips/" target="_blank" rel="noopener" aria-describedby="newtab-note">Interview Tips and Tricks</a></li>
-          </ul>
-          <a class="more" href="guides/">See all guides <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="part wrap" id="experience" aria-labelledby="exp-h">
-      <h2 id="exp-h">Experience</h2>
-      <ol class="jobs">
-        <li>
-          <p class="yr">May 2025<br>to now<small data-dur-from="2025-05">1 year 8 months</small></p>
-          <div>
-            <h3>Mthree, for Mastercard</h3>
-            <p class="role">Software Engineer, Hosted Solutions</p>
-            <ul>
-              <li>One of 5 engineers who took Hosted Batch, a bulk payments product, from design to production in 4 months.</li>
-              <li>Built a multi-threaded Spring Batch pipeline that processes 150 MB payment files (millions of transactions), with backpressure and multipart uploads to AWS S3.</li>
-              <li>Built Scientist-pattern shadow testing across 90+ merchant API versions so merchants could migrate with no changes, cutting integration failures by 80%.</li>
-              <li>Ensured high availability on PCF with Resilience4j, Apache Ignite caching and Kafka messaging between services.</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <p class="yr">Oct 2021<br>to May 2025<small data-dur-from="2021-10" data-dur-to="2025-05">3 years 8 months</small></p>
-          <div>
-            <h3>Credit Suisse, a UBS Group company</h3>
-            <p class="role">Full Stack Java Developer, Wealth Management</p>
-            <ul>
-              <li>Designed a real-time collateral monitoring app on live Kafka stock rates for Relationship Managers, cutting manual effort by 90%.</li>
-              <li>Automated Avro schema generation for Kafka topics, saving 80% of schema work.</li>
-              <li>Set up GitLab CI/CD with Cypress end-to-end tests, reducing deployment errors by 40%, and mentored the APAC team on testing.</li>
-              <li>Sped up the React UI and built reusable AG Grid components.</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="part wrap" id="skills" aria-labelledby="skills-h">
-      <h2 id="skills-h">Skills</h2>
-      <p class="intro">The ones I use most are in bold.</p>
-      <div class="skills">
-        <div class="skill">
-          <h3>Backend</h3>
-          <ul><li class="key">Java</li><li class="key">Spring Boot</li><li class="key">Spring Batch</li><li class="key">Apache Kafka</li><li>Spring Security</li><li>Microservices</li><li>REST APIs</li><li>JPA / Hibernate</li><li>Resilience4j</li><li>Kotlin</li></ul>
-        </div>
-        <div class="skill">
-          <h3>Data and cloud</h3>
-          <ul><li class="key">SQL</li><li class="key">PostgreSQL</li><li class="key">AWS S3</li><li>Oracle SQL</li><li>Redis</li><li>Apache Ignite</li><li>Docker</li><li>OpenShift</li><li>Pivotal Cloud Foundry</li></ul>
-        </div>
-        <div class="skill">
-          <h3>Frontend</h3>
-          <ul><li class="key">React</li><li class="key">JavaScript</li><li class="key">Redux</li><li>TypeScript</li><li>RxJS</li><li>AG Grid</li><li>Jest</li><li>Swift and SwiftUI</li></ul>
-        </div>
-        <div class="skill">
-          <h3>Practices and tools</h3>
-          <ul><li class="key">High-level design</li><li class="key">Low-level design</li><li class="key">Test-driven development</li><li>JUnit 5</li><li>Mockito</li><li>Cypress</li><li>GitLab CI/CD</li><li>GitHub Actions</li><li>Code review</li></ul>
-        </div>
-        <div class="skill">
-          <h3>AI and AI-driven development</h3>
-          <ul><li class="key">Claude Code</li><li class="key">Spring AI</li><li class="key">MCP servers</li><li>RAG</li><li>pgvector</li><li>Prompt engineering</li><li>Sub-agent workflows</li><li>GitHub Copilot</li><li>Codex</li><li>Ollama</li></ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="part wrap" id="writing" aria-labelledby="writing-h">
-      <h2 id="writing-h">Writing &amp; learning in public</h2>
-      <div class="public">
-        <div>
-          <h3 class="sub">Writing</h3>
-          <div class="posts">
-            <a class="post" href="https://vrindakansal.hashnode.dev/backpressure-mechanisms-a-developer-s-guide-to-choosing-the-right-strategy" target="_blank" rel="noopener" aria-describedby="newtab-note">
-              <span class="post-meta">Article · Co-authored · Apr 2026</span>
-              <span class="post-title">Backpressure mechanisms: a developer's guide</span>
-              <span class="post-desc">Keeping Java services thread-safe and memory-safe at high throughput, and choosing the right backpressure strategy without a reactive framework.</span>
-              <span class="post-go">Read on Hashnode <svg aria-hidden="true"><use href="#i-external"/></svg></span>
-            </a>
-            <a class="post" href="https://yashgandhi.app/kafka-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note">
-              <span class="post-meta">Guide · Dec 2026</span>
-              <span class="post-title">Kafka Field Guide</span>
-              <span class="post-desc">Kafka in plain words, with a small Kafka inside the page, live demos and 119 interview questions with answers.</span>
-              <span class="post-go">Read the guide <svg aria-hidden="true"><use href="#i-external"/></svg></span>
-            </a>
-            <a class="post" href="https://github.com/yashgandhi876/awesome-spring-ai" target="_blank" rel="noopener" aria-describedby="newtab-note">
-              <span class="post-meta">Curated list · Dec 2026</span>
-              <span class="post-title">Awesome Spring AI</span>
-              <span class="post-desc">Resources, tools, tutorials and projects for building generative AI apps with Spring AI.</span>
-              <span class="post-go">View on GitHub <svg aria-hidden="true"><use href="#i-external"/></svg></span>
-            </a>
-          </div>
-        </div>
-        <div>
-          <h3 class="sub">Learning log</h3>
-          <ol class="journal">
-            <li><time datetime="2026-12-13">Dec 2026</time><div><b>Launched Unearth for Mac</b><p>Shipped a paid Mac app end to end: on-device search, licence keys and payments.</p></div></li>
-            <li><time datetime="2026-12-13">Dec 2026</time><div><b>Moved everything to yashgandhi.app</b><p>One home for this portfolio and every app I build.</p></div></li>
-            <li><time datetime="2026-12-11">Dec 2026</time><div><b>Started Awesome Spring AI</b><p>Collecting the best Spring AI resources as I learn them.</p></div></li>
-            <li><time datetime="2026-12-08">Dec 2026</time><div><b>Published the Kafka Field Guide</b><p>Wrote down Kafka the way I wish it had been explained to me.</p></div></li>
-            <li><time datetime="2026-10-18">Oct 2026</time><div><b>Released Spring AI Starter Kit 0.2</b><p>Added login, usage limits and cost tracking to the open-source kit.</p></div></li>
-            <li><time datetime="2026-10-03">Oct 2026</time><div><b>Started ZOSH</b><p>A private-by-design markets app, tested with real statistics.</p></div></li>
-            <li><time datetime="2026-04-09">Apr 2026</time><div><b>Co-wrote my first engineering article</b><p>On backpressure, from what we learned processing millions of records.</p></div></li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="part wrap" id="about" aria-labelledby="about-h">
-      <h2 id="about-h">About me</h2>
-      <div class="me">
-        <p class="say">I enjoy turning complex, high-volume problems into smooth, reliable systems. Over the last few years I've contributed to software used by millions of people around the world, working across design, code, testing and production.</p>
-        <div>
-          <p>I care about clean design, both high-level and low-level, code that's easy to change, and tests that let a team ship with confidence. Outside work I build and ship my own apps and free learning guides, and I write about what I learn along the way.</p>
-          <p class="open"><span class="dot" aria-hidden="true"></span><span><b>Open to work.</b> I'm looking for my next software engineer role. Recruiters and hiring managers, I'd love to hear from you.</span></p>
-        </div>
-      </div>
-    </section>
-    </div>
-
-    <section class="night" id="contact" aria-labelledby="contact-h">
-      <div class="stars" aria-hidden="true"></div>
-      <div class="wrap night-copy">
-        <h2 id="contact-h">Let's talk</h2>
-        <p>Hiring for a Java or full-stack role, or have a question about one of my apps or guides? An email, or a message on LinkedIn or X, is the quickest way to reach me.</p>
-        <a class="mail" href="mailto:hello@yashgandhi.app">hello@yashgandhi.app</a>
-        <p class="also"><a href="https://www.linkedin.com/in/yashgandhi876" target="_blank" rel="noopener" aria-describedby="newtab-note"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>Message me on LinkedIn</a><a href="https://x.com/yashgandhi876" target="_blank" rel="noopener" aria-describedby="newtab-note"><svg aria-hidden="true"><use href="#i-x"/></svg>DM me on X</a></p>
-      </div>
-      <svg class="ground" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <path class="hill-b" d="M0 300V150C180 60 330 70 520 140s330 60 520-30 380-90 560 10v180z"/>
-        <path class="hill-a" d="M0 300V214c260-60 520-50 800-14s560 20 800-36v136z"/>
-        <path class="runway" d="M742 300 792 206h16l50 94z"/><path class="centre" d="M800 212v88"/>
-        <g class="lamps"><circle cx="784" cy="212" r="2"/><circle cx="816" cy="212" r="2"/><circle cx="773" cy="232" r="3"/><circle cx="827" cy="232" r="3"/><circle cx="758" cy="260" r="4"/><circle cx="842" cy="260" r="4"/><circle cx="740" cy="293" r="5"/><circle cx="860" cy="293" r="5"/></g>
-      </svg>
-    </section>
-  </main>
-
-  <footer class="site-foot">
-    <div class="wrap foot-grid">
-      <div class="foot-about">
-        <a class="logo" href="#top"><span class="mono" aria-hidden="true">YG</span> Yash Gandhi</a>
-        <p>Software Engineer contributing to software used by millions of people worldwide, and shipping my own apps and guides on the side.</p>
-      </div>
-      <nav class="foot-col" aria-label="Footer: pages">
-        <h3>On this site</h3>
-        <a href="#highlights">Highlights</a>
-        <a href="apps/">Apps &amp; projects</a>
-        <a href="guides/">Guides</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#writing">Writing</a>
-        <a href="#about">About me</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <nav class="foot-col" aria-label="Footer: apps and guides">
-        <h3>Apps</h3>
-        <a href="https://yashgandhi.app/zosh/" target="_blank" rel="noopener" aria-describedby="newtab-note">ZOSH</a>
-        <a href="https://yashgandhi.app/unearth/" target="_blank" rel="noopener" aria-describedby="newtab-note">Unearth</a>
-        <a href="https://yashgandhi.app/spring-ai-starter-kit/" target="_blank" rel="noopener" aria-describedby="newtab-note">Spring AI Starter Kit</a>
-        <h3 class="foot-sub">Guides</h3>
-        <a href="guides/">All guides</a>
-      </nav>
-      <nav class="foot-col" aria-label="Footer: social">
-        <h3>Connect</h3>
-        <a href="https://github.com/yashgandhi876" target="_blank" rel="noopener" aria-describedby="newtab-note"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-        <a href="https://www.linkedin.com/in/yashgandhi876" target="_blank" rel="noopener" aria-describedby="newtab-note"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
-        <a href="https://x.com/yashgandhi876" target="_blank" rel="noopener" aria-describedby="newtab-note"><svg aria-hidden="true"><use href="#i-x"/></svg>X (Twitter)</a>
-        <a href="https://www.youtube.com/channel/UCyB_tsmZLM0nK2yTYF2ZaaA" target="_blank" rel="noopener" aria-describedby="newtab-note"><svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a>
-      </nav>
-    </div>
-    <div class="wrap foot-bottom">
-      <p>© 2026 Yash Gandhi. All rights reserved.</p>
-      <p><a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
-    </div>
-  </footer>
-  <script src="main.js?v=24" defer></script>
-  <script src="home.js?v=1" defer></script>
+<canvas id="sky" aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div><div id="air" aria-hidden="true"><canvas id="plane"></canvas></div>
+<div class="steps" aria-hidden="true"><i></i><ol><li>Ground</li><li>Take-off</li><li>Clouds</li><li>Sun</li><li>Moon</li></ol></div>
+<header><div class="w"><a class="name" href="#top">Yash Gandhi</a><nav class="stops" aria-label="Main"><a href="#highlights">Highlights</a><a href="#make">Apps</a><a href="#guides">Guides</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Let's talk</a></nav><a class="cv" href="assets/Yash_Gandhi_Resume.pdf" target="_blank" rel="noopener" aria-describedby="newtab-note">Resume</a></div></header>
+<main id="top">
+<section class="hero"><div class="pin"><div class="w"><h1>Hi, I'm<br>Yash Gandhi.</h1><p class="lead">I like taking an idea all the way to something people use. I won Airbus Aerothon 3.0, ranked 626th in the world in the Credit Suisse Global Coding Challenge, and on the side I ship my own apps and write free learning guides.</p><p class="go"><a href="#make">See what I've made</a><a href="#contact">Let's talk</a></p></div></div></section>
+<section id="highlights" aria-label="Highlights">
+<div class="moment"><div class="pin"><div class="t"><h3>Airbus Aerothon 3.0</h3><p class="s">First place among more than 1,000 participants</p></div><p class="huge">1st</p></div></div><div class="cloud" aria-hidden="true"></div>
+<div class="moment"><div class="pin"><div class="t"><h3>Credit Suisse Global Coding Challenge</h3><p class="s">My rank in the world in the 2020 edition</p></div><p class="huge b">626th</p></div></div>
+<div class="moment sunny"><div class="pin"><div class="facts w"><p><b><span data-exp-since="2021-10-25">5</span>+ years</b>of experience</p><p><b>350+</b>LeetCode problems solved</p><p><b>Co-author</b>of a developer's guide to backpressure</p></div></div></div></section>
+<section class="sec" id="make" data-sky="5"><div class="w"><h2>Apps</h2><p class="q">Three I designed, built and shipped on my own.</p><div class="shelf"><a class="app" style="--c:#0b3b36" href="https://yashgandhi.app/zosh/" target="_blank" rel="noopener" aria-describedby="newtab-note"><img src="assets/zosh-large.webp" alt="ZOSH on screen" width="2000" height="1250" loading="lazy"><div><h3>ZOSH<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h15M11 3.5l6.5 6.5-6.5 6.5"/></svg></h3><p>Markets and money, private by design. Pattern analysis for about 550 stocks, crypto and IPOs.</p></div></a><a class="app" style="--c:#33216e" href="https://yashgandhi.app/unearth/" target="_blank" rel="noopener" aria-describedby="newtab-note"><img src="assets/unearth-large.webp" alt="Unearth on screen" width="1520" height="1174" loading="lazy"><div><h3>Unearth<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h15M11 3.5l6.5 6.5-6.5 6.5"/></svg></h3><p>Find any file on your Mac by what's in it, entirely offline.</p></div></a><a class="app" style="--c:#14532f" href="https://yashgandhi.app/spring-ai-starter-kit/" target="_blank" rel="noopener" aria-describedby="newtab-note"><img src="assets/spring-ai-starter-kit-large.webp" alt="Spring AI Starter Kit on screen" width="2000" height="1250" loading="lazy"><div><h3>Spring AI Starter Kit<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h15M11 3.5l6.5 6.5-6.5 6.5"/></svg></h3><p>A production-ready, open-source start for AI apps.</p></div></a></div></div></section>
+<section class="sec" id="guides" data-sky="5.15"><div class="w"><h2>Guides</h2><p class="q">Sixteen, free, in plain words.</p><ul class="seats"><li><a href="https://yashgandhi.app/javascript-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note"><span class="pane" style="background:linear-gradient(#ffd55e,#ffab3d)"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M24 58A28 28 0 0 1 70 29" fill="none" stroke="#14215a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 17l17 13-20 8z" fill="#14215a" /><path d="M76 42A28 28 0 0 1 30 71" fill="none" stroke="#ff7a45" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 83L17 70l20-8z" fill="#ff7a45" /><path d="M54 31L37 53h11l-4 17 19-24H51z" fill="#fff4e3" /></svg></span>JavaScript</a></li><li><a href="https://yashgandhi.app/react-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note"><span class="pane" style="background:linear-gradient(#1b2f78,#3d6fd6)"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="37" ry="14" fill="none" stroke="#7cc4ff" stroke-width="4.5" transform="rotate(0 50 50)"/><ellipse cx="50" cy="50" rx="37" ry="14" fill="none" stroke="#fff4e3" stroke-width="4.5" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="37" ry="14" fill="none" stroke="#7cc4ff" stroke-width="4.5" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="8" fill="#ffc94d" /><circle cx="87" cy="50" r="4.5" fill="#ff7a45" /><circle cx="31.5" cy="18" r="4.5" fill="#ff7a45" /><circle cx="31.5" cy="82" r="4.5" fill="#ff7a45" /></svg></span>React</a></li><li><a href="https://yashgandhi.app/angular-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note"><span class="pane" style="background:linear-gradient(#ffb3c4,#ff6f7f)"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14l33 11-5 42-28 19-28-19-5-42z" fill="#14215a" /><path d="M50 14l33 11-5 42-28 19z" fill="#22337d" /><path d="M50 26l21 46h-9l-4.5-11h-15L38 72h-9zm0 16l-5 12h10z" fill="#fff4e3" /></svg></span>Angular</a></li><li><a href="https://yashgandhi.app/java-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note"><span class="pane" style="background:linear-gradient(#ffe0b8,#ff9d62)"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M24 46h45v17a19 19 0 0 1-19 19h-7a19 19 0 0 1-19-19z" fill="#14215a" /><path d="M69 51h6a8 8 0 0 1 0 17h-8" fill="none" stroke="#14215a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="85" width="58" height="5" rx="2.5" fill="#ff7a45" /><path d="M36 37c-6-7 6-11 0-19M47 37c-6-7 6-11 0-19M58 37c-6-7 6-11 0-19" fill="none" stroke="#fff4e3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="31" y="53" width="5" height="15" rx="2.5" fill="#ffffff55" /></svg></span>Java</a></li><li><a href="https://yashgandhi.app/spring-boot-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note"><span class="pane" style="background:linear-gradient(#c9f2c4,#5cc988)"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 62h44l-6 25H34z" fill="#ff7a45" /><rect x="24" y="57" width="52" height="10" rx="3" fill="#e65f2b" /><path d="M50 57V32" fill="none" stroke="#14215a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 41C31 42 22 32 21 17c18 0 29 8 29 24z" fill="#1f8f5c" /><path d="M50 34c0-15 11-21 28-20-1 14-11 22-28 20z" fill="#14215a" /></svg></span>Spring Boot</a></li><li><a href="https://yashgandhi.app/node-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note"><span class="pane" style="background:linear-gradient(#a5e6b0,#2f9f69)"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 13.0L82.0 31.5L82.0 68.5L50.0 87.0L18.0 68.5L18.0 31.5Z" fill="#14215a" /><path d="M50.0 13.0L82.0 31.5L82.0 68.5L50.0 87.0L18.0 68.5L18.0 31.5L50 50Z" fill="#ffffff18" /><path d="M50 50V29M50 50l18 11M50 50L32 61" fill="none" stroke="#fff4e3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="28" r="7" fill="#ffc94d" /><circle cx="69" cy="61" r="7" fill="#ff7a45" /><circle cx="31" cy="61" r="7" fill="#7cc4ff" /><circle cx="50" cy="50" r="8" fill="#fff4e3" /></svg></span>Node.js</a></li><li><a href="https://yashgandhi.app/kafka-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note"><span class="pane" style="background:linear-gradient(#cbb8ff,#7a6bf0)"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="29" width="76" height="5" rx="2.5" fill="#14215a" /><rect x="16" y="17" width="12" height="12" rx="2.5" fill="#fff4e3" /><rect x="31" y="17" width="12" height="12" rx="2.5" fill="#fff4e3" /><rect x="46" y="17" width="12" height="12" rx="2.5" fill="#ff7a45" /><rect x="12" y="55" width="76" height="5" rx="2.5" fill="#14215a" /><rect x="22" y="43" width="12" height="12" rx="2.5" fill="#fff4e3" /><rect x="52" y="43" width="12" height="12" rx="2.5" fill="#fff4e3" /><rect x="67" y="43" width="12" height="12" rx="2.5" fill="#ffc94d" /><rect x="12" y="81" width="76" height="5" rx="2.5" fill="#14215a" /><rect x="16" y="69" width="12" height="12" rx="2.5" fill="#fff4e3" /><rect x="37" y="69" width="12" height="12" rx="2.5" fill="#7cc4ff" /><rect x="52" y="69" width="12" height="12" rx="2.5" fill="#fff4e3" /><rect x="72" y="69" width="12" height="12" rx="2.5" fill="#fff4e3" /></svg></span>Kafka</a></li><li><a href="https://yashgandhi.app/jwt-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note"><span class="pane" style="background:linear-gradient(#bfe3ff,#5aa5f5)"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-14 50 50)"><path d="M13 33h23v34H13a0 0 0 0 0 0-9 8 8 0 0 0 0-16z" fill="#ff7a45" /><rect x="38" y="33" width="24" height="34" rx="0" fill="#fff4e3" /><path d="M64 33h23v9a8 8 0 0 0 0 16v9H64z" fill="#7a6bf0" /><path d="M43 43h14M43 50h14M43 57h8" fill="none" stroke="#14215a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="47" r="4.5" fill="#fff4e3" /><path d="M22 48h4l2 10h-8z" fill="#fff4e3" /><path d="M69 52l5 6 8-12" fill="none" stroke="#fff4e3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span>JWT</a></li><li><a href="https://yashgandhi.app/sql-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note"><span class="pane" style="background:linear-gradient(#ffe19a,#ffb03c)"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 28v46c0 7 13 12 30 12s30-5 30-12V28z" fill="#14215a" /><ellipse cx="50" cy="27" rx="30" ry="12" fill="#fff4e3"/><path d="M20 44c0 7 13 12 30 12s30-5 30-12M20 60c0 7 13 12 30 12s30-5 30-12" fill="none" stroke="#7cc4ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="68" cy="51" r="2.6" fill="#ff7a45" /><circle cx="68" cy="67" r="2.6" fill="#ff7a45" /><circle cx="68" cy="79" r="2.6" fill="#ff7a45" /></svg></span>SQL</a></li><li><a href="https://yashgandhi.app/mongodb-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note"><span class="pane" style="background:linear-gradient(#d6f5cf,#3fae74)"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 9c22 18 27 36 22 50-4 11-12 17-22 20-10-3-18-9-22-20C23 45 28 27 50 9z" fill="#14215a" /><path d="M50 9c22 18 27 36 22 50-4 11-12 17-22 20z" fill="#1f8f5c" /><path d="M50 28v63" fill="none" stroke="#fff4e3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 48l11-9M50 60l13-9M50 54l-11-9M50 66l-13-9" fill="none" stroke="#fff4e3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>MongoDB</a></li><li><a href="https://yashgandhi.app/redis-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note"><span class="pane" style="background:linear-gradient(#ffc2ad,#f2613f)"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 49l34 13-34 13-34-13z" fill="#2b3d92" /><path d="M16 62l34 13v9L16 71z" fill="#14215a" /><path d="M84 62L50 75v9l34-13z" fill="#0e1845" /><path d="M50 33l34 13-34 13-34-13z" fill="#2b3d92" /><path d="M16 46l34 13v9L16 55z" fill="#14215a" /><path d="M84 46L50 59v9l34-13z" fill="#0e1845" /><path d="M50 17l34 13-34 13-34-13z" fill="#fff4e3" /><path d="M16 30l34 13v9L16 39z" fill="#e5cfae" /><path d="M84 30L50 43v9l34-13z" fill="#cdb48e" /><path d="M54 20l-14 11h9l-4 9 15-11h-9z" fill="#ff7a45" /></svg></span>Redis</a></li><li><a href="https://yashgandhi.app/s3-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note"><span class="pane" style="background:linear-gradient(#ffdca3,#ff9440)"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M24 34C24 5 76 5 76 34" fill="none" stroke="#14215a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 34h60l-8 48c-1 7-43 7-44 0z" fill="#14215a" /><ellipse cx="50" cy="34" rx="30" ry="9" fill="#22337d"/><rect x="33" y="22" width="13" height="13" rx="2.5" fill="#fff4e3" /><circle cx="55" cy="28" r="7.5" fill="#ff7a45" /><path d="M72 35l-9-14-8 14z" fill="#ffc94d" /><path d="M20 34c4 12 56 12 60 0l-1.5 9c-9 10-48 10-57 0z" fill="#fff4e3" /></svg></span>AWS S3</a></li><li><a href="https://yashgandhi.app/docker-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note"><span class="pane" style="background:linear-gradient(#a8dcff,#2f8be0)"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="24" y="43" width="15" height="11" rx="1.5" fill="#ff7a45" /><path d="M29 46v5M34 46v5" fill="none" stroke="#14215a66" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="41" y="43" width="15" height="11" rx="1.5" fill="#fff4e3" /><path d="M46 46v5M51 46v5" fill="none" stroke="#14215a66" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="43" width="15" height="11" rx="1.5" fill="#ffc94d" /><path d="M63 46v5M68 46v5" fill="none" stroke="#14215a66" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="33" y="30" width="15" height="11" rx="1.5" fill="#ffc94d" /><path d="M38 33v5M43 33v5" fill="none" stroke="#14215a66" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="50" y="30" width="15" height="11" rx="1.5" fill="#ff7a45" /><path d="M55 33v5M60 33v5" fill="none" stroke="#14215a66" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="41" y="17" width="15" height="11" rx="1.5" fill="#fff4e3" /><path d="M46 20v5M51 20v5" fill="none" stroke="#14215a66" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 57h80c-3 15-11 23-22 23H32C21 80 13 72 10 57z" fill="#14215a" /><rect x="76" y="40" width="7" height="18" rx="1" fill="#14215a" /><path d="M8 86q7-6 14 0t14 0 14 0 14 0 14 0 14 0" fill="none" stroke="#fff4e3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="67" r="2.6" fill="#fff4e3" /><circle cx="36" cy="67" r="2.6" fill="#fff4e3" /><circle cx="46" cy="67" r="2.6" fill="#fff4e3" /></svg></span>Docker, Kubernetes</a></li><li><a href="https://yashgandhi.app/ai-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note"><span class="pane" style="background:linear-gradient(#5a3fc0,#e07ab8)"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M46 20Q51.44 48.56 80 54Q51.44 59.44 46 88Q40.56 59.44 12 54Q40.56 48.56 46 20Z" fill="#fff4e3" /><path d="M77 9Q79.4 21.6 92 24Q79.4 26.4 77 39Q74.6 26.4 62 24Q74.6 21.6 77 9Z" fill="#ffc94d" /><path d="M80 69Q81.6 77.4 90 79Q81.6 80.6 80 89Q78.4 80.6 70 79Q78.4 77.4 80 69Z" fill="#ff7a45" /><circle cx="20" cy="20" r="3" fill="#7cc4ff" /></svg></span>AI</a></li><li><a href="https://yashgandhi.app/coding-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note"><span class="pane" style="background:linear-gradient(#bdeee6,#36a7a0)"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="13" y="13" width="74" height="74" rx="9" fill="#14215a" /><circle cx="26" cy="26" r="3.6" fill="#7f8cc4" /><circle cx="26" cy="42" r="3.6" fill="#7f8cc4" /><circle cx="26" cy="58" r="3.6" fill="#7f8cc4" /><circle cx="26" cy="74" r="3.6" fill="#7f8cc4" /><circle cx="42" cy="26" r="3.6" fill="#7f8cc4" /><circle cx="42" cy="42" r="3.6" fill="#7f8cc4" /><circle cx="42" cy="58" r="3.6" fill="#7f8cc4" /><circle cx="42" cy="74" r="3.6" fill="#7f8cc4" /><circle cx="58" cy="26" r="3.6" fill="#7f8cc4" /><circle cx="58" cy="42" r="3.6" fill="#7f8cc4" /><circle cx="58" cy="58" r="3.6" fill="#7f8cc4" /><circle cx="58" cy="74" r="3.6" fill="#7f8cc4" /><circle cx="74" cy="26" r="3.6" fill="#7f8cc4" /><circle cx="74" cy="42" r="3.6" fill="#7f8cc4" /><circle cx="74" cy="58" r="3.6" fill="#7f8cc4" /><circle cx="74" cy="74" r="3.6" fill="#7f8cc4" /><path d="M26 26v32h16V42h32v32H58" fill="none" stroke="#ffc94d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="26" r="7" fill="#ff7a45" /><path d="M57 62Q58.92 72.08 69 74Q58.92 75.92 57 86Q55.08 75.92 45 74Q55.08 72.08 57 62Z" fill="#fff4e3" /></svg></span>Coding Problems</a></li><li><a href="https://yashgandhi.app/interview-tips/" target="_blank" rel="noopener" aria-describedby="newtab-note"><span class="pane" style="background:linear-gradient(#ffd0dc,#f5779a)"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 21h42a7 7 0 0 1 7 7v21a7 7 0 0 1-7 7H34L21 68V56h-7a7 7 0 0 1-7-7V28a7 7 0 0 1 7-7z" fill="#14215a" /><path d="M50 45h36a7 7 0 0 1 7 7v19a7 7 0 0 1-7 7h-5v11L69 78H50a7 7 0 0 1-7-7V52a7 7 0 0 1 7-7z" fill="#fff4e3" /><circle cx="23" cy="38" r="3.6" fill="#fff4e3" /><circle cx="35" cy="38" r="3.6" fill="#fff4e3" /><circle cx="47" cy="38" r="3.6" fill="#fff4e3" /><path d="M57 62l8 8 15-17" fill="none" stroke="#ff7a45" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Interview tips</a></li></ul></div></section><div class="gap" aria-hidden="true"></div>
+<section class="sec" id="experience" data-sky="6"><div class="w"><h2>Experience</h2><ol><li class="job"><p class="when">May 2025<br>to now<small data-dur-from="2025-05">1 year 8 months</small></p><div><h3>Mthree, for Mastercard</h3><p class="r">Software Engineer, Hosted Solutions</p><ul>
+              <li><b>One of 5 engineers</b> who took Hosted Batch, a bulk payments product, <b>from design to production in 4 months</b>.</li>
+              <li>Built a multi-threaded Spring Batch pipeline that processes 150 MB payment files (<b>millions of transactions</b>), with backpressure and multipart uploads to AWS S3.</li>
+              <li>Built Scientist-pattern shadow testing across 90+ merchant API versions so merchants could migrate with no changes, <b>cutting integration failures by 80%</b>.</li>
+              <li>Ensured <b>high availability</b> on PCF with Resilience4j, Apache Ignite caching and Kafka messaging between services.</li>
+            </ul></div></li><li class="job"><p class="when">Oct 2021<br>to May 2025<small data-dur-from="2021-10" data-dur-to="2025-05">3 years 8 months</small></p><div><h3>Credit Suisse, a UBS Group company</h3><p class="r">Full Stack Java Developer, Wealth Management</p><ul>
+              <li>Designed a real-time collateral monitoring app on live Kafka stock rates for Relationship Managers, <b>cutting manual effort by 90%</b>.</li>
+              <li>Automated Avro schema generation for Kafka topics, <b>saving 80% of schema work</b>.</li>
+              <li>Set up GitLab CI/CD with Cypress end-to-end tests, <b>reducing deployment errors by 40%</b>, and mentored the APAC team on testing.</li>
+              <li><b>Sped up the React UI</b> and built reusable AG Grid components.</li>
+            </ul></div></li></ol></div></section><div class="gap" aria-hidden="true"></div>
+<section class="sec" id="skills" data-sky="7"><div class="w"><h2>Skills</h2><p class="q">The ones I use most are in bold.</p><div class="set"><h3>Backend</h3><ul class="run"><li class="key">Java</li><li class="key">Spring Boot</li><li class="key">Spring Batch</li><li class="key">Apache Kafka</li><li>Spring Security</li><li>Microservices</li><li>REST APIs</li><li>JPA / Hibernate</li><li>Resilience4j</li><li>Kotlin</li></ul></div><div class="set"><h3>Data and cloud</h3><ul class="run"><li class="key">SQL</li><li class="key">PostgreSQL</li><li class="key">AWS S3</li><li>Oracle SQL</li><li>Redis</li><li>Apache Ignite</li><li>Docker</li><li>OpenShift</li><li>Pivotal Cloud Foundry</li></ul></div><div class="set"><h3>Frontend</h3><ul class="run"><li class="key">React</li><li class="key">JavaScript</li><li class="key">Redux</li><li>TypeScript</li><li>RxJS</li><li>AG Grid</li><li>Jest</li><li>Swift and SwiftUI</li></ul></div><div class="set"><h3>Practices and tools</h3><ul class="run"><li class="key">High-level design</li><li class="key">Low-level design</li><li class="key">Test-driven development</li><li>JUnit 5</li><li>Mockito</li><li>Cypress</li><li>GitLab CI/CD</li><li>GitHub Actions</li><li>Code review</li></ul></div><div class="set"><h3>AI and AI-driven development</h3><ul class="run"><li class="key">Claude Code</li><li class="key">Spring AI</li><li class="key">MCP servers</li><li>RAG</li><li>pgvector</li><li>Prompt engineering</li><li>Sub-agent workflows</li><li>GitHub Copilot</li><li>Codex</li><li>Ollama</li></ul></div></div></section><div class="gap" aria-hidden="true"></div>
+<section class="sec" id="writing" data-sky="8"><div class="w"><h2>Writing and learning<br>in public</h2><div class="pub"><div><a href="https://vrindakansal.hashnode.dev/backpressure-mechanisms-a-developer-s-guide-to-choosing-the-right-strategy" target="_blank" rel="noopener" aria-describedby="newtab-note"><small>Article · Co-authored · Apr 2026</small><h3>Backpressure mechanisms: a developer's guide</h3><p>Keeping Java services thread-safe and memory-safe at high throughput, and choosing the right backpressure strategy without a reactive framework.</p></a><a href="https://yashgandhi.app/kafka-field-guide/" target="_blank" rel="noopener" aria-describedby="newtab-note"><small>Guide · Dec 2026</small><h3>Kafka Field Guide</h3><p>Kafka in plain words, with a small Kafka inside the page, live demos and 119 interview questions with answers.</p></a><a href="https://github.com/yashgandhi876/awesome-spring-ai" target="_blank" rel="noopener" aria-describedby="newtab-note"><small>Curated list · Dec 2026</small><h3>Awesome Spring AI</h3><p>Resources, tools, tutorials and projects for building generative AI apps with Spring AI.</p></a></div><ol>
+            <li><time>Dec 2026</time><div><b>Launched Unearth for Mac</b><p>Shipped a paid Mac app end to end: on-device search, licence keys and payments.</p></div></li>
+            <li><time>Dec 2026</time><div><b>Moved everything to yashgandhi.app</b><p>One home for this portfolio and every app I build.</p></div></li>
+            <li><time>Dec 2026</time><div><b>Started Awesome Spring AI</b><p>Collecting the best Spring AI resources as I learn them.</p></div></li>
+            <li><time>Dec 2026</time><div><b>Published the Kafka Field Guide</b><p>Wrote down Kafka the way I wish it had been explained to me.</p></div></li>
+            <li><time>Oct 2026</time><div><b>Released Spring AI Starter Kit 0.2</b><p>Added login, usage limits and cost tracking to the open-source kit.</p></div></li>
+            <li><time>Oct 2026</time><div><b>Started ZOSH</b><p>A private-by-design markets app, tested with real statistics.</p></div></li>
+            <li><time>Apr 2026</time><div><b>Co-wrote my first engineering article</b><p>On backpressure, from what we learned processing millions of records.</p></div></li>
+          </ol></div></div></section><div class="gap" aria-hidden="true"></div>
+<section class="sec" id="about" data-sky="9"><div class="w"><h2>About me</h2><p class="say">I enjoy turning complex, high-volume problems into smooth, reliable systems. Over the last few years I've contributed to software used by millions of people around the world, working across design, code, testing and production.</p><div class="two"><p>I care about clean design, both high-level and low-level, code that's easy to change, and tests that let a team ship with confidence. Outside work I build and ship my own apps and free learning guides, and I write about what I learn along the way.</p><p><b>Open to work.</b> I'm looking for my next software engineer role. Recruiters and hiring managers, I'd love to hear from you.</p></div></div></section>
+<section aria-label="Let's talk"><div class="land" aria-hidden="true"></div><div class="w end" id="contact"><h2>Let's talk</h2><p>Hiring, or have a question about one of my apps or guides? An email, or a message on LinkedIn or X, is the quickest way to reach me.</p><a class="mail" href="mailto:hello@yashgandhi.app">hello@yashgandhi.app</a><p class="soc"><a href="https://www.linkedin.com/in/yashgandhi876" target="_blank" rel="noopener" aria-describedby="newtab-note">LinkedIn</a> <a href="https://x.com/yashgandhi876" target="_blank" rel="noopener" aria-describedby="newtab-note">X</a> <a href="https://github.com/yashgandhi876" target="_blank" rel="noopener" aria-describedby="newtab-note">GitHub</a> <a href="https://www.youtube.com/channel/UCyB_tsmZLM0nK2yTYF2ZaaA" target="_blank" rel="noopener" aria-describedby="newtab-note">YouTube</a></p></div></section>
+</main><footer><div class="w"><span>© 2026 Yash Gandhi</span><nav aria-label="Footer"><a href="apps/">Apps</a><a href="guides/">Guides</a><a href="#top">Back to top</a></nav></div></footer>
+<script src="main.js?v=25" defer></script>
+<script type="module" src="flight/flight.js?v=1"></script>
   <!-- Cloudflare Web Analytics: privacy-first, no cookies -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
 </body>
