@@ -1,0 +1,181 @@
+<!doctype html>
+<!-- Made by build.mjs from the content folder. Edit there, not here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State, command, chain of responsibility patterns · System Design Field Guide</title>
+<meta name="description" content="Patterns that share out work: state, command with undo, chain of responsibility, template method and mediator.">
+<meta property="og:title" content="State, command, chain of responsibility patterns · System Design Field Guide">
+<meta property="og:description" content="Patterns that share out work: state, command with undo, chain of responsibility, template method and mediator.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yashgandhi.app/system-design-field-guide/behave">
+<meta property="og:image" content="https://yashgandhi.app/system-design-field-guide/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="System Design Field Guide">
+<link rel="canonical" href="https://yashgandhi.app/system-design-field-guide/behave">
+<meta name="author" content="Yash Gandhi">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"State, command, chain of responsibility patterns · System Design Field Guide","description":"Patterns that share out work: state, command with undo, chain of responsibility, template method and mediator.","url":"https://yashgandhi.app/system-design-field-guide/behave","image":"https://yashgandhi.app/system-design-field-guide/og.png","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"},"publisher":{"@type":"Person","@id":"https://yashgandhi.app/#person","name":"Yash Gandhi","url":"https://yashgandhi.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Yash Gandhi","item":"https://yashgandhi.app/"},{"@type":"ListItem","position":2,"name":"System Design Field Guide","item":"https://yashgandhi.app/system-design-field-guide/"},{"@type":"ListItem","position":3,"name":"Patterns that act","item":"https://yashgandhi.app/system-design-field-guide/behave"}]}]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b5f63%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3ESd%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=1">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-page="behave">
+<a class="skip" href="#main">Skip to the text</a>
+<div class="topbar"><div class="wrap"><a class="yg-back" href="https://yashgandhi.app/" aria-label="Back to yashgandhi.app"><span aria-hidden="true">←</span> yashgandhi.app</a><a class="home" href="./index.html">System Design Field Guide</a><a class="more" href="https://yashgandhi.app/guides/">All guides</a></div></div>
+<div class="wrap layout">
+<nav class="side" aria-label="Chapters"><details open><summary>Chapters</summary><div class="links"><p class="part">Start here</p><a href="start.html" data-ch="start"><span class="n">1</span><span>Three zoom levels</span></a><a href="needs.html" data-ch="needs"><span class="n">2</span><span>From wish to plan</span></a><a href="numbers.html" data-ch="numbers"><span class="n">3</span><span>Rough numbers</span></a><p class="part">High-level design</p><a href="path.html" data-ch="path"><span class="n">4</span><span>The path of a request</span></a><a href="scale.html" data-ch="scale"><span class="n">5</span><span>Scaling and balancing</span></a><a href="talk.html" data-ch="talk"><span class="n">6</span><span>How the parts talk</span></a><a href="store.html" data-ch="store"><span class="n">7</span><span>Where the data lives</span></a><a href="copies.html" data-ch="copies"><span class="n">8</span><span>Copies near the reader</span></a><a href="split.html" data-ch="split"><span class="n">9</span><span>Many machines, one dataset</span></a><a href="truth.html" data-ch="truth"><span class="n">10</span><span>Who knows the truth?</span></a><a href="fail.html" data-ch="fail"><span class="n">11</span><span>When things break</span></a><a href="watch.html" data-ch="watch"><span class="n">12</span><span>Watching and guarding</span></a><p class="part">Architecture</p><a href="styles.html" data-ch="styles"><span class="n">13</span><span>Styles of architecture</span></a><a href="borders.html" data-ch="borders"><span class="n">14</span><span>Where to cut</span></a><a href="steps.html" data-ch="steps"><span class="n">15</span><span>One action, many services</span></a><a href="inside.html" data-ch="inside"><span class="n">16</span><span>Inside one service</span></a><p class="part">Low-level design</p><a href="words.html" data-ch="words"><span class="n">17</span><span>From words to classes</span></a><a href="good.html" data-ch="good"><span class="n">18</span><span>What makes a design good</span></a><a href="shape.html" data-ch="shape"><span class="n">19</span><span>Patterns that build</span></a><a href="behave.html" aria-current="page" data-ch="behave"><span class="n">20</span><span>Patterns that act</span></a><p class="part">Worked low-level designs</p><a href="parking.html" data-ch="parking"><span class="n">21</span><span>The parking lot</span></a><a href="booking.html" data-ch="booking"><span class="n">22</span><span>Movie tickets</span></a><a href="classics.html" data-ch="classics"><span class="n">23</span><span>More classics</span></a><p class="part">Worked high-level designs</p><a href="shortener.html" data-ch="shortener"><span class="n">24</span><span>A URL shortener</span></a><a href="feed.html" data-ch="feed"><span class="n">25</span><span>A news feed</span></a><a href="chat.html" data-ch="chat"><span class="n">26</span><span>A chat app</span></a><a href="more.html" data-ch="more"><span class="n">27</span><span>Eight more designs</span></a><p class="part">Get ready</p><a href="faults.html" data-ch="faults"><span class="n">28</span><span>Find the weak point</span></a><a href="questions.html"><span class="n"></span><span>All interview questions</span></a><a href="summary.html"><span class="n"></span><span>One-page summary</span></a></div></details></nav>
+<main id="main">
+<p class="eyebrow">Chapter 20 of 28</p>
+<h1>Patterns that act</h1>
+<p class="lede">Who does what, when, and can it be undone?</p>
+
+<p class="jump">On this page: <a href="#state-the-light-knows-what-comes-next">State: the light knows what comes next</a> <a href="#command-a-wish-on-a-slip-of-paper">Command: a wish on a slip of paper</a> <a href="#chain-of-responsibility-pass-it-on">Chain of responsibility: pass it on</a> <a href="#three-more-in-one-sentence-each">Three more in one sentence each</a> <a href="#asked">Interview questions</a></p>
+<div class="note plain"><strong>In plain words</strong><p>A traffic light knows by itself what comes after yellow. A waiter writes your wish on a slip, and the kitchen cooks it later. A complaint goes to the shop assistant, then to the manager, then to the head office, until somebody can decide. Three patterns, all from everyday life.</p></div><h2 id="state-the-light-knows-what-comes-next">State: the light knows what comes next</h2><p>An order can be new, paid, sent or cancelled. In each state other things are allowed. With <code>if (paid &amp;&amp; !sent &amp;&amp; !cancelled)</code> everywhere, sooner or later one combination is forgotten.</p><p>First draw the states and the ways between them. If there is no arrow, it isn't allowed.</p><section class="demo" data-demo="machine"></section><p>For simple cases a table of allowed steps is enough:</p><div class="box" data-run><div class="lbl"><span>All allowed steps in one place</span></div><pre class="java" tabindex="0"><span class="k">enum</span> Status {
+  NEW, PAID, SENT, DONE, CANCELLED;
+  <span class="k">boolean</span> canGoTo(Status next) {
+    <span class="k">return</span> <span class="k">switch</span> (<span class="k">this</span>) {
+      <span class="k">case</span> NEW -&gt; next == PAID || next == CANCELLED;
+      <span class="k">case</span> PAID -&gt; next == SENT || next == CANCELLED;
+      <span class="k">case</span> SENT -&gt; next == DONE;
+      <span class="k">default</span> -&gt; <span class="k">false</span>;
+    };
+  }
+}
+
+<span class="k">void</span> main() {
+  System.out.println(Status.NEW.canGoTo(Status.PAID));
+  System.out.println(Status.SENT.canGoTo(Status.CANCELLED));
+  System.out.println(Status.DONE.canGoTo(Status.NEW));
+}</pre><div class="out"><div class="o">true
+false
+false</div></div></div><p>If each state also <strong>behaves</strong> differently, make a class of each one. That is the <strong>state pattern</strong>: the object passes on the call to its present state, and the state decides what comes next.</p><div class="task" id="t-vend"><p class="tq"><b>A vending machine with states <i class="lv hard">Hard</i></b></p><p>A tea costs 20. <code>coin(value)</code> adds money and returns <code>credit N</code>. <code>press()</code> gives <code>tea, back N</code> if there is enough, otherwise <code>need N</code> more. If the machine is empty, <code>coin</code> and <code>press</code> return <code>sold out</code>. <code>cancel()</code> returns <code>back N</code> and forgets the credit. <code>Machine(n)</code> begins with n teas.</p><ul class="exs ops"><li><code>new Machine(1)
+press() → &quot;need 20&quot;
+coin(10) → &quot;credit 10&quot;
+press() → &quot;need 10&quot;
+coin(20) → &quot;credit 30&quot;
+press() → &quot;tea, back 10&quot;
+coin(5) → &quot;sold out&quot;</code></li></ul><noscript><pre><span class="k">interface</span> State { String coin(Machine m, <span class="k">int</span> v); String press(Machine m); }
+
+<span class="k">class</span> Ready <span class="k">implements</span> State {
+  <span class="k">public</span> String coin(Machine m, <span class="k">int</span> v) { m.credit += v; <span class="k">return</span> <span class="s">&quot;credit &quot;</span> + m.credit; }
+  <span class="k">public</span> String press(Machine m) {
+    <span class="k">if</span> (m.credit &lt; 20) <span class="k">return</span> <span class="s">&quot;need &quot;</span> + (20 - m.credit);
+    <span class="k">int</span> back = m.credit - 20;
+    m.credit = 0;
+    m.teas--;
+    <span class="k">if</span> (m.teas == 0) m.state = <span class="k">new</span> SoldOut();
+    <span class="k">return</span> <span class="s">&quot;tea, back &quot;</span> + back;
+  }
+}
+<span class="k">class</span> SoldOut <span class="k">implements</span> State {
+  <span class="k">public</span> String coin(Machine m, <span class="k">int</span> v) { <span class="k">return</span> <span class="s">&quot;sold out&quot;</span>; }
+  <span class="k">public</span> String press(Machine m) { <span class="k">return</span> <span class="s">&quot;sold out&quot;</span>; }
+}
+
+<span class="k">class</span> Machine {
+  <span class="k">int</span> teas, credit = 0;
+  State state;
+  Machine(<span class="k">int</span> teas) {
+    <span class="k">this</span>.teas = teas;
+    state = teas &gt; 0 ? <span class="k">new</span> Ready() : <span class="k">new</span> SoldOut();
+  }
+  String coin(<span class="k">int</span> value) { <span class="k">return</span> state.coin(<span class="k">this</span>, value); }
+  String press() { <span class="k">return</span> state.press(<span class="k">this</span>); }
+  String cancel() { <span class="k">int</span> b = credit; credit = 0; <span class="k">return</span> <span class="s">&quot;back &quot;</span> + b; }
+}</pre></noscript><script type="application/json">{"id":"t-vend","title":"A vending machine with states","level":"hard","ops":["Machine(int teas)","String coin(int value)","String press()","String cancel()"],"hints":["Write interface State { String coin(Machine m, int v); String press(Machine m); } with two classes: Ready and SoldOut.","The machine has a field state. After the last tea: state = new SoldOut().","It also works with ifs. Try the states, and then think of a third state such as “in repair”."],"tests":[[[["Machine",1],["press"],["coin",10],["press"],["coin",20],["press"],["coin",5]],["need 20","credit 10","need 10","credit 30","tea, back 10","sold out"]],[[["Machine",2],["coin",50],["cancel"],["cancel"],["coin",20],["press"],["press"]],["credit 50","back 50","back 0","credit 20","tea, back 0","need 20"]],[[["Machine",0],["coin",10],["press"],["cancel"]],["sold out","sold out","back 0"]]],"sol":"interface State { String coin(Machine m, int v); String press(Machine m); }\n\nclass Ready implements State {\n  public String coin(Machine m, int v) { m.credit += v; return \"credit \" + m.credit; }\n  public String press(Machine m) {\n    if (m.credit \u003c 20) return \"need \" + (20 - m.credit);\n    int back = m.credit - 20;\n    m.credit = 0;\n    m.teas--;\n    if (m.teas == 0) m.state = new SoldOut();\n    return \"tea, back \" + back;\n  }\n}\nclass SoldOut implements State {\n  public String coin(Machine m, int v) { return \"sold out\"; }\n  public String press(Machine m) { return \"sold out\"; }\n}\n\nclass Machine {\n  int teas, credit = 0;\n  State state;\n  Machine(int teas) {\n    this.teas = teas;\n    state = teas > 0 ? new Ready() : new SoldOut();\n  }\n  String coin(int value) { return state.coin(this, value); }\n  String press() { return state.press(this); }\n  String cancel() { int b = credit; credit = 0; return \"back \" + b; }\n}","cls":"Machine","after":"A new state is a new class. None of the old ones has to be touched."}</script></div><h2 id="command-a-wish-on-a-slip-of-paper">Command: a wish on a slip of paper</h2><p>If a wish is an <strong>object</strong>, you can do more with it than call it: put it in a queue, write it down, repeat it, and take it back. Undo in an editor works like this. Each command knows how to do it and how to undo it.</p><div class="task" id="t-undo"><p class="tq"><b>An editor with undo and redo <i class="lv hard">Hard</i></b></p><p>Finish <code>Editor</code>. <code>type(text)</code> adds text at the end. <code>erase(n)</code> removes the last n characters (or all, if there are fewer). <code>undo()</code> takes back the last action, <code>redo()</code> does it again. Both do nothing if there is nothing to do. After a new action, redo is no longer possible. <code>text()</code> returns the text.</p><ul class="exs ops"><li><code>new Editor()
+type(&quot;tea&quot;)
+type(&quot; time&quot;)
+undo()
+text() → &quot;tea&quot;
+redo()
+text() → &quot;tea time&quot;</code></li></ul><noscript><pre><span class="k">record</span> Command(Runnable run, Runnable undo) {}
+
+<span class="k">class</span> Editor {
+  <span class="k">private</span> String text = <span class="s">&quot;&quot;</span>;
+  <span class="k">private</span> <span class="k">final</span> Deque&lt;Command&gt; done = <span class="k">new</span> ArrayDeque&lt;&gt;(), undone = <span class="k">new</span> ArrayDeque&lt;&gt;();
+  Editor() {}
+  <span class="k">private</span> <span class="k">void</span> act(Command c) { c.run().run(); done.push(c); undone.clear(); }
+  <span class="k">void</span> type(String s) {
+    act(<span class="k">new</span> Command(() -&gt; text = text + s,
+                    () -&gt; text = text.substring(0, text.length() - s.length())));
+  }
+  <span class="k">void</span> erase(<span class="k">int</span> n) {
+    <span class="k">int</span> cut = Math.max(0, text.length() - n);
+    String gone = text.substring(cut);
+    act(<span class="k">new</span> Command(() -&gt; text = text.substring(0, cut),
+                    () -&gt; text = text + gone));
+  }
+  <span class="k">void</span> undo() {
+    <span class="k">if</span> (done.isEmpty()) <span class="k">return</span>;
+    Command c = done.pop();
+    c.undo().run();
+    undone.push(c);
+  }
+  <span class="k">void</span> redo() {
+    <span class="k">if</span> (undone.isEmpty()) <span class="k">return</span>;
+    Command c = undone.pop();
+    c.run().run();
+    done.push(c);
+  }
+  String text() { <span class="k">return</span> text; }
+}</pre></noscript><script type="application/json">{"id":"t-undo","title":"An editor with undo and redo","level":"hard","ops":["Editor()","void type(String s)","void erase(int n)","void undo()","void redo()","String text()"],"hints":["record Command(Runnable run, Runnable undo) is enough for a command. Two stacks: done and undone.","Erase has to remember what it removed, so that it can bring it back.","A new action clears the stack for redo."],"tests":[[[["Editor"],["type","tea"],["type"," time"],["undo"],["text"],["redo"],["text"]],["tea","tea time"]],[[["Editor"],["type","hello"],["erase",3],["text"],["undo"],["text"]],["he","hello"]],[[["Editor"],["type","a"],["undo"],["type","b"],["redo"],["text"]],["b"]],[[["Editor"],["undo"],["redo"],["text"],["type","x"],["erase",5],["undo"],["text"]],["","x"]]],"sol":"record Command(Runnable run, Runnable undo) {}\n\nclass Editor {\n  private String text = \"\";\n  private final Deque\u003cCommand> done = new ArrayDeque\u003c>(), undone = new ArrayDeque\u003c>();\n  Editor() {}\n  private void act(Command c) { c.run().run(); done.push(c); undone.clear(); }\n  void type(String s) {\n    act(new Command(() -> text = text + s,\n                    () -> text = text.substring(0, text.length() - s.length())));\n  }\n  void erase(int n) {\n    int cut = Math.max(0, text.length() - n);\n    String gone = text.substring(cut);\n    act(new Command(() -> text = text.substring(0, cut),\n                    () -> text = text + gone));\n  }\n  void undo() {\n    if (done.isEmpty()) return;\n    Command c = done.pop();\n    c.undo().run();\n    undone.push(c);\n  }\n  void redo() {\n    if (undone.isEmpty()) return;\n    Command c = undone.pop();\n    c.run().run();\n    done.push(c);\n  }\n  String text() { return text; }\n}","cls":"Editor","after":"The slip of paper remembers all it needs to take itself back. The same idea is behind job queues and database logs."}</script></div><h2 id="chain-of-responsibility-pass-it-on">Chain of responsibility: pass it on</h2><p>A request goes along a row of handlers. Each one can deal with it, change it, or pass it on. You know this from web servers: check the login, then the limits, then the input, then the real work. The order can be changed, and a new check is a new link in the chain.</p><div class="box" data-run><div class="lbl"><span>Who may allow this expense?</span></div><pre class="java" tabindex="0"><span class="k">record</span> Approver(String name, <span class="k">int</span> limit, Approver next) {
+  String approve(<span class="k">int</span> amount) {
+    <span class="k">if</span> (amount &lt;= limit) <span class="k">return</span> name + <span class="s">&quot; says yes to &quot;</span> + amount;
+    <span class="k">return</span> next == <span class="k">null</span> ? <span class="s">&quot;nobody may allow &quot;</span> + amount : next.approve(amount);
+  }
+}
+
+<span class="k">void</span> main() {
+  Approver boss = <span class="k">new</span> Approver(<span class="s">&quot;director&quot;</span>, 100000, <span class="k">null</span>);
+  Approver chain = <span class="k">new</span> Approver(<span class="s">&quot;team lead&quot;</span>, 5000, <span class="k">new</span> Approver(<span class="s">&quot;manager&quot;</span>, 20000, boss));
+  <span class="k">for</span> (<span class="k">int</span> amount : <span class="k">new</span> <span class="k">int</span>[] { 900, 15000, 60000, 500000 }) System.out.println(chain.approve(amount));
+}</pre><div class="out"><div class="o">team lead says yes to 900
+manager says yes to 15000
+director says yes to 60000
+nobody may allow 500000</div></div></div><p>The first one says nothing about who comes after it. A logger with levels (<code>DEBUG</code>, <code>INFO</code>, <code>ERROR</code>) and an ATM that pays out in notes of 2000, 500 and 100 are typical interview tasks for this pattern.</p><div class="task" id="t-atm"><p class="tq"><b>An ATM as a chain <i class="lv medium">Medium</i></b></p><p>The machine has notes of 500, 200 and 100, any number of them. Pay out an amount with the largest notes first. Return for example <code>1x500 2x200</code>. Leave out notes that aren't needed. If it can't be paid out exactly, return <code>not possible</code>. The same for 0 or less.</p><ul class="exs"><li><code>pay(900)</code> gives <code>&quot;1x500 2x200&quot;</code></li><li><code>pay(100)</code> gives <code>&quot;1x100&quot;</code></li></ul><noscript><pre><span class="k">class</span> Notes {
+  <span class="k">private</span> <span class="k">final</span> <span class="k">int</span> value;
+  <span class="k">private</span> <span class="k">final</span> Notes next;
+  Notes(<span class="k">int</span> value, Notes next) { <span class="k">this</span>.value = value; <span class="k">this</span>.next = next; }
+  <span class="k">boolean</span> pay(<span class="k">int</span> amount, List&lt;String&gt; out) {
+    <span class="k">int</span> n = amount / value, rest = amount % value;
+    <span class="k">if</span> (n &gt; 0) out.add(n + <span class="s">&quot;x&quot;</span> + value);
+    <span class="k">if</span> (rest == 0) <span class="k">return</span> <span class="k">true</span>;
+    <span class="k">return</span> next != <span class="k">null</span> &amp;&amp; next.pay(rest, out);
+  }
+}
+
+String pay(<span class="k">int</span> amount) {
+  Notes chain = <span class="k">new</span> Notes(500, <span class="k">new</span> Notes(200, <span class="k">new</span> Notes(100, <span class="k">null</span>)));
+  List&lt;String&gt; out = <span class="k">new</span> ArrayList&lt;&gt;();
+  <span class="k">if</span> (amount &lt;= 0 || !chain.pay(amount, out)) <span class="k">return</span> <span class="s">&quot;not possible&quot;</span>;
+  <span class="k">return</span> String.join(<span class="s">&quot; &quot;</span>, out);
+}</pre></noscript><script type="application/json">{"id":"t-atm","title":"An ATM as a chain","level":"medium","hints":["A class Notes(int value, Notes next) takes as many as fit and gives the rest to next.","At the end of the chain the rest must be 0."],"tests":[[[900],"1x500 2x200"],[[100],"1x100"],[[1300],"2x500 1x200 1x100"],[[250],"not possible"],[[0],"not possible"]],"sol":"class Notes {\n  private final int value;\n  private final Notes next;\n  Notes(int value, Notes next) { this.value = value; this.next = next; }\n  boolean pay(int amount, List\u003cString> out) {\n    int n = amount / value, rest = amount % value;\n    if (n > 0) out.add(n + \"x\" + value);\n    if (rest == 0) return true;\n    return next != null && next.pay(rest, out);\n  }\n}\n\nString pay(int amount) {\n  Notes chain = new Notes(500, new Notes(200, new Notes(100, null)));\n  List\u003cString> out = new ArrayList\u003c>();\n  if (amount \u003c= 0 || !chain.pay(amount, out)) return \"not possible\";\n  return String.join(\" \", out);\n}","fn":"String pay(int amount)","after":"A new note is one more link. With limited numbers of notes, largest first is no longer always right: a famous follow-up."}</script></div><h2 id="three-more-in-one-sentence-each">Three more in one sentence each</h2><ul><li><strong>Template method</strong>: the parent fixes the steps, the children fill in some of them. “Open, read, close” is always the same, only “read” differs.</li><li><strong>Mediator</strong>: planes don't talk to each other, all talk to the tower. A chat room between users is one.</li><li><strong>Memento</strong>: a photo of the state, to go back later. Simpler than commands if the state is small.</li></ul><div class="exer" id="x-pat2"><p class="tq"><b>Try it</b> Which pattern fits?</p><script type="application/json">{"id":"x-pat2","q":"Which pattern fits?","rows":[{"t":"A player can stand, run or jump, and in the air you can't jump again","a":"State","why":"What is allowed depends on the state."},{"t":"Actions are written down, so that they can be repeated tomorrow","a":"Command","why":"The wish is an object that can be stored."},{"t":"A request goes through login, limits and input checks","a":"Chain of responsibility","why":"Each link checks or passes on."},{"t":"A saved game that you can load again","a":"Memento","why":"A photo of the state."},{"t":"Twenty planes and one tower","a":"Mediator","why":"Everybody talks only to the one in the middle."}],"boxes":["Chain of responsibility","Command","Mediator","Memento","State"],"kind":"sort"}</script><noscript><p>This exercise needs JavaScript.</p></noscript></div><div class="quiz" data-quiz="a-light-has-on-off-and-broken-the-code-asks-in-14-methods-if-broken-else-if-on-what-helps"><p class="qz">A light has <code>on</code>, <code>off</code> and <code>broken</code>. The code asks in 14 methods: <code>if (broken) … else if (on) …</code>. What helps?</p><div class="opts"><button type="button" data-ok="0" data-why="It looks the same, but there the caller chooses the rule. Here the light changes by itself.">The strategy pattern</button><button type="button" data-ok="1" data-why="Each one says what it does. A new state doesn't touch the 14 methods.">The state pattern: one class for each state</button><button type="button" data-ok="0" data-why="How many lights there are isn't the question.">A singleton</button></div><p class="why" role="status" hidden></p></div>
+<h2 id="asked">Interview questions</h2>
+<p class="sub">Say your answer out loud first, then open it.</p>
+<details class="qa often"><summary><span class="qt">When do you use the state pattern?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>When an object behaves differently depending on its state and the same <code>if</code> or <code>switch</code> comes up in many methods. Each state becomes a class that knows what is allowed and what comes next. For simple cases an enum with allowed steps is enough.</p></div></details>
+<details class="qa often"><summary><span class="qt">How would you build undo and redo?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>With commands: each action is an object with <code>run</code> and <code>undo</code>. Finished ones go on a stack. Undo takes the last one, undoes it and puts it on a second stack for redo. A new action clears the second stack.</p></div></details>
+<details class="qa often"><summary><span class="qt">What is chain of responsibility?</span><span class="tag star">Asked often</span></summary><div class="ans"><p>A row of handlers. Each deals with the request or passes it on. The sender doesn't know who will answer. Examples: filters of a web server, log levels, approvals.</p></div></details>
+<details class="qa "><summary><span class="qt">What else is the command pattern good for?</span></summary><div class="ans"><p>Queues, schedules, logs, macros, repeating after a failure. Everywhere a wish is stored and carried out later or somewhere else.</p></div></details>
+<details class="qa "><summary><span class="qt">What is a state machine, and how do you store it in a database?</span></summary><div class="ans"><p>A list of states and the allowed ways between them. In the table there is a column with the state. The change says from where to where: <code>UPDATE … SET status = 'SENT' WHERE id = 7 AND status = 'PAID'</code>. If no row was changed, somebody else was quicker.</p></div></details>
+<details class="qa "><summary><span class="qt">Template method or strategy?</span></summary><div class="ans"><p>Template method uses inheritance: the steps are fixed in the parent. Strategy uses composition: the changing part comes in from outside, also while running. Strategy is looser and easier to test.</p></div></details>
+<details class="qa next"><summary><span class="qt">Your chain has 15 links, and a request gets lost. How do you find it?</span><span class="tag">Follow-up</span></summary><div class="ans"><p>Let each link write what it decided, together with the id of the request. And there should be a clear end of the chain that says “nobody was responsible” instead of being silent.</p></div></details>
+<div class="done"><button type="button" class="go" data-done="behave">Mark this chapter as done</button></div>
+<nav class="pn" aria-label="Previous and next"><a rel="prev" href="shape.html"><small>Previous</small>Patterns that build</a><a rel="next" href="parking.html"><small>Next</small>The parking lot</a></nav>
+</main>
+</div>
+<footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
+<script src="../guide-kit/kit.js?v=1" data-guide="system-design-field-guide"></script>
+<script src="../guide-kit/java/judge.js?v=1"></script>
+<script src="../guide-kit/java/lab.js?v=1"></script>
+<script src="practice.js?v=1"></script>
+<script src="demos.js?v=1"></script>
+<!-- Cloudflare Web Analytics: cookieless page-view counts -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
