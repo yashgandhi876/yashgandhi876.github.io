@@ -60,7 +60,7 @@ footer nav a{margin-left:26px}
 .page{background:linear-gradient(#0f3f86,#1b59a6 45%,#33679f)}.page .veil{opacity:.85}.page main{padding:calc(62px + 9vh) 0 15vh;min-height:100vh}
 .page h1{font-size:clamp(46px,6.4vw,92px);line-height:.95;letter-spacing:-.045em}
 .app h2{font-size:clamp(30px,3.1vw,44px);letter-spacing:-.035em;line-height:1.05}
-.page .app p{max-width:38em}.app .kind{font-weight:600;color:#fff}.tags{display:inline}.tags li{display:inline}.tags li:not(:last-child)::after{content:", "}.app .tags{display:block;margin-top:12px;color:#d9e2fb;font-size:16px}
+.page .app p{max-width:38em}.app .kind{font-weight:600;color:#fff}.tags{display:inline}.tags li{display:inline}.tags li:not(:last-child)::after{content:", "}
 .page .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.links a,.btn{min-height:46px;display:inline-flex;align-items:center;padding:0 21px;border-radius:99px;border:1.5px solid #ffffffb3;font-weight:650;font-size:16px;text-shadow:none}.links a:first-child,.btn:first-child{background:#fff;border-color:#fff;color:#0c1a45}.links a:hover,.btn:hover{text-decoration:underline;text-underline-offset:.2em}
 .filter{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:34px}.filter button{appearance:none;background:none;border:0;padding:10px 0;color:var(--q);font:inherit;font-size:17px;text-shadow:inherit;cursor:pointer}.filter button:hover{color:#fff}.filter [aria-pressed=true]{color:#fff;font-weight:650;box-shadow:inset 0 -3px #ff7a45}
 .rows{display:grid;grid-template-columns:1fr 1fr;gap:clamp(44px,7vh,68px) clamp(36px,5vw,72px);margin-top:52px}
