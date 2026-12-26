@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../guide-kit/kit.css?v=2">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="../guide-kit/kit.css?v=3">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body data-page="agents">
 <a class="skip" href="#main">Skip to the text</a>
@@ -36,7 +36,7 @@
 <p class="lede">Look, act, check, again.</p>
 
 <p class="jump">On this page: <a href="#the-circle">The circle</a> <a href="#how-can-a-text-machine-do-things">How can a text machine do things?</a> <a href="#be-the-agent">Be the agent</a> <a href="#words-you-will-meet">Words you will meet</a> <a href="#asked">Interview questions</a></p>
-<div class="note plain"><strong>In plain words</strong><p>A travel guide in a book tells you which train to take. A travel <strong>agent</strong> looks at the timetable, books the seat, sees that the train is full, and tries the next one. A chat gives text. An <strong>agent</strong> acts, looks at what happened, and goes on.</p></div><h2 id="the-circle">The circle</h2><section class="vid" data-cues="[0,4,10,16,21,27,32,38]"><h3>Watch: how an agent works</h3><video controls playsinline preload="none" poster="media/loop.jpg?v=2" src="media/loop.mp4?v=2" aria-label="Watch: how an agent works. No sound. The words are written below."></video><details class="how"><summary>Read it instead (44 seconds, no sound)</summary><ol><li>An agent works in a circle.</li><li>You give it a goal. Here: the login page fails after a break.</li><li>It looks. It reads files and errors to understand the problem.</li><li>It acts. It changes a file.</li><li>Now the important part. Without a check, it stops when the work looks done.</li><li>You find the mistake yourself, and explain it again. That is your time.</li><li>With a check, it runs the test, sees it fail, and goes round again.</li><li>The test passes. Only then does it come back to you.</li></ol></details></section><p>Everything about working with agents improves one part of this circle:</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Part</th><th scope="col">What goes wrong</th><th scope="col">What you do about it</th></tr></thead><tbody><tr><th scope="row">Goal</th><td data-l="What goes wrong">It builds the wrong thing</td><td data-l="What you do about it">Ask clearly, plan first</td></tr><tr><th scope="row">Look</th><td data-l="What goes wrong">It misses something it couldn’t know</td><td data-l="What you do about it">Tell it once, in a file</td></tr><tr><th scope="row">Act</th><td data-l="What goes wrong">It asks permission all day, or touches what it shouldn’t</td><td data-l="What you do about it">Set permissions</td></tr><tr><th scope="row">Check</th><td data-l="What goes wrong">It says “done” and it isn’t</td><td data-l="What you do about it">Give it a check to run</td></tr></tbody></table></div><h2 id="how-can-a-text-machine-do-things">How can a text machine do things?</h2><p>It can’t. It <strong>writes</strong> that it wants to use a tool, and your program does it:</p><div class="box"><div class="lbl"><span>One round</span></div><pre tabindex="0">1. You tell the model: there is a tool find_order(number)
+<div class="note plain"><strong>In plain words</strong><p>A travel guide in a book tells you which train to take. A travel <strong>agent</strong> looks at the timetable, books the seat, sees that the train is full, and tries the next one. A chat gives text. An <strong>agent</strong> acts, looks at what happened, and goes on.</p></div><h2 id="the-circle">The circle</h2><section class="vid"><h3>Watch: how an agent works</h3><video controls playsinline preload="none" poster="media/loop.jpg?v=3" src="media/loop.mp4?v=3" aria-label="Watch: how an agent works. With a voice. The words are written below."></video><details class="how"><summary>Read it instead (44 seconds)</summary><ol><li>Let's see how an agent works. It goes in a circle.</li><li>You give it a goal. Say your login page fails after a break.</li><li>First, it looks. It reads files and errors, to understand what's wrong.</li><li>Then it acts. Here, it changes one line in a file.</li><li>Now, the important part. Without a check, it stops as soon as the work looks done.</li><li>So you find the mistake, and explain it all again. That's your time.</li><li>But with a check, it runs the test, sees it fail, and goes round again.</li><li>And now the test passes. Only then does it come back to you.</li></ol></details></section><p>Everything about working with agents improves one part of this circle:</p><div class="tbl"><table class="stack"><thead><tr><th scope="col">Part</th><th scope="col">What goes wrong</th><th scope="col">What you do about it</th></tr></thead><tbody><tr><th scope="row">Goal</th><td data-l="What goes wrong">It builds the wrong thing</td><td data-l="What you do about it">Ask clearly, plan first</td></tr><tr><th scope="row">Look</th><td data-l="What goes wrong">It misses something it couldn’t know</td><td data-l="What you do about it">Tell it once, in a file</td></tr><tr><th scope="row">Act</th><td data-l="What goes wrong">It asks permission all day, or touches what it shouldn’t</td><td data-l="What you do about it">Set permissions</td></tr><tr><th scope="row">Check</th><td data-l="What goes wrong">It says “done” and it isn’t</td><td data-l="What you do about it">Give it a check to run</td></tr></tbody></table></div><h2 id="how-can-a-text-machine-do-things">How can a text machine do things?</h2><p>It can’t. It <strong>writes</strong> that it wants to use a tool, and your program does it:</p><div class="box"><div class="lbl"><span>One round</span></div><pre tabindex="0">1. You tell the model: there is a tool find_order(number)
 2. Rhea asks:           “Where is order 7?”
 3. The model writes:    use find_order with number = 7
 4. YOUR program runs it and sends back: “sent on Monday, parcel P88”
@@ -56,12 +56,12 @@
 </main>
 </div>
 <footer class="wrap"><p>Your progress and what you type stay in this browser. Last updated December 2026. <a href="https://github.com/yashgandhi876/yashgandhi876.github.io/issues">Report a mistake</a></p></footer>
-<script src="../guide-kit/kit.js?v=2" data-guide="ai-field-guide"></script>
-<script src="../guide-kit/practice.js?v=2"></script>
-<script src="pieces.js?v=2"></script>
-<script src="lab.js?v=2"></script>
-<script src="practice.js?v=2"></script>
-<script src="demos.js?v=2"></script>
+<script src="../guide-kit/kit.js?v=3" data-guide="ai-field-guide"></script>
+<script src="../guide-kit/practice.js?v=3"></script>
+<script src="pieces.js?v=3"></script>
+<script src="lab.js?v=3"></script>
+<script src="practice.js?v=3"></script>
+<script src="demos.js?v=3"></script>
 <!-- Cloudflare Web Analytics: cookieless page-view counts -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
 </body>

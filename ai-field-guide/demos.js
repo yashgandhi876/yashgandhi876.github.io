@@ -466,20 +466,8 @@ if (first) { const bar = el('div', { className: 'row pickbar', role: 'group', ar
 const find = document.getElementById('find');
 if (find) { const rows = [...document.querySelectorAll('.cmd tbody tr')]; find.oninput = () => { const w = find.value.trim().toLowerCase().split(/\s+/); let n = 0; rows.forEach(r => { r.hidden = !w.every(x => r.textContent.toLowerCase().includes(x)); n += !r.hidden; }); document.getElementById('none').hidden = n > 0; }; }
 
-/* videos: an optional voice reads the words on screen */
-document.querySelectorAll('.vid').forEach(box => {
-  const v = box.querySelector('video'), cues = [...box.querySelectorAll('ol li')];
-  if (!('speechSynthesis' in window) || !cues.length) return;
-  const at = JSON.parse(box.dataset.cues); let on = false, last = -1;
-  const stop = () => speechSynthesis.cancel();
-  const b = btn('Read the words aloud', () => { on = !on; b.setAttribute('aria-pressed', on); if (on) { last = -1; if (v.paused) { if (v.ended) v.currentTime = 0; v.play().catch(() => {}); } } else stop(); });
-  b.setAttribute('aria-pressed', false);
-  v.addEventListener('timeupdate', () => { if (!on || v.paused) return; let i = -1; at.forEach((t, k) => { if (v.currentTime >= t) i = k; }); if (i === last) return; last = i; stop(); const u = new SpeechSynthesisUtterance(cues[i].textContent); u.lang = 'en'; u.rate = 1.05; speechSynthesis.speak(u); });
-  v.addEventListener('pause', () => { if (!v.ended) { stop(); last = -1; } });
-  v.addEventListener('seeking', () => { stop(); last = -1; });
-  v.addEventListener('play', () => document.querySelectorAll('video').forEach(o => { if (o !== v) o.pause(); }));
-  box.querySelector('video').after(row(b));
-});
+/* videos: only one voice at a time */
+document.querySelectorAll('.vid video').forEach((v, i, all) => v.addEventListener('play', () => all.forEach(o => { if (o !== v) o.pause(); })));
 
 document.querySelectorAll('.code').forEach(box => { const pre = box.querySelector('pre'), b = btn('Copy', () => copy(pre.textContent, b), 'copy'); b.setAttribute('aria-label', 'Copy: ' + box.querySelector('.lbl').textContent); box.append(b); });
 addEventListener('beforeprint', () => document.querySelectorAll('details.recipe').forEach(d => { d.open = true; }));
