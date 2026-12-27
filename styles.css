@@ -88,3 +88,22 @@ footer nav a{margin-left:26px}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.route::after{animation:fill linear both;animation-timeline:view();animation-range:cover 42% cover 78%}@keyframes fill{to{transform:scaleY(1)}}}}
 .story .say{margin-top:28px}.ways{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vh,64px) clamp(36px,6vw,88px)}.ways h2,.ways .say{grid-column:1/-1}.ways .say{margin-top:-12px}.way h3{font-size:clamp(25px,2.3vw,32px);line-height:1.12}.way p{margin-top:12px;color:var(--q);max-width:33em;font-size:18px;line-height:1.6}
 @media(max-width:760px){.story h1{font-size:clamp(38px,11vw,52px);line-height:1}.ways{grid-template-columns:minmax(0,1fr)}.read{font-size:18px}.route li{grid-template-columns:minmax(0,1fr);padding-left:34px}.route .when{font-size:26px;line-height:1.1;color:var(--hot);margin-bottom:8px}.route .when br{display:none}.route::before,.route::after{left:6px}.route li::before{left:0;top:7px}#now .when{font-size:22px}#now .job{gap:8px}}
+
+/* Now */
+#now .go{margin-top:48px}.nowpage .job{margin-top:clamp(48px,7vw,88px);align-items:baseline}.nowpage .job .when{color:var(--hot);font-size:clamp(28px,3vw,42px)}
+.nowpage .job h3,.nowpage .job h4{font:700 clamp(27px,2.7vw,38px)/1.1 var(--d);letter-spacing:-.03em;margin:0}.nowpage .job p{margin:10px 0 36px;max-width:35em;font-size:19px;line-height:1.55;color:#eef2ff}.nowpage .job p:last-child{margin-bottom:0}
+.nowpage h3 a,.nowpage h4 a{text-decoration:underline;text-decoration-color:#ff7a45;text-decoration-thickness:.06em;text-underline-offset:.14em}.nowpage h3 a:hover{text-decoration-color:#fff}
+.note{margin-top:clamp(72px,12vh,120px);font-size:17px;max-width:35em}.earlier{margin-top:clamp(80px,14vh,140px)}.earlier details{margin-top:22px}.earlier summary{cursor:pointer;padding:10px 0;font:700 24px var(--d);letter-spacing:-.02em}
+
+/* The story of an app */
+.back{margin-bottom:18px;font-weight:600}.back a{display:inline-block;padding:8px 0}.back a::before{content:"\2190\00a0"}.back a:hover{text-decoration:underline;text-underline-offset:.2em}
+.case h1{max-width:13em}.case .links{margin-top:28px}.case h2{font-size:clamp(32px,3.5vw,50px);line-height:1.02}
+.shot{width:100%;margin-top:clamp(40px,7vh,68px);border-radius:16px;box-shadow:0 40px 80px -28px #020a2acc}
+.part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:22px 60px}.part>.shot,.part>.flow{grid-column:1/-1;margin-top:26px}.part>.flow+.read{grid-column:2}
+.checks li+li{margin-top:16px}
+.find .read{margin-top:22px}.cabin{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:clamp(10px,1.8vw,24px);margin-top:44px;padding:clamp(20px,3vw,40px);border-radius:clamp(20px,3vw,40px);background:linear-gradient(#e9edf6,#c3cce0)}
+.cabin i,.key i{display:block;aspect-ratio:.74;border-radius:44%/36%;box-shadow:0 0 0 3px #f7f9fd,0 0 0 4px #9aa7c4;background:#14173f}.cabin .held,.key .held{background:radial-gradient(circle at 50% 60%,#fff3c9,#ffc14d 70%);box-shadow:0 0 0 3px #f7f9fd,0 0 0 4px #9aa7c4,0 0 26px 8px #ffb84dcc}.cabin .worse,.key .worse{background:linear-gradient(#dfe4ef 84%,#8b97b4 84% 88%,#14173f 88%)}
+.key{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:30px}.key li{display:flex;align-items:center;gap:14px;font-size:17px}.key i{flex:none;width:21px}.key b{font:700 24px var(--d)}.src{margin-top:22px;max-width:44em;font-size:16px;color:var(--q)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 34px;counter-reset:n}.flow li{position:relative;padding-top:30px}.flow li::before{content:"";position:absolute;left:0;right:-34px;top:6px;border-top:2px dashed #ffffff66}.flow li:last-child::before{display:none}.flow li::after{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#ff7a45}.flow b{display:block;font:700 23px/1.15 var(--d);letter-spacing:-.02em}.flow span{display:block;margin-top:8px;font-size:16.5px;line-height:1.5;color:var(--q)}
+@media(max-width:900px){.part{grid-template-columns:minmax(0,1fr)}.part>.flow+.read{grid-column:1}}
+@media(max-width:760px){.nowpage .job .when{font-size:22px}.nowpage .job{gap:10px}.shot{border-radius:10px}.cabin{grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}.key{display:grid}.flow{grid-template-columns:minmax(0,1fr);gap:28px}.flow li{padding:0 0 0 34px}.flow li::before{left:6px;right:auto;top:8px;bottom:-36px;border-top:0;border-left:2px dashed #ffffff66}.flow li::after{top:6px}}

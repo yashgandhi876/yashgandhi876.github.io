@@ -1,0 +1,33 @@
+[
+  {
+    "date": "2026-12-27",
+    "building": [
+      {
+        "title": "ZOSH",
+        "url": "https://yashgandhi.app/zosh/",
+        "home": true,
+        "text": "I'm building this one for myself, to learn about money, follow the news about it and keep track of all of mine in one place. My data stays on my own device."
+      }
+    ],
+    "learning": [
+      {
+        "title": "AI",
+        "home": true,
+        "text": "RAG, Claude, Codex, and building things with AI workflows and AI-driven development. I also collect the best <a class=\"in\" href=\"https://github.com/yashgandhi876/awesome-spring-ai\">Spring AI resources</a> as I go."
+      }
+    ],
+    "exploring": [
+      {
+        "title": "Agents that help build software",
+        "home": true,
+        "text": "At work I built a workflow where agents read a ticket and draft a plan for a person to check. They then build it and review the code, and a person gives the final yes."
+      }
+    ],
+    "reading": [
+      {
+        "title": "What AI can do",
+        "text": "New things in AI, and what it's becoming capable of."
+      }
+    ]
+  }
+]
