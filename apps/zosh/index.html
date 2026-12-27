@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I built ZOSH · Yash Gandhi</title>
+  <meta name="description" content="ZOSH began as a tool to find stock chart patterns. Honest testing showed most of them had no edge, so it became a plain-words guide to markets and money.">
+  <meta name="author" content="Yash Gandhi">
+  <link rel="canonical" href="https://yashgandhi.app/apps/zosh/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yash Gandhi">
+  <meta property="og:url" content="https://yashgandhi.app/apps/zosh/">
+  <meta property="og:title" content="How I built ZOSH · Yash Gandhi">
+  <meta property="og:description" content="ZOSH began as a tool to find stock chart patterns. Honest testing showed most of them had no edge, so it became a plain-words guide to markets and money.">
+  <meta property="og:image" content="https://yashgandhi.app/assets/og-flight.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yash Gandhi. Engineer. Builder. Curious by default.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How I built ZOSH · Yash Gandhi">
+  <meta name="twitter:description" content="ZOSH began as a tool to find stock chart patterns. Honest testing showed most of them had no edge, so it became a plain-words guide to markets and money.">
+  <meta name="twitter:image" content="https://yashgandhi.app/assets/og-flight.jpg">
+  <meta name="twitter:image:alt" content="Yash Gandhi. Engineer. Builder. Curious by default.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c1a45">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ZOSH went looking for patterns. The tests changed its mind.",
+      "datePublished": "2026-12-27",
+      "@id": "https://yashgandhi.app/apps/zosh/#page",
+      "url": "https://yashgandhi.app/apps/zosh/",
+      "name": "How I built ZOSH · Yash Gandhi",
+      "isPartOf": { "@id": "https://yashgandhi.app/#website" },
+      "author": { "@type": "Person", "@id": "https://yashgandhi.app/#person", "name": "Yash Gandhi", "url": "https://yashgandhi.app/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Yash Gandhi", "item": "https://yashgandhi.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Apps and projects", "item": "https://yashgandhi.app/apps/" },
+        { "@type": "ListItem", "position": 3, "name": "ZOSH", "item": "https://yashgandhi.app/apps/zosh/" }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles.css?v=45">
+</head>
+<body class="page" data-sky="8.4">
+  <a class="skip" href="#top">Skip to content</a>
+  <span id="newtab-note" hidden>Opens in a new tab</span>
+<canvas id="sky" aria-hidden="true"></canvas><div class="veil" aria-hidden="true"></div>
+<header><div class="w"><a class="name" href="../../">Yash Gandhi</a><nav class="stops" aria-label="Main"><a href="../" aria-current="true">Apps</a><a href="../../guides/">Guides</a><a href="../../now/">Now</a><a href="../../#writing">Writing</a><a href="../../about/">About</a><a href="../../#contact">Let's talk</a></nav><a class="cv" href="../../assets/Yash_Gandhi_Resume.pdf" target="_blank" rel="noopener" aria-describedby="newtab-note">Resume</a></div></header>
+<main id="top" tabindex="-1" class="story case">
+<div class="w"><p class="back"><a href="../">Apps</a></p>
+<h1>ZOSH went looking for patterns. The tests changed its mind.</h1>
+<div class="read intro"><p>ZOSH shows markets and money in plain words: what happened today, how stocks and mutual funds have really done, and calculators for tax, loans and savings. It's free, with no ads and no sign-up. I built it on my own.</p></div>
+<p class="links"><a href="https://yashgandhi.app/zosh/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open ZOSH</a><a href="https://yashgandhi.app/zosh/methodology" target="_blank" rel="noopener" aria-describedby="newtab-note">How it measures things</a></p>
+<img class="shot" src="../../assets/zosh-large.webp" alt="ZOSH's Today page: how the NIFTY 50, SENSEX and other Indian indices moved on the latest trading day" width="2000" height="1250" decoding="async"></div>
+
+<section class="w part"><h2>Why I built it</h2><div class="read">
+<p>I built it for myself. I wanted to learn about money, keep up with the news about it, and track everything to do with mine in one place.</p></div></section>
+
+<section class="w part"><h2>The first idea</h2><div class="read">
+<p>It was called Pattern Desk, and it began as a tool to find chart patterns: the shapes in a price chart that are supposed to tell you what comes next. An early version covered Indian and US stocks, crypto and Indian IPOs.</p>
+<p>Most stock tools show a high win rate. But markets often rise, and a pattern that is "right 70% of the time" can simply be a rising market. In the years I tested, the S&amp;P 500 was higher 40 trading days later 73.5% of the time, whatever the chart looked like. So before trusting a pattern, ZOSH had to beat that.</p></div></section>
+
+<section class="w part"><h2>Making the test fair</h2><div class="read"><ul class="checks">
+<li><b>Only earlier years.</b> A pattern's grade comes only from years before the one it is checked on.</li>
+<li><b>Against a random day.</b> Each result is compared with buying the same stock on a random day nearby.</li>
+<li><b>After costs.</b> Every trade pays its costs, 0.30% for a round trip in India. That alone turned several patterns from positive to negative.</li>
+<li><b>A check for luck.</b> Test dozens of patterns and some will look good by chance, so the results are corrected for that.</li>
+<li><b>Realistic exits.</b> If a price jumps past a level overnight, the result uses the price you would really have got.</li>
+</ul></div></section>
+
+<section class="w find" aria-labelledby="find"><h2 id="find">One in 42 held up</h2>
+<div class="read"><p>Here is every pattern in the India study as a cabin window, with up and down counted separately. The light is on in the one that beat a random day and still made money after costs.</p></div>
+<div class="cabin" role="img" aria-label="42 cabin windows. One is lit: it held up after costs. 31 are dark: no reliable edge. 10 have the blind down: they did worse than a random day."><i class="held"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="none"></i><i class="worse"></i><i class="worse"></i><i class="worse"></i><i class="worse"></i><i class="worse"></i><i class="worse"></i><i class="worse"></i><i class="worse"></i><i class="worse"></i><i class="worse"></i></div>
+<ul class="key"><li><i class="held"></i><span><b>1</b> held up after costs</span></li><li><i class="none"></i><span><b>31</b> had no reliable edge, so could be luck</span></li><li><i class="worse"></i><span><b>10</b> did worse than a random day</span></li></ul>
+<p class="src">NIFTY 50 stocks, 27,794 past cases over 8 years, measured on 25 December 2026. In the same kind of study, 8 patterns held up in the US and 6 in Canada. <a class="in" href="https://yashgandhi.app/zosh/#/research" target="_blank" rel="noopener" aria-describedby="newtab-note">See the full study</a></p></section>
+
+<section class="w part"><h2>What changed</h2><div class="read">
+<p>That result changed the product. ZOSH now leads with facts and comparisons. Patterns are still there, as history with a label: held up after costs, or no reliable edge. The ones that lost money are hidden.</p>
+<p>It gives no tips and no price targets, and it says so. The page about patterns is titled "Do price patterns work? Mostly not".</p></div>
+<img class="shot" src="../../assets/zosh-patterns.webp" alt="ZOSH's page titled Do price patterns work? Mostly not, with the counts 1, 31 and 10" width="2048" height="1280" loading="lazy" decoding="async"></section>
+
+<section class="w part"><h2>How it works</h2><div class="read">
+<p>The heavy work happens before anyone opens the page. After each Indian and US market close, a Python engine collects the prices, does the sums and builds a plain website. GitHub runs and hosts it, so there is no server to look after.</p></div>
+<ol class="flow"><li><b>Public sources</b><span>Yahoo Finance, NSE, AMFI and others</span></li><li><b>The engine</b><span>Python and pandas, run by GitHub Actions after each close</span></li><li><b>A ready-made site</b><span>Plain pages and JavaScript on GitHub Pages</span></li><li class="you"><b>Your browser</b><span>Your portfolio, watchlist and salary are saved here and never sent to ZOSH</span></li></ol>
+<div class="read"><p>Having no server is also how the privacy works. ZOSH can't lose or sell your portfolio, because it never receives it.</p></div></section>
+
+<section class="w part"><h2>Checking its own data</h2><div class="read">
+<p>Free data can be late, missing or wrong. After an Indian close, ZOSH compares its prices with the exchange's official file and shows the result on a page anyone can open, including anything that doesn't match.</p></div>
+<img class="shot" src="../../assets/zosh-data-check.webp" alt="ZOSH's data check page: 323 of 323 saved closing prices match the exchange's official close" width="2048" height="1280" loading="lazy" decoding="async"></section>
+
+<section class="w part"><h2>What it taught me</h2><div class="read">
+<p>The hardest part was researching the market.</p><p>And something like this is easy to think of, but hard to build.</p></div></section>
+
+<section class="w part"><h2>What it still can't do</h2><div class="read">
+<p>The stock lists use today's index members, so companies that dropped out are missing, and that makes history look a little better than it was. Prices are not live and can be a day old. And a pattern that held up before can stop working.</p></div></section>
+<section class="w bye"><h2>Try it</h2><p class="q">Free, no sign-up, and not investment advice.</p><p class="links"><a href="https://yashgandhi.app/zosh/" target="_blank" rel="noopener" aria-describedby="newtab-note">Open ZOSH</a><a href="../">See my other apps</a></p></section>
+</main>
+<footer><div class="w"><span>© 2026 Yash Gandhi</span><nav aria-label="Footer"><a href="../../apps/">Apps</a><a href="../../guides/">Guides</a><a href="../../about/">About</a><a href="#top">Back to top</a></nav></div></footer>
+<script src="../../main.js?v=25" defer></script>
+<script type="module" src="../../flight/page-sky.js?v=1"></script>
+  <!-- Cloudflare Web Analytics: privacy-first, no cookies -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "31c7937f9d64499c893aa2bbc71e0399"}'></script>
+</body>
+</html>
