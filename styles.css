@@ -74,7 +74,7 @@ footer nav a{margin-left:26px}
 @media(max-width:760px){.hero .go{gap:10px}.hero .go a{padding:0 15px;font-size:16px}}
 /* What I'm exploring, on the home page */
 #now .job{margin-top:clamp(40px,5vw,68px);align-items:baseline}#now .when{color:var(--hot);font-size:clamp(26px,2.6vw,36px)}#now .job h3{font-size:clamp(30px,3.6vw,52px);letter-spacing:-.04em;line-height:1.02}#now .job h3+p{margin-top:12px;max-width:34em;font-size:19px;line-height:1.5;color:var(--q)}#now h3 a{text-decoration:underline;text-decoration-color:#ff7a45;text-decoration-thickness:.055em;text-underline-offset:.13em}#now h3 a:hover{text-decoration-color:#fff}
-.log{font-size:24px;letter-spacing:-.025em;line-height:1.2;margin-bottom:22px}#about .go{margin-top:36px}
+.log{font-size:24px;letter-spacing:-.025em;line-height:1.2;margin-bottom:22px}.one{max-width:35em;margin-top:36px;color:var(--q);font-size:19px}#about .go{margin-top:36px}
 
 /* About: the same sky at first starlight, and a calm column to read */
 .story h1{max-width:12.5em;text-wrap:balance}.story h2{font-size:clamp(38px,4.6vw,66px)}.story h3{letter-spacing:-.03em}
