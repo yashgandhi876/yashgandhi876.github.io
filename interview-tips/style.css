@@ -1,5 +1,7 @@
 /* Interview Tips and Tricks: colours and the parts that only this guide has */
 :root{--accent:light-dark(#9b2257,#f59fc3);--soft:light-dark(#fbebf2,#3a1a2a);--band:#7a1f4b;--on-band:#fff}
+/* without a width, Safari draws the cover picture twice as wide as its place */
+.cover svg{display:block;width:100%;height:auto}
 .cmp{display:grid;grid-template-columns:1fr 1.35fr;gap:12px;margin:16px 0 22px;max-width:860px}
 .cmp>div{border-radius:14px;padding:13px 17px}.cmp p{margin:0}.cmp b{display:block;font-size:.88rem;margin-bottom:3px}
 .weak{background:var(--badbg)}.weak b{color:var(--bad)}.better{background:var(--okbg)}.better b{color:var(--ok)}

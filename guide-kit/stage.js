@@ -5,6 +5,8 @@ KIT.stage = page => (box, job) => new Promise((res, rej) => {
   f.setAttribute('sandbox', 'allow-scripts allow-forms'); if (job.focus) f.allow = 'focus-without-user-activation *'; /* tests that type need the focus */ box.replaceChildren(f, log);
   let over = false; const end = (fn, v) => { if (!over) { over = true; clearTimeout(t); fn(v); } };
   const t = setTimeout(() => { f.remove(); end(rej, new Error('This took too long. Is there an endless loop, or no connection?')); }, 25000);
+  /* Safari slows down a frame that is not on the screen, and then a right answer that needs time is marked wrong */
+  const r = f.getBoundingClientRect(); if (r.top > innerHeight - 80 || r.bottom < 0) f.scrollIntoView({ block: 'center' });
   const line = (text, cls = '') => { log.hidden = false; if (log.childElementCount < 60) log.append(el('p', { textContent: text, className: cls })); };
   const on = e => { if (!f.isConnected) { removeEventListener('message', on); return; } if (e.source !== f.contentWindow) return; const m = e.data || {};
     if (m.ready) f.contentWindow.postMessage(job, '*');

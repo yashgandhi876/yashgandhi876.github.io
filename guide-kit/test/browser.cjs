@@ -1,9 +1,9 @@
 /* Plays the guide in a real browser. Needs Playwright. Run: node guide-kit/test/browser.cjs <guide folder> [folder for screenshots] */
-const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path'), engine = require('playwright')[process.env.ENGINE || 'chromium'];
 const base = path.join(__dirname, '../..'), slug = process.argv[2].replace(/\/$/, ''), shots = process.argv[3], TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.txt': 'text/plain' };
 const server = http.createServer((q, r) => { let p = path.join(base, decodeURIComponent(q.url.split('?')[0])); if (p.endsWith('/')) p += 'index.html'; fs.readFile(p, (e, b) => { r.writeHead(e ? 404 : 200, { 'access-control-allow-origin': '*', 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); r.end(b); }); });
 (async () => {
-  await new Promise(r => server.listen(0, r)); const root = `http://localhost:${server.address().port}/${slug}/`, pages = fs.readdirSync(path.join(base, slug)).filter(f => f.endsWith('.html') && f !== 'stage.html'), bad = [], b = await chromium.launch(); let tasks = 0, runs = 0, demos = 0;
+  await new Promise(r => server.listen(0, r)); const root = `http://localhost:${server.address().port}/${slug}/`, pages = fs.readdirSync(path.join(base, slug)).filter(f => f.endsWith('.html') && f !== 'stage.html'), bad = [], b = await engine.launch(); let tasks = 0, runs = 0, demos = 0;
   const block = c => c.route(/^https?:\/\/(?!localhost)/, r => /fonts\.(googleapis|gstatic)/.test(r.request().url()) ? r.continue() : r.abort());
   const work = async list => { for (const f of list) {
     const c = await b.newContext({ viewport: { width: 1280, height: 900 } }); await block(c); const p = await c.newPage(); p.on('pageerror', e => bad.push(`${f}: ${e.message}`)); p.on('response', r => { if (r.status() === 404 && !r.url().endsWith('/x')) bad.push(`${f}: 404 ${r.url()}`); });
