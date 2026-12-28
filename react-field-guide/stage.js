@@ -11,6 +11,15 @@
   const warn = (...a) => { if (a[0] instanceof Error) return fail(a[0]); let t = String(a.shift()).replace(/%[sdo]/g, () => show(a.shift() ?? '')); t = t.replace(/:? \(?https?:\S+/g, '').replace(/ For more information, read the Rules of Hooks/, '').replace(/\s*(See|Learn more|Read more)[^\n]*https?:\S+[^\n]*/g, '').split(/\n\s+at |\n\n {2}[.<]/)[0].replace(/\s*\n+\s*/g, '\n').trim(); if (!t || /not wrapped in act|act\(/.test(t) || warns.includes(t)) return; warns.push(t); send({ warn: 'React warns: ' + t.slice(0, 500) }); };
   console.error = warn; console.warn = warn; console.info = () => {};
 
+  /* Safari ignores focus() in this frame until the reader has touched it, so userEvent would type into nothing. Then the focus is acted out: the events, and document.activeElement. */
+  { const real = Object.getOwnPropertyDescriptor(Document.prototype, 'activeElement').get, P = HTMLElement.prototype, focus = P.focus, blur = P.blur, can = 'input:not(:disabled),select:not(:disabled),textarea:not(:disabled),button:not(:disabled),a[href],[tabindex]'; let now = null;
+    const tell = (n, to, ...types) => types.forEach(t => n.dispatchEvent(new FocusEvent(t, { bubbles: /in|out/.test(t), composed: true, relatedTarget: to })));
+    const leave = to => { const old = now; now = null; if (old?.isConnected) tell(old, to, 'blur', 'focusout'); };
+    Object.defineProperty(document, 'activeElement', { configurable: true, get: () => now?.isConnected ? now : real.call(document) });
+    P.focus = function (o) { focus.call(this, o); if (real.call(document) === this) { now = null; return; } if (now === this || !this.isConnected || !this.matches(can)) return; leave(this); now = this; tell(this, null, 'focus', 'focusin'); };
+    P.blur = function () { if (now === this) leave(null); else blur.call(this); };
+    addEventListener('focusin', e => { if (e.isTrusted) now = null; }, true); }
+
   /* ---- a small server for fetch, and a stand-in for localStorage ---- */
   const db = { products: [{ id: 1, name: 'Masala Tea', price: 120 }, { id: 2, name: 'Filter Coffee', price: 250 }, { id: 3, name: 'Green Tea', price: 180 }, { id: 4, name: 'Clay Cup', price: 90 }], users: [{ id: 1, name: 'Asha', city: 'Pune' }, { id: 2, name: 'Bilal', city: 'Delhi' }, { id: 3, name: 'Chitra', city: 'Goa' }] };
   const asked = []; let failNext = 0;
@@ -53,6 +62,7 @@
     root = mods['react-dom/client'].createRoot(rootEl, { unstable_strictMode: /<StrictMode>/.test(code), onUncaughtError: e => fail(e, true), onCaughtError: e => { logs.push('caught: ' + clean(e)); send({ log: 'An error boundary caught: ' + clean(e) }); }, onRecoverableError: e => warn(clean(e)) });
     if (cases.length) { results = await runTests(cases); root.render(createElement(Results, { list: results })); }
     else { if (!App) throw new Error('There is no component yet. Write a function whose name starts with a capital letter.'); root.render(createElement(App)); }
+    /* a slow phone needs a moment for the first drawing */ for (let i = 0; i < 100 && !rootEl.hasChildNodes() && !errors.length; i++) await sleep(10);
     await settle(); };
 
   /* ---- what a task's test lines can use ---- */

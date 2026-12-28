@@ -22,7 +22,7 @@ try {
 | `localStorage` | About 5 MB | Somebody clears it | No |
 | `sessionStorage` | About 5 MB | The tab closes | No |
 | IndexedDB | Large | Somebody clears it | No |
-Web storage keeps only text, so use `JSON.stringify` and `JSON.parse`. Any script on the page can read it, so never put secrets there. The [JWT Field Guide](https://yashgandhi.app/jwt-field-guide/#store) explains where login tokens should live.
+Web storage keeps only text, so use `JSON.stringify` and `JSON.parse`. Any script on the page can read it, so never put secrets there. The [JWT Field Guide](https://yashgandhi.app/jwt-field-guide/store) explains where login tokens should live.
 ## Same origin and CORS
 **Same-origin policy:** by default a page may only read answers from its own address (same protocol, host and port). **CORS** is how another server says “this page may read my answers”. The server sets it, not your code.
 ## XSS
